@@ -1910,13 +1910,18 @@ PARKING_PAGES = {"abasin": "https://www.arapahoebasin.com/parking/"}
 PARKING_LEVELS = {"empty": 1, "mostly-open": 2, "filling-up": 3, "filling": 3, "mostly-full": 3, "full": 4, "all-lots-full": 4}
 CROWD_CAM_HOURS = (7, 17)   # lifts open about 8:30 to 4; count from 7 to see the line form
 CROWD_SOURCES = [
-    {"key": "last_mile", "name": "Traffic on the last mile into each base area (TomTom flow)", "status": "trial"},
-    {"key": "cameras", "name": "People counted in base-area webcam lift lines", "status": "trial"},
+    {"key": "last_mile", "name": "Traffic on the last mile into each base area (TomTom flow), weather-corrected", "status": "trial",
+     "note": "Weight 1. Slowdown the pass shows in the other direction is taken off as weather; only live TomTom data counts"},
+    {"key": "cameras", "name": "People counted in base-area webcams, against each mountain's own normal", "status": "trial",
+     "note": "Weight 3, the lead signal. Counted in small tiles since Nov 28; provisional fixed scale until 3 days of counts"},
+    {"key": "lifts", "name": "Share of lifts open", "status": "trial",
+     "note": "Raises the level when under 40% of lifts are open and other signals show people"},
     {"key": "app_waits", "name": "Lift waits in the Copper and Winter Park apps", "status": "skipped",
      "note": "App-only; reading it would mean a private API, likely against the apps' terms"},
     {"key": "parking", "name": "Parking lot status and reservations left", "status": "trial",
-     "note": "A-Basin lot status from its parking page; Copper, Winter Park and Eldora publish no lot status"},
+     "note": "Weight 2. A-Basin lot status from its parking page; Copper, Winter Park and Eldora publish no lot status or reservations"},
 ]
+LIVE_CONFIDENCE = 0.6
 TOMTOM_HOURS["crowd"] = (6, 18)
 TOMTOM_CAPS["crowd"] = 3000      # 4 points every 30 minutes, 6 AM to 6 PM: about 2,900 in a 31-day month
 
@@ -1949,9 +1954,14 @@ def log_crowd(state):
         near = min(pts, key=lambda c: (c["latitude"] - lat) ** 2 + ((c["longitude"] - lon) * 0.77) ** 2) if pts else {}
         dist_m = round(((near.get("latitude", lat) - lat) ** 2 + ((near.get("longitude", lon) - lon) * 0.77) ** 2) ** 0.5 * 111000) if pts else ""
         detail = f"{d.get('frc', '')} nearest {near.get('latitude', '')},{near.get('longitude', '')} ({dist_m} m) speed {d.get('currentSpeed', '')}/{d.get('freeFlowSpeed', '')}"
+        # TomTom: confidence above 0.6 means live probe data; below that the speed is a historical profile, so it
+        # says nothing about today's crowd (Nov 28: A-Basin and Eldora read exactly free flow all morning).
+        cf = d.get("confidence")
+        detail += f" conf {cf}" if cf is not None else ""
+        live = cf is None or cf > LIVE_CONFIDENCE
         if d.get("roadClosure"):
             detail += " closed"
-        rows.append([NOW_ISO, rk, "last_mile", ratio, "ratio", crowd_level(ratio), detail])
+        rows.append([NOW_ISO, rk, "last_mile", ratio, "ratio", crowd_level(ratio) if live else "", detail])
     append_rows("crowd", ["snapshot_time", "resort", "source", "value", "unit", "level", "detail"], rows)
     return f"{len(rows)} rows"
 
@@ -1980,7 +1990,7 @@ def log_crowd_cams(state):
             except Exception as e:
                 log_error(f"crowd_cam:{rk}:{key}", str(e)[:300])
                 continue
-            rows.append([NOW_ISO, rk, f"camera:{key}", len(boxes), "people", "", f"{img.size[0]}x{img.size[1]} {name}"])
+            rows.append([NOW_ISO, rk, f"camera:{key}", len(boxes), "people", "", f"{CAM_COUNTER} {img.size[0]}x{img.size[1]} {name}"])
             if NOW.hour == 11 and NOW.minute < 15:
                 os.makedirs(os.path.join(DATA, "crowd", "frames"), exist_ok=True)
                 d = ImageDraw.Draw(img)
@@ -2017,6 +2027,176 @@ def log_crowd_parking(state):
     state["parking_last"] = NOW_ISO
     append_rows("crowd", ["snapshot_time", "resort", "source", "value", "unit", "level", "detail"], rows)
     return f"{len(rows)} lots"
+
+
+# ---------------------------------------------------------------------------
+# Crowd now (Nov 28): one level per mountain from every crowd signal
+# ---------------------------------------------------------------------------
+# Ian, Nov 28: last-mile traffic is a poor crowd measure on its own. Berthoud and Loveland get slow in snow
+# whatever the resorts are doing, and three of the four last-mile points sit on through highways. So:
+#   cameras lead (weight 3), scored against the mountain's own history once there are 3 days of counts;
+#   parking counts next (weight 2, A-Basin only);
+#   the last mile counts least (weight 1) and only after the weather is taken off: skier traffic runs one way
+#     (up before noon, home after), so the slowdown the approach road shows in the OTHER direction is the
+#     weather's share, and is subtracted;
+#   few lifts open raises the level a little when the other signals show people.
+CROWD_WEIGHTS = {"cameras": 3, "parking": 2, "road": 1}
+CAM_NORMAL_DAYS, CAM_MIN_DAYS, CAM_MIN_READINGS = 28, 3, 60
+CAM_LIFT_HOURS = (8.5, 16.0)               # the camera normal only uses counts while the lifts run
+CAM_PROVISIONAL = (8, 20, 40)              # people per camera (mean of the two busiest) for Busy, Packed, Slammed
+CAM_COUNTER = "tiles2"                     # same as crowd_count.COUNTER; kept here so this step runs without onnxruntime
+APPROACH = {
+    "winterpark": {"name": "Berthoud Pass", "route": "berthoud", "segments": ["empire>winterpark"]},
+    "abasin": {"name": "Loveland Pass", "route": "pass", "segments": ["x216>abasin", "abasin>keystone"]},
+    "copper": {"name": "I-70 Frisco to Copper", "speed": {"up": ["I70W045", "I70W046"], "down": ["I70E045", "I70E046"]}},
+    # Eldora: the Eldora Ski Road dead-ends at the resort, so everything on it is skier traffic; no reference.
+}
+
+
+def _age_min(iso):
+    try:
+        return (NOW - datetime.fromisoformat(iso)).total_seconds() / 60
+    except (TypeError, ValueError):
+        return 1e9
+
+
+def approach_slowdown(rk):
+    """Slowdown on the road next to a mountain in each direction, as a share over an empty road:
+    {"name", "up", "down", "at"}, or None when there is no fresh reading."""
+    A = APPROACH.get(rk)
+    if not A:
+        return None
+    months = [(NOW.replace(day=1) - timedelta(days=1)).strftime("%Y-%m"), NOW.strftime("%Y-%m")]
+    out = {"name": A["name"]}
+    if "route" in A:
+        rows = [r for r in _read_csv_tail(f"route_segments/{months[1]}.csv", 8000)
+                if r["route"] == A["route"] and r["segment"] in A["segments"]]
+        for d, key in (("W", "up"), ("E", "down")):
+            mine = [r for r in rows if r["dir"] == d and r["minutes"] and r["free_min"]]
+            if not mine or _age_min(mine[-1]["snapshot_time"]) > 45:
+                return None
+            last = mine[-1]["snapshot_time"]
+            mins = sum(float(r["minutes"]) for r in mine if r["snapshot_time"] == last)
+            free = sum(float(r["free_min"]) for r in mine if r["snapshot_time"] == last)
+            out[key], out["at"] = (max(0.0, mins / free - 1) if free else 0.0), last
+        return out
+    # CDOT speeds: an empty road is the 90th percentile of each segment's logged speeds over the last two months.
+    segs = A["speed"]["up"] + A["speed"]["down"]
+    rows = []
+    for mo in months:
+        rows += _read_csv_tail(f"speed/{mo}.csv", 3000)
+    if not rows or _age_min(rows[-1]["snapshot_time"]) > 45:
+        return None
+    free = {}
+    for s in segs:
+        v = sorted(float(r[s]) for r in rows if r.get(s))
+        if len(v) >= 20:
+            free[s] = v[int(0.9 * (len(v) - 1))]
+    cur = rows[-1]
+    for key in ("up", "down"):
+        ratios = [free[s] / float(cur[s]) for s in A["speed"][key] if s in free and cur.get(s) and float(cur[s]) > 0]
+        if not ratios:
+            return None
+        out[key] = max(0.0, sum(ratios) / len(ratios) - 1)
+    out["at"] = cur["snapshot_time"]
+    return out
+
+
+def _cam_runs(rows, rk):
+    """Camera totals per run for one mountain, current counter only: [(time, total, cams, busiest_two_mean)]."""
+    runs = {}
+    for r in rows:
+        if r["resort"] == rk and r["source"].startswith("camera:") and (r.get("detail") or "").startswith(CAM_COUNTER + " "):
+            runs.setdefault(r["snapshot_time"], []).append(int(float(r["value"] or 0)))
+    out = []
+    for t, v in sorted(runs.items()):
+        top = sorted(v, reverse=True)[:2]
+        out.append((t, sum(v), len(v), sum(top) / len(top)))
+    return out
+
+
+def log_crowd_now(state):
+    """One crowd level per mountain from cameras, parking, the weather-corrected last mile and lifts open.
+    Writes a "combined" row to the crowd log and state["crowd_now"] for the dashboard."""
+    if not (6 <= NOW.hour < 18):
+        return "outside crowd hours"
+    months = [(NOW.replace(day=1) - timedelta(days=1)).strftime("%Y-%m"), NOW.strftime("%Y-%m")]
+    rows = []
+    for mo in months:
+        rows += _read_csv_tail(f"crowd/{mo}.csv", 40000)
+    status = (_read_json("resort_status.json", {}) or {}).get("resorts", {})
+    skier_dir, other_dir = ("up", "down") if NOW.hour < 12 else ("down", "up")
+    now_all, out_rows = {}, []
+    for rk in ("copper", "winterpark", "abasin", "eldora"):
+        sig = {}
+        # Cameras
+        runs = _cam_runs(rows, rk)
+        if runs and _age_min(runs[-1][0]) <= 30:
+            t, total, ncam, top2 = runs[-1]
+            cut = (NOW - timedelta(days=CAM_NORMAL_DAYS)).isoformat()
+            hist = []
+            for tt, tot, _, _ in runs[:-1]:
+                lt = datetime.fromisoformat(tt)
+                if tt >= cut and CAM_LIFT_HOURS[0] <= lt.hour + lt.minute / 60 < CAM_LIFT_HOURS[1]:
+                    hist.append((lt.date(), tot))
+            days = len({d for d, _ in hist})
+            cam = {"n": total, "cams": ncam, "at": t, "days": days}
+            if days >= CAM_MIN_DAYS and len(hist) >= CAM_MIN_READINGS:
+                vals = sorted(v for _, v in hist)
+                pct = sum(1 for v in vals if v < total) / len(vals)
+                cam.update(mode="normal", normal=vals[len(vals) // 2], pct=round(pct, 2),
+                           level=1 if pct < 0.5 else 2 if pct < 0.75 else 3 if pct < 0.9 else 4)
+            else:
+                b, p, s = CAM_PROVISIONAL
+                cam.update(mode="provisional", per_cam=round(top2, 1),
+                           level=1 if top2 < b else 2 if top2 < p else 3 if top2 < s else 4)
+            sig["cameras"] = cam
+        # Parking (A-Basin's lot status)
+        pk = [r for r in rows if r["resort"] == rk and r["source"] == "parking"]
+        if pk and _age_min(pk[-1]["snapshot_time"]) <= 60 and pk[-1]["level"]:
+            sig["parking"] = {"word": pk[-1]["value"], "level": int(pk[-1]["level"]), "at": pk[-1]["snapshot_time"]}
+        # Last mile, live data only, with the weather's share taken off
+        lm = [r for r in rows if r["resort"] == rk and r["source"] == "last_mile"]
+        if lm and _age_min(lm[-1]["snapshot_time"]) <= 45 and lm[-1]["value"]:
+            r = lm[-1]
+            ratio = float(r["value"])
+            m = re.search(r"conf ([\d.]+)", r.get("detail") or "")
+            live = (float(m.group(1)) > LIVE_CONFIDENCE) if m else bool(r["level"])
+            ap = approach_slowdown(rk)
+            weather = ap[other_dir] if ap else 0.0
+            corrected = max(0.0, (ratio - 1) - weather)
+            road = {"ratio": ratio, "live": live, "corrected": round(1 + corrected, 2), "at": r["snapshot_time"],
+                    "weather": bool(ap and min(ap["up"], ap["down"]) >= 0.10 and min(ap["up"], ap["down"]) >= 0.5 * max(ap["up"], ap["down"]))}
+            if ap:
+                road["ref"] = {"name": ap["name"], "up": round(ap["up"], 2), "down": round(ap["down"], 2)}
+            if live:
+                road["level"] = crowd_level(1 + corrected)
+            sig["road"] = road
+        # Lifts open
+        st = status.get(rk) or {}
+        mm = re.match(r"\s*(\d+)\s+of\s+(\d+)", str(st.get("lifts", "")))
+        lifts = {"open": int(mm.group(1)), "total": int(mm.group(2))} if mm and int(mm.group(2)) else None
+        # Combine
+        parts = [(CROWD_WEIGHTS[k], sig[k]["level"]) for k in CROWD_WEIGHTS if k in sig and sig[k].get("level")]
+        level, why = None, []
+        if parts:
+            raw = sum(w * l for w, l in parts) / sum(w for w, _ in parts)
+            if lifts and raw >= 1.5:
+                share = lifts["open"] / lifts["total"]
+                bump = 0.5 if share < 0.25 else 0.25 if share < 0.4 else 0
+                if bump:
+                    raw += bump
+                    why.append(f"{lifts['open']} of {lifts['total']} lifts")
+            level = max(1, min(4, int(raw + 0.5)))
+            lead = max((k for k in CROWD_WEIGHTS if k in sig and sig[k].get("level")), key=lambda k: CROWD_WEIGHTS[k])
+            why.insert(0, {"cameras": "cameras", "parking": "parking", "road": "road"}[lead])
+        if sig.get("road", {}).get("weather"):
+            why.append(f"{sig['road']['ref']['name']} slow both ways (weather)")
+        now_all[rk] = {"level": level, "at": NOW_ISO, "signals": sig, "lifts": lifts, "why": why}
+        out_rows.append([NOW_ISO, rk, "combined", level if level else "", "level", level if level else "", "; ".join(why)])
+    append_rows("crowd", ["snapshot_time", "resort", "source", "value", "unit", "level", "detail"], out_rows)
+    state["crowd_now"] = now_all
+    return ", ".join(f"{k} {v['level']}" for k, v in now_all.items())
 
 
 # ---------------------------------------------------------------------------
@@ -2167,7 +2347,7 @@ def build_dashboard(state):
         stretches = {}
     dash = {"updated": NOW_ISO, "today": NOW.date().isoformat(), "roads": roads, "i70": i70, "i70_stretches": stretches,
             "status": _read_json("resort_status.json", {}), "snow": snow, "forecast24": fc, "outlook": _read_json("outlook.json", {}),
-            "recent": _read_json("recent.json", {}), "crowd": crowd, "model": model, "daily_predictions": daily,
+            "recent": _read_json("recent.json", {}), "crowd": crowd, "crowd_now": state.get("crowd_now") or {}, "model": model, "daily_predictions": daily,
             "weekend_predictions": _read_json("traffic_predictions.json", {}), "events": events, "conditions": list(conds.values()), "sources": sources, "files": files}
     with open(os.path.join(DATA, "dashboard.json"), "w") as f:
         json.dump(dash, f, separators=(",", ":"))
@@ -2182,7 +2362,7 @@ def main():
     jobs = [("snotel", log_snotel), ("forecast", log_forecast), ("afd", log_afd),
             ("events", log_events), ("cdot", log_cdot), ("resort_status", log_resort_status),
             ("routes", log_routes), ("plows", log_plows), ("cameras", log_cameras), ("outlook", log_outlook), ("traffic_model", log_traffic_model), ("recent", log_recent),
-            ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("daily_predictions", log_daily_predictions), ("dashboard", build_dashboard)]
+            ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("crowd_now", log_crowd_now), ("daily_predictions", log_daily_predictions), ("dashboard", build_dashboard)]
     for name, fn in jobs:
         try:
             print(f"{name}: {fn(state)}")
