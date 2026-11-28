@@ -523,7 +523,7 @@ const EV_NAME = (key, k) => ({ cameras: "Base-area cameras", parking: "Parking",
 function evNow(key, k, n) {
   const s = n.signals || {};
   if (key === "cameras") { const c = s.cameras; if (!c) return CAMS_FOR_CROWD.includes(k) ? "counts from 7 AM to 5 PM" : "no usable camera yet";
-    return `${c.n} ${c.n === 1 ? "person" : "people"}${c.cams > 1 ? ` on ${c.cams} cameras` : ""} · ${CROWD_WORD[c.level].toLowerCase()}${c.mode === "normal" ? ` for ${MTS[k].name} (normal ${c.normal})` : `, provisional scale until day 3 (day ${Math.min(3, (c.days || 0) + 1)})`}`; }
+    return `${c.n} ${c.n === 1 ? "person" : "people"}${c.cams > 1 ? ` on ${c.cams} cameras` : ""}${c.counts > 1 && c.latest !== c.n ? ` (middle of the last ${c.counts} counts; latest ${c.latest})` : ""} · ${CROWD_WORD[c.level].toLowerCase()}${c.mode === "normal" ? ` for ${MTS[k].name} (normal ${c.normal})` : `, provisional scale until day 3 (day ${Math.min(3, (c.days || 0) + 1)})`}`; }
   if (key === "parking") { const p = s.parking; return p ? `Lots ${(PARK_WORD[String(p.word).toLowerCase()] || p.word).toLowerCase()}, ${fmtTime(p.at)}` : k === "abasin" ? "reads from 6 AM to 6 PM" : "no public lot status"; }
   if (key === "last_mile") { const r = s.road; if (!r) return "no reading yet"; if (!r.live) return "no live TomTom data, not counted";
     const raw = r.ratio > 1.02 ? `+${pctUp(r.ratio)}%` : "moving freely";
