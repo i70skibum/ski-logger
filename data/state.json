@@ -1,7 +1,134 @@
 {
- "afd_last": "7da779d7-f982-450e-af86-43cc4efabcf3",
+ "afd_last": "334b2c9f-f64b-4e53-8b69-895fd27ead8e",
  "cameras_last": "2026-11-28T11:45:46+00:00",
  "cameras_v": 2,
+ "crowd_now": {
+  "abasin": {
+   "at": "2026-11-28T12:45:56-07:00",
+   "level": 3,
+   "lifts": {
+    "open": 4,
+    "total": 9
+   },
+   "signals": {
+    "cameras": {
+     "at": "2026-11-28T12:45:56-07:00",
+     "cams": 1,
+     "days": 0,
+     "level": 4,
+     "mode": "provisional",
+     "n": 46,
+     "per_cam": 46.0
+    },
+    "parking": {
+     "at": "2026-11-28T12:45:56-07:00",
+     "level": 1,
+     "word": "Empty"
+    },
+    "road": {
+     "at": "2026-11-28T12:31:01-07:00",
+     "corrected": 1.27,
+     "level": 2,
+     "live": true,
+     "ratio": 1.34,
+     "ref": {
+      "down": 0.07,
+      "name": "Loveland Pass",
+      "up": 0.07
+     },
+     "weather": false
+    }
+   },
+   "why": [
+    "cameras"
+   ]
+  },
+  "copper": {
+   "at": "2026-11-28T12:45:56-07:00",
+   "level": 2,
+   "lifts": {
+    "open": 6,
+    "total": 23
+   },
+   "signals": {
+    "cameras": {
+     "at": "2026-11-28T12:45:56-07:00",
+     "cams": 4,
+     "days": 0,
+     "level": 2,
+     "mode": "provisional",
+     "n": 17,
+     "per_cam": 8.5
+    },
+    "road": {
+     "at": "2026-11-28T12:31:01-07:00",
+     "corrected": 1.0,
+     "level": 1,
+     "live": true,
+     "ratio": 1.32,
+     "ref": {
+      "down": 1.19,
+      "name": "I-70 Frisco to Copper",
+      "up": 1.02
+     },
+     "weather": true
+    }
+   },
+   "why": [
+    "cameras",
+    "6 of 23 lifts",
+    "I-70 Frisco to Copper slow both ways (weather)"
+   ]
+  },
+  "eldora": {
+   "at": "2026-11-28T12:45:56-07:00",
+   "level": 1,
+   "lifts": {
+    "open": 1,
+    "total": 10
+   },
+   "signals": {
+    "road": {
+     "at": "2026-11-28T12:31:01-07:00",
+     "corrected": 1.0,
+     "level": 1,
+     "live": true,
+     "ratio": 1.0,
+     "weather": false
+    }
+   },
+   "why": [
+    "road"
+   ]
+  },
+  "winterpark": {
+   "at": "2026-11-28T12:45:56-07:00",
+   "level": 1,
+   "lifts": {
+    "open": 7,
+    "total": 24
+   },
+   "signals": {
+    "road": {
+     "at": "2026-11-28T12:31:01-07:00",
+     "corrected": 1.02,
+     "level": 1,
+     "live": true,
+     "ratio": 1.57,
+     "ref": {
+      "down": 0.5,
+      "name": "Berthoud Pass",
+      "up": 0.55
+     },
+     "weather": true
+    }
+   },
+   "why": [
+    "road",
+    "Berthoud Pass slow both ways (weather)"
+   ]
+  }
+ },
  "err_seen": {
   "crowd|HTTP Error 400": {
    "n": 1,
@@ -889,6 +1016,34 @@
    "title": "I-70 westbound: Road closed.",
    "type": "critical"
   },
+  "roadClosures:CDOT-36642513366BOTH": {
+   "began": "2026-11-28T12:33:30-07:00",
+   "class": "roadClosures",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36642513366BOTH",
+   "lat": 39.39335,
+   "lon": -106.05279,
+   "mp_end": 73.00014227325899,
+   "mp_start": 80.00021689015102,
+   "pos_bearing": "N",
+   "route": "CO 9",
+   "title": "CO 9 in both directions: Road closed.",
+   "type": "critical"
+  },
+  "roadClosures:CDOT-36642552426WB": {
+   "began": "2026-11-28T12:37:13-07:00",
+   "class": "roadClosures",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36642552426WB",
+   "lat": 39.70115,
+   "lon": -105.86368,
+   "mp_end": "",
+   "mp_start": 218.0003238844092,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 westbound: Road closed.",
+   "type": "critical"
+  },
   "roadClosures:COSEG-589046": {
    "began": "2026-11-22T18:22:59.216000-07:00",
    "class": "roadClosures",
@@ -944,20 +1099,6 @@
    "route": "US 160",
    "title": "US 160 in both directions: Traffic impacts.",
    "type": "routine"
-  },
-  "roadReports:CDOT-36636646474BOTH": {
-   "began": "2026-11-28T05:22:09-07:00",
-   "class": "roadReports",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36636646474BOTH",
-   "lat": 39.7603,
-   "lon": -105.65033,
-   "mp_end": 243.00000000839646,
-   "mp_start": 258.04585490357783,
-   "pos_bearing": "E",
-   "route": "US 40",
-   "title": "US 40 in both directions: Roadway reopened to traffic.",
-   "type": "urgent"
   },
   "roadReports:CDOT-36639094378WB": {
    "began": "2026-11-28T08:22:21-07:00",
@@ -1015,76 +1156,6 @@
    "title": "US 50 eastbound: Crash.",
    "type": "routine"
   },
-  "roadReports:CDOT-36642147003EB": {
-   "began": "2026-11-28T12:06:41-07:00",
-   "class": "roadReports",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36642147003EB",
-   "lat": 38.84311,
-   "lon": -104.69101,
-   "mp_end": "",
-   "mp_start": 312.4300000121584,
-   "pos_bearing": "E",
-   "route": "US 24",
-   "title": "US 24 eastbound: Crash cleared.",
-   "type": "routine"
-  },
-  "roadReports:CDOT-36642147003WB": {
-   "began": "2026-11-28T12:06:41-07:00",
-   "class": "roadReports",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36642147003WB",
-   "lat": 38.84311,
-   "lon": -104.69101,
-   "mp_end": "",
-   "mp_start": 312.4300000121584,
-   "pos_bearing": "E",
-   "route": "US 24",
-   "title": "US 24 westbound: Crash.",
-   "type": "routine"
-  },
-  "roadReports:CDOT-36642208256WB": {
-   "began": "2026-11-28T12:12:08-07:00",
-   "class": "roadReports",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36642208256WB",
-   "lat": 39.53911,
-   "lon": -106.14244,
-   "mp_end": "",
-   "mp_start": 198.00015459594948,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Crash.",
-   "type": "routine"
-  },
-  "roadReports:CDOT-36642372003EB": {
-   "began": "2026-11-28T12:24:04-07:00",
-   "class": "roadReports",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36642372003EB",
-   "lat": 39.60999,
-   "lon": -106.27752,
-   "mp_end": "",
-   "mp_start": 183.01313009780844,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Crash cleared.",
-   "type": "routine"
-  },
-  "roadReports:CDOT-36642372003WB": {
-   "began": "2026-11-28T12:24:04-07:00",
-   "class": "roadReports",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36642372003WB",
-   "lat": 39.60999,
-   "lon": -106.27752,
-   "mp_end": "",
-   "mp_start": 183.01313009780844,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Roadway reopened to traffic.",
-   "type": "critical"
-  },
   "roadReports:CDOT-36642396016EB": {
    "began": "2026-11-28T12:25:46-07:00",
    "class": "roadReports",
@@ -1098,6 +1169,48 @@
    "route": "US 6",
    "title": "US 6 eastbound: Right lane closed.",
    "type": "routine"
+  },
+  "roadReports:CDOT-36642433273WB": {
+   "began": "2026-11-28T12:28:30-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36642433273WB",
+   "lat": 39.6962,
+   "lon": -105.82859,
+   "mp_end": "",
+   "mp_start": 219.99880245427764,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 westbound: Right lane closed.",
+   "type": "routine"
+  },
+  "roadReports:CDOT-36642513366BOTH": {
+   "began": "2026-11-28T12:33:30-07:00",
+   "class": "roadReports",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36642513366BOTH",
+   "lat": 39.39335,
+   "lon": -106.05279,
+   "mp_end": 73.00014227325899,
+   "mp_start": 80.00021689015102,
+   "pos_bearing": "N",
+   "route": "CO 9",
+   "title": "CO 9 in both directions: Road closed.",
+   "type": "critical"
+  },
+  "roadReports:CDOT-36642552426WB": {
+   "began": "2026-11-28T12:37:13-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36642552426WB",
+   "lat": 39.70115,
+   "lon": -105.86368,
+   "mp_end": "",
+   "mp_start": 218.0003238844092,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 westbound: Road closed.",
+   "type": "critical"
   },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
@@ -3495,7 +3608,7 @@
   }
  },
  "forecast_last": "2026-11-28T19:16:01+00:00",
- "last_run": "2026-11-28T12:31:01-07:00",
+ "last_run": "2026-11-28T12:45:56-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-28": {
@@ -4152,7 +4265,7 @@
   "wolfcreek": "https://api.weather.gov/gridpoints/PUB/15,36"
  },
  "outlook_last": "2026-11-28T18:15:56+00:00",
- "parking_last": "2026-11-28T12:16:01-07:00",
+ "parking_last": "2026-11-28T12:45:56-07:00",
  "road_conditions": {
   "100": "4 - wet; 9 - icy spots",
   "101": "4 - wet; 9 - icy spots",
@@ -4192,7 +4305,7 @@
   "275": "1 - high wind; 2 - poor visibility",
   "322": "21 - scattered showers",
   "335": "3 - dry",
-  "336": "3 - dry",
+  "336": "1 - high wind; 4s - wet in areas",
   "390": "4s - wet in areas; 9 - icy spots",
   "393": "3 - dry",
   "394": "3 - dry",
@@ -4237,7 +4350,7 @@
  },
  "snotel_last": {
   "abasin": "2026-11-28 11:00",
-  "aspen": "2026-11-28 10:00",
+  "aspen": "2026-11-28 11:00",
   "beavercreek": "2026-11-28 11:00",
   "breck": "2026-11-28 11:00",
   "cooper": "2026-11-28 11:00",
@@ -4245,14 +4358,14 @@
   "crestedbutte": "2026-11-28 11:00",
   "echo": "2026-11-28 11:00",
   "eldora": "2026-11-28 11:00",
-  "granby": "2026-11-28 10:00",
+  "granby": "2026-11-28 11:00",
   "keystone": "2026-11-28 11:00",
   "loveland": "2026-11-28 11:00",
-  "monarch": "2026-11-28 10:00",
+  "monarch": "2026-11-28 11:00",
   "powderhorn": "2026-11-28 11:00",
   "purgatory": "2026-11-28 11:00",
   "steamboat": "2026-11-28 11:00",
-  "sunlight": "2026-11-28 10:00",
+  "sunlight": "2026-11-28 11:00",
   "telluride": "2026-11-28 10:00",
   "vail": "2026-11-28 11:00",
   "winterpark": "2026-11-28 11:00",
@@ -4514,7 +4627,7 @@
  ],
  "tomtom_crowd_last": "2026-11-28T19:31:01+00:00",
  "tomtom_flow_last": "2026-11-28T19:31:01+00:00",
- "tomtom_routing_last": "2026-11-28T19:31:01+00:00",
+ "tomtom_routing_last": "2026-11-28T19:45:56+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-11": 56
@@ -4523,7 +4636,7 @@
    "2026-11": 3620
   },
   "routing": {
-   "2026-11": 4118
+   "2026-11": 4124
   }
  },
  "traffic_model_last": "2026-11-28T19:16:01+00:00"
