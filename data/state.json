@@ -4,26 +4,26 @@
  "cameras_v": 2,
  "crowd_now": {
   "abasin": {
-   "at": "2026-11-28T16:00:56-07:00",
-   "level": 2,
+   "at": "2026-11-28T16:16:05-07:00",
+   "level": 1,
    "lifts": {
     "open": 4,
     "total": 9
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-28T16:00:56-07:00",
+     "at": "2026-11-28T16:16:05-07:00",
      "cams": 1,
      "counts": 3,
      "days": 1,
-     "latest": 11,
-     "level": 2,
+     "latest": 1,
+     "level": 1,
      "mode": "provisional",
-     "n": 11,
-     "per_cam": 11.0
+     "n": 7,
+     "per_cam": 7.0
     },
     "parking": {
-     "at": "2026-11-28T15:46:01-07:00",
+     "at": "2026-11-28T16:16:05-07:00",
      "level": 1,
      "word": "Empty"
     },
@@ -47,7 +47,7 @@
    ]
   },
   "copper": {
-   "at": "2026-11-28T16:00:56-07:00",
+   "at": "2026-11-28T16:16:05-07:00",
    "level": 3,
    "lifts": {
     "open": 6,
@@ -55,15 +55,15 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-28T16:00:56-07:00",
+     "at": "2026-11-28T16:16:05-07:00",
      "cams": 4,
      "counts": 3,
      "days": 1,
-     "latest": 46,
+     "latest": 23,
      "level": 3,
      "mode": "provisional",
-     "n": 46,
-     "per_cam": 22.5
+     "n": 42,
+     "per_cam": 20.5
     },
     "road": {
      "at": "2026-11-28T16:00:56-07:00",
@@ -72,9 +72,9 @@
      "live": true,
      "ratio": 1.27,
      "ref": {
-      "down": 0.41,
+      "down": 0.57,
       "name": "I-70 Frisco to Copper",
-      "up": 0.81
+      "up": 0.99
      },
      "weather": true
     }
@@ -86,7 +86,7 @@
    ]
   },
   "eldora": {
-   "at": "2026-11-28T16:00:56-07:00",
+   "at": "2026-11-28T16:16:05-07:00",
    "level": 1,
    "lifts": {
     "open": 1,
@@ -107,7 +107,7 @@
    ]
   },
   "winterpark": {
-   "at": "2026-11-28T16:00:56-07:00",
+   "at": "2026-11-28T16:16:05-07:00",
    "level": 4,
    "lifts": {
     "open": 7,
@@ -116,14 +116,14 @@
    "signals": {
     "road": {
      "at": "2026-11-28T16:00:56-07:00",
-     "corrected": 1.95,
+     "corrected": 1.93,
      "level": 4,
      "live": true,
      "ratio": 2.0,
      "ref": {
-      "down": 0.15,
+      "down": 0.25,
       "name": "Berthoud Pass",
-      "up": 0.05
+      "up": 0.07
      },
      "weather": false
     }
@@ -359,20 +359,6 @@
    "title": "I-70 westbound: Commercial motor vehicle chain law.",
    "type": "standard"
   },
-  "chainLaws:CDOT-36641798303EB": {
-   "began": "2026-11-28T11:41:47-07:00",
-   "class": "chainLaws",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36641798303EB",
-   "lat": 39.64283,
-   "lon": -106.30419,
-   "mp_end": 190.00647076056157,
-   "mp_start": 180.07784125304053,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Commercial motor vehicle chain law.",
-   "type": "standard"
-  },
   "chainLaws:CDOT-36641867733EB": {
    "began": "2026-11-28T11:46:57-07:00",
    "class": "chainLaws",
@@ -483,6 +469,34 @@
    "pos_bearing": "N",
    "route": "US 285",
    "title": "US 285 in both directions: Commercial motor vehicle chain law.",
+   "type": "standard"
+  },
+  "chainLaws:CDOT-36645474666NB": {
+   "began": "2026-11-28T16:11:28-07:00",
+   "class": "chainLaws",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36645474666NB",
+   "lat": 39.46623,
+   "lon": -105.39456,
+   "mp_end": 249.99945582052231,
+   "mp_start": 228.9825287257135,
+   "pos_bearing": "N",
+   "route": "US 285",
+   "title": "US 285 northbound: Passenger vehicle traction law.",
+   "type": "standard"
+  },
+  "chainLaws:CDOT-36645495177SB": {
+   "began": "2026-11-28T16:13:03-07:00",
+   "class": "chainLaws",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36645495177SB",
+   "lat": 39.63602,
+   "lon": -105.16821,
+   "mp_end": 228.9825287257135,
+   "mp_start": 249.9993533967768,
+   "pos_bearing": "N",
+   "route": "US 285",
+   "title": "US 285 southbound: Passenger vehicle traction law.",
    "type": "standard"
   },
   "roadClosures:CDOT-20653903231BOTH": {
@@ -1165,6 +1179,20 @@
    "title": "US 160 in both directions: Traffic impacts.",
    "type": "routine"
   },
+  "roadReports:CDOT-36641798303EB": {
+   "began": "2026-11-28T11:41:47-07:00",
+   "class": "roadReports",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36641798303EB",
+   "lat": 39.64283,
+   "lon": -106.30419,
+   "mp_end": 190.00647076056157,
+   "mp_start": 180.07784125304053,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 eastbound: Roadway reopened to traffic.",
+   "type": "urgent"
+  },
   "roadReports:CDOT-36643168312BOTH": {
    "began": "2026-11-28T13:22:17-07:00",
    "class": "roadReports",
@@ -1192,20 +1220,6 @@
    "route": "I-70",
    "title": "I-70 westbound: Right lane closed.",
    "type": "routine"
-  },
-  "roadReports:CDOT-36644001353BOTH": {
-   "began": "2026-11-28T14:23:28-07:00",
-   "class": "roadReports",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36644001353BOTH",
-   "lat": 40.02332,
-   "lon": -105.94148,
-   "mp_end": "",
-   "mp_start": 216.99872761238368,
-   "pos_bearing": "E",
-   "route": "US 40",
-   "title": "US 40 in both directions: Crash cleared.",
-   "type": "critical"
   },
   "roadReports:CDOT-36644389377EB": {
    "began": "2026-11-28T14:51:59-07:00",
@@ -1262,6 +1276,20 @@
    "route": "I-70",
    "title": "I-70 westbound: Road closed.",
    "type": "critical"
+  },
+  "roadReports:CDOT-36645440604WB": {
+   "began": "2026-11-28T16:08:29-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36645440604WB",
+   "lat": 38.07015,
+   "lon": -103.76243,
+   "mp_end": "",
+   "mp_start": 366.04028039665553,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50 westbound: Debris on roadway.",
+   "type": "routine"
   },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
@@ -3883,7 +3911,7 @@
   }
  },
  "forecast_last": "2026-11-28T22:30:59+00:00",
- "last_run": "2026-11-28T16:00:56-07:00",
+ "last_run": "2026-11-28T16:16:05-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-28": {
@@ -4540,7 +4568,7 @@
   "wolfcreek": "https://api.weather.gov/gridpoints/PUB/15,36"
  },
  "outlook_last": "2026-11-28T21:15:59+00:00",
- "parking_last": "2026-11-28T15:46:01-07:00",
+ "parking_last": "2026-11-28T16:16:05-07:00",
  "road_conditions": {
   "100": "4 - wet; 9 - icy spots",
   "101": "4 - wet; 9 - icy spots",
@@ -4553,7 +4581,7 @@
   "151": "9 - icy spots",
   "152": "9 - icy spots",
   "198": "3 - dry",
-  "199": "4 - wet; 9 - icy spots",
+  "199": "3 - dry; 9 - icy spots",
   "200": "4 - wet",
   "201": "6 - snow; 9 - icy spots",
   "202": "6 - snow; 9 - icy spots",
@@ -4568,8 +4596,8 @@
   "245": "6 - snow",
   "246": "6 - snow",
   "247": "6 - snow",
-  "248": "11 - snow packed spots; 6 - snow; 9 - icy spots",
-  "249": "4s - wet in areas; 9 - icy spots",
+  "248": "6-9-11 snow, icy spots, snow packed spots",
+  "249": "4 - wet; 9 - icy spots",
   "261": "3 - dry",
   "262": "4s - wet in areas",
   "270": "8-10 icy, snow packed",
@@ -4581,7 +4609,7 @@
   "322": "1 - high wind; 4s - wet in areas",
   "335": "3 - dry",
   "336": "1 - high wind; 4s - wet in areas",
-  "390": "4s - wet in areas; 9 - icy spots",
+  "390": "4s-9 - wet in areas, icy spots",
   "393": "1 - high wind; 3 - dry",
   "394": "1 - high wind; 3 - dry",
   "395": "1 - high wind; 3 - dry",
@@ -4624,7 +4652,7 @@
   "98": "1 - high wind; 2 - poor visibility"
  },
  "snotel_last": {
-  "abasin": "2026-11-28 14:00",
+  "abasin": "2026-11-28 15:00",
   "aspen": "2026-11-28 14:00",
   "beavercreek": "2026-11-28 14:00",
   "breck": "2026-11-28 14:00",
@@ -4634,7 +4662,7 @@
   "echo": "2026-11-28 14:00",
   "eldora": "2026-11-28 14:00",
   "granby": "2026-11-28 14:00",
-  "keystone": "2026-11-28 14:00",
+  "keystone": "2026-11-28 15:00",
   "loveland": "2026-11-28 14:00",
   "monarch": "2026-11-28 14:00",
   "powderhorn": "2026-11-28 14:00",
@@ -4902,7 +4930,7 @@
  ],
  "tomtom_crowd_last": "2026-11-28T23:00:56+00:00",
  "tomtom_flow_last": "2026-11-28T23:00:56+00:00",
- "tomtom_routing_last": "2026-11-28T23:00:56+00:00",
+ "tomtom_routing_last": "2026-11-28T23:16:05+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-11": 84
@@ -4911,7 +4939,7 @@
    "2026-11": 3732
   },
   "routing": {
-   "2026-11": 4251
+   "2026-11": 4257
   }
  },
  "traffic_model_last": "2026-11-28T22:30:59+00:00"
