@@ -251,6 +251,48 @@
    "title": "I-70 eastbound: Commercial motor vehicle chain law.",
    "type": "standard"
   },
+  "chainLaws:CDOT-36641867733EB": {
+   "began": "2026-11-28T11:46:57-07:00",
+   "class": "chainLaws",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36641867733EB",
+   "lat": 39.64283,
+   "lon": -106.30419,
+   "mp_end": 190.00647076056157,
+   "mp_start": 180.07784125304053,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 eastbound: Passenger vehicle traction law.",
+   "type": "standard"
+  },
+  "chainLaws:CDOT-36641874468EB": {
+   "began": "2026-11-28T11:47:34-07:00",
+   "class": "chainLaws",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36641874468EB",
+   "lat": 39.53106,
+   "lon": -106.21617,
+   "mp_end": 196.00046959884946,
+   "mp_start": 190.00647076056157,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 eastbound: Commercial motor vehicle chain law.",
+   "type": "standard"
+  },
+  "chainLaws:CDOT-36641955877WB": {
+   "began": "2026-11-28T11:53:28-07:00",
+   "class": "chainLaws",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36641955877WB",
+   "lat": 39.53106,
+   "lon": -106.21617,
+   "mp_end": 196.0003725444261,
+   "mp_start": 190.00648817541213,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 westbound: Passenger vehicle traction law.",
+   "type": "standard"
+  },
   "roadClosures:CDOT-20653903231BOTH": {
    "began": "2026-11-20T08:48:39-07:00",
    "class": "roadClosures",
@@ -819,6 +861,20 @@
    "title": "I-70 eastbound: Road closed.",
    "type": "critical"
   },
+  "roadClosures:CDOT-36641745270WB": {
+   "began": "2026-11-28T11:37:46-07:00",
+   "class": "roadClosures",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36641745270WB",
+   "lat": 39.69236,
+   "lon": -105.87819,
+   "mp_end": "",
+   "mp_start": 217.00008732412675,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 westbound: Road closed.",
+   "type": "critical"
+  },
   "roadClosures:COSEG-589046": {
    "began": "2026-11-22T18:22:59.216000-07:00",
    "class": "roadClosures",
@@ -901,20 +957,6 @@
    "pos_bearing": "N",
    "route": "US 285",
    "title": "US 285 in both directions: Stalled vehicle.",
-   "type": "routine"
-  },
-  "roadReports:CDOT-36641529528WB": {
-   "began": "2026-11-28T11:22:00-07:00",
-   "class": "roadReports",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36641529528WB",
-   "lat": 39.65733,
-   "lon": -105.99297,
-   "mp_end": "",
-   "mp_start": 209.99880508467356,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Right lane closed.",
    "type": "routine"
   },
   "roadReports:CDOT-36641745270WB": {
@@ -2625,6 +2667,20 @@
    "title": "US 50 eastbound: Roadwork.",
    "type": "urgent"
   },
+  "winterDriving:COSEG-522787": {
+   "began": "2026-11-28T12:01:10.451000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-522787",
+   "lat": 40.03651,
+   "lon": -105.25845,
+   "mp_end": 57.11192951103715,
+   "mp_start": 44.23700046062379,
+   "pos_bearing": "N",
+   "route": "CO 119",
+   "title": "CO 119: Scattered showers.",
+   "type": "standard"
+  },
   "winterDriving:COSEG-522799": {
    "began": "2026-11-28T04:53:10.182000-07:00",
    "class": "winterDriving",
@@ -2637,6 +2693,48 @@
    "pos_bearing": "E",
    "route": "CO 72",
    "title": "CO 72: Wet.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-522804": {
+   "began": "2026-11-28T12:01:10.451000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-522804",
+   "lat": 39.7546,
+   "lon": -105.23634,
+   "mp_end": 18.849000019326922,
+   "mp_start": 0,
+   "pos_bearing": "N",
+   "route": "CO 93",
+   "title": "CO 93: Scattered showers.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-522823": {
+   "began": "2026-11-28T12:01:10.451000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-522823",
+   "lat": 39.30004,
+   "lon": -102.87374,
+   "mp_end": 454.8279999825463,
+   "mp_start": 422.70699998980854,
+   "pos_bearing": "E",
+   "route": "US 24",
+   "title": "US 24: Scattered showers.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-522841": {
+   "began": "2026-11-28T12:01:10.451000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-522841",
+   "lat": 40.60971,
+   "lon": -103.2155,
+   "mp_end": 453.5784634698443,
+   "mp_start": 403.37730494536066,
+   "pos_bearing": "E",
+   "route": "US 6",
+   "title": "US 6: Scattered showers.",
    "type": "standard"
   },
   "winterDriving:COSEG-522872": {
@@ -2849,6 +2947,20 @@
    "title": "US 550: Snow.",
    "type": "standard"
   },
+  "winterDriving:COSEG-589527": {
+   "began": "2026-11-28T12:01:10.451000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-589527",
+   "lat": 39.63697,
+   "lon": -105.16638,
+   "mp_end": 263.94605476030455,
+   "mp_start": 250.07666474452282,
+   "pos_bearing": "N",
+   "route": "US 285",
+   "title": "US 285: Scattered showers.",
+   "type": "standard"
+  },
   "winterDriving:COSEG-589694": {
    "began": "2026-11-28T06:58:22.389000-07:00",
    "class": "winterDriving",
@@ -3001,6 +3113,20 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70: High wind.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-590088": {
+   "began": "2026-11-28T12:01:10.451000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-590088",
+   "lat": 39.7543,
+   "lon": -105.23747,
+   "mp_end": 284.50217485589036,
+   "mp_start": 271.54037509806517,
+   "pos_bearing": "E",
+   "route": "US 6",
+   "title": "US 6: Scattered showers.",
    "type": "standard"
   },
   "winterDriving:COSEG-590111": {
@@ -3229,7 +3355,7 @@
   }
  },
  "forecast_last": "2026-11-28T16:15:59+00:00",
- "last_run": "2026-11-28T11:45:59-07:00",
+ "last_run": "2026-11-28T12:02:33-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-28": {
@@ -3891,9 +4017,9 @@
   "100": "4 - wet; 9 - icy spots",
   "101": "4 - wet; 9 - icy spots",
   "102": "seasonal closure",
-  "118": "3 - dry",
+  "118": "21 - scattered showers",
   "131": "3 - dry",
-  "132": "3 - dry",
+  "132": "21 - scattered showers",
   "141": "4 - wet; 8 - icy",
   "150": "9 - icy spots",
   "151": "9 - icy spots",
@@ -3924,9 +4050,9 @@
   "273": "3 - dry",
   "274": "3 - dry",
   "275": "3 - dry",
-  "322": "3 - dry",
+  "322": "21 - scattered showers",
   "335": "3 - dry",
-  "336": "3 - dry",
+  "336": "21 - scattered showers",
   "390": "4s - wet in areas; 9 - icy spots",
   "393": "3 - dry",
   "394": "3 - dry",
@@ -3939,13 +4065,13 @@
   "411": "1 - high wind; 7-9-11 - slushy, icy spots, snow packed spots",
   "412": "1 - high wind; 7-9-11 - slushy, icy spots, snow packed spots",
   "413": "3 - dry",
-  "414": "3 - dry",
+  "414": "21 - scattered showers",
   "429": "3 - dry",
   "430": "6-8-10 snow, icy, snow packed",
   "440": "3 - dry",
   "441": "3 - dry",
   "442": "3 - dry",
-  "447": "3 - dry",
+  "447": "21 - scattered showers",
   "45": "3 - dry",
   "456": "6-9-11 snow, icy spots, snow packed spots",
   "457": "6-9-11 snow, icy spots, snow packed spots",
@@ -3962,12 +4088,12 @@
   "491": "8-10 icy, snow packed",
   "492": "6 - snow; 8 - icy",
   "501": "3 - dry",
-  "516": "3 - dry",
-  "517": "3 - dry",
+  "516": "21 - scattered showers",
+  "517": "21 - scattered showers",
   "70": "4s - wet in areas",
   "72": "6-8-10 snow, icy, snow packed",
   "97": "3 - dry",
-  "98": "4 - wet"
+  "98": "21 - scattered showers"
  },
  "snotel_last": {
   "abasin": "2026-11-28 10:00",
@@ -3985,9 +4111,9 @@
   "monarch": "2026-11-28 10:00",
   "powderhorn": "2026-11-28 10:00",
   "purgatory": "2026-11-28 10:00",
-  "steamboat": "2026-11-28 10:00",
+  "steamboat": "2026-11-28 11:00",
   "sunlight": "2026-11-28 10:00",
-  "telluride": "2026-11-28 09:00",
+  "telluride": "2026-11-28 10:00",
   "vail": "2026-11-28 10:00",
   "winterpark": "2026-11-28 10:00",
   "wolfcreek": "2026-11-28 10:00"
@@ -4246,18 +4372,18 @@
   "I70W083",
   "I70W088"
  ],
- "tomtom_crowd_last": "2026-11-28T18:31:01+00:00",
- "tomtom_flow_last": "2026-11-28T18:31:01+00:00",
- "tomtom_routing_last": "2026-11-28T18:45:59+00:00",
+ "tomtom_crowd_last": "2026-11-28T19:02:33+00:00",
+ "tomtom_flow_last": "2026-11-28T19:02:33+00:00",
+ "tomtom_routing_last": "2026-11-28T19:02:33+00:00",
  "tomtom_use": {
   "crowd": {
-   "2026-11": 48
+   "2026-11": 52
   },
   "flow": {
-   "2026-11": 3588
+   "2026-11": 3604
   },
   "routing": {
-   "2026-11": 4086
+   "2026-11": 4099
   }
  },
  "traffic_model_last": "2026-11-28T16:15:59+00:00"
