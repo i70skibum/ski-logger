@@ -293,6 +293,20 @@
    "title": "I-70 westbound: Passenger vehicle traction law.",
    "type": "standard"
   },
+  "chainLaws:CDOT-36642149707EB": {
+   "began": "2026-11-28T12:07:38-07:00",
+   "class": "chainLaws",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36642149707EB",
+   "lat": 39.55805,
+   "lon": -106.40106,
+   "mp_end": 153.99239322653926,
+   "mp_start": 148.02879946520554,
+   "pos_bearing": "E",
+   "route": "US 24",
+   "title": "US 24 eastbound: Commercial motor vehicle chain law.",
+   "type": "standard"
+  },
   "roadClosures:CDOT-20653903231BOTH": {
    "began": "2026-11-20T08:48:39-07:00",
    "class": "roadClosures",
@@ -985,6 +999,62 @@
    "pos_bearing": "E",
    "route": "US 50",
    "title": "US 50 eastbound: Crash.",
+   "type": "routine"
+  },
+  "roadReports:CDOT-36642091852EB": {
+   "began": "2026-11-28T12:03:31-07:00",
+   "class": "roadReports",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36642091852EB",
+   "lat": 39.62509,
+   "lon": -106.07195,
+   "mp_end": "",
+   "mp_start": 205.0228791353092,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 eastbound: Roadway reopened to traffic.",
+   "type": "critical"
+  },
+  "roadReports:CDOT-36642147003EB": {
+   "began": "2026-11-28T12:06:41-07:00",
+   "class": "roadReports",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36642147003EB",
+   "lat": 38.84311,
+   "lon": -104.69101,
+   "mp_end": "",
+   "mp_start": 312.4300000121584,
+   "pos_bearing": "E",
+   "route": "US 24",
+   "title": "US 24 eastbound: Crash cleared.",
+   "type": "routine"
+  },
+  "roadReports:CDOT-36642147003WB": {
+   "began": "2026-11-28T12:06:41-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36642147003WB",
+   "lat": 38.84311,
+   "lon": -104.69101,
+   "mp_end": "",
+   "mp_start": 312.4300000121584,
+   "pos_bearing": "E",
+   "route": "US 24",
+   "title": "US 24 westbound: Crash.",
+   "type": "routine"
+  },
+  "roadReports:CDOT-36642208256WB": {
+   "began": "2026-11-28T12:12:08-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36642208256WB",
+   "lat": 39.53911,
+   "lon": -106.14244,
+   "mp_end": "",
+   "mp_start": 198.00015459594948,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 westbound: Crash.",
    "type": "routine"
   },
   "roadWork:CDOT-35509814419BOTH": {
@@ -2947,20 +3017,6 @@
    "title": "US 550: Snow.",
    "type": "standard"
   },
-  "winterDriving:COSEG-589527": {
-   "began": "2026-11-28T12:01:10.451000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-589527",
-   "lat": 39.63697,
-   "lon": -105.16638,
-   "mp_end": 263.94605476030455,
-   "mp_start": 250.07666474452282,
-   "pos_bearing": "N",
-   "route": "US 285",
-   "title": "US 285: Scattered showers.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-589694": {
    "began": "2026-11-28T06:58:22.389000-07:00",
    "class": "winterDriving",
@@ -3029,6 +3085,20 @@
    "pos_bearing": "E",
    "route": "US 50",
    "title": "US 50: Icy spots.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-590021": {
+   "began": "2026-11-28T12:05:02.257000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-590021",
+   "lat": 39.95635,
+   "lon": -105.51779,
+   "mp_end": 41.89200004393933,
+   "mp_start": 25.07837844427398,
+   "pos_bearing": "N",
+   "route": "CO 119",
+   "title": "CO 119: Snow.",
    "type": "standard"
   },
   "winterDriving:COSEG-590030": {
@@ -3113,20 +3183,6 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70: High wind.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-590088": {
-   "began": "2026-11-28T12:01:10.451000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590088",
-   "lat": 39.7543,
-   "lon": -105.23747,
-   "mp_end": 284.50217485589036,
-   "mp_start": 271.54037509806517,
-   "pos_bearing": "E",
-   "route": "US 6",
-   "title": "US 6: Scattered showers.",
    "type": "standard"
   },
   "winterDriving:COSEG-590111": {
@@ -3297,6 +3353,34 @@
    "title": "US 40: Wet.",
    "type": "standard"
   },
+  "winterDriving:COSEG-590227": {
+   "began": "2026-11-28T12:05:02.257000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-590227",
+   "lat": 39.71213,
+   "lon": -105.19409,
+   "mp_end": 274.07541539571974,
+   "mp_start": 259.7767666351,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70: High wind.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-590241": {
+   "began": "2026-11-28T12:05:02.257000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-590241",
+   "lat": 38.76398,
+   "lon": -102.80898,
+   "mp_end": 486.9240000252903,
+   "mp_start": 444.4169293,
+   "pos_bearing": "E",
+   "route": "US 40",
+   "title": "US 40: Scattered showers.",
+   "type": "standard"
+  },
   "winterDriving:COSEG-590242": {
    "began": "2026-11-28T05:50:24.445000-07:00",
    "class": "winterDriving",
@@ -3339,6 +3423,20 @@
    "title": "US 550: Snow.",
    "type": "standard"
   },
+  "winterDriving:COSEG-590333": {
+   "began": "2026-11-28T12:10:28.052000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-590333",
+   "lat": 39.78001,
+   "lon": -104.98915,
+   "mp_end": 292.12799866882693,
+   "mp_start": 274.07541539571974,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70: Poor visibility.",
+   "type": "standard"
+  },
   "winterDriving:COSEG-590335": {
    "began": "2026-11-28T11:18:29.773000-07:00",
    "class": "winterDriving",
@@ -3354,50 +3452,50 @@
    "type": "standard"
   }
  },
- "forecast_last": "2026-11-28T16:15:59+00:00",
- "last_run": "2026-11-28T12:02:33-07:00",
+ "forecast_last": "2026-11-28T19:16:01+00:00",
+ "last_run": "2026-11-28T12:16:01-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-28": {
-    "gust": 40.3,
-    "snow": 9.8
+    "gust": 36.8,
+    "snow": 9.2
    },
    "2026-11-29": {
-    "gust": 32.2,
+    "gust": 31.1,
     "snow": 0.0
    },
    "2026-11-30": {
-    "gust": 33.4,
+    "gust": 35.7,
     "snow": 0.0
    },
    "2026-12-01": {
-    "gust": 26.5,
+    "gust": 28.8,
     "snow": 0.0
    },
    "2026-12-02": {
-    "gust": 20.7,
-    "snow": 0.2
+    "gust": 23.0,
+    "snow": 0.6
    },
    "2026-12-03": {
-    "gust": 18.4,
-    "snow": 1.3
+    "gust": 19.6,
+    "snow": 1.5
    },
    "2026-12-04": {
     "gust": 16.1,
-    "snow": 0.1
+    "snow": 0.3
    }
   },
   "aspen": {
    "2026-11-28": {
-    "gust": 41.4,
-    "snow": 2.0
+    "gust": 42.6,
+    "snow": 1.9
    },
    "2026-11-29": {
-    "gust": 17.3,
+    "gust": 18.4,
     "snow": 0.0
    },
    "2026-11-30": {
-    "gust": 17.3,
+    "gust": 18.4,
     "snow": 0.0
    },
    "2026-12-01": {
@@ -3405,12 +3503,12 @@
     "snow": 0.0
    },
    "2026-12-02": {
-    "gust": 15.0,
-    "snow": 0.1
+    "gust": 18.4,
+    "snow": 0.4
    },
    "2026-12-03": {
-    "gust": 8.1,
-    "snow": 0.3
+    "gust": 9.2,
+    "snow": 0.4
    },
    "2026-12-04": {
     "gust": 8.1,
@@ -3419,28 +3517,28 @@
   },
   "beavercreek": {
    "2026-11-28": {
-    "gust": 39.1,
-    "snow": 3.3
+    "gust": 41.4,
+    "snow": 3.1
    },
    "2026-11-29": {
-    "gust": 16.1,
+    "gust": 15.0,
     "snow": 0.0
    },
    "2026-11-30": {
-    "gust": 20.7,
+    "gust": 21.9,
     "snow": 0.0
    },
    "2026-12-01": {
-    "gust": 17.3,
+    "gust": 19.6,
     "snow": 0.0
    },
    "2026-12-02": {
-    "gust": 13.8,
-    "snow": 0.1
+    "gust": 19.6,
+    "snow": 0.4
    },
    "2026-12-03": {
-    "gust": 9.2,
-    "snow": 0.4
+    "gust": 11.5,
+    "snow": 0.9
    },
    "2026-12-04": {
     "gust": 9.2,
@@ -3449,75 +3547,15 @@
   },
   "breck": {
    "2026-11-28": {
-    "gust": 39.1,
-    "snow": 7.8
+    "gust": 34.5,
+    "snow": 7.0
    },
    "2026-11-29": {
-    "gust": 23.0,
-    "snow": 0.0
-   },
-   "2026-11-30": {
-    "gust": 31.1,
-    "snow": 0.0
-   },
-   "2026-12-01": {
-    "gust": 24.2,
-    "snow": 0.0
-   },
-   "2026-12-02": {
-    "gust": 18.4,
-    "snow": 0.2
-   },
-   "2026-12-03": {
-    "gust": 15.0,
-    "snow": 0.6
-   },
-   "2026-12-04": {
-    "gust": 15.0,
-    "snow": 0.1
-   }
-  },
-  "cooper": {
-   "2026-11-28": {
-    "gust": 42.6,
-    "snow": 5.3
-   },
-   "2026-11-29": {
-    "gust": 21.9,
-    "snow": 0.0
-   },
-   "2026-11-30": {
-    "gust": 28.8,
-    "snow": 0.0
-   },
-   "2026-12-01": {
     "gust": 25.3,
     "snow": 0.0
    },
-   "2026-12-02": {
-    "gust": 16.1,
-    "snow": 0.3
-   },
-   "2026-12-03": {
-    "gust": 13.8,
-    "snow": 1.2
-   },
-   "2026-12-04": {
-    "gust": 12.7,
-    "snow": 0.0
-   }
-  },
-  "copper": {
-   "2026-11-28": {
-    "gust": 38.0,
-    "snow": 8.7
-   },
-   "2026-11-29": {
-    "gust": 23.0,
-    "snow": 0.0
-   },
    "2026-11-30": {
-    "gust": 29.9,
+    "gust": 32.2,
     "snow": 0.0
    },
    "2026-12-01": {
@@ -3526,41 +3564,101 @@
    },
    "2026-12-02": {
     "gust": 20.7,
-    "snow": 0.2
+    "snow": 0.5
    },
    "2026-12-03": {
-    "gust": 13.8,
-    "snow": 1.1
+    "gust": 17.3,
+    "snow": 0.9
    },
    "2026-12-04": {
-    "gust": 13.8,
+    "gust": 17.3,
+    "snow": 0.1
+   }
+  },
+  "cooper": {
+   "2026-11-28": {
+    "gust": 43.7,
+    "snow": 5.7
+   },
+   "2026-11-29": {
+    "gust": 21.9,
+    "snow": 0.0
+   },
+   "2026-11-30": {
+    "gust": 29.9,
+    "snow": 0.0
+   },
+   "2026-12-01": {
+    "gust": 24.2,
+    "snow": 0.0
+   },
+   "2026-12-02": {
+    "gust": 17.3,
+    "snow": 0.7
+   },
+   "2026-12-03": {
+    "gust": 16.1,
+    "snow": 0.5
+   },
+   "2026-12-04": {
+    "gust": 12.7,
+    "snow": 0.1
+   }
+  },
+  "copper": {
+   "2026-11-28": {
+    "gust": 32.2,
+    "snow": 7.7
+   },
+   "2026-11-29": {
+    "gust": 23.0,
+    "snow": 0.0
+   },
+   "2026-11-30": {
+    "gust": 32.2,
+    "snow": 0.0
+   },
+   "2026-12-01": {
+    "gust": 24.2,
+    "snow": 0.0
+   },
+   "2026-12-02": {
+    "gust": 23.0,
+    "snow": 0.7
+   },
+   "2026-12-03": {
+    "gust": 15.0,
+    "snow": 1.7
+   },
+   "2026-12-04": {
+    "gust": 16.1,
     "snow": 0.1
    }
   },
   "crestedbutte": {
    "2026-11-28": {
-    "gust": 35.7,
-    "snow": 3.4
+    "gust": 38.0,
+    "snow": 3.9
    },
    "2026-11-29": {
     "gust": 12.7,
     "snow": 0.0
    },
    "2026-11-30": {
-    "gust": 17.3,
+    "gust": 18.4,
     "snow": 0.0
    },
    "2026-12-01": {
-    "gust": 12.7,
+    "gust": 11.5,
     "snow": 0.0
    },
    "2026-12-02": {
-    "gust": 9.2,
-    "snow": 0.7
+    "gust": 10.4,
+    "snow": 0.8
    },
    "2026-12-03": {
     "gust": 8.1,
-    "snow": 1.1
+    "snow": 0.5
    },
    "2026-12-04": {
     "gust": 5.8,
@@ -3569,38 +3667,38 @@
   },
   "echo": {
    "2026-11-28": {
-    "gust": 47.2,
+    "gust": 54.1,
     "snow": 2.7
    },
    "2026-11-29": {
-    "gust": 33.4,
+    "gust": 36.8,
     "snow": 0.0
    },
    "2026-11-30": {
-    "gust": 29.9,
+    "gust": 34.5,
     "snow": 0.0
    },
    "2026-12-01": {
-    "gust": 26.5,
+    "gust": 31.1,
     "snow": 0.0
    },
    "2026-12-02": {
-    "gust": 17.3,
-    "snow": 0.3
+    "gust": 20.7,
+    "snow": 0.6
    },
    "2026-12-03": {
-    "gust": 16.1,
-    "snow": 1.9
+    "gust": 18.4,
+    "snow": 2.1
    },
    "2026-12-04": {
-    "gust": 17.3,
-    "snow": 0.0
+    "gust": 18.4,
+    "snow": 0.1
    }
   },
   "eldora": {
    "2026-11-28": {
-    "gust": 42.6,
-    "snow": 5.4
+    "gust": 41.4,
+    "snow": 5.2
    },
    "2026-11-29": {
     "gust": 46.0,
@@ -3629,11 +3727,11 @@
   },
   "granby": {
    "2026-11-28": {
-    "gust": 46.0,
-    "snow": 3.1
+    "gust": 47.2,
+    "snow": 2.7
    },
    "2026-11-29": {
-    "gust": 10.4,
+    "gust": 9.2,
     "snow": 0.0
    },
    "2026-11-30": {
@@ -3659,11 +3757,11 @@
   },
   "keystone": {
    "2026-11-28": {
-    "gust": 35.7,
-    "snow": 7.3
+    "gust": 31.1,
+    "snow": 7.0
    },
    "2026-11-29": {
-    "gust": 21.9,
+    "gust": 18.4,
     "snow": 0.0
    },
    "2026-11-30": {
@@ -3689,38 +3787,38 @@
   },
   "loveland": {
    "2026-11-28": {
-    "gust": 42.6,
-    "snow": 10.5
+    "gust": 40.3,
+    "snow": 9.3
    },
    "2026-11-29": {
-    "gust": 31.1,
+    "gust": 32.2,
     "snow": 0.0
    },
    "2026-11-30": {
-    "gust": 34.5,
+    "gust": 36.8,
     "snow": 0.0
    },
    "2026-12-01": {
-    "gust": 27.6,
+    "gust": 31.1,
     "snow": 0.0
    },
    "2026-12-02": {
-    "gust": 24.2,
-    "snow": 0.2
+    "gust": 27.6,
+    "snow": 0.7
    },
    "2026-12-03": {
-    "gust": 19.6,
-    "snow": 1.3
+    "gust": 20.7,
+    "snow": 1.5
    },
    "2026-12-04": {
-    "gust": 19.6,
-    "snow": 0.1
+    "gust": 20.7,
+    "snow": 0.3
    }
   },
   "monarch": {
    "2026-11-28": {
     "gust": 51.8,
-    "snow": 2.8
+    "snow": 4.1
    },
    "2026-11-29": {
     "gust": 32.2,
@@ -3779,11 +3877,11 @@
   },
   "purgatory": {
    "2026-11-28": {
-    "gust": 29.9,
+    "gust": 31.1,
     "snow": 0.0
    },
    "2026-11-29": {
-    "gust": 16.1,
+    "gust": 15.0,
     "snow": 0.0
    },
    "2026-11-30": {
@@ -3791,7 +3889,7 @@
     "snow": 0.0
    },
    "2026-12-01": {
-    "gust": 19.6,
+    "gust": 18.4,
     "snow": 0.1
    },
    "2026-12-02": {
@@ -3799,25 +3897,25 @@
     "snow": 3.1
    },
    "2026-12-03": {
-    "gust": 8.1,
-    "snow": 1.3
+    "gust": 9.2,
+    "snow": 0.4
    },
    "2026-12-04": {
     "gust": 6.9,
-    "snow": 0.2
+    "snow": 0.1
    }
   },
   "steamboat": {
    "2026-11-28": {
-    "gust": 33.4,
-    "snow": 3.9
+    "gust": 34.5,
+    "snow": 3.1
    },
    "2026-11-29": {
-    "gust": 10.4,
+    "gust": 9.2,
     "snow": 0.0
    },
    "2026-11-30": {
-    "gust": 13.8,
+    "gust": 11.5,
     "snow": 0.0
    },
    "2026-12-01": {
@@ -3825,12 +3923,12 @@
     "snow": 0.0
    },
    "2026-12-02": {
-    "gust": 10.4,
+    "gust": 9.2,
     "snow": 0.0
    },
    "2026-12-03": {
-    "gust": 6.9,
-    "snow": 0.1
+    "gust": 8.1,
+    "snow": 0.2
    },
    "2026-12-04": {
     "gust": 6.9,
@@ -3840,7 +3938,7 @@
   "sunlight": {
    "2026-11-28": {
     "gust": 40.3,
-    "snow": 1.0
+    "snow": 0.9
    },
    "2026-11-29": {
     "gust": 13.8,
@@ -3870,7 +3968,7 @@
   "telluride": {
    "2026-11-28": {
     "gust": 43.7,
-    "snow": 0.8
+    "snow": 0.7
    },
    "2026-11-29": {
     "gust": 25.3,
@@ -3900,7 +3998,7 @@
   "vail": {
    "2026-11-28": {
     "gust": 32.2,
-    "snow": 6.7
+    "snow": 5.9
    },
    "2026-11-29": {
     "gust": 15.0,
@@ -3916,11 +4014,11 @@
    },
    "2026-12-02": {
     "gust": 13.8,
-    "snow": 0.5
+    "snow": 0.3
    },
    "2026-12-03": {
     "gust": 11.5,
-    "snow": 0.6
+    "snow": 0.9
    },
    "2026-12-04": {
     "gust": 9.2,
@@ -3930,27 +4028,27 @@
   "winterpark": {
    "2026-11-28": {
     "gust": 38.0,
-    "snow": 6.2
+    "snow": 5.2
    },
    "2026-11-29": {
-    "gust": 25.3,
+    "gust": 27.6,
     "snow": 0.0
    },
    "2026-11-30": {
-    "gust": 28.8,
+    "gust": 31.1,
     "snow": 0.0
    },
    "2026-12-01": {
-    "gust": 19.6,
+    "gust": 24.2,
     "snow": 0.0
    },
    "2026-12-02": {
-    "gust": 12.7,
-    "snow": 0.1
+    "gust": 15.0,
+    "snow": 0.3
    },
    "2026-12-03": {
-    "gust": 12.7,
-    "snow": 1.1
+    "gust": 13.8,
+    "snow": 1.5
    },
    "2026-12-04": {
     "gust": 11.5,
@@ -3959,32 +4057,32 @@
   },
   "wolfcreek": {
    "2026-11-28": {
-    "gust": 32.2,
+    "gust": 33.4,
     "snow": 0.0
    },
    "2026-11-29": {
-    "gust": 19.6,
+    "gust": 20.7,
     "snow": 0.0
    },
    "2026-11-30": {
-    "gust": 31.1,
+    "gust": 29.9,
     "snow": 0.0
    },
    "2026-12-01": {
-    "gust": 31.1,
+    "gust": 28.8,
     "snow": 0.0
    },
    "2026-12-02": {
-    "gust": 26.5,
-    "snow": 7.0
+    "gust": 28.8,
+    "snow": 6.3
    },
    "2026-12-03": {
-    "gust": 17.3,
-    "snow": 3.5
+    "gust": 18.4,
+    "snow": 2.3
    },
    "2026-12-04": {
     "gust": 15.0,
-    "snow": 0.2
+    "snow": 0.0
    }
   }
  },
@@ -4012,14 +4110,14 @@
   "wolfcreek": "https://api.weather.gov/gridpoints/PUB/15,36"
  },
  "outlook_last": "2026-11-28T18:15:56+00:00",
- "parking_last": "2026-11-28T11:45:59-07:00",
+ "parking_last": "2026-11-28T12:16:01-07:00",
  "road_conditions": {
   "100": "4 - wet; 9 - icy spots",
   "101": "4 - wet; 9 - icy spots",
   "102": "seasonal closure",
-  "118": "21 - scattered showers",
+  "118": "1 - high wind; 2 - poor visibility",
   "131": "3 - dry",
-  "132": "21 - scattered showers",
+  "132": "6 - snow",
   "141": "4 - wet; 8 - icy",
   "150": "9 - icy spots",
   "151": "9 - icy spots",
@@ -4048,11 +4146,11 @@
   "271": "4s - wet in areas; 9 - icy spots",
   "272": "3 - dry",
   "273": "3 - dry",
-  "274": "3 - dry",
-  "275": "3 - dry",
+  "274": "1 - high wind; 3 - dry",
+  "275": "1 - high wind; 2 - poor visibility",
   "322": "21 - scattered showers",
   "335": "3 - dry",
-  "336": "21 - scattered showers",
+  "336": "3 - dry",
   "390": "4s - wet in areas; 9 - icy spots",
   "393": "3 - dry",
   "394": "3 - dry",
@@ -4065,7 +4163,7 @@
   "411": "1 - high wind; 7-9-11 - slushy, icy spots, snow packed spots",
   "412": "1 - high wind; 7-9-11 - slushy, icy spots, snow packed spots",
   "413": "3 - dry",
-  "414": "21 - scattered showers",
+  "414": "3 - dry",
   "429": "3 - dry",
   "430": "6-8-10 snow, icy, snow packed",
   "440": "3 - dry",
@@ -4088,15 +4186,15 @@
   "491": "8-10 icy, snow packed",
   "492": "6 - snow; 8 - icy",
   "501": "3 - dry",
-  "516": "21 - scattered showers",
+  "516": "3 - dry",
   "517": "21 - scattered showers",
   "70": "4s - wet in areas",
   "72": "6-8-10 snow, icy, snow packed",
   "97": "3 - dry",
-  "98": "21 - scattered showers"
+  "98": "1 - high wind; 2 - poor visibility"
  },
  "snotel_last": {
-  "abasin": "2026-11-28 10:00",
+  "abasin": "2026-11-28 11:00",
   "aspen": "2026-11-28 10:00",
   "beavercreek": "2026-11-28 10:00",
   "breck": "2026-11-28 10:00",
@@ -4106,7 +4204,7 @@
   "echo": "2026-11-28 10:00",
   "eldora": "2026-11-28 10:00",
   "granby": "2026-11-28 10:00",
-  "keystone": "2026-11-28 10:00",
+  "keystone": "2026-11-28 11:00",
   "loveland": "2026-11-28 10:00",
   "monarch": "2026-11-28 10:00",
   "powderhorn": "2026-11-28 10:00",
@@ -4374,7 +4472,7 @@
  ],
  "tomtom_crowd_last": "2026-11-28T19:02:33+00:00",
  "tomtom_flow_last": "2026-11-28T19:02:33+00:00",
- "tomtom_routing_last": "2026-11-28T19:02:33+00:00",
+ "tomtom_routing_last": "2026-11-28T19:16:01+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-11": 52
@@ -4383,8 +4481,8 @@
    "2026-11": 3604
   },
   "routing": {
-   "2026-11": 4099
+   "2026-11": 4105
   }
  },
- "traffic_model_last": "2026-11-28T16:15:59+00:00"
+ "traffic_model_last": "2026-11-28T19:16:01+00:00"
 }
