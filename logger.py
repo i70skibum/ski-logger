@@ -2132,7 +2132,12 @@ def log_crowd_now(state):
         # Cameras
         runs = _cam_runs(rows, rk)
         if runs and _age_min(runs[-1][0]) <= 30:
-            t, total, ncam, top2 = runs[-1]
+            # The middle of the last three counts (45 min), so one frame lost to a snow squall or a camera that
+            # swung away does not move the level (Nov 28: A-Basin read 46 at 12:45, then 2 at 1:00 in heavy snow).
+            recent = [x for x in runs[-3:] if _age_min(x[0]) <= 45]
+            mid = lambda v: sorted(v)[len(v) // 2]
+            t, ncam = runs[-1][0], runs[-1][2]
+            total, top2 = mid([x[1] for x in recent]), mid([x[3] for x in recent])
             cut = (NOW - timedelta(days=CAM_NORMAL_DAYS)).isoformat()
             hist = []
             for tt, tot, _, _ in runs[:-1]:
@@ -2140,7 +2145,7 @@ def log_crowd_now(state):
                 if tt >= cut and CAM_LIFT_HOURS[0] <= lt.hour + lt.minute / 60 < CAM_LIFT_HOURS[1]:
                     hist.append((lt.date(), tot))
             days = len({d for d, _ in hist})
-            cam = {"n": total, "cams": ncam, "at": t, "days": days}
+            cam = {"n": total, "latest": runs[-1][1], "counts": len(recent), "cams": ncam, "at": t, "days": days}
             if days >= CAM_MIN_DAYS and len(hist) >= CAM_MIN_READINGS:
                 vals = sorted(v for _, v in hist)
                 pct = sum(1 for v in vals if v < total) / len(vals)
