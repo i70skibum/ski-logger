@@ -1584,6 +1584,8 @@ def miles(lon0, lat0, lon1, lat1):
 # through the tunnel), Winter Park only the first.
 EMPIRE_LON, X216_LON, SILVERTHORNE_LON = -105.6831, -105.8946, -106.0704
 LEGS = ("metro", "empire_216", "tunnel", "summit")
+LEG_FREE = {}       # direction -> leg -> empty-road minutes (filled by corridor_legs)
+SIDE_FREE = {}      # (route, stretch, direction) -> median empty-road minutes (filled by side_readings)
 
 
 def _leg(mid):
@@ -1610,6 +1612,11 @@ def corridor_legs():
         v = sorted(float(r[sid]) for r in rows if r.get(sid))
         ref = v[int(len(v) * 0.85)] if len(v) >= 48 else 58
         refs[sid] = max(45, min(65, ref))
+    lf = {d: dict.fromkeys(LEGS, 0.0) for d in "WE"}
+    for sid, sd, ln, lg in segs:
+        lf[sd][lg] += ln / refs[sid] * 60
+    LEG_FREE.clear()
+    LEG_FREE.update(lf)
     for r in rows:
         out = {}
         for d in "WE":
@@ -1633,13 +1640,28 @@ def corridor_delays():
 # stretches COtrip can close on it (road, milepost from, milepost to). US 6 mileposts from CDOT's own road-condition
 # segments: Silverthorne 208.7, A-Basin 219.9, the I-70 junction at exit 216 229.9 (CDOT's usual pass closure is listed
 # "MP 220 to 228.7"). A-Basin goes over Loveland Pass, or through the tunnel and Keystone while the pass is closed.
+# side: (route, stretch, flip) where flip reads the stretch in the other direction (the pass route runs I-70 to Keystone,
+# so going up to A-Basin from Keystone is its eastbound reading). The Keystone way also carries its extra empty-road time
+# over the pass way (the tunnel leg plus Dillon plus Keystone to A-Basin, less exit 216 to A-Basin, about 25 minutes), so
+# its delay is against A-Basin's usual drive.
 MT_WAYS = {
-    "copper": {"legs": LEGS, "side": None, "roads": [("I-70", 195, 262)]},
-    "winterpark": {"legs": ("metro",), "side": ("berthoud", "empire>winterpark"), "roads": [("I-70", 232, 262), ("US 40", 231, 262)]},
-    "abasin": {"legs": ("metro", "empire_216"), "side": ("pass", "x216>abasin"), "roads": [("I-70", 216, 262), ("US 6", 220, 230)]},
-    "abasin_tunnel": {"legs": ("metro", "empire_216", "tunnel"), "side": ("dillon", "silverthorne>keystone"),
+    "copper": {"legs": LEGS, "side": [], "roads": [("I-70", 195, 262)]},
+    "winterpark": {"legs": ("metro",), "side": [("berthoud", "empire>winterpark", False)], "roads": [("I-70", 232, 262), ("US 40", 231, 262)]},
+    "abasin": {"legs": ("metro", "empire_216"), "side": [("pass", "x216>abasin", False)], "roads": [("I-70", 216, 262), ("US 6", 220, 230)]},
+    "abasin_tunnel": {"legs": ("metro", "empire_216", "tunnel"), "side": [("dillon", "silverthorne>keystone", False), ("pass", "abasin>keystone", True)],
                       "roads": [("I-70", 205, 262), ("US 6", 208.7, 219.9)]},
 }
+KEYSTONE_EXTRA_GUESS = 25.0
+
+
+def keystone_extra(d):
+    """Extra empty-road minutes for A-Basin through the tunnel and Keystone instead of over the pass, one direction."""
+    o = "E" if d == "W" else "W"
+    parts = [LEG_FREE.get(d, {}).get("tunnel"), SIDE_FREE.get(("dillon", "silverthorne>keystone", d)),
+             SIDE_FREE.get(("pass", "abasin>keystone", o)), SIDE_FREE.get(("pass", "x216>abasin", d))]
+    if any(x is None for x in parts):
+        return KEYSTONE_EXTRA_GUESS
+    return max(0.0, parts[0] + parts[1] + parts[2] - parts[3])
 MT_KEYS = ("copper", "winterpark", "abasin")
 SIDE_MATCH_MIN = 20     # a side-road reading counts for an I-70 snapshot within this many minutes
 
@@ -1675,8 +1697,15 @@ def side_readings():
         for sk, v in parts.items():
             if tot:
                 share[(rk, sk)].append(v / tot)
+    fr = defaultdict(list)
+    for (rk, d, _), parts in free.items():
+        for sk, v in parts.items():
+            fr[(rk, sk, d)].append(v)
+    for key, v in fr.items():
+        v.sort()
+        SIDE_FREE[key] = v[len(v) // 2]
     out = {}
-    wanted = {w["side"] for w in MT_WAYS.values() if w["side"]}
+    wanted = {(rk, sk) for w in MT_WAYS.values() for rk, sk, _ in w["side"]}
     for rk, sk in wanted:
         sh = sorted(share.get((rk, sk)) or [1.0])
         f = sh[len(sh) // 2]
@@ -1793,8 +1822,10 @@ def mountain_delays():
     def one(way, legs, d, t):
         W = MT_WAYS[way]
         v = sum(legs[x] for x in W["legs"])
-        if W["side"]:
-            v += _nearest(side.get((*W["side"], d)), t) or 0.0
+        for rk, sk, flip in W["side"]:
+            v += _nearest(side.get((rk, sk, ("E" if d == "W" else "W") if flip else d)), t) or 0.0
+        if way == "abasin_tunnel":
+            v += keystone_extra(d)
         block = _blocking(spans, way, d, t)
         return v, bool(block), bool(block) and all(_seen_through(flow, sp, t) for sp in block)
     for t, out in corridor_legs():
@@ -1920,7 +1951,7 @@ def route_window(slots, rk, dow, h0, h1, d):
     return out
 
 
-MODEL_V = 2   # 2: per-mountain profiles for Winter Park and A-Basin (Nov 29, 2026)
+MODEL_V = 3   # 2: per-mountain profiles for Winter Park and A-Basin (Nov 29, 2026); 3: Keystone way with its extra distance
 
 
 def mountain_model(typical):
@@ -1954,7 +1985,7 @@ def mountain_model(typical):
         slots[k][key] = {"median": round(means[len(means) // 2], 1), "n": len(means)}
     gen = {}
     for k in fallback:
-        side = GENERIC_ROUTES.get(MT_WAYS[k]["side"][0], {})
+        side = GENERIC_ROUTES.get(MT_WAYS[k]["side"][0][0], {})
         g = {"W": {}, "E": {}}
         for d in "WE":
             for dow in set(GENERIC[d]) | set(side):
@@ -2270,7 +2301,7 @@ def log_cameras(state):
     return f"{len(cams)} cameras"
 
 
-HISTORY_V = 4   # 2: per-mountain drives ("mts") and closures (Nov 29, 2026); 3: A-Basin's US 6 mileposts from CDOT segments;
+HISTORY_V = 5   # 5: the Keystone way counts its extra distance; 2: per-mountain drives ("mts") and closures (Nov 29, 2026); 3: A-Basin's US 6 mileposts from CDOT segments;
                 # 4: "s", closures TomTom saw traffic moving through
 
 
