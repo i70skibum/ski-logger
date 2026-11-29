@@ -15,7 +15,9 @@ jobs:
           python-version: "3.12"
       - run: "true"
         continue-on-error: true
-      - run: bash probe/apk11.sh com.coppermtn.coppermtnresort com.alterramtnco.ikonpass
+      - run: |
+          curl -sL -o apkeep https://github.com/EFForg/apkeep/releases/latest/download/apkeep-x86_64-unknown-linux-gnu && chmod +x apkeep && mkdir -p apks
+          bash probe/jadx11.sh
         continue-on-error: true
       - run: |
           git config user.name probe && git config user.email probe@users.noreply.github.com
