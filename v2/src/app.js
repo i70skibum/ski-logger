@@ -75,13 +75,18 @@ function liftFor(iso) {
   const t = baseType(iso); if (t === "typical") return 1;
   const dt = (D.model.day_types || {})[t] || {}; return dt.lift || (t === "holiday" || t === "break" ? 1.4 : 1);
 }
-// Typical I-70 delay (minutes, Coors to Copper) for a weekday and hour. Logged days are blended with the generic pattern,
-// which counts as PRIOR_DAYS days, so one quiet evening can't stand in for "a typical Saturday". Same rule as the logger.
+// Typical delay (minutes) for a weekday and hour: I-70 Coors to Copper, or Winter Park's or A-Basin's own drive (the I-70
+// legs it drives plus its side road, from the logger's per-mountain profile, Nov 29). Logged days are blended with the
+// generic pattern, which counts as PRIOR_DAYS days, so one quiet evening can't stand in for "a typical Saturday". Same
+// rule as the logger.
 const PRIOR_DAYS = 2;
-function typicalAt(dow, dir, h) {
-  const slots = D.model.slots || {}, hh = String(h).padStart(2, "0");
-  const got = [`${dow}-${hh}00-${dir}`, `${dow}-${hh}30-${dir}`].map(k => slots[k]).filter(Boolean);
-  const day = ((D.model.generic || {})[dir] || {})[dow], g = day ? (day[h] || 0) : null;
+const mtModel = k => k && k !== "copper" && (D.model.mt_slots || {})[k] && (D.model.mt_generic || {})[k] ? { slots: D.model.mt_slots[k], generic: D.model.mt_generic[k] } : null;
+function typicalAt(dow, dir, h, k) {
+  const mm = mtModel(k);
+  if (!mm && k && k !== "copper") return typicalAt(dow, dir, h) * (MTS[k].bands / 9);   // until the logger's per-mountain model is in
+  const slots = (mm ? mm.slots : D.model.slots) || {}, gen = (mm ? mm.generic : D.model.generic) || {}, hh = String(h).padStart(2, "0");
+  const got = [`${dow}-${hh}00-${dir}`, `${dow}-${hh}30-${dir}`].map(x => slots[x]).filter(Boolean);
+  const day = (gen[dir] || {})[dow], g = day ? (day[h] || 0) : null;
   if (!got.length) return g || 0;
   const m = got.reduce((a, x) => a + x.median, 0) / got.length, n = got.reduce((a, x) => a + (x.n || 1), 0) / got.length;
   return g == null ? m : (n * m + PRIOR_DAYS * g) / (n + PRIOR_DAYS);
@@ -89,8 +94,9 @@ function typicalAt(dow, dir, h) {
 // The weekday whose pattern a date follows. GoI70: when a holiday falls on a Monday, Monday afternoon eastbound runs like a
 // typical Sunday with more volume (the holiday boost adds the volume). That's the Monday a holiday period ends on.
 const patternDow = (iso, dir) => dir === "E" && pyDow(iso) === 0 && (D.model.holidays || []).some(x => x[1] === iso) ? 6 : pyDow(iso);
-// Expected delay for a date and hour: typical for the weekday, scaled for holidays and breaks.
-function expected(iso, dir, h) { return r1(typicalAt(patternDow(iso, dir), dir, h) * liftFor(iso)); }
+// Expected delay for a date and hour to a mountain (Copper when none is named): typical for the weekday, scaled for
+// holidays and breaks. Eldora uses its Boulder Canyon pattern.
+function expected(iso, dir, h, k) { return k && MTS[k].eldora ? r1(eldoraTypical(iso, h)) : r1(typicalAt(patternDow(iso, dir), dir, h, k) * liftFor(iso)); }
 
 // ---- GoI70 (I-70 Coalition travel forecast, posted Thursdays) ----------------------------------------------------
 // Its line for a date and direction: this week's issue, else its forecast for the same holiday last season, else its
@@ -190,11 +196,19 @@ function goi70Mark(iso, dir, top) {
   return `<div title="GoI70: ${clock(w[0])} to ${clock(w[1])}" style="position:absolute;left:${(w[0] / 24 * 100).toFixed(2)}%;width:${((w[1] - w[0]) / 24 * 100).toFixed(2)}%;top:${top}px;border-top:2px dashed #9FB2C1;pointer-events:none"></div>`;
 }
 const loggedDay = iso => ((D.recent || {}).days || {})[iso] || null;
-function loggedAt(day, dir, h, rk) {
+// A logged hour: a TomTom route (rk), a mountain's own drive (k; Eldora is its Boulder Canyon route), or I-70 to Copper.
+// Days logged before the per-mountain history fall back to Copper's I-70 scaled by the mountain's share of the bands.
+const mtCell = (day, dir, h, k) => (((((day || {}).mts || {})[k] || {})[dir] || {})[h]) || null;
+function loggedAt(day, dir, h, rk, k) {
   if (!day) return null;
+  if (!rk && k && MTS[k].eldora) rk = "eldora_boulder";
+  if (!rk && k && k !== "copper") { const m = mtCell(day, dir, h, k); if (m) return m.n >= 2 ? m.mean : null;
+    if (day.mts) return null; const c = loggedAt(day, dir, h); return c == null ? null : c * MTS[k].bands / 9; }
   const c = rk ? (((day.routes || {})[rk] || {})[dir] || {})[h] : ((day.i70 || {})[dir] || {})[h];
   return c && c.n >= 2 ? c.mean : null;
 }
+// Was the mountain's way closed for most of a logged hour (COtrip)?
+const loggedClosed = (day, dir, h, k) => { const m = mtCell(day, dir, h, k || "copper"); return !!(m && (m.c || 0) >= 0.5); };
 // Best time to leave: the latest hour before the road gets more than halfway from the quietest hour to the worst.
 function bestLeave(byHour) {
   const hs = Object.keys(byHour).map(Number).sort((a, b) => a - b); if (!hs.length) return null;
@@ -202,8 +216,8 @@ function bestLeave(byHour) {
   if (w - q < 2) return hs[vs.indexOf(q)];
   const first = hs.find(h => byHour[h] > q + (w - q) / 2); return Math.max(hs[0], first - 1);
 }
-function dayProfile(iso) {
-  const up = {}, home = {}; for (let h = 5; h < 11; h++) up[h] = expected(iso, "W", h); for (let h = 11; h < 19; h++) home[h] = expected(iso, "E", h);
+function dayProfile(iso, k) {
+  const up = {}, home = {}; for (let h = 5; h < 11; h++) up[h] = expected(iso, "W", h, k); for (let h = 11; h < 19; h++) home[h] = expected(iso, "E", h, k);
   const upPeak = Math.max(...Object.values(up)), homePeak = Math.max(...Object.values(home));
   const homeBad = Object.keys(home).map(Number).filter(h => home[h] >= 15);
   return { up, home, upPeak, homePeak, leaveH: upPeak >= 10 ? bestLeave(up) : null,
@@ -344,8 +358,8 @@ function weekDays() { const o = D.outlook || {}, { iso, hour } = nowParts(); ret
 function dayScore(k, iso) {
   const days = ((D.outlook || {}).resorts || {})[k] || [], i = days.findIndex(d => d.date === iso), d = days[i], prev = days[i - 1];
   if (!d) return null;
-  const before = prev ? prev.snow || 0 : snowOf(k).new24, during = d.snow || 0, fresh = before + 0.5 * during, prof = dayProfile(iso);
-  const drivePeak = MTS[k].eldora ? 0 : prof.upPeak;
+  const before = prev ? prev.snow || 0 : snowOf(k).new24, during = d.snow || 0, fresh = before + 0.5 * during, prof = dayProfile(iso, k);
+  const drivePeak = prof.upPeak;
   const f = { snow: Math.min(40, fresh >= 1 ? 6 * fresh : 0), drive: -Math.min(15, drivePeak * 0.5), wind: -Math.min(20, Math.max(0, (d.gust || 0) - 35)),
     roads: -(before + during >= 6 ? 6 : before + during >= 3 ? 3 : 0), closure: 0, crowd: -(crowdEst(iso) - 1) * 3 };
   const score = Math.max(0, Math.min(100, Math.round(50 + Object.values(f).reduce((a, b) => a + b, 0))));
@@ -366,8 +380,9 @@ function mod(id, title, summary, body, opts = {}) {
 }
 
 // ---- Bars --------------------------------------------------------------------------------------------------
-function barsHTML(vals, { H = 90, base = 90, nowH = -1, sel = -1, logged = () => false, scale = 30, ticks } = {}) {
-  const cells = vals.map((v, h) => { if (v == null) return `<i style="height:2px;background:#22364A" title="${clock(h)}: no data"></i>`;
+function barsHTML(vals, { H = 90, base = 90, nowH = -1, sel = -1, logged = () => false, scale = 30, ticks, closed = () => false } = {}) {
+  const cells = vals.map((v, h) => { if (closed(h)) return `<i data-h="${h}" class="hatch" style="height:${H - 26}px;color:${TONE.r}" title="${clock(h)}: closed (COtrip)${v != null ? `, +${Math.round(v)} min on the open stretches` : ""}"></i>`;
+    if (v == null) return `<i style="height:2px;background:#22364A" title="${clock(h)}: no data"></i>`;
     const t = tone(v / base), lg = logged(h); const ht = Math.max(3, Math.min(H, Math.round(v / scale * (H - 26))));
     return `<i data-h="${h}" class="${lg ? "" : "hatch"}" style="height:${ht}px;background:${TONE[t]};color:${TONE[t]};${h === sel ? "outline:2px solid #EAF1F6;outline-offset:1px;" : ""}" title="${clock(h)}: +${Math.round(v)} min${lg ? " (logged)" : " (forecast)"}"></i>`; }).join("");
   const now = nowH >= 0 ? `<span class="nowline" style="left:${(nowH + 0.5) / 24 * 100}%"></span><span class="nowtag" style="left:${(nowH + 0.5) / 24 * 100}%">Now</span>` : "";
@@ -664,10 +679,12 @@ function flagChips(r, { crowd = true, short = false } = {}) {
 }
 const meterBig = (lvl, w = 10, h = 16) => `<span style="display:inline-flex;gap:2px;vertical-align:middle" aria-hidden="true">${[1, 2, 3, 4].map(i => `<span style="width:${w}px;height:${h}px;border-radius:2px;background:${lvl && i <= lvl ? "#8C7FE0" : "#2C3554"}"></span>`).join("")}</span>`;
 
-// The road right now on the chart's scale (I-70 corridor share, or Eldora's route), if the reading is under 40 minutes old.
+// The road right now on the chart's scale, if the reading is under 40 minutes old: the mountain's own drive (I-70 legs
+// plus side road, the logger's mts_now, same math as its history), or Eldora's route.
 function liveDelay(k, dir) {
   const M = MTS[k];
   if (M.eldora) { const r = ((D.roads || {}).eldora_boulder || {})[dir]; return r && r.delay_min != null && r.at && Date.now() - Date.parse(r.at) < 40 * 6e4 ? Math.max(0, r.delay_min) : null; }
+  const m = D.mts_now || {}; if (m.at && Date.now() - Date.parse(m.at) <= 40 * 6e4 && (m[k] || {})[dir] != null) return m[k][dir];
   const x = D.i70 || {}; if (x[dir] == null || !x.at || Date.now() - Date.parse(x.at) > 40 * 6e4) return null;
   return x[dir] * M.bands / 9;
 }
@@ -679,10 +696,10 @@ const FADE_H = 2, fadeLeft = n => Math.exp(-n / FADE_H);
 // typical for the hour plus today's gap from typical, fading out over about three hours. While the way is closed, the gap
 // starts from the worse of now and the last logged hour, since a closure doesn't shorten the drive and the backup releases on reopening.
 function hourly(k, iso, dir, hour) {
-  const M = MTS[k], day = loggedDay(iso), share = M.eldora ? 0 : M.bands / 9, vals = [], logged = [], live = [];
+  const M = MTS[k], day = loggedDay(iso), vals = [], logged = [], live = [];
   const isToday = iso === nowParts().iso, now = isToday ? liveDelay(k, dir) : null, shut = isToday && closedFor(k, dir).length > 0;
-  const typ = h => M.eldora ? eldoraTypical(iso, h) : expected(iso, dir, h) * share;
-  const past = h => { if (h >= hour) return null; const l = M.eldora ? loggedAt(day, dir, h, "eldora_boulder") : loggedAt(day, dir, h); return l == null ? null : M.eldora ? l : l * share; };
+  const typ = h => expected(iso, dir, h, k);
+  const past = h => h >= hour ? null : loggedAt(day, dir, h, null, k);
   let anchor = now;
   if (shut) { const prev = past(hour - 1); if (prev != null) anchor = Math.max(anchor == null ? 0 : anchor, prev); }
   const gap = anchor == null ? 0 : anchor - typ(hour);
@@ -729,14 +746,14 @@ function renderCall(iso, hour, v, dir, phone) {
   const H = hourly(k, iso, dir, hour), win = [...Array(24).keys()].filter(h => h >= hour && (dir === "W" ? h < S.flip : h < homeEnd(hour)));
   const green = h => tone(H.vals[h] / H.base) === "g";
   let leave = "Now", leaveSub = "";
-  const shut = closedFor(k, dir);
+  const shut = closedFor(k, dir), kp = v.prof ? dayProfile(iso, k) : null;   // the destination's own rush, not Copper's
   if (shut.length) { leave = "Wait"; leaveSub = "until it reopens"; }
-  else if (v.prof && dir === "W" && v.prof.leaveH != null && v.prof.leaveH > hour) { leave = clock(v.prof.leaveH); leaveSub = "before the rush"; }
+  else if (kp && dir === "W" && kp.leaveH != null && kp.leaveH > hour) { leave = clock(kp.leaveH); leaveSub = "before the rush"; }
   else if (win.length && green(hour)) { const bad = win.find(h => !green(h)); leaveSub = bad != null ? `clear until ${clock(bad)}` : dir === "W" ? "clear all morning" : "clear all evening"; }
   else if (win.length) { const ok = win.find(h => green(h)); if (ok != null) { leave = clock(ok); leaveSub = `${plusMin(t.delay)} min if you go now`; } else leaveSub = `${plusMin(t.delay)} min now`; }
   // What the road has done so far in this direction today (logged).
   const day = loggedDay(iso), from = dir === "W" ? 5 : S.flip, seen = [];
-  for (let h = from; h < hour; h++) { const l = loggedAt(day, dir, h); if (l != null) seen.push([h, l]); }
+  for (let h = from; h < hour; h++) { const l = loggedAt(day, dir, h, null, k); if (l != null) seen.push([h, l]); }
   let recap = "";
   if (seen.length) { const w = seen.reduce((a, b) => b[1] > a[1] ? b : a); let calm = seen.length; while (calm > 0 && seen[calm - 1][1] < 3) calm--;
     recap = `${dir === "W" ? "This morning" : "This afternoon"} (logged): worst ${plusMin(w[1])} min at ${clock(w[0])}${calm < seen.length ? `, near an empty road since ${clock(seen[calm][0]).replace(/:00/, "").replace(" AM", "").replace(" PM", "")}` : ""}.`; }
@@ -773,7 +790,7 @@ function renderNews(phone) {
   const best = powderPick(), parts = [];
   if (best) {
     const q = [best.tmax != null && best.tmax <= 30 ? "Cold and light" : best.tmax != null && best.tmax >= 36 ? "Warm and heavy" : "Medium density", best.tmin != null && best.tmax != null ? `, ${Math.round(best.tmin)} to ${Math.round(best.tmax)}°F` : "", best.gust >= 35 ? `; gusts to ${Math.round(best.gust)} mph` : ""].join("");
-    const body = `${esc(MTS[best.k].name)} ${r1(best.snow)} in (models ${r1(best.lo || 0)} to ${r1(best.hi || 0)}). ${q}. ${esc(dayProfile(best.iso).leave)}.`;
+    const body = `${esc(MTS[best.k].name)} ${r1(best.snow)} in (models ${r1(best.lo || 0)} to ${r1(best.hi || 0)}). ${q}. ${esc(dayProfile(best.iso, best.k).leave)}.`;
     const link = `<a href="#week" data-goweek="${best.iso}" style="font-size:14px;font-weight:600${phone ? ";margin-top:4px" : ""}">Plan ${dayLong(best.iso)} ›</a>`;
     parts.push(`<div class="row" style="align-items:flex-start;gap:12px;padding:12px${phone ? "" : " 16px"};border-radius:14px;background:#17324A;border:1px solid #2B5573"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7FD1FF" stroke-width="1.8" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"></path></svg>
       <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1">${phone ? "" : `<div class="row" style="justify-content:space-between;align-items:baseline">`}<span style="font-weight:600">Powder alert · ${dayLong(best.iso)}</span>${phone ? "" : `${link}</div>`}<span style="font-size:14px;color:#C9D6E0">${body}</span>${phone ? link : ""}</div></div>`);
@@ -1038,7 +1055,7 @@ function weekKey(phone) {
   return `<div aria-label="Key" style="${st}">${items.map(([n, tt, ic, pos]) => `<span class="ki k${pos}" tabindex="0" role="button" aria-label="${n}: ${tt}">${ic}${n}<span class="tt" role="tooltip">${tt}</span></span>`).join("")}</div>`;
 }
 function weekGrid(days, S2, best, sel, phone, mine) {
-  const cellData = (k, iso) => { const r = S2[k + iso]; if (!r) return null; const t = tone(r.drivePeak / 90); return { r, t, snow: Math.round(r.snow), ring: best[iso] && best[iso].k === k, cr: crowdEst(iso) }; };
+  const cellData = (k, iso) => { const r = S2[k + iso]; if (!r) return null; const t = tone(r.drivePeak / MTS[k].base); return { r, t, snow: Math.round(r.snow), ring: best[iso] && best[iso].k === k, cr: crowdEst(iso) }; };
   if (phone) {
     const rows = days.map((iso, i) => { const on = iso === sel, tag = dayTagShort(iso);
       const cells = MKEYS.map(k => { const c = cellData(k, iso); if (!c) return `<span style="display:flex;align-items:center;justify-content:center;border-radius:10px;background:#15232F;font-size:11px;color:#9FB2C1">Closed</span>`;
@@ -1058,7 +1075,7 @@ function weekGrid(days, S2, best, sel, phone, mine) {
   return `<section class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px 24px" aria-label="Seven days"><div style="overflow-x:auto"><div style="min-width:980px;display:flex;flex-direction:column;gap:6px"><div style="display:grid;${cols}"><span></span>${heads}</div>${rows}</div></div>${weekKey(false)}</section>`;
 }
 function weekVerdict(iso, b, S2) {
-  const p = dayProfile(iso), r = S2[b + iso], info = dayInfo(iso), weekend = pyDow(iso) >= 5, off = isOffDay(iso);
+  const p = dayProfile(iso, b), r = S2[b + iso], info = dayInfo(iso), weekend = pyDow(iso) >= 5, off = isOffDay(iso);
   if (!r) return "Nothing's open that day.";
   if (r.snow >= 6 && !(weekend || off)) return "Powder on a weekday. Call in sick.";
   if ((weekend || off) && (info.type === "holiday" || info.type === "break")) return p.upPeak < 10 ? "Everybody's off, but the roads should be fine." : `Everybody's off. ${p.leave} or keep your ass at home.`;
@@ -1081,7 +1098,7 @@ function weekConfidence(k, iso, r) {
   return `<div style="display:flex;flex-direction:column;gap:4px"><span class="kick">Confidence</span><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${m("Snow", snow, snowWhy)}${m("Traffic", traffic, trafficWhy)}${m("Crowd", 1, "estimated from traffic until the crowd log has a season")}</div></div>`;
 }
 function weekCall(iso, b, S2, phone, bestK) {
-  const line = weekVerdict(iso, b, S2), p = dayProfile(iso), lh = p.leaveH, r = S2[b + iso];
+  const line = weekVerdict(iso, b, S2), p = dayProfile(iso, b), lh = p.leaveH, r = S2[b + iso];
   const q = r ? (r.tmax != null && r.tmax <= 30 ? "cold and light" : r.tmax != null && r.tmax >= 36 ? "warm and heavy" : "medium density") : "";
   const peakH = Object.keys(p.up).map(Number).reduce((a, h) => p.up[h] > p.up[a] ? h : a, 5);
   const why = !r ? "" : `${r.snow >= 6 ? `Powder day: ${r1(r.snow)} in at ${MTS[b].name}, ${q}.` : r.snow >= 1 ? `${r1(r.snow)} in at ${MTS[b].name}, ${q}.` : `No new snow at ${MTS[b].name}.`} ${p.upPeak >= 5 ? `The drive up peaks at +${Math.round(p.upPeak)} min around ${clock(peakH)}.` : "The drive up should stay clear."}`;
@@ -1102,7 +1119,7 @@ function weekCall(iso, b, S2, phone, bestK) {
   return `<section class="card${closed ? " closed" : ""}" id="m-wcall" style="background:#13283A;border-color:#2B5573;display:flex;flex-direction:column;gap:10px;padding:16px" aria-label="${dayLong(iso)}'s call"><button data-tog="wcall" aria-expanded="${!closed}" style="display:flex;align-items:flex-start;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;color:#EAF1F6;font:inherit;text-align:left;cursor:pointer"><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">${kick}${h1}</span>${PIP("k")}</button><div class="mbody" style="display:flex;flex-direction:column;gap:10px">${whyP}${stats}${conf}${chips}</div></section>`;
 }
 function weekPlanner(iso, b, phone) {
-  const dir = UI.weekDir, M = MTS[b], share = M.eldora ? 0 : M.bands / 9, vals = [...Array(24).keys()].map(h => r1(expected(iso, dir, h) * share)), p = dayProfile(iso);
+  const dir = UI.weekDir, M = MTS[b], vals = [...Array(24).keys()].map(h => r1(expected(iso, dir, h, b))), p = dayProfile(iso, b);
   const win = dir === "W" ? [5, 6, 7, 8, 9, 10] : [11, 12, 13, 14, 15, 16, 17, 18];
   const worst = win.reduce((a, h) => vals[h] > vals[a] ? h : a, win[0]);
   const at = dir === "W" ? (p.upPeak >= 10 && p.leaveH != null ? p.leaveH : win.reduce((a, h) => vals[h] < vals[a] ? h : a, win[0])) : win.reduce((a, h) => vals[h] < vals[a] - 0.5 ? h : a, win[0]);
@@ -1119,9 +1136,9 @@ function weekPlanner(iso, b, phone) {
     return `<div class="hatch" title="${clock(h)}: ${plusMin(m)} min" style="flex:1;height:${Math.max(4, Math.round(m / mx * Hp))}px;border-radius:3px 3px 0 0;color:${c};outline:${h === at ? "2px solid #EAF1F6" : "none"};outline-offset:1px"></div>`; }).join("")}</div>
     <div class="row" style="justify-content:space-between;font-size:12px;color:#9FB2C1;margin-top:${phone ? -6 : 6}px">${phone ? "<span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span>" : "<span>12 AM</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>12 AM</span>"}</div>`;
   const src = trafficSource(iso), tag = (dayTags(iso)[0] || "").replace(/[:;(].*$/, "").trim();
-  const other = dir === "W" ? "E" : "W", ov = [...Array(24).keys()].map(h => expected(iso, other, h) * share), ow = (other === "W" ? [5, 6, 7, 8, 9, 10] : [11, 12, 13, 14, 15, 16, 17, 18]);
+  const other = dir === "W" ? "E" : "W", ov = [...Array(24).keys()].map(h => expected(iso, other, h, b)), ow = (other === "W" ? [5, 6, 7, 8, 9, 10] : [11, 12, 13, 14, 15, 16, 17, 18]);
   const owH = ow.reduce((a, h) => ov[h] > ov[a] ? h : a, ow[0]);
-  const note = `All forecast, so all striped. ${src === "Estimate" ? `Estimate: ${tag ? `no ${tag} logged yet` : `few ${dayLong(iso)}s logged yet`}.` : `From logged ${dayLong(iso)}s.`}${phone ? "" : ` ${other === "E" ? "Heading home" : "Going up"}, the worst is ${plusMin(ov[owH])} min around ${clock(owH)}.`}${M.eldora ? " Eldora's route has no hourly model yet, so this stays flat." : ""}`;
+  const note = `All forecast, so all striped. ${src === "Estimate" ? `Estimate: ${tag ? `no ${tag} logged yet` : `few ${dayLong(iso)}s logged yet`}.` : `From logged ${dayLong(iso)}s.`}${phone ? "" : ` ${other === "E" ? "Heading home" : "Going up"}, the worst is ${plusMin(ov[owH])} min around ${clock(owH)}.`}${M.eldora ? " Eldora uses a rough Boulder Canyon pattern until its route has a season logged." : ""}`;
   const seg = (d, n) => `<button data-wdir="${d}" style="height:32px;padding:0 ${phone ? 12 : 14}px;border:0;border-radius:999px;background:${dir === d ? "#EAF1F6" : "none"};color:${dir === d ? "#0E1A24" : "#9FB2C1"};font:${dir === d ? 600 : 500} 12px Inter;cursor:pointer">${n}</button>`;
   const toggle = `<div role="group" aria-label="Direction" style="display:flex;border:1px solid #22364A;border-radius:999px;padding:2px">${seg("W", phone ? "Up" : "Going up")}${seg("E", phone ? "Home" : "Heading home")}</div>`;
   const sum = `${dir === "W" ? (p.upPeak >= 10 ? `${p.leave}, ${plusMin(vals[at])} min` : "No rush going up") : `Best ${clock(at)}`} · worst ${clock(worst)}, ${plusMin(vals[worst])}`;
@@ -1141,7 +1158,7 @@ function weekCrowd(iso, b, phone) {
   const line = path(fc), area = line + `L${X(hrs[hrs.length - 1])} 80L${X(hrs[0])} 80Z`, band = path(ty) + `L${X(hrs[hrs.length - 1])} 80L${X(hrs[0])} 80Z`;
   const peakV = Math.max(...fc), pk = hrs.filter(h => fc[h] >= peakV * 0.85), pa = pk[0], pz = pk[pk.length - 1] + 1;
   const quietH = hrs.find(h => h > pz && fc[h] < peakV * 0.5);
-  const p = dayProfile(iso), driveH = Object.keys(p.up).map(Number).reduce((a, h) => p.up[h] > p.up[a] ? h : a, 5), lh = p.leaveH;
+  const p = dayProfile(iso, b), driveH = Object.keys(p.up).map(Number).reduce((a, h) => p.up[h] > p.up[a] ? h : a, 5), lh = p.leaveH;
   const vs = fc.reduce((a, b) => a + b, 0) > ty.reduce((a, b) => a + b, 0) * 1.1 ? ["Busier than usual", "#FFC566"] : ["About usual", "#C1B6FF"];
   const pct = h => (h * 10 / 2.4).toFixed(2) + "%", lab = h => h % 1 ? `${Math.floor(h) % 12 || 12}:30${h < 12 ? "a" : "p"}` : clockS(h);
   const peakTxt = `${pa % 12 || 12} to ${pz % 12 || 12}`, typTxt = `Typical ${isOffDay(iso) ? "holiday " : ""}${dayLong(iso)}`;
@@ -1187,11 +1204,20 @@ function weekOthers(iso, S2, best, phone, mk) {
 }
 
 // ---- History ---------------------------------------------------------------------------------------------------
+// What each mountain's logged drive counts (the logger's mountain_delays).
+const HIST_WAY = { copper: "Copper: I-70 from downtown to Copper.", winterpark: "Winter Park: I-70 to Empire, then Berthoud Pass.",
+  abasin: "A-Basin: I-70 to exit 216, then Loveland Pass (through the tunnel and Keystone while the pass is closed).", eldora: "Eldora: Boulder Canyon, timed by TomTom." };
 const HIST = {}, CSV = {};
 const parseCSV = t => { const L = t.trim().split(/\r?\n/); if (L.length < 2) return []; const H = L[0].split(","); return L.slice(1).map(l => { const v = l.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(x => x.replace(/,$/, "").replace(/^"|"$/g, "").replace(/""/g, '"')); return Object.fromEntries(H.map((h, i) => [h, v[i]])); }); };
 async function histMonth(m) { if (!HIST[m]) HIST[m] = fetch(BASE + `history/${m}.json`, { cache: "no-store" }).then(r => r.ok ? r.json() : { days: {} }).catch(() => ({ days: {} })); return HIST[m]; }
 async function csvMonth(dir, m) { const k = dir + m; if (!CSV[k]) CSV[k] = fetch(BASE + `${dir}/${m}.csv`, { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(parseCSV).catch(() => []); return CSV[k]; }
-async function loadHistory(iso) { const m = iso.slice(0, 7); const [h, st, sn] = await Promise.all([histMonth(m), csvMonth("resort_status", m), csvMonth("snotel", m)]); return { day: (h.days || {})[iso] || null, st, sn }; }
+async function loadHistory(iso) { const m = iso.slice(0, 7); const [h, st, sn, cr] = await Promise.all([histMonth(m), csvMonth("resort_status", m), csvMonth("snotel", m), csvMonth("crowd", m)]); return { day: (h.days || {})[iso] || null, st, sn, cr }; }
+// The day's busiest combined crowd reading for a mountain while the lifts ran (the crowd log's "combined" rows, Nov 28 on).
+function crowdPeakDay(H, k, iso) {
+  const rows = (H.cr || []).filter(r => r.resort === k && r.source === "combined" && (r.snapshot_time || "").startsWith(iso)).filter(r => { const t = new Date(r.snapshot_time), h = t.getHours() + t.getMinutes() / 60; return h >= 8.5 && h < 16; });
+  const lv = rows.map(r => num(r.level)).filter(v => v != null && v >= 1);
+  return lv.length ? Math.max(...lv) : null;
+}
 function renderHistory(H) {
   const iso = UI.histDay, day = H && H.day, today = nowParts().iso;
   const phone = isPhone(), dn = dayMed(iso).replace(",", ""), tagChips = dayTags(iso).filter(t => !/blackout/i.test(t)).map(t => `<span class="chip">${esc(t.replace(/:\s*/, " ").replace(/\s*\(.*\)$/, "").replace(/^School break Colorado$/, "Colorado school break"))}</span>`);
@@ -1204,45 +1230,62 @@ function renderHistory(H) {
     : `<div class="row" style="justify-content:space-between;gap:16px;flex-wrap:wrap"><div class="row" style="gap:12px">${nav}</div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">${tagChips.join("")}</div></div>`;
   if (!H) return picker + `<div class="skel">Loading ${dayMed(iso)}…</div>`;
   if (!day) return picker + `<div class="card"><p class="muted" style="margin:0">Nothing logged for ${dayMed(iso)}. The logger started ${dayMed(D.model.first_day || iso)}.</p></div>`;
-  const worstIn = (dir, a, b, rk) => { let w = null; for (let h = a; h < b; h++) { const v = loggedAt(day, dir, h, rk); if (v != null && (!w || v > w.v)) w = { h, v }; } return w; };
+  // Everything below follows the picked mountain's own drive: its I-70 legs plus its side road (Eldora: Boulder Canyon).
+  const k = UI.histM || dest(), M = MTS[k], base = M.eldora ? 66 : M.base;
+  const shutAt = (dir, h) => !M.eldora && loggedClosed(day, dir, h, k);
+  const worstIn = (dir, a, b) => { let w = null; for (let h = a; h < b; h++) { const v = loggedAt(day, dir, h, null, k); if (v != null && !shutAt(dir, h) && (!w || v > w.v)) w = { h, v }; } return w; };
+  // Closed runs over the whole day each way ([from, to) hours), and the longest one touching the ski window.
+  const shutRuns = dir => { const out = []; for (let h = 0; h < 24; h++) if (shutAt(dir, h)) { const last = out[out.length - 1]; if (last && last[1] === h) last[1] = h + 1; else out.push([h, h + 1]); } return out; };
+  const inWin = (runs, a, b) => runs.filter(r => r[0] < b && r[1] > a).sort((x, y) => (y[1] - y[0]) - (x[1] - x[0]))[0] || null;
+  const runsUp = shutRuns("W"), runsHome = shutRuns("E");
   const up = worstIn("W", 5, 11), home = worstIn("E", 11, 19), mx = Math.max(up ? up.v : 0, home ? home.v : 0);
-  const head = mx < 2 ? "Roads stayed empty. Any hour would have worked." : mx / 90 < 0.12 ? "An easy day on the roads." : up && up.v >= (home ? home.v : 0) ? `A real rush going up: +${Math.round(up.v)} min at ${clock(up.h)}.` : `A real jam coming home: +${Math.round(home.v)} min at ${clock(home.h)}.`;
+  const shutUp = inWin(runsUp, 5, 11), shutHome = inWin(runsHome, 11, 19), span = x => `${clock(x[0])} to ${x[1] >= 24 ? "midnight" : clock(x[1])}`;
+  const spans = runs => runs.map(span).join(runs.length > 2 ? ", " : " and ").replace(/, ([^,]*)$/, " and $1");
+  const head = shutHome || shutUp ? `The way ${shutHome ? "home" : "up"} closed ${span(shutHome || shutUp)}.` : mx < 2 ? "Roads stayed empty. Any hour would have worked." : mx / base < 0.12 ? "An easy day on the roads." : up && up.v >= (home ? home.v : 0) ? `A real rush going up: +${Math.round(up.v)} min at ${clock(up.h)}.` : `A real jam coming home: +${Math.round(home.v)} min at ${clock(home.h)}.`;
   const snowDay = k => { const rows = H.sn.filter(r => r.resort === k && (r.obs_time_mst || "").startsWith(iso)).map(r => num(r.depth_in)).filter(v => v != null); return rows.length ? Math.max(0, rows[rows.length - 1] - rows[0]) : null; };
   const hiDay = k => { const rows = H.sn.filter(r => r.resort === k && (r.obs_time_mst || "").startsWith(iso)).map(r => num(r.temp_f)).filter(v => v != null); return rows.length ? Math.round(Math.max(...rows)) : null; };
   const depthDay = k => { const rows = H.sn.filter(r => r.resort === k && (r.obs_time_mst || "").startsWith(iso)).map(r => num(r.depth_in)).filter(v => v != null); return rows.length ? rows[rows.length - 1] : null; };
   const liftsDay = k => (H.st.filter(r => r.resort === k && (r.checked_at || "").startsWith(iso)).pop() || {}).lifts || null;
   const snows = MKEYS.map(snowDay).filter(v => v != null), his = MKEYS.map(hiDay).filter(v => v != null);
-  const sumBody = `<p style="margin:0;color:var(--ink3)">${up ? `The worst drive up was +${Math.round(up.v)} min at ${clock(up.h)}` : "No drive-up hours logged"}${home ? `, and the drive home peaked at +${Math.round(home.v)} min at ${clock(home.h)}` : ""}. ${snows.some(v => v >= 1) ? `New snow: up to ${Math.max(...snows)} in.` : "No new snow anywhere."}${his.length ? ` Highs ran ${Math.min(...his)} to ${Math.max(...his)}°F.` : ""}</p>
-    <div class="stats" style="padding-top:10px;border-top:1px solid var(--line)"><div><div class="kick">Up to Copper</div><div class="big">${hm(90 + (up ? up.v : 0))}</div><div class="sub ${tone((up ? up.v : 0) / 90)}">+${Math.round(up ? up.v : 0)} at worst</div></div>
-      <div><div class="kick">Home</div><div class="big">${hm(90 + (home ? home.v : 0))}</div><div class="sub ${tone((home ? home.v : 0) / 90)}">+${Math.round(home ? home.v : 0)} at worst</div></div>
-      <div><div class="kick">Crowd</div><div class="big v">n/a</div><div class="sub muted">crowd log starts with 2.0</div></div></div>`;
+  const crowdPk = crowdPeakDay(H, k, iso);
+  const sumBody = `<p style="margin:0;color:var(--ink3)">${esc(M.name)}: ${up ? `the worst drive up was +${Math.round(up.v)} min at ${clock(up.h)}` : "no drive-up hours logged"}${home ? `, and the drive home peaked at +${Math.round(home.v)} min at ${clock(home.h)}` : ""}${runsUp.length || runsHome.length ? `. COtrip had the way ${[runsUp.length ? `up closed ${spans(runsUp)}` : "", runsHome.length ? `home closed ${spans(runsHome)}` : ""].filter(Boolean).join(", and the way ")}` : ""}. ${snows.some(v => v >= 1) ? `New snow: up to ${Math.max(...snows)} in.` : "No new snow anywhere."}${his.length ? ` Highs ran ${Math.min(...his)} to ${Math.max(...his)}°F.` : ""}</p>
+    <div class="stats" style="padding-top:10px;border-top:1px solid var(--line)"><div><div class="kick">Up to ${esc(M.short)}</div><div class="big">${hm(base + (up ? up.v : 0))}</div><div class="sub ${shutUp ? "r" : tone((up ? up.v : 0) / base)}">${shutUp ? `closed ${clock(shutUp[0])}` : `+${Math.round(up ? up.v : 0)} at worst`}</div></div>
+      <div><div class="kick">Home</div><div class="big">${hm(base + (home ? home.v : 0))}</div><div class="sub ${shutHome ? "r" : tone((home ? home.v : 0) / base)}">${shutHome ? `closed ${clock(shutHome[0])}` : `+${Math.round(home ? home.v : 0)} at worst`}</div></div>
+      <div><div class="kick">Crowd</div><div class="big v">${crowdPk ? CROWD_WORD[crowdPk] : "n/a"}</div><div class="sub muted">${crowdPk ? "at its busiest" : iso < "2026-11-28" ? "crowd log starts Nov 28" : "no crowd reading"}</div></div></div>`;
   const summary = mod("hsum", `<h1 class="call" style="font-size:26px">${esc(head)}</h1>`, "", sumBody, { call: true, cls: "call", label: "Day summary", kick: `<span class="kick">${esc((dayTags(iso)[0] || dayLong(iso)).replace(/:.*$/, ""))} · logged</span>` });
   // Planner, logged
-  const k = UI.histM || dest(), dir = UI.histDir, rk = MTS[k].eldora ? "eldora_boulder" : null, base = MTS[k].eldora ? 66 : MTS[k].base;
-  const vals = [...Array(24).keys()].map(h => loggedAt(day, dir, h, rk));
-  const win = dir === "W" ? [5, 11] : [11, 19], inW = [...Array(win[1] - win[0]).keys()].map(i => i + win[0]).filter(h => vals[h] != null);
+  const dir = UI.histDir;
+  const vals = [...Array(24).keys()].map(h => loggedAt(day, dir, h, null, k)), shut = h => shutAt(dir, h), sp = dir === "W" ? shutUp : shutHome;
+  const spAll = dir === "W" ? runsUp : runsHome;
+  const win = dir === "W" ? [5, 11] : [11, 19], inW = [...Array(win[1] - win[0]).keys()].map(i => i + win[0]).filter(h => vals[h] != null && !shut(h));
   const bH = inW.length ? inW.reduce((a, h) => vals[h] < vals[a] - 0.5 ? h : a, inW[0]) : null, wH = inW.length ? inW.reduce((a, h) => vals[h] > vals[a] ? h : a, inW[0]) : null;
-  const all = vals.map((v, h) => [h, v]).filter(x => x[1] != null), pk = all.length ? all.reduce((a, x) => x[1] > a[1] ? x : a) : null;
+  const all = vals.map((v, h) => [h, v]).filter(x => x[1] != null && !shut(x[0])), pk = all.length ? all.reduce((a, x) => x[1] > a[1] ? x : a) : null;
   const hseg = `<div class="seg" role="group" aria-label="Direction" style="align-self:flex-start"><button data-hdir="W" class="${dir === "W" ? "on" : ""}">Going up</button><button data-hdir="E" class="${dir === "E" ? "on" : ""}">Heading home</button></div>`;
   const pBody = `${phone ? hseg : ""}
     <div class="mpills" role="tablist">${MKEYS.map(kk => `<button data-hm="${kk}" class="${kk === k ? "on" : ""}">${esc(MTS[kk].short)}</button>`).join("")}</div>
     <div class="stats"><div><div class="kick">Best</div><div class="big">${bH != null ? clock(bH) : "n/a"}</div><div class="sub g">${bH != null ? "+" + Math.round(vals[bH]) + " min" : ""}</div></div>
-      <div><div class="kick">Worst</div><div class="big">${wH != null ? clock(wH) : "n/a"}</div><div class="sub ${wH != null ? tone(vals[wH] / base) : ""}">${wH != null ? "+" + Math.round(vals[wH]) + " min" : ""}</div></div>
+      ${sp ? `<div><div class="kick">Closed</div><div class="big" style="color:${TONE.r}">${clock(sp[0])}</div><div class="sub r">to ${sp[1] >= 24 ? "midnight" : clock(sp[1])}, COtrip${spAll.length > 1 ? ` (+${spAll.length - 1} more)` : ""}</div></div>`
+        : `<div><div class="kick">Worst</div><div class="big">${wH != null ? clock(wH) : "n/a"}</div><div class="sub ${wH != null ? tone(vals[wH] / base) : ""}">${wH != null ? "+" + Math.round(vals[wH]) + " min" : ""}</div></div>`}
       <div><div class="kick">Day's peak</div><div class="big">${pk ? "+" + Math.round(pk[1]) : "n/a"}</div><div class="sub muted">${pk ? "at " + clock(pk[0]) : ""}</div></div></div>
-    ${barsHTML(vals, { H: 96, base, logged: () => true })}
-    <p class="small muted" style="margin:0">All logged, so all solid. Best and worst cover the ski window (${dir === "W" ? "5 to 11 AM" : "11 AM to 7 PM"}); day's peak covers all 24 hours.${rk ? "" : " A-Basin and Winter Park use the I-70 log for now."}</p>`;
-  const planner = mod("hdrive", `${dayLong(iso)}, ${dir === "W" ? `Coors to ${esc(MTS[k].name)}` : `${esc(MTS[k].name)} to Coors`}`, bH != null ? `Best ${clock(bH)} · worst ${clock(wH)}, +${Math.round(vals[wH])}` : "No logged hours in the window", pBody, { label: "Drive by hour", right: phone ? "" : hseg });
-  const mBody = `<ul class="plain"${phone ? "" : ' style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px"'}>${MKEYS.map(kk => { const sd = snowDay(kk), l = liftsDay(kk), dp = depthDay(kk), hi = hiDay(kk), w = (() => { let m = null; for (let h = 5; h < 11; h++) { const v = loggedAt(day, "W", h, MTS[kk].eldora ? "eldora_boulder" : null); if (v != null && (m == null || v > m)) m = v; } return m; })();
-      return `<li><button data-hm="${kk}" class="row" style="width:100%;border:0;background:${kk === k ? "#13283A" : "none"};border-radius:10px;padding:6px 8px;text-align:left;cursor:pointer"><span style="flex:1;min-width:0"><b>${esc(MTS[kk].name)}</b><span class="small muted" style="display:block">${esc(MTS[kk].route)} · ${l ? esc(l) + " lifts" : "no lift report"} · ${sd != null ? sd + " in new" : "no snow reading"}${dp != null ? ", " + dp + " in base" : ""}${hi != null ? " · high " + hi + "°F" : ""}</span></span><span class="chip" style="border-color:#4A4682;color:#C1B6FF;flex:none">Crowd n/a</span><span style="text-align:right;flex:none;min-width:56px"><b class="sg" style="color:${w != null ? TXT_T(tone(w / MTS[kk].base)) : "#9FB2C1"}">${w != null ? "+" + Math.round(w) : "n/a"}</b><span style="display:block;font-size:12px;color:${w != null ? TXT_T(tone(w / MTS[kk].base)) : "#9FB2C1"}">worst up</span></span></button></li>`; }).join("")}</ul>
+    ${barsHTML(vals, { H: 96, base, logged: () => true, closed: shut })}
+    <p class="small muted" style="margin:0">All logged, so all solid. ${esc(HIST_WAY[k])} Best and worst cover the ski window (${dir === "W" ? "5 to 11 AM" : "11 AM to 7 PM"}); day's peak covers all 24 hours.${vals.some((v, h) => shut(h)) ? " Striped red: COtrip had the way closed most of that hour, so it can't be best, worst or the peak." : ""}</p>`;
+  const planner = mod("hdrive", `${dayLong(iso)}, ${dir === "W" ? `Coors to ${esc(M.name)}` : `${esc(M.name)} to Coors`}`, bH != null ? `Best ${clock(bH)} · ${sp ? `closed ${clock(sp[0])} to ${clock(sp[1])}` : `worst ${clock(wH)}, +${Math.round(vals[wH])}`}` : sp ? `Closed ${clock(sp[0])} to ${clock(sp[1])}` : "No logged hours in the window", pBody, { label: "Drive by hour", right: phone ? "" : hseg });
+  const mBody = `<ul class="plain"${phone ? "" : ' style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px"'}>${MKEYS.map(kk => { const sd = snowDay(kk), l = liftsDay(kk), dp = depthDay(kk), hi = hiDay(kk), w = (() => { let m = null; for (let h = 5; h < 11; h++) { const v = loggedAt(day, "W", h, null, kk); if (v != null && (m == null || v > m)) m = v; } return m; })(), cpk = crowdPeakDay(H, kk, iso);
+      return `<li><button data-hm="${kk}" class="row" style="width:100%;border:0;background:${kk === k ? "#13283A" : "none"};border-radius:10px;padding:6px 8px;text-align:left;cursor:pointer"><span style="flex:1;min-width:0"><b>${esc(MTS[kk].name)}</b><span class="small muted" style="display:block">${esc(MTS[kk].route)} · ${l ? esc(l) + " lifts" : "no lift report"} · ${sd != null ? sd + " in new" : "no snow reading"}${dp != null ? ", " + dp + " in base" : ""}${hi != null ? " · high " + hi + "°F" : ""}</span></span><span class="chip" style="border-color:#4A4682;color:#C1B6FF;flex:none">Crowd ${cpk ? CROWD_WORD[cpk].toLowerCase() : "n/a"}</span><span style="text-align:right;flex:none;min-width:56px"><b class="sg" style="color:${w != null ? TXT_T(tone(w / MTS[kk].base)) : "#9FB2C1"}">${w != null ? "+" + Math.round(w) : "n/a"}</b><span style="display:block;font-size:12px;color:${w != null ? TXT_T(tone(w / MTS[kk].base)) : "#9FB2C1"}">worst up</span></span></button></li>`; }).join("")}</ul>
     <p class="small muted" style="margin:0">These are ${dayLong(iso)}'s values, not today's.</p>`;
   const liftAt = (H.st.filter(r => (r.checked_at || "").startsWith(iso)).pop() || {}).checked_at;
   const mts = mod("hmtn", "Mountains that day", `Lifts, snow and highs as of ${dayLong(iso)}${phone && liftAt ? `<span style="display:block;margin-top:8px">Lifts at ${fmtTime(liftAt)}</span>` : ""}`, mBody, { label: "Mountains that day", right: phone || !liftAt ? "" : `<span style="font-size:12px;color:#9FB2C1;white-space:nowrap">Lifts at ${fmtTime(liftAt)}</span>` });
-  if (phone) return picker + summary + planner + mts + renderModelDid(iso);
+  if (phone) return picker + summary + planner + mts + renderModelDid(iso, k);
   // Desktop: the day's summary across, then the drive beside how the model did (same height), then the mountains across.
-  return picker + `<div style="display:flex;flex-direction:column;gap:20px">${summary}<div class="pair"><div class="col">${planner}</div><div class="col">${renderModelDid(iso)}</div></div>${mts}</div>`;
+  return picker + `<div style="display:flex;flex-direction:column;gap:20px">${summary}<div class="pair"><div class="col">${planner}</div><div class="col">${renderModelDid(iso, k)}</div></div>${mts}</div>`;
 }
-function renderModelDid(iso) {
-  const p = (D.daily_predictions || {})[iso], dumb = (name, pr, lg, err) => { const x = v => (Math.min(v, 60) / 60 * 100).toFixed(1) + "%", lo = Math.min(pr, lg), hi = Math.max(pr, lg);
+// How the forecast did for the picked mountain: Copper is the I-70 forecast; Winter Park and A-Basin have their own since
+// Nov 29 ("mts"); Eldora has none yet.
+function renderModelDid(iso, k = "copper") {
+  const p0 = (D.daily_predictions || {})[iso], own = k === "copper" || MTS[k].eldora ? null : k;
+  const p = !p0 || !own ? p0 : { ...p0, result: (p0.mts_result || {})[own] || null, late: p0.late || !!p0.mts_made,
+    mean_error_min: (() => { const r = Object.values((p0.mts_result || {})[own] || {}); return r.length ? r.reduce((a, x) => a + x.error_min, 0) / r.length : null; })() };
+  const noOwn = own && p0 && !p0.mts, dumb = (name, pr, lg, err) => { const x = v => (Math.min(v, 60) / 60 * 100).toFixed(1) + "%", lo = Math.min(pr, lg), hi = Math.max(pr, lg);
     return `<li style="display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)"><span class="small" style="color:var(--ink3)">${esc(name)}</span><span class="small" style="text-align:right;color:${err >= 15 ? "var(--ambert)" : "var(--ink2)"}">off ${r1(err)} min</span>
       <span style="grid-column:1 / -1;position:relative;height:14px"><span style="position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line)"></span><span style="position:absolute;left:${x(lo)};width:calc(${x(hi)} - ${x(lo)});top:6px;height:2px;background:#5A7184"></span>
       <span title="Predicted +${pr}" style="position:absolute;left:${x(pr)};top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid #9FB2C1;background:#15232F;box-sizing:border-box"></span><span title="Logged +${lg}" style="position:absolute;left:${x(lg)};top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#7FD1FF"></span></span></li>`; };
@@ -1252,8 +1295,8 @@ function renderModelDid(iso) {
     const rows = [["W", "Drive up, 5 to 11 AM"], ["E", "Drive home, 11 AM to 7 PM"]].filter(([d]) => p.result[d]).map(([d, n]) => dumb(n, Math.round(p.result[d].pred_peak[1]), Math.round(p.result[d].logged_peak[1]), p.result[d].error_min)).join("");
     body = `<div class="row" style="justify-content:space-between;align-items:baseline"><span class="kick">${p.late ? "Forecast made the same day" : "Forecast made the evening before"}</span><span class="small muted">Off by <b class="sg" style="color:var(--ink);font-size:16px">${r1(p.mean_error_min)}</b> min on average</span></div><ul class="plain">${rows}</ul>${legend}`;
   } else {
-    const g = (D.model.graded || []).slice(-1)[0];
-    body = `<div style="padding:10px 12px;border-radius:12px;background:#2A2416;border:1px solid #7A6A35;font-size:13px;color:#F3E3B5"><b style="color:var(--ambert)">No forecast to grade for ${dayLong(iso)}.</b> ${iso < "2026-11-28" ? "Daily forecasts started with 2.0 on Nov 27; before that the model only forecast weekend windows." : p ? "It grades after the day is fully logged." : "No forecast was saved for this day."}</div>` +
+    const g = own || MTS[k].eldora ? null : (D.model.graded || []).slice(-1)[0];   // weekend windows are I-70 to Copper
+    body = `<div style="padding:10px 12px;border-radius:12px;background:#2A2416;border:1px solid #7A6A35;font-size:13px;color:#F3E3B5"><b style="color:var(--ambert)">No ${MTS[k].eldora ? "Eldora " : own ? esc(MTS[k].name) + " " : ""}forecast to grade for ${dayLong(iso)}.</b> ${MTS[k].eldora ? "Eldora's drive has no daily forecast yet." : noOwn ? `${esc(MTS[k].name)} got its own forecast on Nov 29; before that it borrowed Copper's I-70 numbers, so there's nothing fair to grade.` : iso < "2026-11-28" ? "Daily forecasts started with 2.0 on Nov 27; before that the model only forecast weekend windows." : p ? "It grades after the day is fully logged." : "No forecast was saved for this day."}</div>` +
       (g ? `<div class="row" style="justify-content:space-between;align-items:baseline;flex-wrap:wrap"><span class="kick">Last graded weekend: ${esc(dayMed(g.weekend))}</span><span class="small muted">Off by <b class="sg" style="color:var(--ink);font-size:16px">${r1(g.mean_error_min)}</b> min on average</span></div>
         <ul class="plain small">${Object.entries(g.error_min || {}).filter(([kk]) => !kk.includes(":")).map(([kk, v]) => `<li class="row" style="justify-content:space-between;padding:6px 0"><span class="muted">${esc({ fri_pm_W: "Fri evening, up", sat_am_W: "Sat morning, up", sun_am_W: "Sun morning, up", sat_pm_E: "Sat afternoon, home", sun_pm_E: "Sun afternoon, home" }[kk] || kk)}</span><span style="color:${v >= 15 ? "var(--ambert)" : "inherit"}">off ${r1(v)} min</span></li>`).join("")}</ul>
         ${(() => { const LBL = { fri_pm_W: "Friday evening going up", sat_am_W: "Saturday morning going up", sun_am_W: "Sunday morning going up", sat_pm_E: "Saturday afternoon coming home", sun_pm_E: "Sunday afternoon coming home" }; const miss = Object.entries(g.error_min || {}).filter(([kk, v]) => !kk.includes(":") && v >= 15).sort((a, b) => b[1] - a[1]);
