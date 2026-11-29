@@ -1542,7 +1542,7 @@ function renderData() {
     barRow("Crowd", crowdOn ? 1 : 0, crowdOn ? (() => {
       // Built from the logger's own source list, so this line can't fall behind what is actually logged.
       const cs = (D.sources || {}).crowd_sources || [], order = ["waits", "cameras", "parking", "lifts", "last_mile"];
-      const say = { waits: "lift waits at all four (resort lift feeds, 7 AM to 5 PM)", cameras: "people counts from the Copper, A-Basin and Winter Park base cams",
+      const say = { waits: "lift waits from the Copper and Ikon Pass apps (7 AM to 5 PM; the resorts' own feeds carry none)", cameras: "people counts from the Copper, A-Basin and Winter Park base cams",
         parking: "A-Basin's lot status", lifts: "lifts open", last_mile: "weather-corrected last-mile traffic" };
       const pick = st => cs.filter(c => c.status === st).sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key)).map(c => say[c.key] || esc(c.name || c.key));
       const list = a => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0] || "";
