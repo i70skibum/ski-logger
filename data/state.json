@@ -5,7 +5,7 @@
  "cdot_coverage_v": 1,
  "crowd_now": {
   "abasin": {
-   "at": "2026-11-29T15:30:57-07:00",
+   "at": "2026-11-29T15:45:59-07:00",
    "level": 2,
    "lifts": {
     "open": 3,
@@ -13,15 +13,15 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T15:30:57-07:00",
+     "at": "2026-11-29T15:45:59-07:00",
      "cams": 1,
      "counts": 3,
      "days": 2,
-     "latest": 35,
-     "level": 3,
+     "latest": 17,
+     "level": 2,
      "mode": "provisional",
-     "n": 22,
-     "per_cam": 22.0
+     "n": 18,
+     "per_cam": 18.0
     },
     "parking": {
      "at": "2026-11-29T15:30:57-07:00",
@@ -47,7 +47,7 @@
    ]
   },
   "copper": {
-   "at": "2026-11-29T15:30:57-07:00",
+   "at": "2026-11-29T15:45:59-07:00",
    "level": 2,
    "lifts": {
     "open": 6,
@@ -55,14 +55,14 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T15:30:57-07:00",
+     "at": "2026-11-29T15:45:59-07:00",
      "cams": 4,
      "counts": 3,
      "days": 2,
-     "latest": 31,
+     "latest": 21,
      "level": 2,
      "mode": "provisional",
-     "n": 32,
+     "n": 31,
      "per_cam": 15.5
     },
     "road": {
@@ -72,7 +72,7 @@
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.07,
+      "down": 0.1,
       "name": "I-70 Frisco to Copper",
       "up": 0.0
      },
@@ -85,7 +85,7 @@
    ]
   },
   "eldora": {
-   "at": "2026-11-29T15:30:57-07:00",
+   "at": "2026-11-29T15:45:59-07:00",
    "level": 1,
    "lifts": {
     "open": 2,
@@ -106,7 +106,7 @@
    ]
   },
   "winterpark": {
-   "at": "2026-11-29T15:30:57-07:00",
+   "at": "2026-11-29T15:45:59-07:00",
    "level": 1,
    "lifts": {
     "open": 6,
@@ -114,15 +114,15 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T15:30:57-07:00",
+     "at": "2026-11-29T15:45:59-07:00",
      "cams": 2,
      "counts": 3,
      "days": 1,
-     "latest": 4,
+     "latest": 7,
      "level": 1,
      "mode": "provisional",
-     "n": 13,
-     "per_cam": 6.5
+     "n": 7,
+     "per_cam": 3.5
     },
     "road": {
      "at": "2026-11-29T15:30:57-07:00",
@@ -812,6 +812,20 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70 eastbound: Heavy traffic.",
+   "type": "routine"
+  },
+  "roadReports:CDOT-36664563239EB": {
+   "began": "2026-11-29T15:42:01-07:00",
+   "class": "roadReports",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36664563239EB",
+   "lat": 39.65657,
+   "lon": -105.99527,
+   "mp_end": "",
+   "mp_start": 209.86113675214506,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 eastbound: Right lane closed.",
    "type": "routine"
   },
   "roadWork:CDOT-35509814419BOTH": {
@@ -2994,7 +3008,7 @@
  },
  "goi70_last": "2026-11-29T20:46:01+00:00",
  "history_v": 5,
- "last_run": "2026-11-29T15:30:57-07:00",
+ "last_run": "2026-11-29T15:45:59-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-29": {
@@ -3650,7 +3664,7 @@
   "winterpark": "https://api.weather.gov/gridpoints/BOU/36,70",
   "wolfcreek": "https://api.weather.gov/gridpoints/PUB/15,36"
  },
- "outlook_last": "2026-11-29T19:45:58+00:00",
+ "outlook_last": "2026-11-29T22:45:59+00:00",
  "parking_last": "2026-11-29T15:30:57-07:00",
  "road_conditions": {
   "100": "4s-9 - wet in areas, icy spots",
@@ -3736,7 +3750,7 @@
  },
  "snotel_last": {
   "abasin": "2026-11-29 14:00",
-  "aspen": "2026-11-29 13:00",
+  "aspen": "2026-11-29 14:00",
   "beavercreek": "2026-11-29 14:00",
   "breck": "2026-11-29 14:00",
   "cooper": "2026-11-29 14:00",
@@ -3744,14 +3758,14 @@
   "crestedbutte": "2026-11-29 14:00",
   "echo": "2026-11-29 14:00",
   "eldora": "2026-11-29 14:00",
-  "granby": "2026-11-29 13:00",
+  "granby": "2026-11-29 14:00",
   "keystone": "2026-11-29 14:00",
   "loveland": "2026-11-29 14:00",
-  "monarch": "2026-11-29 13:00",
+  "monarch": "2026-11-29 14:00",
   "powderhorn": "2026-11-29 14:00",
   "purgatory": "2026-11-29 14:00",
   "steamboat": "2026-11-29 14:00",
-  "sunlight": "2026-11-29 13:00",
+  "sunlight": "2026-11-29 14:00",
   "telluride": "2026-11-29 13:00",
   "vail": "2026-11-29 14:00",
   "winterpark": "2026-11-29 14:00",
@@ -4013,7 +4027,7 @@
  ],
  "tomtom_crowd_last": "2026-11-29T22:30:57+00:00",
  "tomtom_flow_last": "2026-11-29T22:30:57+00:00",
- "tomtom_routing_last": "2026-11-29T22:30:57+00:00",
+ "tomtom_routing_last": "2026-11-29T22:45:59+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-11": 176
@@ -4022,7 +4036,7 @@
    "2026-11": 4196
   },
   "routing": {
-   "2026-11": 4764
+   "2026-11": 4769
   }
  },
  "traffic_model_last": "2026-11-29T20:46:01+00:00",
