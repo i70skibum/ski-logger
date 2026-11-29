@@ -3354,20 +3354,6 @@
    "title": "CO 145: Snow.",
    "type": "standard"
   },
-  "winterDriving:COSEG-590267": {
-   "began": "2026-11-28T05:47:48.552000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590267",
-   "lat": 37.34081,
-   "lon": -107.85261,
-   "mp_end": 55.7869149410012,
-   "mp_start": 26.89671720359591,
-   "pos_bearing": "N",
-   "route": "US 550",
-   "title": "US 550: Snow.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-590381": {
    "began": "2026-11-28T23:14:26.053000-07:00",
    "class": "winterDriving",
@@ -3380,20 +3366,6 @@
    "pos_bearing": "N",
    "route": "CO 119",
    "title": "CO 119: Wet in areas with icy spots.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-590388": {
-   "began": "2026-11-28T20:15:07.312000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590388",
-   "lat": 37.6873,
-   "lon": -107.77926,
-   "mp_end": 74.88257952888567,
-   "mp_start": 55.7869149410012,
-   "pos_bearing": "N",
-   "route": "US 550",
-   "title": "US 550: Icy spots.",
    "type": "standard"
   },
   "winterDriving:COSEG-590394": {
@@ -3521,6 +3493,34 @@
    "route": "I-70",
    "title": "I-70: Wet in areas with icy spots.",
    "type": "standard"
+  },
+  "winterDriving:COSEG-590423": {
+   "began": "2026-11-29T02:13:35.967000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-590423",
+   "lat": 37.34081,
+   "lon": -107.85261,
+   "mp_end": 65.88309991558688,
+   "mp_start": 26.89671720359591,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550: Icy spots.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-590424": {
+   "began": "2026-11-29T02:13:35.967000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-590424",
+   "lat": 37.75647,
+   "lon": -107.68076,
+   "mp_end": 74.88257952888567,
+   "mp_start": 65.88309991558688,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550: Icy spots.",
+   "type": "standard"
   }
  },
  "forecast_last": "2026-11-29T11:15:59+00:00",
@@ -3531,7 +3531,7 @@
   "todo": []
  },
  "goi70_last": "2026-11-29T11:30:59+00:00",
- "last_run": "2026-11-29T04:46:00-07:00",
+ "last_run": "2026-11-29T05:00:59-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-29": {
@@ -4243,7 +4243,7 @@
   "413": "4s-9 - wet in areas, icy spots",
   "414": "3 - dry",
   "429": "3 - dry",
-  "430": "6-9-11 snow, icy spots, snow packed spots",
+  "430": "9-11 icy spots, snow packed spots",
   "440": "3 - dry",
   "441": "3 - dry",
   "442": "3 - dry",
@@ -4289,7 +4289,7 @@
   "purgatory": "2026-11-29 03:00",
   "steamboat": "2026-11-29 03:00",
   "sunlight": "2026-11-29 03:00",
-  "telluride": "2026-11-29 02:00",
+  "telluride": "2026-11-29 03:00",
   "vail": "2026-11-29 03:00",
   "winterpark": "2026-11-29 03:00",
   "wolfcreek": "2026-11-29 03:00"
@@ -4549,17 +4549,17 @@
   "I70W088"
  ],
  "tomtom_crowd_last": "2026-11-29T00:30:57+00:00",
- "tomtom_flow_last": "2026-11-29T02:31:00+00:00",
- "tomtom_routing_last": "2026-11-29T02:45:56+00:00",
+ "tomtom_flow_last": "2026-11-29T12:00:59+00:00",
+ "tomtom_routing_last": "2026-11-29T12:00:59+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-11": 96
   },
   "flow": {
-   "2026-11": 3844
+   "2026-11": 3860
   },
   "routing": {
-   "2026-11": 4390
+   "2026-11": 4403
   }
  },
  "traffic_model_last": "2026-11-29T11:15:59+00:00"
