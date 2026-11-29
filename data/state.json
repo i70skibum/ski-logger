@@ -1,6 +1,6 @@
 {
  "afd_last": "9c4125e9-7e5b-4ee9-a600-15384019d067",
- "cameras_last": "2026-11-28T11:45:46+00:00",
+ "cameras_last": "2026-11-29T07:45:56+00:00",
  "cameras_v": 2,
  "crowd_now": {
   "abasin": {
@@ -2822,6 +2822,20 @@
    "title": "CO 72: Wet.",
    "type": "standard"
   },
+  "winterDriving:COSEG-522804": {
+   "began": "2026-11-29T00:43:27.505000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-522804",
+   "lat": 39.7546,
+   "lon": -105.23634,
+   "mp_end": 18.849000019326922,
+   "mp_start": 0,
+   "pos_bearing": "N",
+   "route": "CO 93",
+   "title": "CO 93: Icy spots.",
+   "type": "standard"
+  },
   "winterDriving:COSEG-522872": {
    "began": "2026-11-28T06:59:01.869000-07:00",
    "class": "winterDriving",
@@ -3466,20 +3480,6 @@
    "title": "I-70: Wet in areas.",
    "type": "standard"
   },
-  "winterDriving:COSEG-590345": {
-   "began": "2026-11-28T12:49:08.583000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590345",
-   "lat": 38.29089,
-   "lon": -104.6076,
-   "mp_end": 379.83304153264623,
-   "mp_start": 315.7090000555909,
-   "pos_bearing": "E",
-   "route": "US 50",
-   "title": "US 50: High wind.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-590374": {
    "began": "2026-11-28T19:38:04.875000-07:00",
    "class": "winterDriving",
@@ -3520,6 +3520,20 @@
    "pos_bearing": "N",
    "route": "CO 119",
    "title": "CO 119: Wet in areas with icy spots.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-590382": {
+   "began": "2026-11-29T00:43:27.505000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-590382",
+   "lat": 39.95635,
+   "lon": -105.51779,
+   "mp_end": 41.89200004393933,
+   "mp_start": 25.07837844427398,
+   "pos_bearing": "N",
+   "route": "CO 119",
+   "title": "CO 119: Wet in areas.",
    "type": "standard"
   },
   "winterDriving:COSEG-590383": {
@@ -3595,14 +3609,10 @@
  },
  "forecast_last": "2026-11-29T05:01:01+00:00",
  "goi70_backfill": {
-  "done": 88,
+  "done": 92,
   "failed": [],
   "listed": "2026-11-28T19:16:04-07:00",
   "todo": [
-   "20161130101615",
-   "20161030095153",
-   "20161022003744",
-   "20161018103111",
    "20160920153726",
    "20160829084010",
    "20160820072804",
@@ -3654,7 +3664,7 @@
   ]
  },
  "goi70_last": "2026-11-29T05:30:56+00:00",
- "last_run": "2026-11-29T00:30:59-07:00",
+ "last_run": "2026-11-29T00:45:56-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-28": {
@@ -4316,9 +4326,9 @@
   "100": "4 - wet; 9 - icy spots",
   "101": "4 - wet; 9 - icy spots",
   "102": "seasonal closure",
-  "118": "3 - dry",
+  "118": "9 - icy spots",
   "131": "4s-9 - wet in areas, icy spots",
-  "132": "3 - dry",
+  "132": "4s - wet in areas",
   "141": "4s - wet in areas; 9 - icy spots",
   "150": "4s - wet in areas; 9 - icy spots",
   "151": "4s - wet in areas; 9 - icy spots",
@@ -4354,7 +4364,7 @@
   "336": "3 - dry",
   "390": "4s-9 - wet in areas, icy spots",
   "393": "3 - dry",
-  "394": "1 - high wind; 3 - dry",
+  "394": "3 - dry",
   "395": "1 - high wind; 3 - dry",
   "396": "1 - high wind; 3 - dry",
   "406": "3 - dry",
@@ -4396,7 +4406,7 @@
  },
  "snotel_last": {
   "abasin": "2026-11-28 23:00",
-  "aspen": "2026-11-28 22:00",
+  "aspen": "2026-11-28 23:00",
   "beavercreek": "2026-11-28 23:00",
   "breck": "2026-11-28 23:00",
   "cooper": "2026-11-28 23:00",
@@ -4404,14 +4414,14 @@
   "crestedbutte": "2026-11-28 23:00",
   "echo": "2026-11-28 23:00",
   "eldora": "2026-11-28 23:00",
-  "granby": "2026-11-28 22:00",
+  "granby": "2026-11-28 23:00",
   "keystone": "2026-11-28 23:00",
   "loveland": "2026-11-28 23:00",
-  "monarch": "2026-11-28 22:00",
+  "monarch": "2026-11-28 23:00",
   "powderhorn": "2026-11-28 23:00",
   "purgatory": "2026-11-28 23:00",
   "steamboat": "2026-11-28 23:00",
-  "sunlight": "2026-11-28 22:00",
+  "sunlight": "2026-11-28 23:00",
   "telluride": "2026-11-28 22:00",
   "vail": "2026-11-28 23:00",
   "winterpark": "2026-11-28 23:00",
