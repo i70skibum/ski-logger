@@ -2896,7 +2896,10 @@ YT_CAM_SOURCES = {
                                    "mXhcYGDptt4PPiSEJVwxPNmUZjj1CNAjSkrBdj3s"]},
 }
 # Eldora: its YouTube channel has no live streams (probe round 5), so no Eldora camera yet.
-YT_SKIP = {"yj-5Q1vBMaA"}           # Winter Park snow stake
+# Not crowd views (11 AM frames, Nov 29): the snow stake, the summit panorama and a snowmaking slope never show
+# skiers. Kept: vyWAzJAWv4w (a run, counts skiers; a snow gun can read as one) and jGS0j-viJmM (run under the gondola).
+# None of Winter Park's cams shows the base area or a lift line.
+YT_SKIP = {"yj-5Q1vBMaA", "HfX4H3MSwXs", "Dt_WhmxV0yE"}
 YT_REFRESH = timedelta(hours=12)
 
 
@@ -2929,7 +2932,8 @@ def youtube_cams(state):
                 log_error(f"crowd_cam:{rk}:youtube_ids", str(ex)[:300])
             if ids:
                 c = cache[rk] = {"ids": ids, "at": NOW_UTC.isoformat()}
-        out[rk] = [(f"yt_{i}", f"YouTube live cam {i}", f"https://i.ytimg.com/vi/{i}/maxresdefault_live.jpg") for i in c.get("ids") or []]
+        out[rk] = [(f"yt_{i}", f"YouTube live cam {i}", f"https://i.ytimg.com/vi/{i}/maxresdefault_live.jpg")
+                   for i in c.get("ids") or [] if i not in YT_SKIP]
     return out
 
 
