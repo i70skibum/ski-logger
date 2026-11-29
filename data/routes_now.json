@@ -7405,7 +7405,7 @@
     "minutes": 34.0,
     "free_min": 31.6,
     "detour": false,
-    "at": "2026-11-29T12:31:05-07:00",
+    "at": "2026-11-29T12:45:58-07:00",
     "line": [
      [
       39.76107,
@@ -8572,7 +8572,7 @@
     "minutes": 35.1,
     "free_min": 31.7,
     "detour": false,
-    "at": "2026-11-29T12:31:05-07:00",
+    "at": "2026-11-29T12:45:58-07:00",
     "line": [
      [
       39.88623,
@@ -11732,9 +11732,9 @@
    "E": {
     "delay_min": 3.1,
     "minutes": 70.8,
-    "free_min": 67.8,
+    "free_min": 67.7,
     "detour": false,
-    "at": "2026-11-29T12:31:05-07:00",
+    "at": "2026-11-29T12:45:58-07:00",
     "line": [
      [
       39.93746,
@@ -27110,11 +27110,11 @@
   "sixth": {
    "name": "6th Ave (US 6) from Coors Field to Golden",
    "E": {
-    "delay_min": 2.2,
-    "minutes": 27.5,
+    "delay_min": 2.6,
+    "minutes": 27.9,
     "free_min": 25.3,
     "detour": false,
-    "at": "2026-11-29T12:31:05-07:00",
+    "at": "2026-11-29T12:45:58-07:00",
     "line": [
      [
       39.74245,
@@ -27535,8 +27535,8 @@
       "to": "i25",
       "key": "i25>us6",
       "km": 15.8,
-      "minutes": 11.9,
-      "free_min": 11.8,
+      "minutes": 12.0,
+      "free_min": 11.9,
       "delay_min": 0.1,
       "jam_min": 0.0,
       "line": [
@@ -27619,9 +27619,9 @@
       "to": "coors",
       "key": "coors>i25",
       "km": 6.5,
-      "minutes": 9.8,
+      "minutes": 10.1,
       "free_min": 7.6,
-      "delay_min": 2.2,
+      "delay_min": 2.5,
       "jam_min": 0.0,
       "line": [
        [
@@ -27760,7 +27760,7 @@
     "minutes": 30.9,
     "free_min": 29.0,
     "detour": false,
-    "at": "2026-11-29T12:31:05-07:00",
+    "at": "2026-11-29T12:45:58-07:00",
     "line": [
      [
       39.75702,
@@ -28133,8 +28133,8 @@
       "to": "i25",
       "key": "coors>i25",
       "km": 6.3,
-      "minutes": 9.6,
-      "free_min": 7.7,
+      "minutes": 9.5,
+      "free_min": 7.6,
       "delay_min": 1.9,
       "jam_min": 0.0,
       "line": [
@@ -28546,11 +28546,11 @@
   "i25direct": {
    "name": "I-25 and I-70 direct (Coors Field to I-70 exit 244)",
    "W": {
-    "minutes": 34.2,
+    "minutes": 34.3,
     "free_min": 33.2,
-    "delay_min": 1.0,
+    "delay_min": 1.1,
     "detour": false,
-    "at": "2026-11-29T12:31:05-07:00",
+    "at": "2026-11-29T12:45:58-07:00",
     "derived": "tomtom:canyon + cdot:golden_us6 + cdot:us6_floyd",
     "segs": [
      {
@@ -28583,9 +28583,9 @@
       "from": "us6",
       "to": "floyd",
       "key": "us6>floyd",
-      "minutes": 13.6,
+      "minutes": 13.7,
       "free_min": 13.6,
-      "delay_min": 0
+      "delay_min": 0.1
      }
     ]
    },
@@ -28597,7 +28597,7 @@
     "free_min": 35.3,
     "delay_min": 1.8,
     "detour": false,
-    "at": "2026-11-29T12:31:05-07:00",
+    "at": "2026-11-29T12:45:58-07:00",
     "derived": "tomtom:eldora_boulder + tomtom:canyon + cdot:golden_us6 + cdot:us6_floyd",
     "segs": [
      {
@@ -29993,11 +29993,11 @@
    "points_at": "2026-11-29T12:31:05-07:00"
   }
  },
- "updated": "2026-11-29T12:31:05-07:00",
+ "updated": "2026-11-29T12:45:58-07:00",
  "tomtom_use": {
-  "crowd": 148,
+  "crowd": 152,
   "flow": 4100,
-  "routing": 4662
+  "routing": 4667
  },
  "tomtom_caps": {
   "routing": 19000,
