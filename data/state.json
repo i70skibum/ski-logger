@@ -308,20 +308,6 @@
    "title": "I-70 eastbound: Passenger vehicle traction law.",
    "type": "standard"
   },
-  "chainLaws:CDOT-36641874468WB": {
-   "began": "2026-11-28T11:47:34-07:00",
-   "class": "chainLaws",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36641874468WB",
-   "lat": 39.53106,
-   "lon": -106.21617,
-   "mp_end": 196.0003725444261,
-   "mp_start": 190.00648817541213,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Commercial motor vehicle chain law.",
-   "type": "standard"
-  },
   "chainLaws:CDOT-36641955877WB": {
    "began": "2026-11-28T11:53:28-07:00",
    "class": "chainLaws",
@@ -1099,6 +1085,20 @@
    "route": "US 160",
    "title": "US 160 in both directions: Traffic impacts.",
    "type": "routine"
+  },
+  "roadReports:CDOT-36641874468WB": {
+   "began": "2026-11-28T11:47:34-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36641874468WB",
+   "lat": 39.53106,
+   "lon": -106.21617,
+   "mp_end": 196.0003725444261,
+   "mp_start": 190.00648817541213,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 westbound: Roadway reopened to traffic.",
+   "type": "urgent"
   },
   "roadReports:CDOT-36643168312BOTH": {
    "began": "2026-11-28T13:22:17-07:00",
@@ -3609,14 +3609,10 @@
  },
  "forecast_last": "2026-11-29T05:01:01+00:00",
  "goi70_backfill": {
-  "done": 92,
+  "done": 96,
   "failed": [],
   "listed": "2026-11-28T19:16:04-07:00",
   "todo": [
-   "20160920153726",
-   "20160829084010",
-   "20160820072804",
-   "20160725014854",
    "20160629062104",
    "20160529052802",
    "20160509051821",
@@ -3664,7 +3660,7 @@
   ]
  },
  "goi70_last": "2026-11-29T05:30:56+00:00",
- "last_run": "2026-11-29T00:45:56-07:00",
+ "last_run": "2026-11-29T01:00:59-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-28": {
@@ -4422,7 +4418,7 @@
   "purgatory": "2026-11-28 23:00",
   "steamboat": "2026-11-28 23:00",
   "sunlight": "2026-11-28 23:00",
-  "telluride": "2026-11-28 22:00",
+  "telluride": "2026-11-28 23:00",
   "vail": "2026-11-28 23:00",
   "winterpark": "2026-11-28 23:00",
   "wolfcreek": "2026-11-28 23:00"
