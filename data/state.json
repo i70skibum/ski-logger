@@ -1156,20 +1156,6 @@
    "title": "I-70 eastbound: Road closed.",
    "type": "critical"
   },
-  "roadClosures:CDOT-36646489027EB": {
-   "began": "2026-11-28T17:25:37-07:00",
-   "class": "roadClosures",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36646489027EB",
-   "lat": 39.67683,
-   "lon": -105.94602,
-   "mp_end": "",
-   "mp_start": 213.03048826018272,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Road closed.",
-   "type": "critical"
-  },
   "roadClosures:CDOT-36646866861EB": {
    "began": "2026-11-28T17:53:31-07:00",
    "class": "roadClosures",
@@ -1364,20 +1350,6 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70 eastbound: Road closed.",
-   "type": "critical"
-  },
-  "roadReports:CDOT-36646574105BOTH": {
-   "began": "2026-11-28T17:31:56-07:00",
-   "class": "roadReports",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36646574105BOTH",
-   "lat": 39.74481,
-   "lon": -105.30158,
-   "mp_end": "",
-   "mp_start": 267.0199100871906,
-   "pos_bearing": "E",
-   "route": "US 6",
-   "title": "US 6 in both directions: Road closed.",
    "type": "critical"
   },
   "roadReports:CDOT-36646669063NB": {
@@ -4042,7 +4014,7 @@
   }
  },
  "forecast_last": "2026-11-28T22:30:59+00:00",
- "last_run": "2026-11-28T18:00:59-07:00",
+ "last_run": "2026-11-28T18:16:01-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-28": {
@@ -4713,7 +4685,7 @@
   "152": "4s - wet in areas; 9 - icy spots",
   "198": "3 - dry",
   "199": "3 - dry; 9 - icy spots",
-  "200": "4 - wet",
+  "200": "4 - wet; 9 - icy spots",
   "201": "6 - snow; 9 - icy spots",
   "202": "6 - snow; 9 - icy spots",
   "214": "3 - dry",
@@ -4765,7 +4737,7 @@
   "458": "6-9-11 snow, icy spots, snow packed spots",
   "459": "21 - scattered showers; 4s-9 - wet in areas, icy spots",
   "47": "1 - high wind; 4 - wet; 6 - snow",
-  "483": "4s - wet in areas; 9 - icy spots",
+  "483": "4s-9 - wet in areas, icy spots",
   "484": "6 - snow; 7 - slushy; 9 - icy spots",
   "485": "4s-9 - wet in areas, icy spots",
   "486": "8-10 icy, snow packed",
@@ -4773,7 +4745,7 @@
   "49": "1-22-25 - high wind, blowing snow, adverse conditions; 6-8-10 snow, icy, snow packed",
   "490": "6-8-10 snow, icy, snow packed",
   "491": "8-10 icy, snow packed",
-  "492": "4s - wet in areas; 9 - icy spots",
+  "492": "4s-9 - wet in areas, icy spots",
   "501": "1 - high wind",
   "516": "1 - high wind; high wind caution",
   "517": "1 - high wind; high wind caution",
@@ -4783,7 +4755,7 @@
   "98": "1 - high wind; 2 - poor visibility"
  },
  "snotel_last": {
-  "abasin": "2026-11-28 16:00",
+  "abasin": "2026-11-28 17:00",
   "aspen": "2026-11-28 16:00",
   "beavercreek": "2026-11-28 16:00",
   "breck": "2026-11-28 16:00",
@@ -4793,12 +4765,12 @@
   "echo": "2026-11-28 16:00",
   "eldora": "2026-11-28 16:00",
   "granby": "2026-11-28 16:00",
-  "keystone": "2026-11-28 16:00",
+  "keystone": "2026-11-28 17:00",
   "loveland": "2026-11-28 16:00",
   "monarch": "2026-11-28 16:00",
   "powderhorn": "2026-11-28 16:00",
   "purgatory": "2026-11-28 16:00",
-  "steamboat": "2026-11-28 16:00",
+  "steamboat": "2026-11-28 17:00",
   "sunlight": "2026-11-28 16:00",
   "telluride": "2026-11-28 16:00",
   "vail": "2026-11-28 16:00",
@@ -5061,7 +5033,7 @@
  ],
  "tomtom_crowd_last": "2026-11-29T00:30:57+00:00",
  "tomtom_flow_last": "2026-11-29T01:00:59+00:00",
- "tomtom_routing_last": "2026-11-29T01:00:59+00:00",
+ "tomtom_routing_last": "2026-11-29T01:16:01+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-11": 96
@@ -5070,7 +5042,7 @@
    "2026-11": 3796
   },
   "routing": {
-   "2026-11": 4327
+   "2026-11": 4333
   }
  },
  "traffic_model_last": "2026-11-28T22:30:59+00:00"
