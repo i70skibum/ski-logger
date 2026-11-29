@@ -2836,8 +2836,8 @@ CROWD_SOURCES = [
      "note": "Weight 3, the lead signal. Counted in small tiles since Nov 28; provisional fixed scale until 3 days of counts"},
     {"key": "lifts", "name": "Share of lifts open", "status": "trial",
      "note": "Raises the level when under 40% of lifts are open and other signals show people"},
-    {"key": "waits", "name": "Lift wait times from the resorts' lift feeds", "status": "trial",
-     "note": "Weight 3. Copper and Eldora lift feeds and the Mtn Powder feed for Winter Park and A-Basin (what the apps read), 7 AM to 5 PM. Ian approved using them Nov 28"},
+    {"key": "waits", "name": "Lift wait times from the resort feeds and the Copper and Ikon Pass apps", "status": "trial",
+     "note": "Weight 3. The resorts' public feeds carry no waits, so the crowd-sourced waits come from the SkiLynx-built Copper app (Copper) and Ikon Pass app (Winter Park, A-Basin, Eldora), 7 AM to 5 PM. Ian approved Nov 28 and asked for all four Nov 29"},
     {"key": "parking", "name": "Parking lot status and reservations left", "status": "trial",
      "note": "Weight 2. A-Basin lot status from its parking page; Copper, Winter Park and Eldora publish no lot status or reservations"},
 ]
@@ -3019,6 +3019,78 @@ LIFT_FEEDS = {
 LIFT_WAIT_HOURS = (7, 17)
 WAIT_LEVELS = (3, 7, 12)        # mean minutes across open lifts for Busy, Packed, Slammed
 
+# App lift waits (Nov 29, Ian asked to find and record lift waits for all four). The resorts' public feeds carry no waits
+# (checked with lifts running Nov 29). The waits live in the SkiLynx-built apps, which read crowd-sourced waits from
+# SkiLynx's resort view (probe rounds 11 to 17): the Copper app's own view, and the Ikon Pass app's view, which lists
+# every Ikon resort. Plain GETs, no keys or logins. Per lift: "wait_time" is a category (0 closed, 1 no wait, 2 short,
+# 3 long, 4 scheduled, 5 on hold) and "wait_time_string" the shown text ("..." or "Wait time not available" when there's
+# none). Lift names come from the Ikon Pass app's bundled maps (data/skilynx_lifts.json). Copper uses the Copper app
+# (its view shows waits; the Ikon app's view has Copper's waits switched off), the others the Ikon Pass app.
+SKILYNX_VIEWS = {
+    "copper_app": "https://copper.app.skilynx.com/api/resorts/view/7e1dece8-530c-11e7-83b6-0077585292e4.json",
+    "ikon": "https://ikonpass.app.skilynx.com/api/resorts/view/14a04e72-54eb-11e9-835a-9fac828513d2.json",
+}
+SKILYNX_RESORTS = {   # mountain -> (view, resort GUID in that view)
+    "copper": ("copper_app", "fb7d25dc-ba6f-11e5-a3bd-8cd177ddee12"),
+    "winterpark": ("ikon", "56f576a8-b308-45b9-9692-06a8fdc5e732"),
+    "abasin": ("ikon", "56f6df89-c688-44d9-a43d-064dfdc5e732"),
+    "eldora": ("ikon", "5cfb25f4-0c08-4571-9007-06b4fdc5e732"),
+}
+SKILYNX_APP = {"copper_app": "Copper app", "ikon": "Ikon Pass app"}
+WAIT_CODES = {0: "closed", 1: "no wait", 2: "short wait", 3: "long wait", 4: "scheduled", 5: "on hold"}
+
+
+def _app_wait_minutes(text, code):
+    """The app's wait text -> minutes: '5-10 min' -> 7.5, '20+ min' -> 20, '< 2 min' -> 1, 'No wait' -> 0,
+    '...' or 'Wait time not available' -> None. A 'no wait' code with no text counts as 0."""
+    t = str(text or "").strip().lower()
+    if not t or t.startswith("...") or "not available" in t or t in ("--", "n/a", "closed"):
+        return 0.0 if code == 1 and not t else None
+    if "no wait" in t:
+        return 0.0
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(?:-|to|–)\s*(\d+(?:\.\d+)?)", t)
+    if m:
+        return (float(m.group(1)) + float(m.group(2))) / 2
+    m = re.search(r"<\s*(\d+(?:\.\d+)?)", t)
+    if m:
+        return float(m.group(1)) / 2
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(?::(\d{2}))?", t)
+    if m:
+        return float(m.group(1)) + (int(m.group(2)) / 60 if m.group(2) else 0)
+    return None
+
+
+def app_lift_waits():
+    """{mountain: {"app", "lifts": [{"name", "status", "code", "text", "min"}], "show"}} from the SkiLynx views."""
+    names = {}
+    try:
+        with open(os.path.join(DATA, "skilynx_lifts.json")) as f:
+            nm = json.load(f)
+        names = {**nm.get("copper_app", {}), **{g: n for v in nm.get("ikon", {}).values() for g, n in v.items()}}
+    except (OSError, ValueError):
+        pass
+    views, out = {}, {}
+    for key, url in SKILYNX_VIEWS.items():
+        try:
+            views[key] = (fetch_json(url, {"Accept": "application/json"}) or {}).get("info") or {}
+        except Exception as e:
+            log_error(f"app_waits:{key}", str(e)[:300])
+    for rk, (key, guid) in SKILYNX_RESORTS.items():
+        info = views.get(key)
+        if not info:
+            continue
+        show = next((s.get("show_liftwaittime") for s in info.get("statuses") or [] if s.get("resort_guid") == guid), None)
+        lifts = []
+        for l in info.get("lift_info") or []:
+            if l.get("resort_guid") != guid:
+                continue
+            code = l.get("wait_time")
+            lifts.append({"name": names.get(l.get("obj_guid")) or f"lift {str(l.get('obj_guid'))[:8]}", "status": l.get("status"),
+                          "code": code, "text": str(l.get("wait_time_string") or "").strip(),
+                          "min": _app_wait_minutes(l.get("wait_time_string"), code)})
+        out[rk] = {"app": SKILYNX_APP[key], "lifts": lifts, "show": show}
+    return out
+
 
 def _wait_minutes(v):
     """'5', '5 min', '5:00', '<5', '10+' -> minutes; '', '--', None -> None."""
@@ -3092,6 +3164,31 @@ def log_lift_waits(state):
             rows.append([NOW_ISO, rk, "lift_waits", round(avg, 1), "min avg", 1 if avg < b else 2 if avg < p else 3 if avg < s else 4,
                          f"longest {top[1]:g} min at {top[0]}; {len(waits)} lifts"])
         done.append(f"{rk} {len(public)}/{len(lifts)} open, {len(waits)} waits")
+    # The apps' crowd-sourced waits: every lift with a wait shown ("app_wait:<lift>", minutes when the text gives them,
+    # the text and category in the detail), a per-mountain "app_feed" row so a quiet feed still shows it was read, and
+    # "app_waits" (mean minutes, level) which the crowd level uses when the resort feed has no waits.
+    for rk, a in app_lift_waits().items():
+        shown = {}
+        for l in a["lifts"]:
+            if l["min"] is None and l["code"] not in (2, 3):
+                continue
+            prev = shown.get(l["name"])          # lifts drawn in two pieces share a name; keep the longer wait
+            if prev is None or (l["min"] or 0) > (prev["min"] or 0):
+                shown[l["name"]] = l
+        for n, l in sorted(shown.items()):
+            rows.append([NOW_ISO, rk, f"app_wait:{n}", "" if l["min"] is None else round(l["min"], 1), "min", "",
+                         f"{l['text'] or '(no text)'}; {WAIT_CODES.get(l['code'], l['code'])}; {a['app']}"])
+        mins = [(n, l["min"]) for n, l in shown.items() if l["min"] is not None]
+        rows.append([NOW_ISO, rk, "app_feed", len(shown), "lifts with a wait", "",
+                     f"{len(a['lifts'])} lifts listed, {len(shown)} with a wait, {len(mins)} in minutes; {a['app']}"
+                     f"{'' if a['show'] in (None, 1) else '; the app hides this mountain' + chr(39) + 's waits'}"])
+        if mins:
+            avg = sum(m for _, m in mins) / len(mins)
+            top = max(mins, key=lambda w: w[1])
+            b, p, s_ = WAIT_LEVELS
+            rows.append([NOW_ISO, rk, "app_waits", round(avg, 1), "min avg", 1 if avg < b else 2 if avg < p else 3 if avg < s_ else 4,
+                         f"longest {top[1]:g} min at {top[0]}; {len(mins)} lifts; {a['app']}"])
+        done.append(f"{rk} app: {len(shown)} waits")
     append_rows("crowd", ["snapshot_time", "resort", "source", "value", "unit", "level", "detail"], rows)
     return "; ".join(done)
 
@@ -3248,6 +3345,8 @@ def log_crowd_now(state):
             sig["road"] = road
         # Lift waits (Copper, Eldora, Winter Park feeds)
         lw = [r for r in rows if r["resort"] == rk and r["source"] == "lift_waits"]
+        if not (lw and _age_min(lw[-1]["snapshot_time"]) <= 30):     # the resort feed has none: the apps' waits
+            lw = [r for r in rows if r["resort"] == rk and r["source"] == "app_waits"]
         if lw and _age_min(lw[-1]["snapshot_time"]) <= 30 and lw[-1]["level"]:
             sig["waits"] = {"avg": float(lw[-1]["value"]), "level": int(lw[-1]["level"]), "detail": lw[-1]["detail"], "at": lw[-1]["snapshot_time"]}
         # Lifts open: the live count from the lift feeds when fresh, else the Worker's twice-daily report
