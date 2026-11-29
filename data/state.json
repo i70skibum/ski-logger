@@ -4,89 +4,66 @@
  "cameras_v": 2,
  "crowd_now": {
   "abasin": {
-   "at": "2026-11-28T17:16:03-07:00",
+   "at": "2026-11-28T17:30:57-07:00",
    "level": 1,
    "lifts": {
     "open": 4,
     "total": 9
    },
    "signals": {
-    "cameras": {
-     "at": "2026-11-28T16:46:04-07:00",
-     "cams": 1,
-     "counts": 1,
-     "days": 1,
-     "latest": 2,
-     "level": 1,
-     "mode": "provisional",
-     "n": 2,
-     "per_cam": 2.0
-    },
     "parking": {
      "at": "2026-11-28T17:16:03-07:00",
      "level": 1,
      "word": "Empty"
     },
     "road": {
-     "at": "2026-11-28T17:01:02-07:00",
+     "at": "2026-11-28T17:30:57-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.16,
+      "down": 0.19,
       "name": "Loveland Pass",
-      "up": 0.16
+      "up": 0.19
      },
      "weather": true
     }
    },
    "why": [
-    "cameras",
+    "parking",
     "Loveland Pass slow both ways (weather)"
    ]
   },
   "copper": {
-   "at": "2026-11-28T17:16:03-07:00",
-   "level": 2,
+   "at": "2026-11-28T17:30:57-07:00",
+   "level": 1,
    "lifts": {
     "open": 6,
     "total": 23
    },
    "signals": {
-    "cameras": {
-     "at": "2026-11-28T16:46:04-07:00",
-     "cams": 4,
-     "counts": 1,
-     "days": 1,
-     "latest": 31,
-     "level": 2,
-     "mode": "provisional",
-     "n": 31,
-     "per_cam": 15.5
-    },
     "road": {
-     "at": "2026-11-28T17:01:02-07:00",
+     "at": "2026-11-28T17:30:57-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 1.18,
+      "down": 1.06,
       "name": "I-70 Frisco to Copper",
-      "up": 0.83
+      "up": 0.61
      },
      "weather": true
     }
    },
    "why": [
-    "cameras",
-    "6 of 23 lifts",
+    "road",
     "I-70 Frisco to Copper slow both ways (weather)"
    ]
   },
   "eldora": {
-   "at": "2026-11-28T17:16:03-07:00",
+   "at": "2026-11-28T17:30:57-07:00",
    "level": 1,
    "lifts": {
     "open": 1,
@@ -94,7 +71,7 @@
    },
    "signals": {
     "road": {
-     "at": "2026-11-28T17:01:02-07:00",
+     "at": "2026-11-28T17:30:57-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
@@ -107,7 +84,7 @@
    ]
   },
   "winterpark": {
-   "at": "2026-11-28T17:16:03-07:00",
+   "at": "2026-11-28T17:30:57-07:00",
    "level": 3,
    "lifts": {
     "open": 7,
@@ -115,23 +92,22 @@
    },
    "signals": {
     "road": {
-     "at": "2026-11-28T17:01:02-07:00",
-     "corrected": 1.57,
+     "at": "2026-11-28T17:30:57-07:00",
+     "corrected": 1.41,
      "level": 3,
      "live": true,
-     "ratio": 1.67,
+     "ratio": 1.5,
      "ref": {
-      "down": 0.17,
+      "down": 0.23,
       "name": "Berthoud Pass",
-      "up": 0.1
+      "up": 0.09
      },
-     "weather": true
+     "weather": false
     }
    },
    "why": [
     "road",
-    "7 of 24 lifts",
-    "Berthoud Pass slow both ways (weather)"
+    "7 of 24 lifts"
    ]
   }
  },
@@ -484,6 +460,34 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70 eastbound: Commercial motor vehicle chain law.",
+   "type": "standard"
+  },
+  "chainLaws:CDOT-36646467254NB": {
+   "began": "2026-11-28T17:24:11-07:00",
+   "class": "chainLaws",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36646467254NB",
+   "lat": 37.89619,
+   "lon": -107.71355,
+   "mp_end": 95.00109489848064,
+   "mp_start": 80.00012510369761,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550 northbound: Passenger vehicle traction law.",
+   "type": "standard"
+  },
+  "chainLaws:CDOT-36646505420NB": {
+   "began": "2026-11-28T17:26:58-07:00",
+   "class": "chainLaws",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36646505420NB",
+   "lat": 37.89619,
+   "lon": -107.71355,
+   "mp_end": 95.00109489848064,
+   "mp_start": 80.00012510369761,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550 northbound: Commercial motor vehicle chain law.",
    "type": "standard"
   },
   "roadClosures:CDOT-20653903231BOTH": {
@@ -3926,7 +3930,7 @@
   }
  },
  "forecast_last": "2026-11-28T22:30:59+00:00",
- "last_run": "2026-11-28T17:16:03-07:00",
+ "last_run": "2026-11-28T17:30:57-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-28": {
@@ -4669,25 +4673,25 @@
  "snotel_last": {
   "abasin": "2026-11-28 16:00",
   "aspen": "2026-11-28 15:00",
-  "beavercreek": "2026-11-28 15:00",
-  "breck": "2026-11-28 15:00",
-  "cooper": "2026-11-28 15:00",
-  "copper": "2026-11-28 15:00",
-  "crestedbutte": "2026-11-28 15:00",
-  "echo": "2026-11-28 15:00",
-  "eldora": "2026-11-28 15:00",
+  "beavercreek": "2026-11-28 16:00",
+  "breck": "2026-11-28 16:00",
+  "cooper": "2026-11-28 16:00",
+  "copper": "2026-11-28 16:00",
+  "crestedbutte": "2026-11-28 16:00",
+  "echo": "2026-11-28 16:00",
+  "eldora": "2026-11-28 16:00",
   "granby": "2026-11-28 15:00",
   "keystone": "2026-11-28 16:00",
-  "loveland": "2026-11-28 15:00",
+  "loveland": "2026-11-28 16:00",
   "monarch": "2026-11-28 15:00",
-  "powderhorn": "2026-11-28 15:00",
-  "purgatory": "2026-11-28 15:00",
+  "powderhorn": "2026-11-28 16:00",
+  "purgatory": "2026-11-28 16:00",
   "steamboat": "2026-11-28 16:00",
   "sunlight": "2026-11-28 15:00",
   "telluride": "2026-11-28 15:00",
-  "vail": "2026-11-28 15:00",
-  "winterpark": "2026-11-28 15:00",
-  "wolfcreek": "2026-11-28 15:00"
+  "vail": "2026-11-28 16:00",
+  "winterpark": "2026-11-28 16:00",
+  "wolfcreek": "2026-11-28 16:00"
  },
  "speed_geo": [
   "I70E024",
@@ -4943,18 +4947,18 @@
   "I70W083",
   "I70W088"
  ],
- "tomtom_crowd_last": "2026-11-29T00:01:02+00:00",
- "tomtom_flow_last": "2026-11-29T00:01:02+00:00",
- "tomtom_routing_last": "2026-11-29T00:16:03+00:00",
+ "tomtom_crowd_last": "2026-11-29T00:30:57+00:00",
+ "tomtom_flow_last": "2026-11-29T00:30:57+00:00",
+ "tomtom_routing_last": "2026-11-29T00:30:57+00:00",
  "tomtom_use": {
   "crowd": {
-   "2026-11": 92
+   "2026-11": 96
   },
   "flow": {
-   "2026-11": 3764
+   "2026-11": 3780
   },
   "routing": {
-   "2026-11": 4295
+   "2026-11": 4308
   }
  },
  "traffic_model_last": "2026-11-28T22:30:59+00:00"
