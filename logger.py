@@ -1630,15 +1630,15 @@ def corridor_delays():
 
 
 # Each mountain's way from Coors Field: the I-70 legs it drives, its side road (TomTom route and stretch), and the
-# stretches COtrip can close on it (road, milepost from, milepost to). US 6 mileposts are approximate: Keystone about
-# 216, A-Basin about 221, the I-70 junction at exit 216 about 229. A-Basin goes over Loveland Pass, or through the tunnel
-# and Keystone while the pass is closed.
+# stretches COtrip can close on it (road, milepost from, milepost to). US 6 mileposts from CDOT's own road-condition
+# segments: Silverthorne 208.7, A-Basin 219.9, the I-70 junction at exit 216 229.9 (CDOT's usual pass closure is listed
+# "MP 220 to 228.7"). A-Basin goes over Loveland Pass, or through the tunnel and Keystone while the pass is closed.
 MT_WAYS = {
     "copper": {"legs": LEGS, "side": None, "roads": [("I-70", 195, 262)]},
     "winterpark": {"legs": ("metro",), "side": ("berthoud", "empire>winterpark"), "roads": [("I-70", 232, 262), ("US 40", 231, 262)]},
     "abasin": {"legs": ("metro", "empire_216"), "side": ("pass", "x216>abasin"), "roads": [("I-70", 216, 262), ("US 6", 220, 230)]},
     "abasin_tunnel": {"legs": ("metro", "empire_216", "tunnel"), "side": ("dillon", "silverthorne>keystone"),
-                      "roads": [("I-70", 205, 262), ("US 6", 205, 222)]},
+                      "roads": [("I-70", 205, 262), ("US 6", 208.7, 219.9)]},
 }
 MT_KEYS = ("copper", "winterpark", "abasin")
 SIDE_MATCH_MIN = 20     # a side-road reading counts for an I-70 snapshot within this many minutes
@@ -2222,7 +2222,7 @@ def log_cameras(state):
     return f"{len(cams)} cameras"
 
 
-HISTORY_V = 2   # 2: per-mountain drives ("mts") and closures (Nov 29, 2026)
+HISTORY_V = 3   # 2: per-mountain drives ("mts") and closures (Nov 29, 2026); 3: A-Basin's US 6 mileposts from CDOT segments
 
 
 def log_recent(state):
