@@ -1,0 +1,5695 @@
+{
+ "checked": "2026-11-29T06:15:59-07:00",
+ "version": 1,
+ "box": {
+  "lon": [
+   -106.2,
+   -104.8
+  ],
+  "lat": [
+   39.45,
+   40.15
+  ]
+ },
+ "why": "Which roads CDOT's free feeds cover beyond I-70, to see whether any TomTom request could come from CDOT",
+ "speed": {
+  "total": 553,
+  "fields": [
+   "confidence_level",
+   "direction",
+   "geometry",
+   "interval",
+   "route_name",
+   "segment_id",
+   "segment_type",
+   "speed",
+   "timestamp"
+  ],
+  "routes": {
+   "I25N": {
+    "segments": 146,
+    "with_speed": 146,
+    "near_ski_routes": 44,
+    "box": [
+     -105.018,
+     36.994,
+     -104.48,
+     40.998
+    ]
+   },
+   "I25S": {
+    "segments": 149,
+    "with_speed": 149,
+    "near_ski_routes": 44,
+    "box": [
+     -105.018,
+     36.994,
+     -104.48,
+     40.997
+    ]
+   },
+   "I70E": {
+    "segments": 134,
+    "with_speed": 134,
+    "near_ski_routes": 58,
+    "box": [
+     -109.05,
+     39.102,
+     -102.051,
+     39.786
+    ]
+   },
+   "I70W": {
+    "segments": 124,
+    "with_speed": 124,
+    "near_ski_routes": 47,
+    "box": [
+     -109.05,
+     39.102,
+     -102.051,
+     39.786
+    ]
+   }
+  },
+  "near_ski_routes_off_i70": [
+   {
+    "id": "I25N090",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.4454,
+     -104.8755
+    ],
+    "end": [
+     39.4665,
+     -104.8734
+    ],
+    "mph": 71.7,
+    "confidence": 96,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N091",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.4665,
+     -104.8734
+    ],
+    "end": [
+     39.4922,
+     -104.8732
+    ],
+    "mph": 77.4,
+    "confidence": 93,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N092",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.4922,
+     -104.8732
+    ],
+    "end": [
+     39.5183,
+     -104.8672
+    ],
+    "mph": 72.6,
+    "confidence": 98,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N093",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.5183,
+     -104.8672
+    ],
+    "end": [
+     39.5414,
+     -104.8688
+    ],
+    "mph": 72.3,
+    "confidence": 96,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N094",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.5414,
+     -104.8688
+    ],
+    "end": [
+     39.5619,
+     -104.8715
+    ],
+    "mph": 73.9,
+    "confidence": 96,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N095",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.5619,
+     -104.8715
+    ],
+    "end": [
+     39.5704,
+     -104.8728
+    ],
+    "mph": 75.0,
+    "confidence": 96,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N096",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.5704,
+     -104.8728
+    ],
+    "end": [
+     39.5833,
+     -104.8782
+    ],
+    "mph": 70.2,
+    "confidence": 92,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N097",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.5833,
+     -104.8782
+    ],
+    "end": [
+     39.5977,
+     -104.8864
+    ],
+    "mph": 68.2,
+    "confidence": 90,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N098",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.5977,
+     -104.8864
+    ],
+    "end": [
+     39.6116,
+     -104.8945
+    ],
+    "mph": 71.9,
+    "confidence": 98,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N099",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.6116,
+     -104.8945
+    ],
+    "end": [
+     39.6239,
+     -104.9015
+    ],
+    "mph": 71.0,
+    "confidence": 96,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N100",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.6239,
+     -104.9015
+    ],
+    "end": [
+     39.638,
+     -104.9094
+    ],
+    "mph": 71.0,
+    "confidence": 94,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N101",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.638,
+     -104.9094
+    ],
+    "end": [
+     39.6579,
+     -104.9204
+    ],
+    "mph": 73.2,
+    "confidence": 96,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N102",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.6579,
+     -104.9204
+    ],
+    "end": [
+     39.6702,
+     -104.9273
+    ],
+    "mph": 71.8,
+    "confidence": 94,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N103",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.6702,
+     -104.9273
+    ],
+    "end": [
+     39.6811,
+     -104.9362
+    ],
+    "mph": 72.3,
+    "confidence": 97,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N104",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.6811,
+     -104.9362
+    ],
+    "end": [
+     39.6846,
+     -104.9467
+    ],
+    "mph": 73.2,
+    "confidence": 95,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N105",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.6846,
+     -104.9467
+    ],
+    "end": [
+     39.6855,
+     -104.9639
+    ],
+    "mph": 74.8,
+    "confidence": 96,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N106",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.6855,
+     -104.9639
+    ],
+    "end": [
+     39.6899,
+     -104.9732
+    ],
+    "mph": 72.9,
+    "confidence": 93,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N107",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.6899,
+     -104.9732
+    ],
+    "end": [
+     39.6923,
+     -104.9769
+    ],
+    "mph": 74.5,
+    "confidence": 94,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N109",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.6938,
+     -104.9785
+    ],
+    "end": [
+     39.7012,
+     -104.9871
+    ],
+    "mph": 73.0,
+    "confidence": 93,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N110",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.7012,
+     -104.9871
+    ],
+    "end": [
+     39.7108,
+     -104.9987
+    ],
+    "mph": 70.6,
+    "confidence": 95,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N111",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.7108,
+     -104.9987
+    ],
+    "end": [
+     39.7141,
+     -105.0006
+    ],
+    "mph": 71.5,
+    "confidence": 86,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N112",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.7141,
+     -105.0006
+    ],
+    "end": [
+     39.7302,
+     -105.0151
+    ],
+    "mph": 71.4,
+    "confidence": 98,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N113",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.7302,
+     -105.0151
+    ],
+    "end": [
+     39.7319,
+     -105.0156
+    ],
+    "mph": 69.0,
+    "confidence": 65,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N114",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.7319,
+     -105.0156
+    ],
+    "end": [
+     39.7434,
+     -105.016
+    ],
+    "mph": 71.0,
+    "confidence": 96,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N115",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.7434,
+     -105.016
+    ],
+    "end": [
+     39.7472,
+     -105.0182
+    ],
+    "mph": 70.5,
+    "confidence": 87,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N116",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.7472,
+     -105.0182
+    ],
+    "end": [
+     39.7528,
+     -105.0156
+    ],
+    "mph": 67.0,
+    "confidence": 87,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N117",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.7528,
+     -105.0156
+    ],
+    "end": [
+     39.7577,
+     -105.0093
+    ],
+    "mph": 67.7,
+    "confidence": 95,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N118",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.7577,
+     -105.0093
+    ],
+    "end": [
+     39.7632,
+     -105.002
+    ],
+    "mph": 69.4,
+    "confidence": 94,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N119",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.7632,
+     -105.002
+    ],
+    "end": [
+     39.771,
+     -104.9907
+    ],
+    "mph": 69.7,
+    "confidence": 87,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N120",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.771,
+     -104.9907
+    ],
+    "end": [
+     39.7874,
+     -104.9891
+    ],
+    "mph": 69.7,
+    "confidence": 95,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N122",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.7904,
+     -104.9886
+    ],
+    "end": [
+     39.8045,
+     -104.9832
+    ],
+    "mph": 70.7,
+    "confidence": 94,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N123",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.8045,
+     -104.9832
+    ],
+    "end": [
+     39.8212,
+     -104.9825
+    ],
+    "mph": 64.4,
+    "confidence": 84,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N124",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.8212,
+     -104.9825
+    ],
+    "end": [
+     39.8355,
+     -104.9834
+    ],
+    "mph": 52.7,
+    "confidence": 94,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N125",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.8355,
+     -104.9834
+    ],
+    "end": [
+     39.8517,
+     -104.986
+    ],
+    "mph": 58.5,
+    "confidence": 91,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N126",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.8517,
+     -104.986
+    ],
+    "end": [
+     39.8726,
+     -104.9874
+    ],
+    "mph": 69.2,
+    "confidence": 93,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N127",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.8726,
+     -104.9874
+    ],
+    "end": [
+     39.8889,
+     -104.9874
+    ],
+    "mph": 69.4,
+    "confidence": 95,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N128",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.8889,
+     -104.9874
+    ],
+    "end": [
+     39.9186,
+     -104.9879
+    ],
+    "mph": 71.2,
+    "confidence": 96,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N129",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.9186,
+     -104.9879
+    ],
+    "end": [
+     39.9464,
+     -104.9879
+    ],
+    "mph": 74.2,
+    "confidence": 97,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N130",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.9464,
+     -104.9879
+    ],
+    "end": [
+     39.9623,
+     -104.988
+    ],
+    "mph": 73.7,
+    "confidence": 97,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N131",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.9623,
+     -104.988
+    ],
+    "end": [
+     39.9874,
+     -104.9874
+    ],
+    "mph": 74.2,
+    "confidence": 96,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N132",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     39.9874,
+     -104.9874
+    ],
+    "end": [
+     40.0044,
+     -104.9805
+    ],
+    "mph": 73.2,
+    "confidence": 95,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N133",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     40.0044,
+     -104.9805
+    ],
+    "end": [
+     40.0482,
+     -104.9803
+    ],
+    "mph": 74.3,
+    "confidence": 98,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N134",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     40.0482,
+     -104.9803
+    ],
+    "end": [
+     40.0926,
+     -104.9802
+    ],
+    "mph": 73.2,
+    "confidence": 99,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25N135",
+    "route": "I25N",
+    "name": null,
+    "start": [
+     40.0926,
+     -104.9802
+    ],
+    "end": [
+     40.1641,
+     -104.979
+    ],
+    "mph": 75.6,
+    "confidence": 98,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S090",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.4679,
+     -104.8733
+    ],
+    "end": [
+     39.4453,
+     -104.8757
+    ],
+    "mph": 71.9,
+    "confidence": 98,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S091",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.4921,
+     -104.8733
+    ],
+    "end": [
+     39.4679,
+     -104.8733
+    ],
+    "mph": 65.7,
+    "confidence": 83,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S092",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.5297,
+     -104.868
+    ],
+    "end": [
+     39.4921,
+     -104.8733
+    ],
+    "mph": 67.5,
+    "confidence": 98,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S093",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.5484,
+     -104.8696
+    ],
+    "end": [
+     39.5297,
+     -104.868
+    ],
+    "mph": 67.2,
+    "confidence": 94,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S094",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.5641,
+     -104.8721
+    ],
+    "end": [
+     39.5484,
+     -104.8696
+    ],
+    "mph": 70.5,
+    "confidence": 95,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S095",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.5772,
+     -104.8753
+    ],
+    "end": [
+     39.5641,
+     -104.8721
+    ],
+    "mph": 71.8,
+    "confidence": 96,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S096",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.5925,
+     -104.8837
+    ],
+    "end": [
+     39.5772,
+     -104.8753
+    ],
+    "mph": 57.4,
+    "confidence": 69,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S097",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.6068,
+     -104.8921
+    ],
+    "end": [
+     39.5925,
+     -104.8837
+    ],
+    "mph": 63.4,
+    "confidence": 92,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S098",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.6201,
+     -104.8996
+    ],
+    "end": [
+     39.6068,
+     -104.8921
+    ],
+    "mph": 68.6,
+    "confidence": 95,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S099",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.6274,
+     -104.9039
+    ],
+    "end": [
+     39.6201,
+     -104.8996
+    ],
+    "mph": 69.1,
+    "confidence": 93,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S100",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.6496,
+     -104.9165
+    ],
+    "end": [
+     39.6274,
+     -104.9039
+    ],
+    "mph": 69.3,
+    "confidence": 97,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S101",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.6652,
+     -104.9241
+    ],
+    "end": [
+     39.6496,
+     -104.9165
+    ],
+    "mph": 69.0,
+    "confidence": 97,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S102",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.6744,
+     -104.9305
+    ],
+    "end": [
+     39.6652,
+     -104.9241
+    ],
+    "mph": 65.0,
+    "confidence": 94,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S103",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.6817,
+     -104.9376
+    ],
+    "end": [
+     39.6744,
+     -104.9305
+    ],
+    "mph": 68.5,
+    "confidence": 96,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S104",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.6847,
+     -104.954
+    ],
+    "end": [
+     39.6817,
+     -104.9376
+    ],
+    "mph": 68.2,
+    "confidence": 95,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S105",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.6898,
+     -104.9734
+    ],
+    "end": [
+     39.6847,
+     -104.954
+    ],
+    "mph": 67.8,
+    "confidence": 92,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S106",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.692,
+     -104.977
+    ],
+    "end": [
+     39.6898,
+     -104.9734
+    ],
+    "mph": 65.3,
+    "confidence": 88,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S108",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.7012,
+     -104.9876
+    ],
+    "end": [
+     39.6941,
+     -104.9793
+    ],
+    "mph": 62.8,
+    "confidence": 89,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S109",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.7037,
+     -104.9927
+    ],
+    "end": [
+     39.7012,
+     -104.9876
+    ],
+    "mph": 58.0,
+    "confidence": 88,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S110",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.7112,
+     -104.9992
+    ],
+    "end": [
+     39.7037,
+     -104.9927
+    ],
+    "mph": 58.6,
+    "confidence": 95,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S111",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.7212,
+     -105.0087
+    ],
+    "end": [
+     39.7112,
+     -104.9992
+    ],
+    "mph": 58.8,
+    "confidence": 93,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S112",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.7303,
+     -105.0154
+    ],
+    "end": [
+     39.7212,
+     -105.0087
+    ],
+    "mph": 59.6,
+    "confidence": 91,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S113",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.7366,
+     -105.0144
+    ],
+    "end": [
+     39.7303,
+     -105.0154
+    ],
+    "mph": 55.9,
+    "confidence": 87,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S114",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.7448,
+     -105.0177
+    ],
+    "end": [
+     39.7366,
+     -105.0144
+    ],
+    "mph": 56.6,
+    "confidence": 94,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S115",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.7491,
+     -105.0178
+    ],
+    "end": [
+     39.7448,
+     -105.0177
+    ],
+    "mph": 59.3,
+    "confidence": 87,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S116",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.7532,
+     -105.0154
+    ],
+    "end": [
+     39.7491,
+     -105.0178
+    ],
+    "mph": 59.1,
+    "confidence": 86,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S117",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.7587,
+     -105.0081
+    ],
+    "end": [
+     39.7532,
+     -105.0154
+    ],
+    "mph": 57.6,
+    "confidence": 87,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S118",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.7664,
+     -104.9997
+    ],
+    "end": [
+     39.7587,
+     -105.0081
+    ],
+    "mph": 59.7,
+    "confidence": 91,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S119",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.7714,
+     -104.9909
+    ],
+    "end": [
+     39.7664,
+     -104.9997
+    ],
+    "mph": 64.4,
+    "confidence": 87,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S120",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.789,
+     -104.9893
+    ],
+    "end": [
+     39.7714,
+     -104.9909
+    ],
+    "mph": 68.1,
+    "confidence": 96,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S121",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.7974,
+     -104.9871
+    ],
+    "end": [
+     39.789,
+     -104.9893
+    ],
+    "mph": 68.0,
+    "confidence": 86,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S122",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.8096,
+     -104.9832
+    ],
+    "end": [
+     39.7974,
+     -104.9871
+    ],
+    "mph": 71.1,
+    "confidence": 92,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S123",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.8244,
+     -104.9831
+    ],
+    "end": [
+     39.8096,
+     -104.9832
+    ],
+    "mph": 71.5,
+    "confidence": 94,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S124",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.8453,
+     -104.9849
+    ],
+    "end": [
+     39.8244,
+     -104.9831
+    ],
+    "mph": 70.0,
+    "confidence": 95,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S125",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.8628,
+     -104.9877
+    ],
+    "end": [
+     39.8453,
+     -104.9849
+    ],
+    "mph": 72.1,
+    "confidence": 93,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S126",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.8828,
+     -104.9876
+    ],
+    "end": [
+     39.8628,
+     -104.9877
+    ],
+    "mph": 71.9,
+    "confidence": 95,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S127",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.9113,
+     -104.9907
+    ],
+    "end": [
+     39.8828,
+     -104.9876
+    ],
+    "mph": 72.3,
+    "confidence": 95,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S128",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.9394,
+     -104.9879
+    ],
+    "end": [
+     39.9113,
+     -104.9907
+    ],
+    "mph": 69.6,
+    "confidence": 95,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S129",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.9524,
+     -104.9881
+    ],
+    "end": [
+     39.9394,
+     -104.9879
+    ],
+    "mph": 67.2,
+    "confidence": 94,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S130",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.9749,
+     -104.9882
+    ],
+    "end": [
+     39.9524,
+     -104.9881
+    ],
+    "mph": 76.0,
+    "confidence": 93,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S131",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     39.9979,
+     -104.9821
+    ],
+    "end": [
+     39.9749,
+     -104.9882
+    ],
+    "mph": 75.6,
+    "confidence": 96,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S132",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     40.0405,
+     -104.9808
+    ],
+    "end": [
+     39.9979,
+     -104.9821
+    ],
+    "mph": 77.2,
+    "confidence": 99,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S133",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     40.0808,
+     -104.9807
+    ],
+    "end": [
+     40.0405,
+     -104.9808
+    ],
+    "mph": 77.2,
+    "confidence": 99,
+    "at": 1795958070.0
+   },
+   {
+    "id": "I25S134",
+    "route": "I25S",
+    "name": null,
+    "start": [
+     40.1527,
+     -104.9795
+    ],
+    "end": [
+     40.0808,
+     -104.9807
+    ],
+    "mph": 78.4,
+    "confidence": 98,
+    "at": 1795958070.0
+   }
+  ]
+ },
+ "travel_times": {
+  "total": 133,
+  "fields": [
+   "id",
+   "lastUpdated",
+   "name",
+   "segmentParts",
+   "travelTime"
+  ],
+  "off_i70": [
+   {
+    "id": "OpenTMS-TravelTime9352490816",
+    "name": "025S162 County Line to Fountain",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 162.0,
+    "end_mp": 128.0,
+    "travel_time": 1860,
+    "updated": "2026-11-29T13:10:19.673Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352936753",
+    "name": "470W0246 Quebec to US 285",
+    "routes": [
+     "CO-470W"
+    ],
+    "start_mp": 24.66,
+    "end_mp": 6.0,
+    "travel_time": 1020,
+    "updated": "2026-11-29T13:10:19.345Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9270479813",
+    "name": "025N200 I-225 to 84th Ave",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 200.0,
+    "end_mp": 218.0,
+    "travel_time": 960,
+    "updated": "2026-11-29T13:10:19.605Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9250595701",
+    "name": "025N238 CO 119 to Harmony",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 238.0,
+    "end_mp": 265.0,
+    "travel_time": 1380,
+    "updated": "2026-11-29T13:14:52.89Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime557237",
+    "name": "025S164 I-25 SB Countyline TTS to Academy Blvd (CO-83)",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 164.1,
+    "end_mp": 150.3,
+    "travel_time": 780,
+    "updated": "2026-11-29T13:10:17.769Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9270458639",
+    "name": "025N200 I-225 to I-70",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 200.0,
+    "end_mp": 214.0,
+    "travel_time": 720,
+    "updated": "2026-11-29T13:13:16.935Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9250383232",
+    "name": "025N223 120th to US 34",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 223.0,
+    "end_mp": 257.0,
+    "travel_time": 1740,
+    "updated": "2026-11-29T13:10:18.107Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9372425806",
+    "name": "225N008 Alameda to I-270",
+    "routes": [
+     "I-225N"
+    ],
+    "start_mp": 7.8,
+    "end_mp": 280.0,
+    "travel_time": 480,
+    "updated": "2026-11-29T13:10:17.506Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9353006738",
+    "name": "225N002 Yosemite to Alameda Blvd",
+    "routes": [
+     "I-225N"
+    ],
+    "start_mp": 2.3,
+    "end_mp": 8.0,
+    "travel_time": 300,
+    "updated": "2026-11-29T13:10:18.97Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9270330612",
+    "name": "025S237 CO 52 to I-70",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 237.0,
+    "end_mp": 214.0,
+    "travel_time": 1200,
+    "updated": "2026-11-29T13:10:19.092Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352639927",
+    "name": "470E001 Alameda to Quebec",
+    "routes": [
+     "CO-470E"
+    ],
+    "start_mp": 1.2,
+    "end_mp": 26.0,
+    "travel_time": 1260,
+    "updated": "2026-11-29T13:10:18.444Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9270444007",
+    "name": "025N200 I-225 to Santa Fe",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 200.0,
+    "end_mp": 208.0,
+    "travel_time": 360,
+    "updated": "2026-11-29T13:10:18.579Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352526269",
+    "name": "025S162 County Line to Pueblo",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 162.0,
+    "end_mp": 102.0,
+    "travel_time": 3180,
+    "updated": "2026-11-29T13:14:52.862Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9250532098",
+    "name": "025N238 CO 119 to US 34",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 238.0,
+    "end_mp": 257.0,
+    "travel_time": 1020,
+    "updated": "2026-11-29T13:10:19.343Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352236383",
+    "name": "025N182 Wolfburger to I-70",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 182.0,
+    "end_mp": 214.0,
+    "travel_time": 1620,
+    "updated": "2026-11-29T13:13:17.027Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9353155743",
+    "name": "225S006 Mississippi to I-25",
+    "routes": [
+     "I-225S"
+    ],
+    "start_mp": 6.3,
+    "end_mp": 0.0,
+    "travel_time": 360,
+    "updated": "2026-11-29T13:10:18.252Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9270301541",
+    "name": "025S237 CO 52 to 84th Ave",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 237.0,
+    "end_mp": 219.0,
+    "travel_time": 960,
+    "updated": "2026-11-29T13:10:18.418Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352922533",
+    "name": "470W0246 Quebec to Santa Fe",
+    "routes": [
+     "CO-470W"
+    ],
+    "start_mp": 24.66,
+    "end_mp": 17.0,
+    "travel_time": 420,
+    "updated": "2026-11-29T13:10:18.873Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9250454226",
+    "name": "025N223 120th to Harmony",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 223.0,
+    "end_mp": 265.0,
+    "travel_time": 2160,
+    "updated": "2026-11-29T13:13:16.982Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352682337",
+    "name": "470E015 Platte Canyon to Quebec",
+    "routes": [
+     "CO-470E"
+    ],
+    "start_mp": 15.4,
+    "end_mp": 24.0,
+    "travel_time": 480,
+    "updated": "2026-11-29T13:13:17.034Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352781169",
+    "name": "470W006 Quincy to I-70",
+    "routes": [
+     "CO-470W"
+    ],
+    "start_mp": 6.9,
+    "end_mp": 0.0,
+    "travel_time": 420,
+    "updated": "2026-11-29T13:13:17.009Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9372274470",
+    "name": "006E281 Wadsworth to I-25",
+    "routes": [
+     "US-6E"
+    ],
+    "start_mp": 281.0,
+    "end_mp": 284.0,
+    "travel_time": 240,
+    "updated": "2026-11-29T13:13:16.923Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9351596559",
+    "name": "025N220 Thornton Pkwy to US-34",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 220.0,
+    "end_mp": 257.0,
+    "travel_time": 1920,
+    "updated": "2026-11-29T13:10:19.163Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9351765352",
+    "name": "025S225 136th to I-225",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 225.0,
+    "end_mp": 200.0,
+    "travel_time": 1380,
+    "updated": "2026-11-29T13:13:16.885Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9271123062",
+    "name": "025N214 I-70 to CO-119",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 214.0,
+    "end_mp": 240.0,
+    "travel_time": 1380,
+    "updated": "2026-11-29T13:10:17.912Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9250333605",
+    "name": "025N223 120th to CO119",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 223.0,
+    "end_mp": 240.0,
+    "travel_time": 900,
+    "updated": "2026-11-29T13:10:20.952Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352809400",
+    "name": "470W006 Quincy to I-76",
+    "routes": [
+     "CO-470W"
+    ],
+    "start_mp": 6.9,
+    "end_mp": 269.0,
+    "travel_time": 960,
+    "updated": "2026-11-29T13:14:52.867Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9351968857",
+    "name": "025S208 Alameda to Arapahoe Rd",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 208.0,
+    "end_mp": 197.0,
+    "travel_time": 660,
+    "updated": "2026-11-29T13:14:52.875Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9270184887",
+    "name": "025S256 CO 402 to 136th",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 256.0,
+    "end_mp": 240.0,
+    "travel_time": 1560,
+    "updated": "2026-11-29T13:14:52.858Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9372130228",
+    "name": "006E277 Indiana to Kipling St",
+    "routes": [
+     "US-6E"
+    ],
+    "start_mp": 277.0,
+    "end_mp": 279.0,
+    "travel_time": 180,
+    "updated": "2026-11-29T13:13:17.033Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime557630",
+    "name": "025N152 I-25 NB Briargate TTS to US-85/SH-86",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 151.63,
+    "end_mp": 184.21,
+    "travel_time": 1740,
+    "updated": "2026-11-29T13:10:19.863Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime555822",
+    "name": "470W006 Belleview to I-70",
+    "routes": [
+     "E-470W"
+    ],
+    "start_mp": 6.83,
+    "end_mp": 0.0,
+    "travel_time": 420,
+    "updated": "2026-11-29T13:10:20.609Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9351842288",
+    "name": "025S225 136th to C-470",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 225.0,
+    "end_mp": 194.0,
+    "travel_time": 1680,
+    "updated": "2026-11-29T13:10:16.876Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9372208434",
+    "name": "006E277 Indiana to I-25",
+    "routes": [
+     "US-6E"
+    ],
+    "start_mp": 277.0,
+    "end_mp": 282.0,
+    "travel_time": 480,
+    "updated": "2026-11-29T13:13:16.915Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9372411014",
+    "name": "225N008 Alameda to I-70",
+    "routes": [
+     "I-225N"
+    ],
+    "start_mp": 7.8,
+    "end_mp": 12.0,
+    "travel_time": 240,
+    "updated": "2026-11-29T13:10:20.461Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9271020025",
+    "name": "025N208 6th Ave to 136th Ave",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 208.0,
+    "end_mp": 225.0,
+    "travel_time": 900,
+    "updated": "2026-11-29T13:10:19.066Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9270279654",
+    "name": "025S256 CO 402 to I-70",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 256.0,
+    "end_mp": 214.0,
+    "travel_time": 2160,
+    "updated": "2026-11-29T13:10:17.535Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9270378703",
+    "name": "025N191 Ridgegate to I-225",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 191.0,
+    "end_mp": 200.0,
+    "travel_time": 480,
+    "updated": "2026-11-29T13:10:18.727Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9270394481",
+    "name": "025N191 Ridgegate to 6th Ave",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 191.0,
+    "end_mp": 209.0,
+    "travel_time": 900,
+    "updated": "2026-11-29T13:10:40.873Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352702944",
+    "name": "470E015 Platte Canyon to I-25",
+    "routes": [
+     "CO-470E"
+    ],
+    "start_mp": 15.4,
+    "end_mp": 26.0,
+    "travel_time": 600,
+    "updated": "2026-11-29T13:13:17.036Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9270885445",
+    "name": "025N208 6th Ave to 84th Ave",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 208.0,
+    "end_mp": 218.0,
+    "travel_time": 540,
+    "updated": "2026-11-29T13:10:19.14Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9372700416",
+    "name": "006E281 Wadsworth to 20th st",
+    "routes": [
+     "US-6E"
+    ],
+    "start_mp": 281.0,
+    "end_mp": 212.0,
+    "travel_time": 420,
+    "updated": "2026-11-29T13:13:40.852Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9351863608",
+    "name": "025S215 58th to Santa Fe",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 215.0,
+    "end_mp": 207.0,
+    "travel_time": 540,
+    "updated": "2026-11-29T13:14:52.86Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352547822",
+    "name": "470E001 Alameda to Ken Caryl",
+    "routes": [
+     "CO-470E"
+    ],
+    "start_mp": 1.2,
+    "end_mp": 10.0,
+    "travel_time": 480,
+    "updated": "2026-11-29T13:14:52.881Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352957983",
+    "name": "470W0246 Quebec to I-70",
+    "routes": [
+     "CO-470W"
+    ],
+    "start_mp": 24.66,
+    "end_mp": 0.0,
+    "travel_time": 1320,
+    "updated": "2026-11-29T13:10:20.633Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9271091195",
+    "name": "025N214 I-70 to 136th Ave",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 214.0,
+    "end_mp": 225.0,
+    "travel_time": 600,
+    "updated": "2026-11-29T13:10:20.512Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9413303017",
+    "name": "025S237 CO 52 to I-225",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 237.0,
+    "end_mp": 200.0,
+    "travel_time": 1920,
+    "updated": "2026-11-29T13:10:18.478Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352222156",
+    "name": "025N182 Wolfburger to I-225",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 182.0,
+    "end_mp": 200.0,
+    "travel_time": 900,
+    "updated": "2026-11-29T13:10:18.987Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352285548",
+    "name": "025S185 Founders to Monument",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 185.0,
+    "end_mp": 161.0,
+    "travel_time": 1320,
+    "updated": "2026-11-29T13:14:52.876Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352306321",
+    "name": "025S185 Founders to Briargate",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 185.0,
+    "end_mp": 151.0,
+    "travel_time": 1800,
+    "updated": "2026-11-29T13:10:20.615Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9270501135",
+    "name": "025N208 6th Ave to I-70",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 208.0,
+    "end_mp": 214.0,
+    "travel_time": 300,
+    "updated": "2026-11-29T13:14:52.876Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352668175",
+    "name": "470E015 Platte Canyon to University",
+    "routes": [
+     "CO-470E"
+    ],
+    "start_mp": 15.4,
+    "end_mp": 21.0,
+    "travel_time": 360,
+    "updated": "2026-11-29T13:10:17.681Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352978534",
+    "name": "225N002 Yosemite to Parker Rd",
+    "routes": [
+     "I-225N"
+    ],
+    "start_mp": 2.3,
+    "end_mp": 4.0,
+    "travel_time": 120,
+    "updated": "2026-11-29T13:13:40.886Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9351954390",
+    "name": "025S208 Alameda to I-225",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 208.0,
+    "end_mp": 200.0,
+    "travel_time": 480,
+    "updated": "2026-11-29T13:10:17.734Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9270244178",
+    "name": "025S256 CO 402 to 84th Ave",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 256.0,
+    "end_mp": 219.0,
+    "travel_time": 1920,
+    "updated": "2026-11-29T13:10:19.049Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9351933739",
+    "name": "025S215 58th to C-470",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 215.0,
+    "end_mp": 194.0,
+    "travel_time": 1200,
+    "updated": "2026-11-29T13:14:52.871Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352801594",
+    "name": "470W006 Quincy to Idaho Springs",
+    "routes": [
+     "CO-470W"
+    ],
+    "start_mp": 6.9,
+    "end_mp": 241.0,
+    "travel_time": 1560,
+    "updated": "2026-11-29T13:10:18.784Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime555138",
+    "name": "025N160 I-25 NB Monument to C-470",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 159.8,
+    "end_mp": 194.31,
+    "travel_time": 2040,
+    "updated": "2026-11-29T13:13:17.003Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9351547621",
+    "name": "025N220 Thornton Pkwy to CO-119",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 220.0,
+    "end_mp": 240.0,
+    "travel_time": 1020,
+    "updated": "2026-11-29T13:12:04.81Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9271048664",
+    "name": "025N214 I-70 to 84th Ave",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 214.0,
+    "end_mp": 218.0,
+    "travel_time": 240,
+    "updated": "2026-11-29T13:10:19.031Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime557193",
+    "name": "025S164 I-25 SB Countyline TTS to Monument",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 164.1,
+    "end_mp": 160.76,
+    "travel_time": 300,
+    "updated": "2026-11-29T13:13:16.988Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9353135134",
+    "name": "225S006 Mississippi to Parker Rd",
+    "routes": [
+     "I-225S"
+    ],
+    "start_mp": 6.3,
+    "end_mp": 4.0,
+    "travel_time": 180,
+    "updated": "2026-11-29T13:10:17.179Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9351919438",
+    "name": "025S215 58th to I-225",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 215.0,
+    "end_mp": 200.0,
+    "travel_time": 900,
+    "updated": "2026-11-29T13:13:17.04Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime555075",
+    "name": "025N160 I-25 NB Monument to Tomah Road",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 159.8,
+    "end_mp": 175.9,
+    "travel_time": 960,
+    "updated": "2026-11-29T13:10:18.918Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9270422694",
+    "name": "025N191 Ridgegate to 84th Ave",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 191.0,
+    "end_mp": 218.0,
+    "travel_time": 1500,
+    "updated": "2026-11-29T13:13:40.839Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9353015172",
+    "name": "225N002 Yosemite to I-70",
+    "routes": [
+     "I-225N"
+    ],
+    "start_mp": 2.3,
+    "end_mp": 12.0,
+    "travel_time": 540,
+    "updated": "2026-11-29T13:10:20.918Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352611513",
+    "name": "470E001 Alameda to Santa Fe",
+    "routes": [
+     "CO-470E"
+    ],
+    "start_mp": 1.2,
+    "end_mp": 17.0,
+    "travel_time": 840,
+    "updated": "2026-11-29T13:10:17.51Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9351740212",
+    "name": "025S225 136th to I-70",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 225.0,
+    "end_mp": 214.0,
+    "travel_time": 600,
+    "updated": "2026-11-29T13:10:20.732Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime555105",
+    "name": "025N160 I-25 NB Monument to US-85/US-86",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 159.8,
+    "end_mp": 184.21,
+    "travel_time": 1500,
+    "updated": "2026-11-29T13:10:21.016Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime557582",
+    "name": "025N152 I-25 NB Briargate TTS to Monument",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 151.63,
+    "end_mp": 160.76,
+    "travel_time": 540,
+    "updated": "2026-11-29T13:13:17.03Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9372389774",
+    "name": "225N008 Alameda to Colfax",
+    "routes": [
+     "I-225N"
+    ],
+    "start_mp": 7.8,
+    "end_mp": 10.0,
+    "travel_time": 120,
+    "updated": "2026-11-29T13:10:18.041Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9351982961",
+    "name": "025S208 Alameda to C-470",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 208.0,
+    "end_mp": 194.0,
+    "travel_time": 780,
+    "updated": "2026-11-29T13:13:40.894Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352469530",
+    "name": "025S162 County Line to Briargate",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 162.0,
+    "end_mp": 151.0,
+    "travel_time": 660,
+    "updated": "2026-11-29T13:10:21.028Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime557546",
+    "name": "025S164 I-25 SB Countyline TTS to US-24 West",
+    "routes": [
+     "I-25S"
+    ],
+    "start_mp": 164.1,
+    "end_mp": 141.14,
+    "travel_time": 1320,
+    "updated": "2026-11-29T13:10:18.751Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352088302",
+    "name": "025N162 County line to C-470",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 162.0,
+    "end_mp": 194.0,
+    "travel_time": 1620,
+    "updated": "2026-11-29T13:11:52.828Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9372310288",
+    "name": "006E281 Wadsworth to Santa Fe",
+    "routes": [
+     "US-6E"
+    ],
+    "start_mp": 281.0,
+    "end_mp": 208.0,
+    "travel_time": 360,
+    "updated": "2026-11-29T13:10:18.522Z"
+   },
+   {
+    "id": "OpenTMS-TravelTime9352186534",
+    "name": "025N182 Wolfburger to C-470",
+    "routes": [
+     "I-25N"
+    ],
+    "start_mp": 182.0,
+    "end_mp": 194.0,
+    "travel_time": 600,
+    "updated": "2026-11-29T13:10:17.884Z"
+   }
+  ]
+ },
+ "signs": {
+  "total": 1139,
+  "fields": [
+   "communicationStatus",
+   "direction",
+   "displayStatus",
+   "id",
+   "lastUpdated",
+   "marker",
+   "name",
+   "nativeId",
+   "publicName",
+   "routeName"
+  ],
+  "near_ski_routes": [
+   {
+    "name": "025S21960LUS2GP1 : 0.3 mi S of Thornton Pkwy DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-27T20:27:39.192Z",
+    "publicName": "I-25 219.60 Southbound : 0.3 mile South of Thornton Parkway",
+    "direction": "south",
+    "nativeId": "50007848",
+    "marker": 219.6,
+    "id": "OpenTMS-Sign469719",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27365LUS1GP1 : 0.4 miles W of I-25",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T19:15:16.207Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 273.65 EB : 0.4 miles W of I-25",
+    "marker": 273.65,
+    "id": "OpenTMS-Sign7295285165",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27935DMS1MED : 0.3 miles W of Central Park Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T08:58:06.929Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 279.35 WB : 0.3 miles W of Central Park Blvd",
+    "marker": 279.35,
+    "id": "OpenTMS-Sign5829533205",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27700LUS1ML2 at Dahlia St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-25T06:29:30.374Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 277.00 EB at Dahlia St",
+    "marker": 277,
+    "id": "OpenTMS-Sign6928609936",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E03815DMS1GP2 : 0.6 mi E of Baseline Rd",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-25T12:12:04.353Z",
+    "publicName": "US-36 038.15 Eastbound : 0.6 mile East of Baseline Road",
+    "direction": "east",
+    "nativeId": "50003871",
+    "marker": 38.2,
+    "id": "OpenTMS-Sign470889",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04345LUS2GP1 : 0.3 mi E of McCaslin Blvd",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:12.910Z",
+    "publicName": "US-36 043.45 Westbound : 0.3 mile East of McCaslin Boulevard",
+    "direction": "west",
+    "nativeId": "50026363",
+    "marker": 43.4,
+    "id": "OpenTMS-Sign472464",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27475DMS1MED : 0.1 miles E of Washington St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T19:15:13.496Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 274.75 EB : 0.1 miles E of Washington St",
+    "marker": 274.75,
+    "id": "OpenTMS-Sign7735140362",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22105DMS1RHS @ E 104th Ave",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-22T18:54:42.820Z",
+    "publicName": "I-25 221.05 Southbound at East 104th Avenue",
+    "direction": "south",
+    "nativeId": "50007896",
+    "marker": 221,
+    "id": "OpenTMS-Sign469959",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-07-29T15:32:30.349Z",
+    "nativeId": "50007042",
+    "lastUpdated": "2026-07-29T15:32:30.349Z",
+    "messageMarkup": "[jp3][pb0,0,0][fo1][cf255,255,255]60",
+    "routeName": "I-70E",
+    "publicName": "I-70 207.05 Eastbound : 1.6 mile East of US 6/CO 9 Silverthorne",
+    "messageText": "60",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/e84739a790097b4b7808c93e18cdf99f.gif",
+    "name": "070E20705VSL1MED : 1.6 mi E of US-6/CO-9 Silverthorne (Chain Station)",
+    "displayStatus": "on",
+    "direction": "east",
+    "marker": 207,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign475104",
+    "communicationStatus": "operational",
+    "speed": 60,
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27700LUS1ML1 at Dahlia St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-25T06:29:30.350Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 277.00 EB at Dahlia St",
+    "marker": 277,
+    "id": "OpenTMS-Sign6929324221",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W05280LUS3GP2 : 0.3 mi E of Sheridan Blvd DMS",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:12.458Z",
+    "publicName": "US-36 052.80 Westbound : 0.3 mile East of Sheridan Boulevard",
+    "direction": "west",
+    "nativeId": "50007335",
+    "marker": 52.8,
+    "id": "OpenTMS-Sign473604",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "009S10160DMS1RHS @ WB I-70 On Ramp",
+    "routeName": "CO-9S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-29T13:07:24.580Z",
+    "publicName": "CO-9 101.60 Southbound at Westbound I-70 On Ramp",
+    "direction": "south",
+    "nativeId": "50001552",
+    "marker": 101.6,
+    "id": "OpenTMS-Sign468114",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W28255DMS1MED at I-225",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T08:58:07.899Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 282.55 WB at I-225",
+    "marker": 282.55,
+    "id": "OpenTMS-Sign5982251182",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E04915LUS3GP2 : 1.4 mi E of CO-121/Wadsworth Pkwy DMS",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T21:14:29.326Z",
+    "publicName": "US-36 049.15 Eastbound : 1.4 mile East of CO-121/Wadsworth Parkway",
+    "direction": "east",
+    "nativeId": "50007240",
+    "marker": 49.2,
+    "id": "OpenTMS-Sign471684",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22050DMS1MED : 0.7 mi S of E 104th Ave",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-27T01:53:24.557Z",
+    "publicName": "I-25 220.50 Southbound : 0.7 mile South of East 104th Avenue",
+    "direction": "south",
+    "nativeId": "50007881",
+    "marker": 220.5,
+    "id": "OpenTMS-Sign469854",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27935DMS1MED : 0.3 miles W of Central Park Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T17:00:18.681Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 279.35 EB : 0.3 miles W of Central Park Blvd",
+    "marker": 279.35,
+    "id": "OpenTMS-Sign5830179294",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E04330LUS2GP1 : 0.1 mi E of McCaslin Blvd",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:46.305Z",
+    "publicName": "US-36 043.30 Eastbound : 0.1 mile East of McCaslin Boulevard",
+    "direction": "east",
+    "nativeId": "50028967",
+    "marker": 43.3,
+    "id": "OpenTMS-Sign471024",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27605LUS1GP4 at Steele St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-06T21:56:00.974Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 276.05 EB at Steele St",
+    "marker": 276.05,
+    "id": "OpenTMS-Sign7442931145",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27520DMS1ML1 : 0.1 miles W of Brighton Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:08:57.810Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 275.20 WB : 0.1 miles W of Brighton Blvd",
+    "marker": 275.2,
+    "id": "OpenTMS-Sign7699909266",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W26045VSL1RHS : 0.7 mi W of W 6th Ave",
+    "routeName": "I-70W",
+    "displayStatus": "off",
+    "lastUpdated": "2023-03-22T20:26:58.922Z",
+    "publicName": "I-70 260.45 Westbound : 0.7 mile West of West 6th Avenue",
+    "direction": "west",
+    "nativeId": "50007732",
+    "marker": 260.4,
+    "id": "OpenTMS-Sign465699",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E24215DMS1MED : 0.1 miles W of Veterans Memorial Tunnels",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-27T17:56:28.714Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 242.15 EB :  0.1 miles W of Veterans Memorial Tunnels",
+    "marker": 242.15,
+    "id": "OpenTMS-Sign31682661404",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "085S20240DMS1GP2 : 1.2 mi N of W Mineral Ave Littleton CAM",
+    "routeName": "US-85S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T01:03:20.891Z",
+    "publicName": "US-85 202.40 Southbound : 1.2 mile North of West Mineral Avenue Littleton",
+    "direction": "south",
+    "nativeId": "50006983",
+    "marker": 202.4,
+    "id": "OpenTMS-Sign466269",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025N20875DMS1GP4 : 0.6 mi S of 6th Ave CAM",
+    "routeName": "I-25N",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T18:29:53.833Z",
+    "publicName": "I-25 208.75 Northbound : 0.6 mile South of 6th Avenue",
+    "direction": "north",
+    "nativeId": "50002924",
+    "marker": 208.8,
+    "id": "OpenTMS-Sign468669",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E05120DMS1RHS : 1.0 mi E of W 104th Ave",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T15:51:13.870Z",
+    "publicName": "US-36 051.20 Eastbound : 1.0 mile East of West 104th Avenue",
+    "direction": "east",
+    "nativeId": "50002874",
+    "marker": 51.2,
+    "id": "OpenTMS-Sign471894",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W22945VSL1RHS : 1.5 miles E of 15th St in Georgetown (Chain Station)",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-29T03:27:25.431Z",
+    "direction": "west",
+    "marker": 229.45,
+    "routeName": "I-70W",
+    "id": "OpenTMS-Sign35778571215",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04565LUS3GP2 : 0.2 mi W of Northwest Pkwy/Interlocken Loop",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T16:53:49.006Z",
+    "publicName": "US-36 045.65 Westbound : 0.2 mile West of Northwest Parkway/Interlocken Loop",
+    "direction": "west",
+    "nativeId": "50007148",
+    "marker": 45.6,
+    "id": "OpenTMS-Sign472749",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2025-03-22T23:14:10.465Z",
+    "nativeId": "50299473",
+    "lastUpdated": "2025-03-22T23:14:10.465Z",
+    "messageMarkup": "[jp3][pb0,0,0][fo1][cf255,255,255]55",
+    "routeName": "I-70W",
+    "publicName": "I-70 242.10 Westbound : 0.2 mile West of Veterans Memorial Tunnels",
+    "messageText": "55",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/02990d8ec154a3d62720b225dea365e2.gif",
+    "name": "070W24210VSL1MED : 0.2 mi W of Veterans Memorial Tunnels",
+    "displayStatus": "on",
+    "direction": "west",
+    "marker": 242.1,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign465504",
+    "communicationStatus": "error",
+    "speed": 55,
+    "_messages": "{}"
+   },
+   {
+    "name": "036E05365LUS1ML1 : 1.4 mi E of Sheridan Blvd",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:47.790Z",
+    "publicName": "US-36 053.65 Eastbound : 1.4 mile East of Sheridan Boulevard",
+    "direction": "east",
+    "nativeId": "50007353",
+    "marker": 53.6,
+    "id": "OpenTMS-Sign472164",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E04700LUS3GP2 : 1.4 mi W of CO-121/Wadsworth Pkwy DMS",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:48.311Z",
+    "publicName": "US-36 047.00 Eastbound : 1.4 mile West of CO-121/Wadsworth Parkway",
+    "direction": "east",
+    "nativeId": "50007178",
+    "marker": 47,
+    "id": "OpenTMS-Sign471489",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025N20260DMS1GP4 : 0.1 mi S of E Yale Ave",
+    "routeName": "I-25N",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-27T20:06:51.821Z",
+    "publicName": "I-25 202.60 Northbound : 0.1 mile South of East Yale Avenue",
+    "direction": "north",
+    "nativeId": "50002893",
+    "marker": 202.6,
+    "id": "OpenTMS-Sign468654",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27540LUS1GP3 : 0.3 miles E of Brighton Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-22T14:04:01.338Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 275.40 EB : 0.3 miles E of Brighton Blvd",
+    "marker": 275.4,
+    "id": "OpenTMS-Sign7274369438",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04525LUS3GP2 : 0.8 mi W of Northwest Pkwy/Interlocken Loop DMS",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:12.728Z",
+    "publicName": "US-36 045.25 Westbound : 0.8 mile West of Northwest Parkway/Interlocken Loop",
+    "direction": "west",
+    "nativeId": "50007135",
+    "marker": 45.2,
+    "id": "OpenTMS-Sign472704",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-28T21:48:57.491Z",
+    "nativeId": "50006832",
+    "lastUpdated": "2026-11-28T21:48:57.491Z",
+    "messageMarkup": "[jp3][jl3][fo1]CAUTION[nl2][jl3][nl2][jl3][fo1]HIGH WIND",
+    "messageText": "CAUTIONHIGH WIND",
+    "publicName": "US-85 231.30 Southbound at E-470",
+    "routeName": "US-85S",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/d85210e970debd3015923ba3b949fb4a.gif",
+    "name": "085S23130DMS1GP2 @ E-470 CAM",
+    "displayStatus": "on",
+    "direction": "south",
+    "marker": 231.3,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign466284",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-29T04:15:57.286Z",
+    "nativeId": "50296019",
+    "lastUpdated": "2026-11-29T04:15:57.286Z",
+    "messageMarkup": "[jp3][jl3][fo2]LOVELAND PASS[nl2][jl3][fo2]CLOSED[nl2][jl3][fo2]HAZMAT STAGE TUNNEL",
+    "messageText": "LOVELAND PASSCLOSEDHAZMAT STAGE TUNNEL",
+    "publicName": "I-70 223.20 Westbound : 1.9 mile East of Streetevens Gulch Road Bakerville",
+    "routeName": "I-70W",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/f8ca9e4c18e180ed9b16a1ae6ab10d51.gif",
+    "name": "070W22320DMS1GP2 : 1.9 mi E of Stevens Gulch Rd Bakerville CAM",
+    "displayStatus": "on",
+    "direction": "west",
+    "marker": 223.2,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign465054",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E05195LUS2GP1 : 0.4 mi W of 92nd Ave DMS",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:47.508Z",
+    "publicName": "US-36 052.00 Eastbound : 0.4 mile West of 92nd Avenue",
+    "direction": "east",
+    "nativeId": "50007313",
+    "marker": 52,
+    "id": "OpenTMS-Sign471984",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E05405LUS2GP1 : 1.0 mi W of Federal Blvd",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:48.239Z",
+    "publicName": "US-36 054.05 Eastbound : 1.0 mile West of Federal Boulevard",
+    "direction": "east",
+    "nativeId": "50007367",
+    "marker": 54,
+    "id": "OpenTMS-Sign472239",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-28T21:37:51.676Z",
+    "nativeId": "50003786",
+    "lastUpdated": "2026-11-28T21:37:51.676Z",
+    "messageMarkup": "[jp2][jl3][fo2]PASSENGER VEHICLE[nl][jl3][fo2]TRACTION LAW[nl][jl3][fo2]TO IDAHO SPRINGS",
+    "messageText": "PASSENGER VEHICLETRACTION LAWTO IDAHO SPRINGS",
+    "publicName": "I-70 259.85 Westbound at C-470",
+    "routeName": "I-70W",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/607d3892e49ac90d9b5f96dc5d2969ca.gif",
+    "name": "070W25985DMS1GP2 @ C-470",
+    "displayStatus": "on",
+    "direction": "west",
+    "marker": 259.8,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign465669",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E05090LUS3GP2 : 0.7 mi E of W 104th Ave",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:48.105Z",
+    "publicName": "US-36 050.90 Eastbound : 0.7 mile East of West 104th Avenue",
+    "direction": "east",
+    "nativeId": "50007286",
+    "marker": 50.9,
+    "id": "OpenTMS-Sign471879",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E04440LUS1ML1 : 0.1 mi W of S 88th St",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:47.806Z",
+    "publicName": "US-36 044.40 Eastbound : 0.1 mile West of South 88th Street",
+    "direction": "east",
+    "nativeId": "50028975",
+    "marker": 44.4,
+    "id": "OpenTMS-Sign471174",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W28010DMS1MED : 0.6 miles E of Central Park Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T08:58:07.024Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 280.10 WB : 0.6 miles E of Central Park Blvd",
+    "marker": 280.1,
+    "id": "OpenTMS-Sign5695294937",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27800LUS1GP1 : 0.6 miles E of Holly St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-10-25T13:46:20.697Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 278.00 WB : 0.6 miles E of Holly St",
+    "marker": 278,
+    "id": "OpenTMS-Sign6323819778",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "025N22825DMS1GP1 : 0.5 mi N of Northwest Pkwy CAM",
+    "routeName": "I-25N",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-29T04:20:57.690Z",
+    "publicName": "I-25 228.25 Northbound : 0.5 mile North of Northwest Parkway",
+    "direction": "north",
+    "nativeId": "50003617",
+    "marker": 228.2,
+    "id": "OpenTMS-Sign468774",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W28110LUS1GP5 : 0.6 miles W of Peoria St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-16T19:35:06.227Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 281.10 WB : 0.6 miles W of Peoria St",
+    "marker": 281.1,
+    "id": "OpenTMS-Sign5929031428",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E03715DMS1GP3 : 0.1 mi E of Colorado Ave",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T18:44:50.878Z",
+    "publicName": "US-36 037.15 Eastbound : 0.1 mile East of Colorado Avenue",
+    "direction": "east",
+    "nativeId": "50005901",
+    "marker": 37.2,
+    "id": "OpenTMS-Sign470874",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27935LUS1GP3 : 0.3 miles W of Central Park Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-20T02:23:02.778Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 279.35 WB : 0.3 miles W of Central Park Blvd",
+    "marker": 279.35,
+    "id": "OpenTMS-Sign5832029753",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27605LUS1GP2 at Steele St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-06T21:56:00.720Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 276.05 EB at Steele St",
+    "marker": 276.05,
+    "id": "OpenTMS-Sign7558684018",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28185DMS1MED : 0.4 miles E of Peoria St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T00:52:52.749Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 281.85 EB : 0.4 miles E of Peoria St",
+    "marker": 281.85,
+    "id": "OpenTMS-Sign5933958827",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27595LUS1ML1 at Fillmore St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:09:00.672Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 275.95 WB at Fillmore St",
+    "marker": 275.95,
+    "id": "OpenTMS-Sign7619193421",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W05065LUS2GP1 : 0.4 mi E of W 104th Ave",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:13.662Z",
+    "publicName": "US-36 050.65 Westbound : 0.4 mile East of West 104th Avenue",
+    "direction": "west",
+    "nativeId": "50007282",
+    "marker": 50.6,
+    "id": "OpenTMS-Sign473364",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27555LUS1GP4 at York St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-19T15:48:00.281Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 275.55 EB at York St",
+    "marker": 275.55,
+    "id": "OpenTMS-Sign7425202712",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27540LUS1GP2 : 0.3 miles E of Brighton Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-22T14:04:01.352Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 275.40 EB : 0.3 miles E of Brighton Blvd",
+    "marker": 275.4,
+    "id": "OpenTMS-Sign7274236188",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "285N26100DMS1RHS : 0.1 mi N of S Downing St",
+    "routeName": "US-285N",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-20T22:34:24.157Z",
+    "publicName": "US-285 261.00 Northbound : 0.1 mile North of South Downing Street",
+    "direction": "north",
+    "nativeId": "50002803",
+    "marker": 261,
+    "id": "OpenTMS-Sign467049",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04385DMS1RHS : 0.9 mi E of McCaslin Blvd",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:24.272Z",
+    "publicName": "US-36 043.85 Westbound : 0.9 mile East of McCaslin Boulevard",
+    "direction": "west",
+    "nativeId": "50299533",
+    "marker": 43.8,
+    "id": "OpenTMS-Sign472494",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-29T13:10:21.405Z",
+    "nativeId": "50005043",
+    "lastUpdated": "2026-11-29T13:10:21.405Z",
+    "messageMarkup": "[jp3][jl4][fo2]KEN CARYL        8 MIN[nl2][jl4][fo2]SANTA FE        14 MIN[nl2][jl4][fo2]QUEBEC          21 MIN",
+    "messageText": "KEN CARYL        8 MINSANTA FE        14 MINQUEBEC          21 MIN",
+    "publicName": "C-470 001.20 Eastbound : 0.6 mile West of West Alameda Parkway",
+    "routeName": "CO-470E",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/9ead7cc9473c1e720edca4a98a7e0363.gif",
+    "name": "470E00120DMS1GP3 : 0.6 mi W of W Alameda Pkwy",
+    "displayStatus": "on",
+    "direction": "east",
+    "marker": 1.2,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign467334",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27745LUS1GP3 : 0.1 miles W of Holly St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-25T06:29:23.091Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 277.45 EB : 0.1 miles W of Holly St",
+    "marker": 277.45,
+    "id": "OpenTMS-Sign7158829255",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "nativeId": "50007572",
+    "messageBeacon": false,
+    "publicName": "I-70 232.55 Eastbound : 0.7 mile East of US 40",
+    "lastUpdated": "2026-11-29T13:12:50.222Z",
+    "messageMarkup": "[jp3][pb0,0,0][fo1][cf255,255,255]60",
+    "routeName": "I-70E",
+    "activationTime": "2026-11-29T13:12:50.222Z",
+    "messageText": "60",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/8ebb4c884730e83e3c0c9ea0d61cb633.gif",
+    "name": "070E23255VSL1RHS : 0.7 mi E of US-40",
+    "displayStatus": "on",
+    "direction": "east",
+    "submittedBy": "",
+    "marker": 232.6,
+    "id": "OpenTMS-Sign475299",
+    "communicationStatus": "operational",
+    "speed": 60,
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04755LUS2GP1 : 0.5 mi W of CO-121/Wadsworth Pkwy DMS",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:12.598Z",
+    "publicName": "US-36 047.55 Westbound : 0.5 mile West of CO-121/Wadsworth Parkway",
+    "direction": "west",
+    "nativeId": "50007192",
+    "marker": 47.6,
+    "id": "OpenTMS-Sign472974",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S21865LUS2GP1 : 0.2 mi N of 84th Ave DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T01:33:05.336Z",
+    "publicName": "I-25 218.65 Southbound : 0.2 mile North of 84th Avenue",
+    "direction": "south",
+    "nativeId": "50007827",
+    "marker": 218.6,
+    "id": "OpenTMS-Sign469554",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025N21240DMS1GP5 : 0.4 mi S of W 38th Ave/Park Ave",
+    "routeName": "I-25N",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T21:37:30.773Z",
+    "publicName": "I-25 212.40 Northbound : 0.4 mile South of West 38th Avenue/Park Avenue",
+    "direction": "north",
+    "nativeId": "50004595",
+    "marker": 212.4,
+    "id": "OpenTMS-Sign468684",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22145LUS2GP1 : 0.5 mi N of E 104th Ave DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2023-04-21T15:06:06.575Z",
+    "publicName": "I-25 221.45 Southbound : 0.5 mile North of East 104th Avenue",
+    "direction": "south",
+    "nativeId": "50007899",
+    "marker": 221.4,
+    "id": "OpenTMS-Sign470079",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22105LUS4GP3 @ E 104th Ave DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T23:29:56.195Z",
+    "publicName": "I-25 221.05 Southbound at East 104th Avenue",
+    "direction": "south",
+    "nativeId": "50007893",
+    "marker": 221,
+    "id": "OpenTMS-Sign470019",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E04370LUS3GP2 : 0.6 mi E of McCaslin Blvd DMS",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:46.206Z",
+    "publicName": "US-36 043.70 Eastbound : 0.6 mile East of McCaslin Boulevard",
+    "direction": "east",
+    "nativeId": "50007112",
+    "marker": 43.7,
+    "id": "OpenTMS-Sign471099",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27710DMS1RP1 : 0.5 miles W of Holly St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T08:58:08.261Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 277.10 WB : 0.5 miles W of Holly St",
+    "marker": 277.1,
+    "id": "OpenTMS-Sign6479688933",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27520LUS1GP1 : 0.1 miles W of Brighton Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:08:58.523Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 275.20 WB : 0.1 miles W of Brighton Blvd",
+    "marker": 275.2,
+    "id": "OpenTMS-Sign7463891566",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28185LUS1GP4 : 0.4 miles E of Peoria St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T00:52:52.784Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 281.85 EB : 0.4 miles E of Peoria St",
+    "marker": 281.85,
+    "id": "OpenTMS-Sign5933105356",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025N22305DMS1GP3 @ 120th Ave/CO-128",
+    "routeName": "I-25N",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-27T23:54:30.834Z",
+    "publicName": "I-25 223.05 Northbound at 120th Avenue/CO-128",
+    "direction": "north",
+    "nativeId": "50003641",
+    "marker": 223,
+    "id": "OpenTMS-Sign468744",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27545LUS1ML2 : 0.1 miles W of York St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:08:56.045Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 275.45 WB : 0.1 miles W of York St",
+    "marker": 275.45,
+    "id": "OpenTMS-Sign7198093416",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28150DMS1MED at Peoria St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T00:52:55.832Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 281.50 EB at Peoria St",
+    "marker": 281.5,
+    "id": "OpenTMS-Sign5847373589",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E04440LUS3GP2 : 0.1 mi W of S 88th St",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:47.765Z",
+    "publicName": "US-36 044.40 Eastbound : 0.1 mile West of South 88th Street",
+    "direction": "east",
+    "nativeId": "50007122",
+    "marker": 44.4,
+    "id": "OpenTMS-Sign471204",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W05490LUS1ML1 @ Federal Blvd DMS",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:13.823Z",
+    "publicName": "US-36 054.90 Westbound at Federal Boulevard",
+    "direction": "west",
+    "nativeId": "50007390",
+    "marker": 54.9,
+    "id": "OpenTMS-Sign473844",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04715LUS4GP3 : 1.1 mi W of CO-121/Wadsworth Pkwy DMS",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:12.705Z",
+    "publicName": "US-36 047.15 Westbound : 1.1 mile West of CO-121/Wadsworth Parkway",
+    "direction": "west",
+    "nativeId": "50007183",
+    "marker": 47.2,
+    "id": "OpenTMS-Sign472929",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W28170LUS1GP3 : 0.2 miles E of Peoria St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-20T23:43:14.348Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 281.70 WB : 0.2 miles E of Peoria St",
+    "marker": 281.7,
+    "id": "OpenTMS-Sign5693329880",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S21960LUS4GP3 : 0.3 mi S of Thornton Pkwy DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-27T20:27:40.267Z",
+    "publicName": "I-25 219.60 Southbound : 0.3 mile South of Thornton Parkway",
+    "direction": "south",
+    "nativeId": "50007850",
+    "marker": 219.6,
+    "id": "OpenTMS-Sign469749",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27885DMS1RHS : 0.1 miles W of I-270",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T17:00:16.196Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 278.85 EB : 0.1 miles W of I-270",
+    "marker": 278.85,
+    "id": "OpenTMS-Sign6456088164",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28150LUS1GP1 at Peoria St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T00:52:55.853Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 281.50 EB at Peoria St",
+    "marker": 281.5,
+    "id": "OpenTMS-Sign5864467447",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "nativeId": "50007565",
+    "messageBeacon": false,
+    "publicName": "I-70 231.75 Eastbound : 0.1 mile West of US 40",
+    "lastUpdated": "2026-11-29T12:01:38.243Z",
+    "messageMarkup": "[jp3][pb0,0,0][fo1][cf255,255,255]60",
+    "routeName": "I-70E",
+    "activationTime": "2026-11-29T12:01:38.243Z",
+    "messageText": "60",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/8ebb4c884730e83e3c0c9ea0d61cb633.gif",
+    "name": "070E23175VSL1MED : 0.1 mi W of US-40",
+    "displayStatus": "on",
+    "direction": "east",
+    "submittedBy": "",
+    "marker": 231.8,
+    "id": "OpenTMS-Sign475269",
+    "communicationStatus": "operational",
+    "speed": 60,
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27935LUS1GP1 : 0.3 miles W of Central Park Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-20T02:23:02.752Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 279.35 WB : 0.3 miles W of Central Park Blvd",
+    "marker": 279.35,
+    "id": "OpenTMS-Sign5831650819",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W28070LUS1GP3 : 0.2 miles E of Havana St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-16T16:31:01.254Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 280.70 WB : 0.2 miles E of Havana St",
+    "marker": 280.7,
+    "id": "OpenTMS-Sign6363559102",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-28T21:37:51.270Z",
+    "nativeId": "50003626",
+    "lastUpdated": "2026-11-28T21:37:51.270Z",
+    "messageMarkup": "[jp3][jl3][fo2]PASSENGER VEHICLE[nl2][jl3][fo2]TRACTION LAW[nl2][jl3][fo2]IDAHO SPRINGS-DENVER",
+    "messageText": "PASSENGER VEHICLETRACTION LAWIDAHO SPRINGS-DENVER",
+    "publicName": "I-70 232.60 Eastbound : 0.7 mile East of US-40",
+    "routeName": "I-70E",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/d26a098454e0263e39c4950dfa61206a.gif",
+    "name": "070E23260DMS1GP1 : 0.7 mi E of US-40",
+    "displayStatus": "on",
+    "direction": "east",
+    "marker": 232.6,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign475314",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28075DMS1RHS : 0.2 miles E of Havana St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T09:33:37.242Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 280.75 EB : 0.2 miles E of Havana St",
+    "marker": 280.75,
+    "id": "OpenTMS-Sign6325088080",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "006W28180DMS1GP3 : 0.7 mi W of Sheridan Blvd",
+    "routeName": "US-6W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T06:36:05.126Z",
+    "publicName": "US-6 281.80 Westbound : 0.7 mile West of Sheridan Boulevard",
+    "direction": "west",
+    "nativeId": "50002749",
+    "marker": 281.8,
+    "id": "OpenTMS-Sign468054",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04715LUS1ML1 : 1.1 mi W of CO-121/Wadsworth Pkwy DMS",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:12.752Z",
+    "publicName": "US-36 047.15 Westbound : 1.1 mile West of CO-121/Wadsworth Parkway",
+    "direction": "west",
+    "nativeId": "50007180",
+    "marker": 47.2,
+    "id": "OpenTMS-Sign472884",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E04655DMS1GP3 : 0.9 mi E of Northwest Pkwy/Interlocken Loop",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-21T20:36:35.724Z",
+    "publicName": "US-36 046.55 Eastbound : 0.9 mile East of Northwest Parkway/Interlocken Loop",
+    "direction": "east",
+    "nativeId": "50006844",
+    "marker": 46.6,
+    "id": "OpenTMS-Sign471369",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04415LUS2GP1 : 0.5 mi W of S 88th St",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:12.165Z",
+    "publicName": "US-36 044.15 Westbound : 0.5 mile West of South 88th Street",
+    "direction": "west",
+    "nativeId": "50295886",
+    "marker": 44.2,
+    "id": "OpenTMS-Sign472569",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "nativeId": "50007574",
+    "messageBeacon": false,
+    "publicName": "I-70 234.50 Eastbound : 0.5 mile West of Stanley Road Dumont",
+    "lastUpdated": "2026-11-29T13:13:50.454Z",
+    "messageMarkup": "[jp3][pb0,0,0][fo1][cf255,255,255]60",
+    "routeName": "I-70E",
+    "activationTime": "2026-11-29T13:13:50.454Z",
+    "messageText": "60",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/8ebb4c884730e83e3c0c9ea0d61cb633.gif",
+    "name": "070E23450VSL1RHS : 0.5 mi W of Stanley Rd Dumont",
+    "displayStatus": "on",
+    "direction": "east",
+    "submittedBy": "",
+    "marker": 234.5,
+    "id": "OpenTMS-Sign475404",
+    "communicationStatus": "operational",
+    "speed": 60,
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-06-23T14:36:18.955Z",
+    "nativeId": "50006840",
+    "lastUpdated": "2026-06-23T14:36:18.955Z",
+    "messageMarkup": "[jp3][jl4][fo2]84TH AVE         5 MIN[nl2][jl4][fo2]136TH AVE       11 MIN[nl2][jl4][fo2]CO-119           24 MIN",
+    "messageText": "84TH AVE 5 MIN 136TH AVE 11 MIN CO-119 24 MIN",
+    "publicName": "I-25 214.45 Northbound : 0.9 mile North of I-70",
+    "routeName": "I-25N",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/a44cbb2deac9505fc49372b03aa5edea.gif",
+    "name": "025N21445DMS1GP5 : 0.9 mi N of I-70 RWS",
+    "displayStatus": "on",
+    "direction": "north",
+    "marker": 214.4,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign468699",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28030DMS1GP3 : 0.3 miles W of Havana St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T09:33:33.845Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 280.30 EB : 0.3 miles W of Havana St",
+    "marker": 280.3,
+    "id": "OpenTMS-Sign6319583245",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S21905LUS2GP1 : 0.7 mi N of 84th Ave DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T01:33:05.093Z",
+    "publicName": "I-25 219.05 Southbound : 0.7 mile North of 84th Avenue",
+    "direction": "south",
+    "nativeId": "50007836",
+    "marker": 219,
+    "id": "OpenTMS-Sign469629",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27665DMS1RHS : 0.1 miles E of Colorado Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:08:58.891Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 276.65 WB : 0.1 miles E of Colorado Blvd",
+    "marker": 276.65,
+    "id": "OpenTMS-Sign7675108585",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-27T16:51:39.622Z",
+    "nativeId": "50299456",
+    "lastUpdated": "2026-11-27T16:51:39.622Z",
+    "messageMarkup": "[jp3][pb0,0,0][fo1][cf255,255,255]65",
+    "routeName": "I-70W",
+    "publicName": "I-70 237.00 Westbound : 0.8 mile West of Fall River Road",
+    "messageText": "65",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/c74b31c2f889937f5cb8df058d8a5810.gif",
+    "name": "070W23700VSL1MED : 0.8 mi W of Fall River Rd",
+    "displayStatus": "on",
+    "direction": "west",
+    "marker": 237,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign465279",
+    "communicationStatus": "operational",
+    "speed": 65,
+    "_messages": "{}"
+   },
+   {
+    "name": "070E21875VSL1RHS : 0.4 miles E of Herman Gulch Rd (Chain Station)",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-29T11:43:26.933Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 218.75 EB : 0.4 miles E of Herman Gulch Rd",
+    "marker": 218.75,
+    "id": "OpenTMS-Sign35876356467",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W22105VSL1RHS : 0.2 miles W of Stevens Gulch Rd in Bakerville (Chain Station)",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-29T04:03:37.788Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 221.05 WB : 0.2 miles W of Stevens Gulch Rd in Bakerville",
+    "marker": 221.05,
+    "id": "OpenTMS-Sign35779782281",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W19610LCC1RP1 : 0.8 miles E of CO 91 Copper Mountain",
+    "marker": 196.1,
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-29T13:16:11.251Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 196.10 WB : 0.8 miles E of CO 91 Copper Mountain",
+    "messageText": "0",
+    "id": "OpenTMS-FogLight28056913625",
+    "communicationStatus": "operational",
+    "type": "Luminaire",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22705DMS1GP3 : 0.7 mi S of Northwest Pkwy CAM",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-27T01:35:25.995Z",
+    "publicName": "I-25 227.05 Southbound : 0.7 mile South of Northwest Parkway",
+    "direction": "south",
+    "nativeId": "50002932",
+    "marker": 227,
+    "id": "OpenTMS-Sign470634",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E05090LUS2GP1 : 0.7 mi E of W 104th Ave",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:47.364Z",
+    "publicName": "US-36 050.90 Eastbound : 0.7 mile East of West 104th Avenue",
+    "direction": "east",
+    "nativeId": "50007285",
+    "marker": 50.9,
+    "id": "OpenTMS-Sign471864",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04915DMS1GP2 : 1.4 mi E of CO-121/Wadsworth Pkwy",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:24.301Z",
+    "publicName": "US-36 049.15 Westbound : 1.4 mile East of CO-121/Wadsworth Parkway",
+    "direction": "west",
+    "nativeId": "50007237",
+    "marker": 49.2,
+    "id": "OpenTMS-Sign473184",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-29T13:11:08.468Z",
+    "nativeId": "50007871",
+    "lastUpdated": "2026-11-29T13:11:08.468Z",
+    "messageMarkup": "[jp3][pb0,0,0][jl4][fo8][cf255,255,0]CO-119          17 MIN[nl5][jl4][nl5][jl4][fo8][cf255,255,0]US-34          32 MIN",
+    "messageText": "CO-119          17 MINUS-34          32 MIN",
+    "publicName": "I-25 220.30 Northbound : 0.4 mile North of Thornton Parkway",
+    "routeName": "I-25N",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/19fef54ec89ab7f99d907ec520482db9.gif",
+    "name": "025N22030DMS1GP3 : 0.4 mi N of Thornton Pkwy CAM",
+    "displayStatus": "on",
+    "direction": "north",
+    "marker": 220.3,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign468729",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-28T19:24:51.379Z",
+    "nativeId": "50006815",
+    "lastUpdated": "2026-11-28T19:24:51.379Z",
+    "messageMarkup": "[pt30o0][jp3][jl3][fo3]DOWNHILL GRADES[nl6][jl3][fo3]NEXT 44 MILES[nl6][jl3][fo3]HOW ARE YOUR BRAKES?[np][pt30o0][jp3][jl3][fo3]PASSENGER VEHICLE[nl6][jl3][fo3]TRACTION LAW[nl6][jl3][fo3]TO IDAHO SPRINGS",
+    "messageText": "DOWNHILL GRADESNEXT 44 MILESHOW ARE YOUR BRAKES?PASSENGER VEHICLETRACTION LAWTO IDAHO SPRINGS",
+    "publicName": "I-70 215.60 Eastbound : 0.3 mile East of Eisenhower Johnson Memorial Tunnel",
+    "routeName": "I-70E",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/551a97da703872f90c8763222667f7ec.gif",
+    "name": "070E21560DMS1GP2 : 0.3 mi E of EJMT CAM",
+    "displayStatus": "on",
+    "direction": "east",
+    "marker": 215.6,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign475134",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W28110LUS1GP4 : 0.6 miles W of Peoria St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-16T19:35:06.239Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 281.10 WB : 0.6 miles W of Peoria St",
+    "marker": 281.1,
+    "id": "OpenTMS-Sign5928903463",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E25405DMS1RHS : 0.5 miles E of Genesee Park",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-27T02:54:05.748Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 254.05 EB : 0.5 miles E of Genesee Park",
+    "marker": 254.05,
+    "id": "OpenTMS-Sign22313114962",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28075DMS1MED : 0.2 miles E of Havana St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T09:33:32.891Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 280.75 EB : 0.2 miles E of Havana St",
+    "marker": 280.75,
+    "id": "OpenTMS-Sign5950464276",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-29T02:59:11.505Z",
+    "nativeId": "50007610",
+    "lastUpdated": "2026-11-29T02:59:11.505Z",
+    "messageMarkup": "[g10,1,1]",
+    "messageText": "CLOSED",
+    "publicName": "I-70 237.05 Eastbound : 0.8 mile West of Fall River Road",
+    "routeName": "I-70E",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/1b4c5c6c9c05cde15d3fb9f4bb7bf69e.gif",
+    "name": "070E23705LUS1GP1 : 0.8 mi W of Fall River Rd",
+    "displayStatus": "on",
+    "direction": "east",
+    "marker": 237,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign475479",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27965LUS1GP3 at Central Park Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-12T01:43:03.684Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 279.65 WB at Central Park Blvd",
+    "marker": 279.65,
+    "id": "OpenTMS-Sign5934770144",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28325DMS1MED : 0.4 miles W of Chambers Rd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-01-10T06:42:19.361Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 283.25 EB : 0.4 miles W of Chambers Rd",
+    "marker": 283.25,
+    "id": "OpenTMS-Sign5931420641",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "nativeId": "50007562",
+    "messageBeacon": true,
+    "publicName": "I-70 231.25 Eastbound : 0.6 mile West of US 40",
+    "lastUpdated": "2026-11-29T12:01:36.070Z",
+    "messageMarkup": "[jp3][pb0,0,0][fo1][cf255,255,255]60",
+    "routeName": "I-70E",
+    "activationTime": "2026-11-29T12:01:36.070Z",
+    "messageText": "60",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/8ebb4c884730e83e3c0c9ea0d61cb633.gif",
+    "name": "070E23125VSL1RHS : 0.6 mi W of US-40",
+    "displayStatus": "on",
+    "direction": "east",
+    "submittedBy": "",
+    "marker": 231.2,
+    "id": "OpenTMS-Sign475239",
+    "communicationStatus": "operational",
+    "speed": 60,
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-09-27T23:58:18.882Z",
+    "nativeId": "50299443",
+    "lastUpdated": "2026-09-27T23:58:18.882Z",
+    "messageMarkup": "[jp3][pb0,0,0][g1,1,3][tr103,1,7,54]",
+    "messageText": "",
+    "publicName": "I-70 231.90 Westbound at US-40",
+    "routeName": "I-70W",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/62991f8a3532ea191101eaea05a61cbd.gif",
+    "name": "070W23190LUS1ML1 @ US-40",
+    "displayStatus": "on",
+    "direction": "west",
+    "marker": 231.9,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign465099",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27595LUS1GP1 at Fillmore St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:09:00.712Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 275.95 WB at Fillmore St",
+    "marker": 275.95,
+    "id": "OpenTMS-Sign7619765793",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27755LUS1GP3 at Holly St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-06-23T20:00:55.494Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 277.55 WB at Holly St",
+    "marker": 277.55,
+    "id": "OpenTMS-Sign7274596564",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04565LUS2GP1 : 0.2 mi W of Northwest Pkwy/Interlocken Loop",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T16:53:49.953Z",
+    "publicName": "US-36 045.65 Westbound : 0.2 mile West of Northwest Parkway/Interlocken Loop",
+    "direction": "west",
+    "nativeId": "50007147",
+    "marker": 45.6,
+    "id": "OpenTMS-Sign472734",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-29T02:59:11.467Z",
+    "nativeId": "50007593",
+    "lastUpdated": "2026-11-29T02:59:11.467Z",
+    "messageMarkup": "[g10,1,1]",
+    "messageText": "CLOSED",
+    "publicName": "I-70 233.65 Eastbound : 0.7 mile West of Mountain Street Dumont",
+    "routeName": "I-70E",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/1b4c5c6c9c05cde15d3fb9f4bb7bf69e.gif",
+    "name": "070E23365LUS1ML1 : 0.7 mi W of Mountain St Dumont",
+    "displayStatus": "on",
+    "direction": "east",
+    "marker": 233.6,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign475374",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27700LUS1GP4 at Dahlia St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-25T06:29:30.404Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 277.00 EB at Dahlia St",
+    "marker": 277,
+    "id": "OpenTMS-Sign6925646805",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S21815LUS1ML1 : 0.4 mi S of 84th Ave DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-19T02:40:30.192Z",
+    "publicName": "I-25 218.15 Southbound : 0.4 mile South of 84th Avenue",
+    "direction": "south",
+    "nativeId": "50007820",
+    "marker": 218.2,
+    "id": "OpenTMS-Sign469434",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E05390DMS1GP1 : 1.2 mi W of Federal Blvd",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T22:35:03.548Z",
+    "publicName": "US-36 053.90 Eastbound : 1.2 mile West of Federal Boulevard",
+    "direction": "east",
+    "nativeId": "50296154",
+    "marker": 53.9,
+    "id": "OpenTMS-Sign472209",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28105LUS1GP5 : 0.6 miles E of Havana St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T00:52:54.360Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 281.05 EB : 0.6 miles E of Havana St",
+    "marker": 281.05,
+    "id": "OpenTMS-Sign5849455870",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2025-03-22T23:14:08.924Z",
+    "nativeId": "50299466",
+    "lastUpdated": "2025-03-22T23:14:08.924Z",
+    "messageMarkup": "[jp3][pb0,0,0][fo1][cf255,255,255]60",
+    "routeName": "I-70W",
+    "publicName": "I-70 239.15 Westbound : 0.3 mile East of Stanley Road/CR 312",
+    "messageText": "60",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/8ebb4c884730e83e3c0c9ea0d61cb633.gif",
+    "name": "070W23915VSL1RP1 : 0.3 mi E of Stanley Rd/CR-312",
+    "displayStatus": "on",
+    "direction": "west",
+    "marker": 239.2,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign465414",
+    "communicationStatus": "operational",
+    "speed": 60,
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04385LUS1ML1 : 0.9 mi E of McCaslin Blvd DMS",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:13.566Z",
+    "publicName": "US-36 043.85 Westbound : 0.9 mile East of McCaslin Boulevard",
+    "direction": "west",
+    "nativeId": "50026362",
+    "marker": 43.8,
+    "id": "OpenTMS-Sign472509",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27650LUS1ML1 at Colorado Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-25T06:29:23.871Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 276.50 EB at Colorado Blvd",
+    "marker": 276.5,
+    "id": "OpenTMS-Sign7313418572",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27850DMS1RHS at Quebec St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T17:00:16.874Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 278.05 EB at Quebec St",
+    "marker": 278.5,
+    "id": "OpenTMS-Sign6327247719",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27635LUS1ML1 at Monroe St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:08:58.232Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 276.35 WB at Monroe St",
+    "marker": 276.35,
+    "id": "OpenTMS-Sign7274209688",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W05560LUS2GP1 : 0.4 mi W of N Pecos St DMS",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:14.033Z",
+    "publicName": "US-36 055.60 Westbound : 0.4 mile West of North Pecos Street",
+    "direction": "west",
+    "nativeId": "50007412",
+    "marker": 55.6,
+    "id": "OpenTMS-Sign473994",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W28220LUS1GP2 : 0.4 miles W of I-225",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-20T23:43:13.360Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 282.20 WB : 0.4 miles W of I-225",
+    "marker": 282.2,
+    "id": "OpenTMS-Sign5691159351",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27700LUS1GP1 at Dahlia St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-25T06:29:30.448Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 277.00 EB at Dahlia St",
+    "marker": 277,
+    "id": "OpenTMS-Sign6927921010",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-25T08:26:08.881Z",
+    "nativeId": "50002566",
+    "lastUpdated": "2026-11-25T08:26:08.881Z",
+    "messageMarkup": "[jp3][jl3][fo1]ALL CMV MUST[nl2][jl3][fo1]CARRY CHAINS[nl2][jl3][fo1]UNTIL 5/31",
+    "messageText": "ALL CMV MUSTCARRY CHAINSUNTIL 5/31",
+    "publicName": "I-70 266.95 Westbound : 0.6 mile West of Kipling Street",
+    "routeName": "I-70W",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/065d4c248b595126e9c133805eafe39d.gif",
+    "name": "070W26695DMS1GP2 : 0.6 mi W of Kipling St",
+    "displayStatus": "on",
+    "direction": "west",
+    "marker": 267,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign465744",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S21715LUS3GP2 : 0.2 mi N of US-36",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-08-24T03:20:36.329Z",
+    "publicName": "I-25 217.15 Southbound : 0.2 mile North of US-36",
+    "direction": "south",
+    "nativeId": "50007786",
+    "marker": 217.2,
+    "id": "OpenTMS-Sign469254",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "225S00025DMS1GP2 : SB I-225 Ramp to SB I-25 CAM",
+    "routeName": "I-225S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T09:19:09.099Z",
+    "publicName": "I-225 000.25 Southbound : Southbound I-225 Ramp to Southbound I-25",
+    "direction": "south",
+    "nativeId": "50003842",
+    "marker": 0.2,
+    "id": "OpenTMS-Sign466899",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-14T23:44:20.451Z",
+    "nativeId": "50003787",
+    "lastUpdated": "2026-11-14T23:44:20.451Z",
+    "messageMarkup": "[jp2][jl3][fo1]ALL CMV MUST[nl][jl3][fo1]CARRY CHAINS[nl][jl3][fo1]UNTIL 5/31",
+    "messageText": "ALL CMV MUSTCARRY CHAINSUNTIL 5/31",
+    "publicName": "US-285 249.25 Southbound : 1.0 mile South of C-470",
+    "routeName": "US-285S",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/e80da25ad52e347c46376d450b7867e5.gif",
+    "name": "285S24925DMS1GP2 : 1.0 mi S of C-470",
+    "displayStatus": "on",
+    "direction": "south",
+    "marker": 249.2,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign467184",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "285S23415DMS1GP2 : 0.2 mi N of Mountain View PNR",
+    "routeName": "US-285S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-29T04:58:05.494Z",
+    "publicName": "US-285 234.15 Southbound : 0.2 mile North of Mountain View PNR",
+    "direction": "south",
+    "nativeId": "50005359",
+    "marker": 234.2,
+    "id": "OpenTMS-Sign467169",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-02-15T17:48:26.866Z",
+    "nativeId": "50001553",
+    "lastUpdated": "2026-02-15T17:48:26.866Z",
+    "messageMarkup": "[jp2][jl3][fo1]WATCH[nl][jl3][fo1]FOR[nl][jl3][fo1]WILDLIFE",
+    "messageText": "WATCHFORWILDLIFE",
+    "publicName": "CO-9 104.15 Northbound : 0.2 mile North of Hamilton Creek Road Silverthorne",
+    "routeName": "CO-9N",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/2a04795a107185041dc4deee93bce619.gif",
+    "name": "009N10415DMS1RHS : 0.2 mi N of Hamilton Creek Rd Silverthorne",
+    "displayStatus": "on",
+    "direction": "north",
+    "marker": 104.2,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign468084",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E25675DMS1RHS : 0.7 mile E of Lookout Mountain",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-27T02:54:05.737Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 256.75 EB : 0.7 mile E of Lookout Mountain",
+    "marker": 256.75,
+    "id": "OpenTMS-Sign22154084044",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28075LUS1GP2 : 0.2 miles E of Havana St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T09:33:37.254Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 280.75 EB : 0.2 miles E of Havana St",
+    "marker": 280.75,
+    "id": "OpenTMS-Sign5951149972",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27790LUS1GP3 : 0.8 miles E of Quebec St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-09T23:38:53.147Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 277.90 EB : 0.8 miles E of Quebec St",
+    "marker": 277.9,
+    "id": "OpenTMS-Sign6382101553",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04840LUS2GP1 : 0.5 mi E of CO-121/Wadsworth Pkwy DMS",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:13.555Z",
+    "publicName": "US-36 048.40 Westbound : 0.5 mile East of CO-121/Wadsworth Parkway",
+    "direction": "west",
+    "nativeId": "50007223",
+    "marker": 48.4,
+    "id": "OpenTMS-Sign473109",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22050LUS1ML1 : 0.7 mi S of E 104th Ave DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-27T01:53:24.834Z",
+    "publicName": "I-25 220.50 Southbound : 0.7 mile South of East 104th Avenue",
+    "direction": "south",
+    "nativeId": "50007880",
+    "marker": 220.5,
+    "id": "OpenTMS-Sign469884",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W25015DMS1GP2 : 0.8 mi W of El Rancho Evergreen CAM",
+    "routeName": "I-70W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-29T02:47:56.714Z",
+    "publicName": "I-70 250.15 Westbound : 0.8 mile West of El Rancho Evergreen",
+    "direction": "west",
+    "nativeId": "50004586",
+    "marker": 250.2,
+    "id": "OpenTMS-Sign465639",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28030LUS1GP5 : 0.3 miles W of Havana St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T17:00:15.589Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 280.30 EB : 0.3 miles W of Havana St",
+    "marker": 280.3,
+    "id": "OpenTMS-Sign6321885586",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27410LUS1GP1 at I-25",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T19:15:13.702Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 274.10 EB at I-25",
+    "marker": 274.1,
+    "id": "OpenTMS-Sign7557044197",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E04595LUS1ML1 : 0.1 mi E of Northwest Pkwy/Interlocken Loop",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:46.831Z",
+    "publicName": "US-36 045.95 Eastbound : 0.1 mile East of Northwest Parkway/Interlocken Loop",
+    "direction": "east",
+    "nativeId": "50007149",
+    "marker": 46,
+    "id": "OpenTMS-Sign471324",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04260LUS3GP2 : 0.8 mi W of McCaslin Blvd DMS",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:12.218Z",
+    "publicName": "US-36 042.60 Westbound : 0.8 mile West of McCaslin Boulevard",
+    "direction": "west",
+    "nativeId": "50026367",
+    "marker": 42.6,
+    "id": "OpenTMS-Sign472389",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27840LUS1GP1 : 0.2 miles W of Quebec St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-20T02:23:00.698Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 278.40 WB : 0.2 miles W of Quebec St",
+    "marker": 278.4,
+    "id": "OpenTMS-Sign6186929399",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "messageText": "60",
+    "lastUpdated": "2026-11-29T06:01:39.053Z",
+    "messageMarkup": "[jp3][pb0,0,0][fo1][cf255,255,255]60",
+    "publicName": "I-70 MP 240.75 Eastbound : 0.3 miles West of East Idaho Springs Roundabout",
+    "activationTime": "2026-11-29T06:01:39.053Z",
+    "routeName": "I-70E",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/8ebb4c884730e83e3c0c9ea0d61cb633.gif",
+    "name": "070E24075VSL1RHS : 0.3 miles W of E Idaho Springs Roundabout",
+    "displayStatus": "on",
+    "direction": "east",
+    "submittedBy": "",
+    "marker": 240.75,
+    "id": "OpenTMS-Sign4283384805",
+    "communicationStatus": "operational",
+    "speed": 60,
+    "_messages": "{}"
+   },
+   {
+    "name": "036W05415LUS4GP3 : 0.9 mi W of Federal Blvd DMS",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-04-16T10:45:23.814Z",
+    "publicName": "US-36 054.15 Westbound : 0.9 mile West of Federal Boulevard",
+    "direction": "west",
+    "nativeId": "50007377",
+    "marker": 54.2,
+    "id": "OpenTMS-Sign473814",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "270E00395DMS1MED : 0.7 mi W of Quebec St CAM",
+    "routeName": "I-270E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-05T09:06:47.876Z",
+    "publicName": "I-270 003.95 Eastbound : 0.7 mile West of Quebec Street",
+    "direction": "east",
+    "nativeId": "50005939",
+    "marker": 4,
+    "id": "OpenTMS-Sign466944",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22325LUS3GP2 : 0.3 mi N of 120th Ave/CO-128 DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-25T00:51:53.552Z",
+    "publicName": "I-25 223.25 Southbound : 0.3 mile North of 120th Avenue/CO-128",
+    "direction": "south",
+    "nativeId": "50007937",
+    "marker": 223.2,
+    "id": "OpenTMS-Sign470349",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-29T12:58:52.529Z",
+    "nativeId": "50299457",
+    "lastUpdated": "2026-11-29T12:58:52.529Z",
+    "messageMarkup": "[g1,1,1]",
+    "messageText": "OPEN",
+    "publicName": "I-70 237.00 Westbound : 0.8 mile West of Fall River Road",
+    "routeName": "I-70W",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/edf13b0f51a19e41fab7014e0fb02e96.gif",
+    "name": "070W23700LUS1ML1 : 0.8 mi W of Fall River Rd",
+    "displayStatus": "on",
+    "direction": "west",
+    "marker": 237,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign465264",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28185LUS1GP1 : 0.4 miles E of Peoria St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T00:52:55.191Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 281.85 EB : 0.4 miles E of Peoria St",
+    "marker": 281.85,
+    "id": "OpenTMS-Sign5932632219",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27555LUS1GP3 at York St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-19T15:48:01.814Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 275.55 EB at York St",
+    "marker": 275.55,
+    "id": "OpenTMS-Sign7466459072",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22235LUS4GP3 : 0.9 mi S of 120th Ave/CO-128 DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T23:31:04.776Z",
+    "publicName": "I-25 222.35 Southbound : 0.9 mile South of 120th Avenue/CO-128",
+    "direction": "south",
+    "nativeId": "50007922",
+    "marker": 222.4,
+    "id": "OpenTMS-Sign470274",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27540DMS1GP2 : 0.3 miles E of Brighton Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-10-30T05:52:28.492Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 275.40 EB : 0.3 miles E of Brighton Blvd",
+    "marker": 275.4,
+    "id": "OpenTMS-Sign7693523559",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22325LUS4GP3 : 0.3 mi N of 120th Ave/CO-128 DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-03-04T15:47:03.603Z",
+    "publicName": "I-25 223.25 Southbound : 0.3 mile North of 120th Avenue/CO-128",
+    "direction": "south",
+    "nativeId": "50007938",
+    "marker": 223.2,
+    "id": "OpenTMS-Sign470364",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22235LUS3GP2 : 0.9 mi S of 120th Ave/CO-128 DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T23:31:04.760Z",
+    "publicName": "I-25 222.35 Southbound : 0.9 mile South of 120th Avenue/CO-128",
+    "direction": "south",
+    "nativeId": "50007921",
+    "marker": 222.4,
+    "id": "OpenTMS-Sign470259",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "225S00635DMS1GP4 : 0.7 mi S of E Mississippi Ave CAM",
+    "routeName": "I-225S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T18:29:52.206Z",
+    "publicName": "I-225 006.35 Southbound : 0.7 mile South of East Mississippi Avenue",
+    "direction": "south",
+    "nativeId": "50251033",
+    "marker": 6.4,
+    "id": "OpenTMS-Sign466929",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W28170LUS1ML1 : 0.2 miles E of Peoria St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T08:58:08.363Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 281.70 WB : 0.2 miles E of Peoria St",
+    "marker": 281.7,
+    "id": "OpenTMS-Sign5692823790",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E04810LUS2GP1 : 0.1 mi E of CO-121/Wadsworth Pkwy",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:48.404Z",
+    "publicName": "US-36 048.10 Eastbound : 0.1 mile East of CO-121/Wadsworth Parkway",
+    "direction": "east",
+    "nativeId": "50007210",
+    "marker": 48.1,
+    "id": "OpenTMS-Sign471564",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04970LUS2GP1 : 0.9 mi W of W 104th Ave DMS",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:12.493Z",
+    "publicName": "US-36 049.70 Westbound : 0.9 mile West of West 104th Avenue",
+    "direction": "west",
+    "nativeId": "50007253",
+    "marker": 49.7,
+    "id": "OpenTMS-Sign473274",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27490LUS1GP3 : 0.5 miles W of Brighton Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:08:58.698Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 274.90 WB : 0.5 miles W of Brighton Blvd",
+    "marker": 274.9,
+    "id": "OpenTMS-Sign7272302424",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W28220LUS1ML1 : 0.4 miles W of I-225",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T08:58:07.005Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 282.20 WB : 0.4 miles W of I-225",
+    "marker": 282.2,
+    "id": "OpenTMS-Sign5690648826",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-29T12:58:52.365Z",
+    "nativeId": "50299480",
+    "lastUpdated": "2026-11-29T12:58:52.365Z",
+    "messageMarkup": "[jp3][pb67,179,1][jl3][fo10][cf255,255,255]OPEN",
+    "messageText": "OPEN",
+    "publicName": "I-70 243.25 Westbound : 0.3 mile East of Central City Parkway",
+    "routeName": "I-70W",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/44e156bbf4f2bc096ac626c6570a8dee.gif",
+    "name": "070W24325LUS1GP1 : 0.3 mi E of Central City Pkwy",
+    "displayStatus": "on",
+    "direction": "west",
+    "marker": 243.2,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign465609",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E04260LUS1ML1 : 0.8 mi W of McCaslin Blvd DMS",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:46.925Z",
+    "publicName": "US-36 042.60 Eastbound : 0.8 mile West of McCaslin Boulevard",
+    "direction": "east",
+    "nativeId": "50028971",
+    "marker": 42.6,
+    "id": "OpenTMS-Sign470919",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W05325LUS2GP1 : 0.9 mi E of Sheridan Blvd",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:13.197Z",
+    "publicName": "US-36 053.25 Westbound : 0.9 mile East of Sheridan Boulevard",
+    "direction": "west",
+    "nativeId": "50007350",
+    "marker": 53.2,
+    "id": "OpenTMS-Sign473634",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27850LUS1ML1 at Quebec St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T17:00:17.140Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 278.05 EB at Quebec St",
+    "marker": 278.5,
+    "id": "OpenTMS-Sign6326785612",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-29T03:20:35.660Z",
+    "nativeId": "50003619",
+    "lastUpdated": "2026-11-29T03:20:35.660Z",
+    "messageMarkup": "[pt30o0][jp2][jl3][fo2]CHAINS REQUIRED[nl][jl3][fo2]ALL CMV[nl][jl3][fo2]MP 205 - TUNNEL[np][pt30o0][jp2][jl3][fo1]US-6[nl][jl3][fo1]LOVELAND PASS[nl][jl3][fo1]CLOSED",
+    "messageText": "CHAINS REQUIREDALL CMVMP 205 - TUNNELUS-6LOVELAND PASSCLOSED",
+    "publicName": "I-70 204.65 Eastbound : 0.7 mile West of US-6/CO-9 Silverthorne",
+    "routeName": "I-70E",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/2c64640a931afcf40e2653533a204909.gif",
+    "name": "070E20465DMS1GP2 : 0.7 mi W of US-6/CO-9 Silverthorne CAM",
+    "displayStatus": "on",
+    "direction": "east",
+    "marker": 204.6,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign475074",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27985DMS1RHS : 0.3 miles E of Central Park Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-06-02T15:17:38.939Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 279.85 EB : 0.3 miles E of Central Park Blvd",
+    "marker": 279.85,
+    "id": "OpenTMS-Sign5846786128",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W05200LUS3GP2 : 0.4 mi W of 92nd Ave DMS",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:14.362Z",
+    "publicName": "US-36 052.00 Westbound : 0.4 mile West of 92nd Avenue",
+    "direction": "west",
+    "nativeId": "50007308",
+    "marker": 52,
+    "id": "OpenTMS-Sign473499",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27520LUS1GP2 : 0.1 miles W of Brighton Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:08:57.815Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 275.20 WB : 0.1 miles W of Brighton Blvd",
+    "marker": 275.2,
+    "id": "OpenTMS-Sign7557295308",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E04745LUS2GP1 : 0.7 mi W of CO-121/Wadsworth Pkwy",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-07-23T18:13:06.913Z",
+    "publicName": "US-36 047.45 Eastbound : 0.7 mile West of CO-121/Wadsworth Parkway",
+    "direction": "east",
+    "nativeId": "50007187",
+    "marker": 47.4,
+    "id": "OpenTMS-Sign471519",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E05365LUS2GP1 : 1.4 mi E of Sheridan Blvd",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:47.790Z",
+    "publicName": "US-36 053.65 Eastbound : 1.4 mile East of Sheridan Boulevard",
+    "direction": "east",
+    "nativeId": "50007354",
+    "marker": 53.6,
+    "id": "OpenTMS-Sign472179",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E05315LUS1ML1 : 0.7 mi E of Sheridan Blvd",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:48.846Z",
+    "publicName": "US-36 053.15 Eastbound : 0.7 mile East of Sheridan Boulevard",
+    "direction": "east",
+    "nativeId": "50007342",
+    "marker": 53.2,
+    "id": "OpenTMS-Sign472119",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27755LUS1ML1 at Holly St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T08:58:06.274Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 277.55 WB at Holly St",
+    "marker": 277.55,
+    "id": "OpenTMS-Sign7199004182",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27665LUS1GP1 : 0.1 miles E of Colorado Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:08:58.779Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 276.65 WB : 0.1 miles E of Colorado Blvd",
+    "marker": 276.65,
+    "id": "OpenTMS-Sign7272815768",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27475LUS1GP1 : 0.1 miles E of Washington St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T19:15:18.635Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 274.75 EB : 0.1 miles E of Washington St",
+    "marker": 274.75,
+    "id": "OpenTMS-Sign7558363296",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28105DMS1RHS : 0.6 miles E of Havana St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T00:52:54.387Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 281.05 EB : 0.6 miles E of Havana St",
+    "marker": 281.05,
+    "id": "OpenTMS-Sign5847785296",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27605DMS1GP2 at Steele St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-20T06:54:30.677Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 276.05 EB at Steele St",
+    "marker": 276.05,
+    "id": "OpenTMS-Sign7697245731",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27520DMS1RHS : 0.1 miles W of Brighton Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:08:57.849Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 275.20 WB : 0.1 miles W of Brighton Blvd",
+    "marker": 275.2,
+    "id": "OpenTMS-Sign7700375210",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04345LUS3GP2 : 0.3 mi E of McCaslin Blvd",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:14.283Z",
+    "publicName": "US-36 043.45 Westbound : 0.3 mile East of McCaslin Boulevard",
+    "direction": "west",
+    "nativeId": "50026364",
+    "marker": 43.4,
+    "id": "OpenTMS-Sign472479",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22050LUS2GP1 : 0.7 mi S of E 104th Ave DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-27T20:02:21.199Z",
+    "publicName": "I-25 220.50 Southbound : 0.7 mile South of East 104th Avenue",
+    "direction": "south",
+    "nativeId": "50007877",
+    "marker": 220.5,
+    "id": "OpenTMS-Sign469899",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "006E27295DMS1RHS : 0.3 mi E of 19th St Golden",
+    "routeName": "US-6E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-23T21:54:16.168Z",
+    "publicName": "US-6 272.95 Eastbound : 0.3 mile East of 19th Street Golden",
+    "direction": "east",
+    "nativeId": "50002982",
+    "marker": 273,
+    "id": "OpenTMS-Sign467949",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "285N20870VSL1RHS : 1.0 mile N of CR 60 in Grant",
+    "messageBeacon": false,
+    "displayStatus": "off",
+    "lastUpdated": "2025-10-23T19:39:42.450Z",
+    "routeName": "US-285N",
+    "direction": "north",
+    "publicName": "US 285 MP 208.70 NB : 1.0 mile N of CR 60 in Grant",
+    "marker": 208.7,
+    "id": "OpenTMS-Sign27043409677",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27440DMS1MED : 0.2 miles W of Washington St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:08:56.255Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 274.40 WB : 0.2 miles W of Washington St",
+    "marker": 274.4,
+    "id": "OpenTMS-Sign7717456329",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22190LUS2GP1 : 1.0 mi N of E 104th Ave DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-10-07T23:42:16.140Z",
+    "publicName": "I-25 221.90 Southbound : 1.0 mile North of East 104th Avenue",
+    "direction": "south",
+    "nativeId": "50007909",
+    "marker": 221.9,
+    "id": "OpenTMS-Sign470154",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28105LUS1GP4 : 0.6 miles E of Havana St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T00:52:54.446Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 281.05 EB : 0.6 miles E of Havana St",
+    "marker": 281.05,
+    "id": "OpenTMS-Sign5849321128",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-28T21:49:26.179Z",
+    "nativeId": "50003814",
+    "lastUpdated": "2026-11-28T21:49:26.179Z",
+    "messageMarkup": "[pt30o0][jp3][jl3][fo1]CAUTION[nl2][jl3][fo1]HIGH WIND[np][pt30o0][jp3][jl3][fo1]HIGH AND LIGHT[nl2][jl3][fo1]VEHS USE[nl2][jl3][fo1]CAUTION",
+    "messageText": "CAUTIONHIGH WINDHIGH AND LIGHTVEHS USECAUTION",
+    "publicName": "I-76 009.45 Eastbound at Vasquez Boulevard/US-6",
+    "routeName": "I-76E",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/99ae07c707f549eed5927efa6525e671.gif",
+    "name": "076E00945DMS1GP2 @ Vasquez Blvd/US-6 CAM",
+    "displayStatus": "on",
+    "direction": "east",
+    "marker": 9.4,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign465879",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27440LUS1ML1 : 0.2 miles W of Washington St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:08:57.002Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 274.40 WB : 0.2 miles W of Washington St",
+    "marker": 274.4,
+    "id": "OpenTMS-Sign7333445417",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S23055DMS1GP3 : 1.9 mi N of E Baseline Rd/CO-7 CAM",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-25T20:41:56.400Z",
+    "publicName": "I-25 230.55 Southbound : 1.9 mile North of East Baseline Road/CO-7",
+    "direction": "south",
+    "nativeId": "50001721",
+    "marker": 230.6,
+    "id": "OpenTMS-Sign470649",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27800DMS1MED : 0.6 miles E of Holly St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-10-25T13:46:19.876Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 278.00 WB : 0.6 miles E of Holly St",
+    "marker": 278,
+    "id": "OpenTMS-Sign6208387798",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "messageBeacon": false,
+    "publicName": "I-70 MP 232.55 EB : 0.7 miles East of US 40",
+    "lastUpdated": "2026-11-29T13:12:51.367Z",
+    "messageMarkup": "[jp3][pb0,0,0][fo1][cf255,255,255]60",
+    "routeName": "I-70E",
+    "activationTime": "2026-11-29T13:12:51.367Z",
+    "messageText": "60",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/8ebb4c884730e83e3c0c9ea0d61cb633.gif",
+    "name": "070E23255VSL1MED : 0.7 miles E of US 40",
+    "displayStatus": "on",
+    "direction": "east",
+    "marker": 232.6,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign3504096323",
+    "communicationStatus": "operational",
+    "speed": 60,
+    "_messages": "{}"
+   },
+   {
+    "name": "025S21755LUS4GP3 : 0.7 mi N of US-36 DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-15T02:01:32.903Z",
+    "publicName": "I-25 217.55 Southbound : 0.7 mile North of US-36",
+    "direction": "south",
+    "nativeId": "50007794",
+    "marker": 217.6,
+    "id": "OpenTMS-Sign469374",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E24200FWB1RP1 : 0.2 miles W of Veterans Memorial Tunnels (Chain Station)",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T10:21:54.109Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 242.00 EB : 0.2 miles W of Veterans Memorial Tunnels",
+    "marker": 242,
+    "id": "OpenTMS-Sign35646637669",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04415LUS3GP2 : 0.5 mi W of S 88th St",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:12.154Z",
+    "publicName": "US-36 044.15 Westbound : 0.5 mile West of South 88th Street",
+    "direction": "west",
+    "nativeId": "50295885",
+    "marker": 44.2,
+    "id": "OpenTMS-Sign472584",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-28T20:42:05.998Z",
+    "nativeId": "50005924",
+    "lastUpdated": "2026-11-28T20:42:05.998Z",
+    "messageMarkup": "[jp3][jl3][fo1]CAUTION[nl2][jl3][fo1]HIGH[nl2][jl3][fo1]WINDS",
+    "messageText": "CAUTIONHIGHWINDS",
+    "publicName": "C-470 024.65 Westbound : 0.6 mile East of South Quebec Street",
+    "routeName": "CO-470W",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/8e55ae0199fa222fcadecc8b3548aabd.gif",
+    "name": "470W02465DMS1RHS : 0.6 mi E of S Quebec St",
+    "displayStatus": "on",
+    "direction": "west",
+    "marker": 24.6,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign467574",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27540LUS1ML2 : 0.3 miles E of Brighton Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-22T14:03:59.810Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 275.40 EB : 0.3 miles E of Brighton Blvd",
+    "marker": 275.4,
+    "id": "OpenTMS-Sign7274129944",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W28010DMS1RHS : 0.6 miles E of Central Park Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-12T01:43:04.737Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 280.10 WB : 0.6 miles E of Central Park Blvd",
+    "marker": 280.1,
+    "id": "OpenTMS-Sign5695466004",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27540DMS1MED : 0.3 miles E of Brighton Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-22T14:04:01.338Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 275.40 EB : 0.3 miles E of Brighton Blvd",
+    "marker": 275.4,
+    "id": "OpenTMS-Sign7679272585",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04630DMS1RHS : 0.6 mi E of Northwest Pkwy/Interlocken Loop",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-25T22:02:22.139Z",
+    "publicName": "US-36 046.30 Westbound : 0.6 mile East of Northwest Parkway/Interlocken Loop",
+    "direction": "west",
+    "nativeId": "50007159",
+    "marker": 46.3,
+    "id": "OpenTMS-Sign472764",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27745LUS1ML2 : 0.1 miles W of Holly St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-25T06:29:21.860Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 277.45 EB : 0.1 miles W of Holly St",
+    "marker": 277.45,
+    "id": "OpenTMS-Sign7161337887",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22050LUS3GP2 : 0.7 mi S of E 104th Ave DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2025-02-20T14:59:35.426Z",
+    "publicName": "I-25 220.50 Southbound : 0.7 mile South of East 104th Avenue",
+    "direction": "south",
+    "nativeId": "50007878",
+    "marker": 220.5,
+    "id": "OpenTMS-Sign469914",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27885LUS1GP3 : 0.1 miles W of I-270",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T17:00:15.798Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 278.85 EB : 0.1 miles W of I-270",
+    "marker": 278.85,
+    "id": "OpenTMS-Sign6455158072",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E05365LUS3GP2 : 1.4 mi E of Sheridan Blvd",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:47.210Z",
+    "publicName": "US-36 053.65 Eastbound : 1.4 mile East of Sheridan Boulevard",
+    "direction": "east",
+    "nativeId": "50007355",
+    "marker": 53.6,
+    "id": "OpenTMS-Sign472194",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22375LUS2GP1 : 0.9 mi N of 120th Ave/CO-128 DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2022-05-26T23:40:16.571Z",
+    "publicName": "I-25 223.75 Southbound : 0.9 mile North of 120th Avenue/CO-128",
+    "direction": "south",
+    "nativeId": "50299556",
+    "marker": 223.8,
+    "id": "OpenTMS-Sign470409",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27965LUS1GP1 at Central Park Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-12T01:43:03.692Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 279.65 WB at Central Park Blvd",
+    "marker": 279.65,
+    "id": "OpenTMS-Sign5934484268",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27965DMS1MED at Central Park Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-12T01:43:03.716Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 279.65 WB at Central Park Blvd",
+    "marker": 279.65,
+    "id": "OpenTMS-Sign5935141771",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27490LUS1GP2 : 0.5 miles W of Brighton Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:08:57.332Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 274.90 WB : 0.5 miles W of Brighton Blvd",
+    "marker": 274.9,
+    "id": "OpenTMS-Sign7272076254",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E05145LUS1ML1 : 1.0 mi W of W 92nd Ave",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:47.700Z",
+    "publicName": "US-36 051.45 Eastbound : 1.0 mile West of West 92nd Avenue",
+    "direction": "east",
+    "nativeId": "50007294",
+    "marker": 51.4,
+    "id": "OpenTMS-Sign471909",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-29T03:21:08.268Z",
+    "nativeId": "50001627",
+    "lastUpdated": "2026-11-29T03:21:08.268Z",
+    "messageMarkup": "[pt30o0][jp2][jl3][fo2]ALL CMV[nl][jl3][fo2]MUST CHAIN UP[nl][jl3][fo2]MP 205 - TUNNEL[np][pt30o0][jp2][jl3][fo2]US-6[nl][jl3][fo2]LOVELAND PASS[nl][jl3][fo2]CLOSED",
+    "messageText": "ALL CMVMUST CHAIN UPMP 205 - TUNNELUS-6LOVELAND PASSCLOSED",
+    "publicName": "I-70 201.45 Eastbound : 0.6 mile East of Main Street Frisco",
+    "routeName": "I-70E",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/44d55e3a003d5e1142d5cc1ba7496ee5.gif",
+    "name": "070E20145DMS1GP2 : 0.6 mi E of Main St Frisco CAM",
+    "displayStatus": "on",
+    "direction": "east",
+    "marker": 201.4,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign475044",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27555DMS1GP2 at York St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-20T06:54:30.285Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 275.55 EB at York St",
+    "marker": 275.55,
+    "id": "OpenTMS-Sign7622946811",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27885LUS1ML1 : 0.1 miles W of I-270",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T17:00:16.883Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 278.85 EB : 0.1 miles W of I-270",
+    "marker": 278.85,
+    "id": "OpenTMS-Sign6455600048",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27475LUS1GP3 : 0.1 miles E of Washington St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T19:15:15.467Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 274.75 EB : 0.1 miles E of Washington St",
+    "marker": 274.75,
+    "id": "OpenTMS-Sign7557688472",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E04330LUS1ML1 : 0.1 mi E of McCaslin Blvd",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:48.370Z",
+    "publicName": "US-36 043.30 Eastbound : 0.1 mile East of McCaslin Boulevard",
+    "direction": "east",
+    "nativeId": "50028966",
+    "marker": 43.3,
+    "id": "OpenTMS-Sign471009",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "093S01190DMS1RHS : 0.1 mi N of CO-128",
+    "routeName": "CO-93S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T02:49:33.788Z",
+    "publicName": "CO-93 011.90 Southbound : 0.1 mile North of CO-128",
+    "direction": "south",
+    "nativeId": "50003870",
+    "marker": 11.9,
+    "id": "OpenTMS-Sign466374",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27635LUS1GP3 at Monroe St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:08:56.561Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 276.35 WB at Monroe St",
+    "marker": 276.35,
+    "id": "OpenTMS-Sign7294639266",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "001E00000DMS5POR : Portable #5",
+    "routeName": "CO-1N",
+    "displayStatus": "off",
+    "lastUpdated": "2026-10-13T16:46:42.707Z",
+    "publicName": "CO-1 000.00 Eastbound : Portable #5",
+    "direction": "north",
+    "nativeId": "70005903",
+    "marker": 0,
+    "id": "OpenTMS-Sign467829",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E05280LUS1ML1 : 0.3 mi E of Sheridan Blvd DMS",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:47.678Z",
+    "publicName": "US-36 052.80 Eastbound : 0.3 mile East of Sheridan Boulevard",
+    "direction": "east",
+    "nativeId": "50007337",
+    "marker": 52.8,
+    "id": "OpenTMS-Sign472074",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W05530LUS4GP3 : 0.6 mi E of Federal Blvd",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:12.233Z",
+    "publicName": "US-36 055.30 Westbound : 0.6 mile East of Federal Boulevard",
+    "direction": "west",
+    "nativeId": "50007408",
+    "marker": 55.3,
+    "id": "OpenTMS-Sign473949",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04780LUS4GP3 : 0.2 mi W of CO-121/Wadsworth Pkwy",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:12.441Z",
+    "publicName": "US-36 047.80 Westbound : 0.2 mile West of CO-121/Wadsworth Parkway",
+    "direction": "west",
+    "nativeId": "50007201",
+    "marker": 47.8,
+    "id": "OpenTMS-Sign473064",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W28170LUS1GP1 : 0.2 miles E of Peoria St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-20T23:43:14.290Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 281.70 WB : 0.2 miles E of Peoria St",
+    "marker": 281.7,
+    "id": "OpenTMS-Sign5692977480",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-29T02:59:17.137Z",
+    "nativeId": "50001522",
+    "lastUpdated": "2026-11-29T02:59:17.137Z",
+    "messageMarkup": "[jp2][jl3][fo2]EXPRESS LANE[nl][jl3][nl][jl3][fo2]CLOSED",
+    "messageText": "EXPRESS LANECLOSED",
+    "publicName": "US-40 255.80 Eastbound at West Park Avenue Empire",
+    "routeName": "US-40E",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/85687d0adeceb23dffc03f62d85973ac.gif",
+    "name": "040E25580DMS1RHS @ W Park Ave Empire",
+    "displayStatus": "on",
+    "direction": "east",
+    "marker": 255.8,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign474174",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E24205LCC1RHS : 0.2 miles W of Veterans Memorial Tunnels",
+    "marker": 242.05,
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-29T13:15:47.266Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 242.05 EB : 0.2 miles W of Veterans Memorial Tunnels",
+    "messageText": "0",
+    "id": "OpenTMS-FogLight35663636742",
+    "communicationStatus": "operational",
+    "type": "Luminaire",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E04745LUS1ML1 : 0.7 mi W of CO-121/Wadsworth Pkwy",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-07-23T18:13:06.902Z",
+    "publicName": "US-36 047.45 Eastbound : 0.7 mile West of CO-121/Wadsworth Parkway",
+    "direction": "east",
+    "nativeId": "50007186",
+    "marker": 47.4,
+    "id": "OpenTMS-Sign471504",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E04370LUS1ML1 : 0.6 mi E of McCaslin Blvd DMS",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:47.846Z",
+    "publicName": "US-36 043.70 Eastbound : 0.6 mile East of McCaslin Boulevard",
+    "direction": "east",
+    "nativeId": "50007111",
+    "marker": 43.7,
+    "id": "OpenTMS-Sign471069",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27885DMS1MED : 0.1 miles W of I-270",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T17:00:16.348Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 278.85 EB : 0.1 miles W of I-270",
+    "marker": 278.85,
+    "id": "OpenTMS-Sign6456234182",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28150LUS1GP2 at Peoria St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T00:52:55.922Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 281.50 EB at Peoria St",
+    "marker": 281.5,
+    "id": "OpenTMS-Sign5864630494",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27935DMS1RHS : 0.3 miles W of Central Park Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T17:00:18.695Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 279.35 EB : 0.3 miles W of Central Park Blvd",
+    "marker": 279.35,
+    "id": "OpenTMS-Sign5829969083",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22435DMS1RHS : 0.3 mi N of 128th Ave",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2022-02-17T00:19:10.745Z",
+    "publicName": "I-25 224.35 Southbound : 0.3 mile North of 128th Avenue",
+    "direction": "south",
+    "nativeId": "50299568",
+    "marker": 224.4,
+    "id": "OpenTMS-Sign470469",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W28170DMS1MED : 0.2 miles E of Peoria St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T08:58:08.380Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 281.70 WB : 0.2 miles E of Peoria St",
+    "marker": 281.7,
+    "id": "OpenTMS-Sign5692410746",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27900LUS1ML1 : 0.1 miles E of I-270",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T08:58:07.983Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 279.00 WB : 0.1 miles E of I-270",
+    "marker": 279,
+    "id": "OpenTMS-Sign5850111443",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W05005LUS1ML1 : 0.4 mi W of W 104th Ave",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-10-15T17:26:00.818Z",
+    "publicName": "US-36 050.05 Westbound : 0.4 mile West of West 104th Avenue",
+    "direction": "west",
+    "nativeId": "50007261",
+    "marker": 50,
+    "id": "OpenTMS-Sign473304",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27545LUS1GP3 : 0.1 miles W of York St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:08:57.006Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 275.45 WB : 0.1 miles W of York St",
+    "marker": 275.45,
+    "id": "OpenTMS-Sign7274090168",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-28T19:26:36.718Z",
+    "nativeId": "50001506",
+    "lastUpdated": "2026-11-28T19:26:36.718Z",
+    "messageMarkup": "[jp2][jl3][fo2]ALL CMV MUST[nl][jl3][fo2]CARRY CHAINS[nl][jl3][fo2]UNTIL 5/31",
+    "messageText": "ALL CMV MUSTCARRY CHAINSUNTIL 5/31",
+    "publicName": "US-6 213.35 Westbound : 0.2 mile East of Swan Mountain Road Dillon",
+    "routeName": "US-6W",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/7de319bfddc47903bb4a25a3a804603a.gif",
+    "name": "006W21335DMS1RHS : 0.2 mi E of Swan Mountain Rd Dillon",
+    "displayStatus": "on",
+    "direction": "west",
+    "marker": 213.4,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign468009",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04755LUS1ML1 : 0.5 mi W of CO-121/Wadsworth Pkwy DMS",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:13.910Z",
+    "publicName": "US-36 047.55 Westbound : 0.5 mile West of CO-121/Wadsworth Parkway",
+    "direction": "west",
+    "nativeId": "50007191",
+    "marker": 47.6,
+    "id": "OpenTMS-Sign472959",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27935LUS1GP3 : 0.3 miles W of Central Park Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T17:00:18.667Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 279.35 EB : 0.3 miles W of Central Park Blvd",
+    "marker": 279.35,
+    "id": "OpenTMS-Sign5833089866",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E04915LUS2GP1 : 1.4 mi E of CO-121/Wadsworth Pkwy DMS",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T21:14:30.054Z",
+    "publicName": "US-36 049.15 Eastbound : 1.4 mile East of CO-121/Wadsworth Parkway",
+    "direction": "east",
+    "nativeId": "50007239",
+    "marker": 49.2,
+    "id": "OpenTMS-Sign471669",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "225N00780DMS1GP3 : 0.1 mi S of E Alameda Ave CAM",
+    "routeName": "I-225N",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-28T18:29:53.531Z",
+    "publicName": "I-225 007.80 Northbound : 0.1 mile South of East Alameda Avenue",
+    "direction": "north",
+    "nativeId": "50002629",
+    "marker": 7.8,
+    "id": "OpenTMS-Sign466869",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-29T13:11:08.853Z",
+    "nativeId": "50003618",
+    "lastUpdated": "2026-11-29T13:11:08.853Z",
+    "messageMarkup": "[jp2][jl4][fo2]US-34            17 MIN[nl][jl4][nl][jl4][fo2]HARMONY         23 MIN",
+    "messageText": "US-34            17 MINHARMONY         23 MIN",
+    "publicName": "I-25 238.75 Northbound : 1.9 mile South of CO-119",
+    "routeName": "I-25N",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/5c5ed6aa4916411f13419957247370dd.gif",
+    "name": "025N23875DMS1GP3 : 1.9 mi S of CO-119 CAM",
+    "displayStatus": "on",
+    "direction": "north",
+    "marker": 238.8,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign468804",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-29T12:58:53.243Z",
+    "nativeId": "50003621",
+    "lastUpdated": "2026-11-29T12:58:53.243Z",
+    "messageMarkup": "[pt30o0][jp2][jl3][fo2]EXPRESS LANE[nl][jl3][nl][jl3][fo2]EXIT AHEAD[np][pt30o0][jp2][jl3][fo2]WATCH FOR[nl][jl3][fo2]  MERGING[nl][jl3][fo2]TRAFFIC",
+    "messageText": "EXPRESS LANEEXIT AHEADWATCH FOR  MERGINGTRAFFIC",
+    "publicName": "I-70 MP 232.60 WB : 0.7 miles E of US 40",
+    "routeName": "I-70W",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/b959da332c89946bfe3de3ce249e06dc.gif",
+    "name": "070W23260DMS1GP1 : 0.7 mi E of US 40",
+    "displayStatus": "on",
+    "direction": "west",
+    "marker": 232.6,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign465129",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W04310LUS1ML1 : 0.1 mi W of McCaslin Blvd",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:12.313Z",
+    "publicName": "US-36 043.10 Westbound : 0.1 mile West of McCaslin Boulevard",
+    "direction": "west",
+    "nativeId": "50026351",
+    "marker": 43.1,
+    "id": "OpenTMS-Sign472404",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27800LUS1ML1 : 0.6 miles E of Holly St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-10-25T13:46:20.232Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 278.00 WB : 0.6 miles E of Holly St",
+    "marker": 278,
+    "id": "OpenTMS-Sign6323173751",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W25950FWB1RHS : 0.4 mi W of C-470 (Chain Station)",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-21T18:27:52.845Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 259.50 Westbound : 0.4 mi West of C-470",
+    "marker": 259.5,
+    "id": "OpenTMS-Sign465684",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "activationTime": "2026-11-28T20:42:06.248Z",
+    "nativeId": "50003580",
+    "lastUpdated": "2026-11-28T20:42:06.248Z",
+    "messageMarkup": "[jp2][jl3][fo1]CAUTION[nl][jl3][fo1]HIGH[nl][jl3][fo1]WINDS",
+    "messageText": "CAUTIONHIGHWINDS",
+    "publicName": "I-25 191.40 Northbound : 0.7 mile South of Ridgegate Parkway",
+    "routeName": "I-25N",
+    "messagePreview": "https://storage.googleapis.com/public-cdot-message-previews-prod/ea864768ea43a78eb4393de2a19cecdb.gif",
+    "name": "025N19140DMS1GP3 : 0.7 mi S of Ridgegate Pkwy CAM",
+    "displayStatus": "on",
+    "direction": "north",
+    "marker": 191.4,
+    "submittedBy": "",
+    "id": "OpenTMS-Sign468579",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "036E05405LUS3GP2 : 1.0 mi W of Federal Blvd",
+    "routeName": "US-36E",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:57:47.481Z",
+    "publicName": "US-36 054.05 Eastbound : 1.0 mile West of Federal Boulevard",
+    "direction": "east",
+    "nativeId": "50007368",
+    "marker": 54,
+    "id": "OpenTMS-Sign472254",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E28325LUS1GP2 : 0.4 miles W of Chambers Rd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-01-07T16:34:32.724Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 283.25 EB : 0.4 miles W of Chambers Rd",
+    "marker": 283.25,
+    "id": "OpenTMS-Sign5930526396",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27490LUS1GP4 : 0.5 miles W of Brighton Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T00:08:58.783Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 274.90 WB : 0.5 miles W of Brighton Blvd",
+    "marker": 274.9,
+    "id": "OpenTMS-Sign7272503412",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W28110LUS1GP1 : 0.6 miles W of Peoria St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-16T19:35:03.164Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 281.10 WB : 0.6 miles W of Peoria St",
+    "marker": 281.1,
+    "id": "OpenTMS-Sign5928647598",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "285S20980VSL1RHS : 1.0 mile S of Guanella Pass Rd/CR 62 in Grant",
+    "messageBeacon": false,
+    "displayStatus": "off",
+    "lastUpdated": "2025-10-23T19:39:28.721Z",
+    "routeName": "US-285S",
+    "direction": "south",
+    "publicName": "US 285 MP 209.80 SB : 1.0 mile S of Guanella Pass Rd/CR 62 in Grant",
+    "marker": 209.8,
+    "id": "OpenTMS-Sign27037033294",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S21865DMS1RHS : 0.2 mi N of 84th Ave",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-26T01:33:05.054Z",
+    "publicName": "I-25 218.65 Southbound : 0.2 mile North of 84th Avenue",
+    "direction": "south",
+    "nativeId": "50007831",
+    "marker": 218.6,
+    "id": "OpenTMS-Sign469524",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "119S04085DMS1RHS : 0.1 mi W of Pearl St Boulder",
+    "routeName": "CO-119S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-21T11:45:06.781Z",
+    "publicName": "CO-119 040.85 Southbound : 0.1 mile West of Pearl Street Boulder",
+    "direction": "south",
+    "nativeId": "50001763",
+    "marker": 40.8,
+    "id": "OpenTMS-Sign466479",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S22435LUS1ML1 : 0.3 mi N of 128th Ave DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2023-05-22T15:59:51.861Z",
+    "publicName": "I-25 224.35 Southbound : 0.3 mile North of 128th Avenue",
+    "direction": "south",
+    "nativeId": "50299561",
+    "marker": 224.4,
+    "id": "OpenTMS-Sign470484",
+    "communicationStatus": "error",
+    "_messages": "{}"
+   },
+   {
+    "name": "036W05120DMS1RHS : 1.0 mi E of W 104th Ave",
+    "routeName": "US-36W",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:27:24.440Z",
+    "publicName": "US-36 051.20 Westbound : 1.0 mile East of West 104th Avenue",
+    "direction": "west",
+    "nativeId": "50007293",
+    "marker": 51.2,
+    "id": "OpenTMS-Sign473394",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27935DMS1RHS : 0.3 miles W of Central Park Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-20T02:23:02.778Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 279.35 WB : 0.3 miles W of Central Park Blvd",
+    "marker": 279.35,
+    "id": "OpenTMS-Sign5829735435",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070E27520LUS1ML1 : 0.1 miles W of Brighton Blvd",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-24T19:15:16.266Z",
+    "routeName": "I-70E",
+    "direction": "east",
+    "publicName": "I-70 MP 275.20 EB : 0.1 miles W of Brighton Blvd",
+    "marker": 275.2,
+    "id": "OpenTMS-Sign7275380727",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "025S21815LUS3GP2 : 0.4 mi S of 84th Ave DMS",
+    "routeName": "I-25S",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-19T02:40:30.600Z",
+    "publicName": "I-25 218.15 Southbound : 0.4 mile South of 84th Avenue",
+    "direction": "south",
+    "nativeId": "50007817",
+    "marker": 218.2,
+    "id": "OpenTMS-Sign469464",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   },
+   {
+    "name": "070W27710LUS1GP3 : 0.5 miles W of Holly St",
+    "displayStatus": "off",
+    "lastUpdated": "2026-11-18T16:21:44.954Z",
+    "routeName": "I-70W",
+    "direction": "west",
+    "publicName": "I-70 MP 277.10 WB : 0.5 miles W of Holly St",
+    "marker": 277.1,
+    "id": "OpenTMS-Sign6477198693",
+    "communicationStatus": "operational",
+    "_messages": "{}"
+   }
+  ]
+ }
+}
