@@ -3,7 +3,7 @@
 set -u
 curl -sL -o apkeep https://github.com/EFForg/apkeep/releases/latest/download/apkeep-x86_64-unknown-linux-gnu && chmod +x apkeep
 mkdir -p apks
-for pkg in "$@"; do ./apkeep -a "$pkg" apks/ 2>&1 | tail -2; done
+for pkg in "$@"; do ./apkeep -a "$pkg" -d apk-pure apks/ 2>&1 | tail -2; done
 ls -la apks
 for f in apks/*; do
   echo "===== $f"
