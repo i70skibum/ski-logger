@@ -1,8 +1,8 @@
 {
  "backfill": {
-  "done": 76,
+  "done": 80,
   "failed": 0,
-  "left": 64
+  "left": 60
  },
  "forecasts": {
   "2023-03-31": {
@@ -2798,6 +2798,36 @@
     "said": "No delays or traffic congestion expected.",
     "window": null
    }
+  },
+  "2026-11-28": {
+   "E": {
+    "busy": [
+     17,
+     18
+    ],
+    "hit": false,
+    "logged_peak": [
+     17,
+     71.8
+    ],
+    "none": true,
+    "said": "No delays are expected.",
+    "window": null
+   },
+   "W": {
+    "busy": [
+     12,
+     13
+    ],
+    "hit": false,
+    "logged_peak": [
+     12,
+     29.4
+    ],
+    "none": true,
+    "said": "No delays are expected.",
+    "window": null
+   }
   }
  },
  "live": {
@@ -2924,5 +2954,5 @@
   }
  },
  "typical_as_of": "2025-09-18T17:09:54-06:00",
- "updated": "2026-11-28T23:46:08-07:00"
+ "updated": "2026-11-29T00:01:03-07:00"
 }
