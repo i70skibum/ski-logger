@@ -302,25 +302,48 @@ function g70Grid(rows) {
 const g70Day = d => dayLong(d).slice(0, 3);
 const g70Span = w => { const a = clock(w[0]), b = clock(w[1]); return (a.slice(-2) === b.slice(-2) ? a.replace(/ (AM|PM)$/, "") : a).replace(":00", "") + "–" + b.replace(":00", ""); };
 const g70Text = (blocks) => `<details style="font-size:13px;color:#C9D6E0"><summary style="cursor:pointer;color:#7FD1FF;font-size:12px;font-weight:600">Full forecast</summary><div style="display:flex;flex-direction:column;gap:6px;padding-top:8px">${blocks}</div></details>`;
-function renderGoi70(iso, hour, dir, phone) {
-  const G = D.goi70; if (!G) return "";
-  const gr = G.graded || {}, days = [...new Set([iso, ...Object.keys(G.days || {})])].filter(d => d >= addDays(iso, -1)).sort().slice(0, 5);
-  // What I-70 has logged so far today, each way, as the lane's dot.
-  const liveFor = d => { const H = hourly("copper", iso, d, hour), hs = H.vals.map((v, h) => [h, v]).filter(([h]) => H.logged[h] && h >= G70_H0 && h < G70_H1);
+// What I-70 has logged so far today each way (the worst hour 5 AM to 10 PM), for the lane dots and today's running grade.
+function g70Live(iso, hour) {
+  const one = d => { const H = hourly("copper", iso, d, hour), hs = H.vals.map((v, h) => [h, v]).filter(([h]) => H.logged[h] && h >= G70_H0 && h < G70_H1);
     return hs.length ? hs.reduce((a, b) => b[1] > a[1] ? b : a) : null; };
-  const rows = days.map(d => { const rr = { W: (goi70For(d, "W") || {}).r, E: (goi70For(d, "E") || {}).r };
-    return [d === iso ? "Today" : g70Day(d), rr, gr[d] || {}, d === iso ? { W: liveFor("W"), E: liveFor("E") } : {}]; });
-  const today = goi70For(iso, dir), lw = today ? (rows.find(r => r[0] === "Today") || [])[3] : null, lv = lw && lw[dir];
-  const nextWin = days.filter(d => d > iso).map(d => ["E", "W"].map(x => [d, x, (goi70For(d, x) || {}).r]).find(([, , r]) => r && (r.peak || r.window))).find(Boolean);
-  const sum = [today ? `${dir === "W" ? "Up" : "Home"} today: ${today.r.none ? "said clear" : goi70Win(today) ? g70Span(goi70Win(today)) : "see text"}${lv ? `, logged ${plusMin(lv[1])}` : ""}` : "",
-    nextWin ? `${g70Day(nextWin[0])} ${nextWin[1] === "W" ? "up" : "home"} ${g70Span(nextWin[2].peak || nextWin[2].window)}` : ""].filter(Boolean).join(" · ") || esc(G.title || "No forecast posted");
-  const kinds = days.map(d => goi70For(d, "E") || goi70For(d, "W")).filter(Boolean), note = kinds.some(x => x.kind === "typical") ? " Days without a posted forecast show its typical pattern." : kinds.some(x => x.kind === "past") ? " Holiday days without a forecast yet show last season's." : "";
+  return iso === nowParts().iso ? { W: one("W"), E: one("E") } : {};
+}
+// One day's summary line: "up clear · home 1–6 PM", with what's logged so far today.
+function g70Sum(iso, live) {
+  const part = d => { const x = goi70For(iso, d); if (!x) return ""; const w = goi70Win(x), l = live[d];
+    const busy = l && l[1] >= 15;
+    return `${d === "W" ? "up" : "home"} ${x.r.none ? (busy ? "said clear" : "clear") : w ? g70Span(w) : "see text"}${busy ? `, logged ${plusMin(l[1])}` : ""}`; };
+  const x = goi70For(iso, "E") || goi70For(iso, "W"), src = !x ? "" : x.kind === "past" ? ` · last year's ${x.holiday}` : x.kind === "typical" ? " · typical, not posted" : "";
+  return [part("W"), part("E")].filter(Boolean).join(" · ") + src || "no GoI70 forecast for this day";
+}
+// Today: GoI70 for today only, one row, lanes dotted with what's logged so far; text behind "Full forecast".
+function renderGoi70Today(iso, hour, phone) {
+  const G = D.goi70; if (!G) return "";
+  const gx = { W: goi70For(iso, "W"), E: goi70For(iso, "E") }; if (!gx.W && !gx.E) return "";
+  const live = g70Live(iso, hour), sum = g70Sum(iso, live);
+  const body = g70Grid([["Today", { W: (gx.W || {}).r, E: (gx.E || {}).r }, (G.graded || {})[iso] || {}, live]]) +
+    g70Text(["W", "E"].filter(d => gx[d]).map(d => `<span><b>${d === "W" ? "Up" : "Home"}:</b> ${esc(gx[d].r.text)}</span>`).join("") +
+      (G.update ? `<span><b>Weather:</b> ${esc(G.update)}</span>` : "") + `<span class="small muted">From <a href="${esc(G.url)}" target="_blank" rel="noopener">GoI70</a>. Amber: hours it calls slow. Green line: no delays. Dot: logged so far. The rest of the weekend is on the Week tab.</span>`);
+  if (phone) return pmod("goi70", "GoI70", esc(sum), body, "GoI70 for today", 8);
+  return `<section class="card" style="display:flex;flex-direction:column;gap:8px;padding:16px 24px" aria-label="GoI70 for today"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="sg" style="margin:0;font-size:18px;font-weight:600">GoI70</h2><span style="font-size:12px;color:#9FB2C1">${esc(sum)}</span></div>${body}</section>`;
+}
+// Week, under the crowd module: GoI70's whole issue, a row per day (yesterday on, graded once logged), plus the day you
+// picked if the issue doesn't cover it (last season's holiday or its typical pattern). The picked day's label is blue.
+function renderGoi70Week(sel, phone) {
+  const G = D.goi70; if (!G) return "";
+  const { iso, hour } = nowParts(), gr = G.graded || {};
+  const days = [...new Set([...Object.keys(G.days || {}).filter(d => d >= addDays(iso, -1)), sel])].sort().slice(0, 7);
+  const rows = days.map(d => { const lbl = d === iso ? "Today" : g70Day(d);
+    return [d === sel ? `<span style="color:#7FD1FF">${lbl}</span>` : lbl, { W: (goi70For(d, "W") || {}).r, E: (goi70For(d, "E") || {}).r }, gr[d] || {}, d === iso ? g70Live(iso, hour) : {}]; });
+  const kinds = days.map(d => goi70For(d, "E") || goi70For(d, "W")).filter(Boolean);
+  const note = kinds.some(x => x.kind === "typical") ? " Days without a posted forecast show its typical pattern." : kinds.some(x => x.kind === "past") ? " Holiday days without a forecast yet show last season's." : "";
   const legend = `<p style="margin:0;font-size:11px;color:#9FB2C1">Amber: hours it calls slow (solid at its peak). Green line: no delays. Dot: logged peak. ✓ or ✗: right or missed (today's so far, faded).${note}</p>`;
   const text = g70Text([...days.flatMap(d => ["W", "E"].map(x => { const y = goi70For(d, x); return y ? `<span><b>${dayLong(d)} ${x === "W" ? "up" : "home"}:</b> ${esc(y.r.text)}</span>` : ""; })),
     ...(G.summary || []).map(t => `<span>${esc(t)}</span>`), G.update ? `<span><b>Weather:</b> ${esc(G.update)}</span>` : "",
     `<span class="small muted">${G.title ? `${esc(G.title)}, posted ${esc(dayMed(String(G.issued || "").slice(0, 10)))}. ` : ""}From <a href="${esc(G.url)}" target="_blank" rel="noopener">GoI70</a> (I-70 Coalition, from CDOT history). Its minutes are over a normal day, ours over an empty road.</span>`].join(""));
+  const sum = `${dayLong(sel)}: ${g70Sum(sel, sel === iso ? g70Live(iso, hour) : {})}`;
   const body = `${g70Grid(rows)}${legend}${text}`;
-  if (phone) return pmod("goi70", "GoI70 forecast", esc(sum), body, "GoI70 forecast", 8);
+  if (phone) return pmod("wgoi70", "GoI70 forecast", esc(sum), body, "GoI70 forecast", 8);
   return `<section class="card" style="display:flex;flex-direction:column;gap:8px;padding:18px 24px" aria-label="GoI70 forecast"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="sg" style="margin:0;font-size:20px;font-weight:600">GoI70 forecast</h2><span style="font-size:12px;color:#9FB2C1">${esc(sum)}</span></div>${body}</section>`;
 }
 // Its window drawn over a 24-hour bar chart: a dashed line across the hours it names.
@@ -824,7 +847,7 @@ function renderToday() {
   const v = verdictNow(), dir = curDir(), R = ranked(), phone = isPhone();
   const offSeason = S.season === "off" || (S.season === "auto" && !MKEYS.some(isOpen));
   if (offSeason) return `<section class="card" style="background:#13283A;border-color:#2B5573"><span class="kick" style="color:#7FD1FF">Off-season</span><h1 class="sg" style="margin:0;font-size:28px;line-height:1.1;font-weight:700">The lifts are closed. See you next winter.</h1><p style="margin:0;color:#9FB2C1">The logger keeps running, so the traffic model keeps learning. Switch modes in settings.</p></section>`;
-  const call = renderCall(iso, hour, v, dir, phone), news = renderNews(phone), roads = renderRoads(dir, phone), plan = renderPlanner(iso, dir, hour, phone), g70 = renderGoi70(iso, hour, dir, phone), mts = renderMountains(R, dir, phone);
+  const call = renderCall(iso, hour, v, dir, phone), news = renderNews(phone), roads = renderRoads(dir, phone), plan = renderPlanner(iso, dir, hour, phone), g70 = renderGoi70Today(iso, hour, phone), mts = renderMountains(R, dir, phone);
   const foot = `<footer style="font-size:12px;color:#9FB2C1;padding:4px 4px 0">Updated ${fmtTime(D.updated)}, next about ${fmtTime(new Date(Date.parse(D.updated) + 15 * 6e4).toISOString())}. Sources: CDOT COtrip, TomTom, USDA SNOTEL, NWS and 4 models, resort lift reports. <a href="#data">About this dashboard</a></footer>`;
   if (phone) return `${call}${news}${roads}${plan}${g70}${mts}${foot}`;
   return `<div style="display:grid;grid-template-columns:minmax(0,1.29fr) minmax(0,1fr);gap:20px;align-items:stretch">${call}${news}</div>${roads}${plan}${g70}${mts}${foot}`;
@@ -1114,10 +1137,10 @@ function renderWeek() {
   const best = {}; days.forEach(iso => { best[iso] = MKEYS.map(k => S2[k + iso]).filter(Boolean).sort((a, b) => b.score - a.score)[0] || null; });
   if (!UI.weekDay || !days.includes(UI.weekDay)) UI.weekDay = days.reduce((a, iso) => (best[iso] && (!best[a] || best[iso].score > best[a].score)) ? iso : a, days[0]);
   const sel = UI.weekDay, phone = isPhone(), b = best[sel] ? best[sel].k : MKEYS[0];
-  const grid = weekGrid(days, S2, best, sel, phone);
-  // The call names each day's best pick; the planner and crowd follow your destination once you've picked one.
-  const mine = UI.dest && isOpen(UI.dest) ? UI.dest : b;
-  const call = weekCall(sel, b, S2, phone), plan = weekPlanner(sel, mine, phone), crowd = weekCrowd(sel, mine, phone), g70 = weekGoi70(sel, phone), why = weekWhy(sel, S2, best, phone), others = weekOthers(sel, S2, best, phone);
+  // Everything under the grid is one mountain on one day: the square you tapped (or your destination), else the day's best.
+  const mine = UI.dest && isOpen(UI.dest) && S2[UI.dest + sel] ? UI.dest : b;
+  const grid = weekGrid(days, S2, best, sel, phone, mine);
+  const call = weekCall(sel, mine, S2, phone, b), plan = weekPlanner(sel, mine, phone), crowd = weekCrowd(sel, mine, phone), g70 = renderGoi70Week(sel, phone), why = weekWhy(sel, S2, best, phone, mine), others = weekOthers(sel, S2, best, phone, mine);
   const foot = `<footer style="font-size:12px;color:#9FB2C1;padding:4px 4px 0">Snow: NWS plus 4 models. Traffic: the logger's model of past days like this one. Crowd: estimated from traffic until the crowd log has a season. <a href="#data">About this dashboard</a></footer>`;
   if (phone) return `${grid}${call}${plan}${crowd}${g70}${why}${others}${foot}`;
   return `${grid}<div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start"><div style="display:flex;flex-direction:column;gap:20px">${call}${plan}${crowd}${g70}</div><div style="display:flex;flex-direction:column;gap:20px">${why}${others}</div></div>${foot}`;
@@ -1127,17 +1150,19 @@ function weekKey(phone) {
     ["Traffic", "Drive up vs an empty road. Green is under 12% slower, amber 12 to 30%, red over 30%.", `<span style="display:inline-flex;gap:2px">${["g", "a", "r"].map(t => `<span style="width:7px;height:7px;border-radius:50%;background:${TONE[t]}"></span>`).join("")}</span>`, "l"],
     ["Crowd", "Crowd forecast, 1 to 4 bars. Estimated from traffic until the crowd log fills in.", crowdBars(2, 3, 9), "c"],
     ["Best", "The model's top pick for that day.", `<span style="width:10px;height:10px;border-radius:3px;outline:2px solid #EAF1F6;outline-offset:-2px"></span>`, "r"],
+    ["Shown", "The mountain and day the details below are for. Tap any square.", `<span style="width:10px;height:10px;border-radius:3px;outline:2px solid #7FD1FF;outline-offset:-2px"></span>`, "r"],
     ["Rough", "4 or more days out. Treat it as a heads-up, not a plan.", `<span style="display:inline-flex;align-items:center;gap:5px;opacity:.5"><span style="width:10px;height:10px;border-radius:3px;background:#2A6A99"></span></span>`, "r"]];
-  const st = phone ? "display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#9FB2C1;padding:4px 4px 0;white-space:nowrap" : "display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12px;color:#9FB2C1";
+  const st = phone ? "display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:6px 12px;font-size:11px;color:#9FB2C1;padding:4px 4px 0;white-space:nowrap" : "display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12px;color:#9FB2C1";
   return `<div aria-label="Key" style="${st}">${items.map(([n, tt, ic, pos]) => `<span class="ki k${pos}" tabindex="0" role="button" aria-label="${n}: ${tt}">${ic}${n}<span class="tt" role="tooltip">${tt}</span></span>`).join("")}</div>`;
 }
-function weekGrid(days, S2, best, sel, phone) {
+function weekGrid(days, S2, best, sel, phone, mine) {
   const cellData = (k, iso) => { const r = S2[k + iso]; if (!r) return null; const t = tone(r.drivePeak / 90); return { r, t, snow: Math.round(r.snow), ring: best[iso] && best[iso].k === k, cr: crowdEst(iso) }; };
   if (phone) {
     const rows = days.map((iso, i) => { const on = iso === sel, tag = dayTagShort(iso);
       const cells = MKEYS.map(k => { const c = cellData(k, iso); if (!c) return `<span style="display:flex;align-items:center;justify-content:center;border-radius:10px;background:#15232F;font-size:11px;color:#9FB2C1">Closed</span>`;
-        return `<span style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:10px;background:${snowBg(c.snow)};outline:${c.ring ? "2px solid #EAF1F6" : "none"};outline-offset:-2px"><span class="sg" style="font-size:16px;font-weight:600">${c.snow}"</span><span style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:${TONE[c.t]}"></span>${crowdBars(c.cr)}</span></span>`; }).join("");
-      return `<button data-day="${iso}" aria-label="${dayName(iso)}${on ? ", selected" : ""}" style="opacity:${i > 2 ? 0.5 : 1};display:grid;grid-template-columns:84px repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:${on ? "#13283A" : "transparent"};border:1px solid ${on ? "#7FD1FF" : "transparent"};color:#EAF1F6;font:inherit;text-align:left;cursor:pointer;width:100%"><span style="display:flex;flex-direction:column;justify-content:center;line-height:1.2;min-height:52px"><span style="font-weight:600">${dayName(iso)}</span><span style="font-size:11px;color:${tag ? "#FFC566" : "#9FB2C1"}">${tag}</span><span style="font-size:11px;color:#9FB2C1">${leaveShort(iso)}</span></span>${cells}</button>`; }).join("");
+        const me = on && k === mine;
+        return `<button data-wcell="${k}|${iso}" aria-label="${esc(MTS[k].name)} ${dayName(iso)}${me ? ", selected" : ""}" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;padding:0;border:0;border-radius:10px;background:${snowBg(c.snow)};outline:${me ? "3px solid #7FD1FF" : c.ring ? "2px solid #EAF1F6" : "none"};outline-offset:-2px;color:#EAF1F6;font:inherit;cursor:pointer"><span class="sg" style="font-size:16px;font-weight:600">${c.snow}"</span><span style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:${TONE[c.t]}"></span>${crowdBars(c.cr)}</span></button>`; }).join("");
+      return `<div style="opacity:${i > 2 ? 0.5 : 1};display:grid;grid-template-columns:84px repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:${on ? "#13283A" : "transparent"};border:1px solid ${on ? "#7FD1FF" : "transparent"};width:100%"><button data-day="${iso}" aria-label="${dayName(iso)}${on ? ", selected" : ""}" style="display:flex;flex-direction:column;justify-content:center;line-height:1.2;min-height:52px;padding:0;border:0;background:none;color:#EAF1F6;font:inherit;text-align:left;cursor:pointer"><span style="font-weight:600">${dayName(iso)}</span><span style="font-size:11px;color:${tag ? "#FFC566" : "#9FB2C1"}">${tag}</span><span style="font-size:11px;color:#9FB2C1">${leaveShort(iso)}</span></button>${cells}</div>`; }).join("");
     const body = `<div style="display:flex;flex-direction:column;gap:6px"><div style="display:grid;grid-template-columns:84px repeat(4,minmax(0,1fr));gap:4px;padding:0 4px"><span></span>${MKEYS.map(k => `<span style="font-size:12px;font-weight:600;text-align:center">${esc(MTS[k].short)}</span>`).join("")}</div>${rows}${weekKey(true)}</div>`;
     const closed = UI.closed.has("days");
     return `<section class="card${closed ? " closed" : ""}" id="m-days" style="padding:12px;display:flex;flex-direction:column;gap:6px" aria-label="Seven days"><button data-tog="days" aria-expanded="${!closed}" style="${HEADBTN}"><span style="flex:1;min-width:0"><span class="sg" style="display:block;font-size:20px;font-weight:600">Seven days</span><span style="display:block;font-size:12px;color:#9FB2C1;margin-top:2px">Best pick: ${esc(bestRuns(days, best))}</span></span>${PIP()}</button><div class="mbody">${body}</div></section>`;
@@ -1146,7 +1171,8 @@ function weekGrid(days, S2, best, sel, phone) {
   const heads = days.map(iso => { const on = iso === sel, tag = dayTagShort(iso); return `<button data-day="${iso}" style="display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px;border-radius:12px;background:${on ? "#13283A" : "transparent"};border:1px solid ${on ? "#7FD1FF" : "transparent"};color:#EAF1F6;line-height:1.25;font:inherit;cursor:pointer"><span style="font-weight:600">${dayName(iso)}</span><span style="font-size:12px;color:${tag ? "#FFC566" : "#9FB2C1"}">${tag || "&nbsp;"}</span><span style="font-size:12px;color:#9FB2C1">${leaveShort(iso)}</span></button>`; }).join("");
   const rows = MKEYS.map(k => `<div style="display:grid;${cols}"><div style="display:flex;flex-direction:column;justify-content:center;line-height:1.25"><span class="sg" style="font-size:16px;font-weight:600">${esc(MTS[k].name)}</span><span style="font-size:12px;color:#9FB2C1">${esc(MTS[k].way)}</span></div>${days.map((iso, i) => { const c = cellData(k, iso);
       if (!c) return `<div style="display:flex;align-items:center;justify-content:center;height:64px;border-radius:12px;background:#15232F;font-size:12px;color:#9FB2C1">Closed</div>`;
-      return `<button data-day="${iso}" style="opacity:${i > 2 ? 0.5 : 1};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:64px;border:0;border-radius:12px;background:${snowBg(c.snow)};outline:${c.ring ? "2px solid #EAF1F6" : "none"};outline-offset:-2px;color:#EAF1F6;font:inherit;cursor:pointer" title="${esc(MTS[k].name)} ${dayName(iso)}: score ${c.r.score}"><span class="sg" style="font-size:20px;font-weight:600;line-height:1">${c.snow}"</span><span style="display:flex;align-items:center;gap:8px;font-size:12px"><span style="display:flex;align-items:center;gap:4px;color:#C9D6E0"><span style="width:8px;height:8px;border-radius:50%;background:${TONE[c.t]}"></span>${WORD[c.t]}</span>${crowdBars(c.cr, 4, 9)}</span></button>`; }).join("")}</div>`).join("");
+      const me = iso === sel && k === mine;
+      return `<button data-wcell="${k}|${iso}" aria-label="${esc(MTS[k].name)} ${dayName(iso)}${me ? ", selected" : ""}" style="opacity:${i > 2 ? 0.5 : 1};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:64px;border:0;border-radius:12px;background:${snowBg(c.snow)};outline:${me ? "3px solid #7FD1FF" : c.ring ? "2px solid #EAF1F6" : "none"};outline-offset:-2px;color:#EAF1F6;font:inherit;cursor:pointer" title="${esc(MTS[k].name)} ${dayName(iso)}: score ${c.r.score}"><span class="sg" style="font-size:20px;font-weight:600;line-height:1">${c.snow}"</span><span style="display:flex;align-items:center;gap:8px;font-size:12px"><span style="display:flex;align-items:center;gap:4px;color:#C9D6E0"><span style="width:8px;height:8px;border-radius:50%;background:${TONE[c.t]}"></span>${WORD[c.t]}</span>${crowdBars(c.cr, 4, 9)}</span></button>`; }).join("")}</div>`).join("");
   return `<section class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px 24px" aria-label="Seven days"><div style="overflow-x:auto"><div style="min-width:980px;display:flex;flex-direction:column;gap:6px"><div style="display:grid;${cols}"><span></span>${heads}</div>${rows}</div></div>${weekKey(false)}</section>`;
 }
 function weekVerdict(iso, b, S2) {
@@ -1159,7 +1185,20 @@ function weekVerdict(iso, b, S2) {
   if (!weekend && !off) return r.snow >= 3 ? "Fresh snow on a weekday. Call in sick." : "Empty roads, empty lifts.";
   return r.snow >= 1 ? "Should be a good one. Go get it." : "Old snow, normal traffic. Groomer day.";
 }
-function weekCall(iso, b, S2, phone) {
+// How sure the model is for one mountain on one day, as three small 4-step meters (details on hover or tap).
+// Snow: days out plus whether the models agree. Traffic: how many past days like this one are logged. Crowd: still an estimate.
+function weekConfidence(k, iso, r) {
+  const out = Math.round((Date.parse(iso + "T12:00:00Z") - Date.parse(nowParts().iso + "T12:00:00Z")) / 864e5);
+  const snow = r ? Math.max(1, Math.min(4, (out <= 1 ? 3 : out <= 3 ? 2 : 1) + (r.agree ? 1 : 0))) : 1;
+  const snowWhy = `${out === 0 ? "today" : out === 1 ? "tomorrow" : out + " days out"}, ${r && r.n ? `${r.n} models ${r.agree ? "agree" : "disagree"}` : "few models"}`;
+  const t = baseType(iso), dow = pyDow(iso), cov = D.model.coverage || {};
+  const n = t === "typical" ? Math.min(((cov[`${dow}-amW`] || {}).n || 0), ((cov[`${dow}-pmE`] || {}).n || 0)) : (((D.model.day_types || {})[t] || {}).windows || 0);
+  const traffic = MTS[k].eldora ? 1 : n >= 6 ? 4 : n >= 3 ? 3 : n >= 1 ? 2 : 1;
+  const trafficWhy = MTS[k].eldora ? "no hourly history for Eldora yet" : `${n} ${t === "typical" ? dayLong(iso) : t} ${n === 1 ? "day" : "days"} logged${n < 6 ? " of 6" : ""}`;
+  const m = (lbl, v, why) => `<span class="ki kl" tabindex="0" role="button" aria-label="${lbl} confidence ${v} of 4: ${esc(why)}" style="display:inline-flex;align-items:center;gap:6px"><span style="font-size:12px;color:#9FB2C1">${lbl}</span><span style="display:inline-flex;gap:2px">${[1, 2, 3, 4].map(i => `<span style="width:6px;height:${6 + i * 2}px;align-self:flex-end;border-radius:1px;background:${i <= v ? "#7FD1FF" : "#2C3E50"}"></span>`).join("")}</span><span class="tt" role="tooltip">${esc(why)}</span></span>`;
+  return `<div style="display:flex;flex-direction:column;gap:4px"><span class="kick">Confidence</span><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${m("Snow", snow, snowWhy)}${m("Traffic", traffic, trafficWhy)}${m("Crowd", 1, "estimated from traffic until the crowd log has a season")}</div></div>`;
+}
+function weekCall(iso, b, S2, phone, bestK) {
   const line = weekVerdict(iso, b, S2), p = dayProfile(iso), lh = p.leaveH, r = S2[b + iso];
   const q = r ? (r.tmax != null && r.tmax <= 30 ? "cold and light" : r.tmax != null && r.tmax >= 36 ? "warm and heavy" : "medium density") : "";
   const peakH = Object.keys(p.up).map(Number).reduce((a, h) => p.up[h] > p.up[a] ? h : a, 5);
@@ -1173,22 +1212,12 @@ function weekCall(iso, b, S2, phone) {
     ${st("Leave", lh != null && p.upPeak >= 10 ? `By ${clock(lh)}` : "Any time", lh != null && p.upPeak >= 10 ? `${plusMin(p.up[lh] || 0)} min then` : "no rush", "#9FB2C1")}
     ${st("Home", homeH != null ? `By ${clock(homeH).replace("12 PM", "noon")}` : "Any time", homeAfter != null ? `or after ${clock(homeAfter + 1)}` : "no rush", "#9FB2C1")}</div>`;
   const chips = tags.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${tags.join("")}</div>` : "";
-  const kick = `<span class="kick" style="color:#7FD1FF">${dayLong(iso)} · forecast</span>`, h1 = `<h1 class="sg" style="margin:0;font-size:${phone ? 26 : 40}px;line-height:1.1;font-weight:700">${esc(line)}</h1>`;
+  const conf = weekConfidence(b, iso, r);
+  const kick = `<span class="kick" style="color:#7FD1FF">${dayLong(iso)} · ${esc(MTS[b].short)} · ${bestK && bestK !== b ? `best is ${esc(MTS[bestK].short)}` : "best pick"}</span>`, h1 = `<h1 class="sg" style="margin:0;font-size:${phone ? 26 : 40}px;line-height:1.1;font-weight:700">${esc(line)}</h1>`;
   const whyP = why ? `<p style="margin:0;color:#C9D6E0${phone ? "" : ";font-size:16px"}">${esc(why)}</p>` : "";
-  if (!phone) return `<section class="card" style="background:#13283A;border-color:#2B5573;display:flex;flex-direction:column;gap:12px;padding:24px" aria-label="${dayLong(iso)}'s call">${kick}${h1}${whyP}${stats}${chips}</section>`;
+  if (!phone) return `<section class="card" style="background:#13283A;border-color:#2B5573;display:flex;flex-direction:column;gap:12px;padding:24px" aria-label="${dayLong(iso)}'s call">${kick}${h1}${whyP}${stats}${conf}${chips}</section>`;
   const closed = UI.closed.has("wcall");
-  return `<section class="card${closed ? " closed" : ""}" id="m-wcall" style="background:#13283A;border-color:#2B5573;display:flex;flex-direction:column;gap:10px;padding:16px" aria-label="${dayLong(iso)}'s call"><button data-tog="wcall" aria-expanded="${!closed}" style="display:flex;align-items:flex-start;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;color:#EAF1F6;font:inherit;text-align:left;cursor:pointer"><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">${kick}${h1}</span>${PIP("k")}</button><div class="mbody" style="display:flex;flex-direction:column;gap:10px">${whyP}${stats}${chips}</div></section>`;
-}
-// GoI70 for the selected day, under the crowd module: one row, a lane each way, the text behind "Full forecast".
-function weekGoi70(iso, phone) {
-  const gx = { W: goi70For(iso, "W"), E: goi70For(iso, "E") }, gk = gx.E || gx.W; if (!gk) return "";
-  const src = gk.kind === "past" ? `last year's ${esc(gk.holiday)}` : gk.kind === "typical" ? "typical, not posted yet" : "";
-  const part = d => { const x = gx[d]; if (!x) return ""; const w = goi70Win(x); return `${d === "W" ? "up" : "home"} ${x.r.none ? "clear" : w ? g70Span(w) : "see text"}`; };
-  const sum = [part("W"), part("E")].filter(Boolean).join(" · ") + (src ? ` (${src})` : "");
-  const body = g70Grid([[g70Day(iso), { W: (gx.W || {}).r, E: (gx.E || {}).r }, ((D.goi70 || {}).graded || {})[iso] || {}, {}]]) +
-    g70Text(["W", "E"].filter(d => gx[d]).map(d => `<span><b>${d === "W" ? "Up" : "Home"}:</b> ${esc(gx[d].r.text)}</span>`).join("") + `<span class="small muted">From <a href="${esc(D.goi70.url)}" target="_blank" rel="noopener">GoI70</a>${src ? `, ${src}` : ""}. Amber: hours it calls slow. Green line: no delays.</span>`);
-  if (phone) return pmod("wgoi70", "GoI70", esc(sum), body, `GoI70 for ${dayLong(iso)}`, 8);
-  return `<section class="card" style="display:flex;flex-direction:column;gap:8px;padding:16px 24px" aria-label="GoI70 for ${dayLong(iso)}"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="sg" style="margin:0;font-size:18px;font-weight:600">GoI70</h2><span style="font-size:12px;color:#9FB2C1">${esc(sum)}</span></div>${body}</section>`;
+  return `<section class="card${closed ? " closed" : ""}" id="m-wcall" style="background:#13283A;border-color:#2B5573;display:flex;flex-direction:column;gap:10px;padding:16px" aria-label="${dayLong(iso)}'s call"><button data-tog="wcall" aria-expanded="${!closed}" style="display:flex;align-items:flex-start;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;color:#EAF1F6;font:inherit;text-align:left;cursor:pointer"><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">${kick}${h1}</span>${PIP("k")}</button><div class="mbody" style="display:flex;flex-direction:column;gap:10px">${whyP}${stats}${conf}${chips}</div></section>`;
 }
 function weekPlanner(iso, b, phone) {
   const dir = UI.weekDir, M = MTS[b], share = M.eldora ? 0 : M.bands / 9, vals = [...Array(24).keys()].map(h => r1(expected(iso, dir, h) * share)), p = dayProfile(iso);
@@ -1247,9 +1276,9 @@ function weekCrowd(iso, b, phone) {
   if (phone) return pmod("wcrowd", `Crowd ${dayLong(iso)}`, `${esc(M.short)}: peak ${peakTxt}, lift waits n/a`, `<div class="row" style="justify-content:space-between;align-items:baseline;gap:8px">${chip}</div>${body}`, `${dayLong(iso)} crowd forecast`);
   return `<section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px 24px" aria-label="${dayLong(iso)} crowd forecast"><div class="row" style="justify-content:space-between;align-items:baseline;gap:8px"><h2 class="sg" style="margin:0;font-size:22px;font-weight:600">Crowd ${dayLong(iso)}</h2>${chip}</div>${body}</section>`;
 }
-function weekWhy(iso, S2, best, phone) {
-  const b = best[iso]; if (!b) return "";
-  const rs = MKEYS.map(k => S2[k + iso]).filter(Boolean).sort((x, y) => y.score - x.score), nxt = rs[1];
+function weekWhy(iso, S2, best, phone, mk) {
+  const b = (mk && S2[mk + iso]) || best[iso]; if (!b) return "";
+  const rs = MKEYS.map(k => S2[k + iso]).filter(Boolean).sort((x, y) => y.score - x.score), rank = rs.findIndex(x => x.k === b.k) + 1, nxt = rank === 1 ? rs[1] : rs[0];
   const f = b.f, row = (n, v, t) => `<div class="row"><span style="width:76px;color:#9FB2C1">${n}</span><span style="flex:1;height:6px;border-radius:3px;background:#22364A"><span style="display:block;width:${Math.round(Math.max(0.03, Math.min(1, v)) * 100)}%;height:6px;border-radius:3px;background:#7FD1FF"></span></span><span style="width:${phone ? 58 : 64}px;text-align:right">${esc(t)}</span></div>`;
   const rows = `<div style="display:flex;flex-direction:column;gap:6px;font-size:12px">${row("Snow", f.snow / 40, `${r1(b.snow)} in`)}${row("Drive", 1 + f.drive / 15, b.drivePeak >= 1 ? `+${Math.round(b.drivePeak)} peak` : "clear")}${row("Wind", 1 + f.wind / 20, b.gust != null ? Math.round(b.gust) + " mph" : "n/a")}${row("Crowd", 1 + f.crowd / 9, CROWD_WORD[crowdEst(iso)])}${row("Snowy drive", 1 + f.roads / 9, f.roads ? String(f.roads).replace("-", "−") : "0")}</div>`;
   const scaleMax = Math.max(10, Math.ceil((b.hi || 0) / 5) * 5), pos = v => Math.min(100, (v || 0) / scaleMax * 100).toFixed(0);
@@ -1259,16 +1288,17 @@ function weekWhy(iso, S2, best, phone) {
   if (nxt) { const why = []; if (nxt.snow < b.snow - 0.5) why.push(`less snow (${r1(nxt.snow)} in)`); else if (nxt.snow > b.snow + 0.5) why.push(`more snow (${r1(nxt.snow)} in)`);
     if (nxt.drivePeak < b.drivePeak - 2) why.push(`traffic peaks at only +${Math.round(nxt.drivePeak)} min`); else if (nxt.drivePeak > b.drivePeak + 2) why.push(`a worse drive (+${Math.round(nxt.drivePeak)} peak)`);
     if ((nxt.gust || 0) > (b.gust || 0) + 8) why.push(`gusts to ${Math.round(nxt.gust)} mph`);
-    cmp = ` Next best is ${MTS[nxt.k].name} at ${nxt.score}${why.length ? ": " + why.join(why.length > 1 && /^more|^less/.test(why[0]) ? " but " : " and ") : ""}.`; }
+    cmp = ` ${rank === 1 ? "Next best" : "Best"} is ${MTS[nxt.k].name} at ${nxt.score}${why.length ? ": " + why.join(why.length > 1 && /^more|^less/.test(why[0]) ? " but " : " and ") : ""}.`; }
   const body = `${rows}${models}<span style="font-size:12px;color:#9FB2C1">Score ${b.score}.${cmp}</span>`;
-  const title = `Why ${MTS[b.k].name} ${dayLong(iso)}`;
-  if (phone) return pmod("wwhy", title, `Score ${b.score}${nxt ? ` · next best ${MTS[nxt.k].name} ${nxt.score}` : ""}`, body, title, 10);
+  const title = rank === 1 ? `Why ${MTS[b.k].name} ${dayLong(iso)}` : `${MTS[b.k].name} ${dayLong(iso)}: #${rank}`;
+  if (phone) return pmod("wwhy", title, `Score ${b.score}${nxt ? ` · ${rank === 1 ? "next best" : "best"} ${MTS[nxt.k].name} ${nxt.score}` : ""}`, body, title, 10);
   return `<section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px 24px" aria-label="${title}"><h2 class="sg" style="margin:0;font-size:20px;font-weight:600">${title}</h2>${body}</section>`;
 }
-function weekOthers(iso, S2, best, phone) {
-  const rs = MKEYS.map(k => S2[k + iso]).filter(Boolean).sort((a, b) => b.score - a.score).slice(1);
+function weekOthers(iso, S2, best, phone, mk) {
+  const all = MKEYS.map(k => S2[k + iso]).filter(Boolean).sort((a, b) => b.score - a.score), shown = (mk && S2[mk + iso]) ? mk : (all[0] || {}).k;
+  const rs = all.filter(r => r.k !== shown);
   if (!rs.length) return "";
-  const rows = rs.map((r, i) => `<div class="row" style="padding:${phone ? 10 : 12}px 0;${i ? "border-top:1px solid #22364A" : ""}"><span class="sg" style="font-weight:700;color:#9FB2C1;width:${phone ? 14 : 16}px">${i + 2}</span><div style="flex:1"><div style="font-weight:600">${esc(MTS[r.k].name)}</div><div style="font-size:12px;color:#9FB2C1">${r1(r.snow)} in${phone || r.lo == null ? "" : ` (${r1(r.lo)}–${r1(r.hi)})`} · ${phone ? "peak" : "traffic peak"} +${Math.round(r.drivePeak)} · gusts ${r.gust != null ? Math.round(r.gust) : "n/a"}</div></div><span class="chip" style="border-color:#4A4682;color:#C1B6FF">Crowd ${CROWD_WORD[crowdEst(iso)].toLowerCase()}</span><span class="sg" style="font-weight:600;width:${phone ? 24 : 28}px;text-align:right">${r.score}</span></div>`).join("");
+  const rows = rs.map((r, i) => `<div class="row" data-wcell="${r.k}|${iso}" role="button" tabindex="0" aria-label="Show ${esc(MTS[r.k].name)} ${dayLong(iso)}" style="cursor:pointer;padding:${phone ? 10 : 12}px 0;${i ? "border-top:1px solid #22364A" : ""}"><span class="sg" style="font-weight:700;color:#9FB2C1;width:${phone ? 14 : 16}px">${all.indexOf(r) + 1}</span><div style="flex:1"><div style="font-weight:600">${esc(MTS[r.k].name)}</div><div style="font-size:12px;color:#9FB2C1">${r1(r.snow)} in${phone || r.lo == null ? "" : ` (${r1(r.lo)}–${r1(r.hi)})`} · ${phone ? "peak" : "traffic peak"} +${Math.round(r.drivePeak)} · gusts ${r.gust != null ? Math.round(r.gust) : "n/a"}</div></div><span class="chip" style="border-color:#4A4682;color:#C1B6FF">Crowd ${CROWD_WORD[crowdEst(iso)].toLowerCase()}</span><span class="sg" style="font-weight:600;width:${phone ? 24 : 28}px;text-align:right">${r.score}</span></div>`).join("");
   if (phone) { const closed = UI.closed.has("wother");
     return `<section class="card${closed ? " closed" : ""}" id="m-wother" style="display:flex;flex-direction:column;padding:6px 16px" aria-label="Other mountains ${dayLong(iso)}"><button data-tog="wother" aria-expanded="${!closed}" style="${HEADBTN}"><span style="flex:1;min-width:0"><span class="sg" style="display:block;font-size:20px;font-weight:600">Other mountains</span><span style="display:block;font-size:12px;color:#9FB2C1;margin-top:2px">${rs.map(r => `${MTS[r.k].name} ${r.score}`).join(" · ")}</span></span>${PIP()}</button><div class="mbody" style="display:flex;flex-direction:column;gap:0">${rows}</div></section>`; }
   return `<section class="card" style="display:flex;flex-direction:column;gap:0;padding:8px 24px" aria-label="Other mountains ${dayLong(iso)}">${rows}</section>`;
@@ -1500,7 +1530,7 @@ function render() {
 // Rows that act as buttons (role="button" on a li or div) answer Enter and Space like buttons do.
 document.addEventListener("keydown", ev => { const t = ev.target; if ((ev.key === "Enter" || ev.key === " ") && t && t.getAttribute && t.getAttribute("role") === "button" && t.tagName !== "BUTTON") { ev.preventDefault(); t.click(); } });
 document.addEventListener("click", ev => {
-  const t = ev.target.closest("[data-hgo],[data-pick],[data-dest],[data-win],[data-compare],[data-dismiss],[data-goweek],[data-settings],[data-ph],[data-mapmode],[data-tog],[data-dir],[data-m],[data-day],[data-wdir],[data-cm],[data-hday],[data-hdir],[data-hm],[data-close],[data-alert],[data-pass],[data-flip],[data-season],.bars i[data-h]");
+  const t = ev.target.closest("[data-hgo],[data-wcell],[data-pick],[data-dest],[data-win],[data-compare],[data-dismiss],[data-goweek],[data-settings],[data-ph],[data-mapmode],[data-tog],[data-dir],[data-m],[data-day],[data-wdir],[data-cm],[data-hday],[data-hdir],[data-hm],[data-close],[data-alert],[data-pass],[data-flip],[data-season],.bars i[data-h]");
   if (!t) return;
   const d = t.dataset;
   if (d.tog) { if (!isPhone()) return; const sec = $("m-" + d.tog); const c = !sec.classList.contains("closed"); sec.classList.toggle("closed", c); t.setAttribute("aria-expanded", !c); c ? UI.closed.add(d.tog) : UI.closed.delete(d.tog); store.set("closed", [...UI.closed]); return; }
@@ -1517,6 +1547,7 @@ document.addEventListener("click", ev => {
   else if (d.mapmode) { UI.mapMode = d.mapmode; store.set("mapMode", UI.mapMode); }
   else if (d.dir) { UI.dir = d.dir; UI.selHour = null; UI.win = null; }
   else if (d.m) { if (d.m === dest() && openMtn() === d.m) UI.openM = ""; else setDest(d.m); }
+  else if (d.wcell) { const [k, day] = d.wcell.split("|"); UI.weekDay = day; setDest(k); UI.crowdM = null; }
   else if (d.day) { UI.weekDay = d.day; UI.crowdM = null; }
   else if (d.wdir) UI.weekDir = d.wdir;
   else if (d.cm) { setDest(d.cm); UI.crowdM = null; }
