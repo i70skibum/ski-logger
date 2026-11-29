@@ -5,7 +5,7 @@
  "cdot_coverage_v": 1,
  "crowd_now": {
   "abasin": {
-   "at": "2026-11-29T14:46:01-07:00",
+   "at": "2026-11-29T15:01:01-07:00",
    "level": 2,
    "lifts": {
     "open": 3,
@@ -13,31 +13,31 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T14:46:01-07:00",
+     "at": "2026-11-29T15:01:01-07:00",
      "cams": 1,
      "counts": 3,
      "days": 2,
-     "latest": 19,
+     "latest": 22,
      "level": 3,
      "mode": "provisional",
-     "n": 36,
-     "per_cam": 36.0
+     "n": 22,
+     "per_cam": 22.0
     },
     "parking": {
-     "at": "2026-11-29T14:31:09-07:00",
+     "at": "2026-11-29T15:01:01-07:00",
      "level": 1,
      "word": "Empty"
     },
     "road": {
-     "at": "2026-11-29T14:31:09-07:00",
-     "corrected": 1.19,
-     "level": 2,
+     "at": "2026-11-29T15:01:01-07:00",
+     "corrected": 1.32,
+     "level": 3,
      "live": true,
-     "ratio": 1.31,
+     "ratio": 1.36,
      "ref": {
-      "down": 0.31,
+      "down": 0.25,
       "name": "Loveland Pass",
-      "up": 0.12
+      "up": 0.04
      },
      "weather": false
     }
@@ -47,7 +47,7 @@
    ]
   },
   "copper": {
-   "at": "2026-11-29T14:46:01-07:00",
+   "at": "2026-11-29T15:01:01-07:00",
    "level": 3,
    "lifts": {
     "open": 6,
@@ -55,26 +55,26 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T14:46:01-07:00",
+     "at": "2026-11-29T15:01:01-07:00",
      "cams": 4,
      "counts": 3,
      "days": 2,
-     "latest": 71,
+     "latest": 32,
      "level": 3,
      "mode": "provisional",
-     "n": 71,
-     "per_cam": 31.0
+     "n": 55,
+     "per_cam": 25.0
     },
     "road": {
-     "at": "2026-11-29T14:31:09-07:00",
+     "at": "2026-11-29T15:01:01-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.07,
+      "down": 0.08,
       "name": "I-70 Frisco to Copper",
-      "up": 0.01
+      "up": 0.0
      },
      "weather": false
     }
@@ -85,7 +85,7 @@
    ]
   },
   "eldora": {
-   "at": "2026-11-29T14:46:01-07:00",
+   "at": "2026-11-29T15:01:01-07:00",
    "level": 1,
    "lifts": {
     "open": 2,
@@ -93,7 +93,7 @@
    },
    "signals": {
     "road": {
-     "at": "2026-11-29T14:31:09-07:00",
+     "at": "2026-11-29T15:01:01-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
@@ -106,7 +106,7 @@
    ]
   },
   "winterpark": {
-   "at": "2026-11-29T14:46:01-07:00",
+   "at": "2026-11-29T15:01:01-07:00",
    "level": 1,
    "lifts": {
     "open": 6,
@@ -114,22 +114,22 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T14:46:01-07:00",
+     "at": "2026-11-29T15:01:01-07:00",
      "cams": 2,
      "counts": 3,
      "days": 1,
-     "latest": 10,
+     "latest": 13,
      "level": 1,
      "mode": "provisional",
-     "n": 10,
-     "per_cam": 5.0
+     "n": 13,
+     "per_cam": 6.5
     },
     "road": {
-     "at": "2026-11-29T14:31:09-07:00",
-     "corrected": 1.22,
+     "at": "2026-11-29T15:01:01-07:00",
+     "corrected": 1.19,
      "level": 2,
      "live": true,
-     "ratio": 1.27,
+     "ratio": 1.24,
      "ref": {
       "down": 0.08,
       "name": "Berthoud Pass",
@@ -3022,7 +3022,7 @@
  },
  "goi70_last": "2026-11-29T20:46:01+00:00",
  "history_v": 5,
- "last_run": "2026-11-29T14:46:01-07:00",
+ "last_run": "2026-11-29T15:01:01-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-29": {
@@ -3679,7 +3679,7 @@
   "wolfcreek": "https://api.weather.gov/gridpoints/PUB/15,36"
  },
  "outlook_last": "2026-11-29T19:45:58+00:00",
- "parking_last": "2026-11-29T14:31:09-07:00",
+ "parking_last": "2026-11-29T15:01:01-07:00",
  "road_conditions": {
   "100": "4s-9 - wet in areas, icy spots",
   "101": "4s-9 - wet in areas, icy spots",
@@ -3780,7 +3780,7 @@
   "purgatory": "2026-11-29 13:00",
   "steamboat": "2026-11-29 13:00",
   "sunlight": "2026-11-29 13:00",
-  "telluride": "2026-11-29 12:00",
+  "telluride": "2026-11-29 13:00",
   "vail": "2026-11-29 13:00",
   "winterpark": "2026-11-29 13:00",
   "wolfcreek": "2026-11-29 13:00"
@@ -4039,18 +4039,18 @@
   "I70W083",
   "I70W088"
  ],
- "tomtom_crowd_last": "2026-11-29T21:31:09+00:00",
- "tomtom_flow_last": "2026-11-29T21:31:09+00:00",
- "tomtom_routing_last": "2026-11-29T21:46:01+00:00",
+ "tomtom_crowd_last": "2026-11-29T22:01:01+00:00",
+ "tomtom_flow_last": "2026-11-29T22:01:01+00:00",
+ "tomtom_routing_last": "2026-11-29T22:01:01+00:00",
  "tomtom_use": {
   "crowd": {
-   "2026-11": 168
+   "2026-11": 172
   },
   "flow": {
-   "2026-11": 4164
+   "2026-11": 4180
   },
   "routing": {
-   "2026-11": 4735
+   "2026-11": 4747
   }
  },
  "traffic_model_last": "2026-11-29T20:46:01+00:00",
