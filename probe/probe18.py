@@ -4,7 +4,7 @@ src = urllib.request.urlopen("https://raw.githubusercontent.com/i70skibum/ski-lo
 os.makedirs("main_copy/data", exist_ok=True)
 open("main_copy/logger.py", "w").write(src)
 open("main_copy/data/skilynx_lifts.json", "wb").write(urllib.request.urlopen("https://raw.githubusercontent.com/i70skibum/ski-logger/main/data/skilynx_lifts.json", timeout=30).read())
-sys.path.insert(0, "main_copy"); os.chdir("main_copy")
+sys.path.insert(0, os.path.abspath("main_copy")); os.chdir("main_copy")
 import logger as L
 w = L.app_lift_waits()
 for k, v in w.items():
