@@ -1434,7 +1434,16 @@ function renderData() {
   const lastG = (m.graded || []).slice(-1)[0], dg = Object.values(D.daily_predictions || {}).filter(p => p.mean_error_min != null), dErr = dg.length ? r1(dg.reduce((a, p) => a + p.mean_error_min, 0) / dg.length) : null;
   const smart = barRow("Traffic, I-70", conf, `${Math.round(conf / 100 * 42)} of 42 typical days logged (6 of each weekday window). Holidays and breaks don't count.`, "#7FD1FF") +
     barRow("Alternate routes", rconf, "Weekend windows on each alternate, 6 typical weekends each.", "#7FD1FF") +
-    barRow("Crowd", crowdOn ? 1 : 0, crowdOn ? "Logging: last-mile traffic at all four, people counts from Copper and A-Basin base cameras, and A-Basin's lot status. App lift waits are skipped (app-only)." : "Starts with the first crowd reading (last-mile traffic trial).", "#8C7FE0") +
+    barRow("Crowd", crowdOn ? 1 : 0, crowdOn ? (() => {
+      // Built from the logger's own source list, so this line can't fall behind what is actually logged.
+      const cs = (D.sources || {}).crowd_sources || [], order = ["waits", "cameras", "parking", "lifts", "last_mile"];
+      const say = { waits: "lift waits at all four (resort lift feeds, 7 AM to 5 PM)", cameras: "people counts from the Copper, A-Basin and Winter Park base cams",
+        parking: "A-Basin's lot status", lifts: "lifts open", last_mile: "weather-corrected last-mile traffic" };
+      const pick = st => cs.filter(c => c.status === st).sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key)).map(c => say[c.key] || esc(c.name || c.key));
+      const list = a => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0] || "";
+      const on = pick("trial"), next = pick("not yet"), skip = pick("skipped");
+      return (on.length ? `Logging: ${list(on)}.` : "No crowd sources running.") + (next.length ? ` Coming: ${list(next)}.` : "") + (skip.length ? ` Skipped: ${list(skip)}.` : "");
+    })() : "Starts with the first crowd reading.", "#8C7FE0") +
     `<div class="row" style="justify-content:space-between;padding-top:8px;border-top:1px solid var(--line)"><span class="small" style="color:var(--ink3)">${dErr != null ? `Accuracy, ${dg.length} graded day${dg.length > 1 ? "s" : ""}` : "Accuracy, last graded weekend"}</span><span><b class="sg" style="font-size:18px">${dErr != null ? dErr : lastG ? r1(lastG.mean_error_min) : "n/a"} min</b> <span class="small muted">off on average</span> <a href="#history" class="small" style="font-weight:600">History ›</a></span></div>`;
   // Training progress: running confidence after each logged day, plus where it heads at this pace.
   const counts = {}, series = (m.daily || []).map(x => { const dow = pyDow(x.d); if (x.typical) ["amW", "pmW", "pmE"].forEach((w, j) => { if (x.win[j]) counts[dow + "-" + w] = (counts[dow + "-" + w] || 0) + 1; });
