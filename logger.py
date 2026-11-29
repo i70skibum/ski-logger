@@ -1916,8 +1916,8 @@ CROWD_SOURCES = [
      "note": "Weight 3, the lead signal. Counted in small tiles since Nov 28; provisional fixed scale until 3 days of counts"},
     {"key": "lifts", "name": "Share of lifts open", "status": "trial",
      "note": "Raises the level when under 40% of lifts are open and other signals show people"},
-    {"key": "app_waits", "name": "Lift waits in the Copper and Winter Park apps", "status": "skipped",
-     "note": "App-only; reading it would mean a private API, likely against the apps' terms"},
+    {"key": "waits", "name": "Lift wait times from the resorts' lift feeds", "status": "trial",
+     "note": "Weight 3. Copper and Eldora lift feeds and Winter Park's Mtn Powder feed (what the apps read), 7 AM to 5 PM; A-Basin not found yet. Ian approved using them Nov 28"},
     {"key": "parking", "name": "Parking lot status and reservations left", "status": "trial",
      "note": "Weight 2. A-Basin lot status from its parking page; Copper, Winter Park and Eldora publish no lot status or reservations"},
 ]
@@ -2030,6 +2030,78 @@ def log_crowd_parking(state):
 
 
 # ---------------------------------------------------------------------------
+# Lift waits and live lift status (Nov 28, Ian: use the app lift waits)
+# ---------------------------------------------------------------------------
+# Copper and Eldora (POWDR) publish every lift with status, wait_time, occupancy and capacity; Winter Park's
+# Mtn Powder feed (the one Alterra's sites and the Ikon Pass app read) has WaitTime per lift and a soldOut flag.
+# Found by probe round 4 on Nov 28 after the lifts closed, so the wait fields were empty; this logs whatever
+# they carry from the next ski day on. Each run also gives a live open-lift count (the Worker's is twice a day).
+LIFT_FEEDS = {
+    "copper": ("powdr", "https://api.coppercolorado.com/api/v1/dor/drupal/lifts"),
+    "eldora": ("powdr", "https://api.eldora.com/api/v1/dor/drupal/lifts"),
+    "winterpark": ("mtnpowder", "https://mtnpowder.com/feed?resortId=5"),
+}
+LIFT_WAIT_HOURS = (7, 17)
+WAIT_LEVELS = (3, 7, 12)        # mean minutes across open lifts for Busy, Packed, Slammed
+
+
+def _wait_minutes(v):
+    """'5', '5 min', '5:00', '<5', '10+' -> minutes; '', '--', None -> None."""
+    s = str(v if v is not None else "").strip().lower()
+    m = re.match(r"^[<>~]?\s*(\d+(?:\.\d+)?)(?::(\d{2}))?", s)
+    if not m:
+        return None
+    return float(m.group(1)) + (int(m.group(2)) / 60 if m.group(2) else 0)
+
+
+def log_lift_waits(state):
+    if not (LIFT_WAIT_HOURS[0] <= NOW.hour < LIFT_WAIT_HOURS[1]):
+        return "outside lift hours"
+    rows, done = [], []
+    for rk, (kind, url) in LIFT_FEEDS.items():
+        try:
+            data = fetch_json(url, {"Accept": "application/json"})
+        except Exception as e:
+            log_error(f"lift_waits:{rk}", str(e)[:300])
+            continue
+        lifts, extra = [], ""
+        if kind == "powdr":
+            for x in data if isinstance(data, list) else []:
+                lifts.append({"name": x.get("name", ""), "status": str(x.get("status", "")).lower(), "wait": x.get("wait_time"),
+                              "occ": x.get("occupancy"), "cap": x.get("capacity")})
+        else:
+            for a in data.get("MountainAreas") or []:
+                for l in a.get("Lifts") or []:
+                    if re.search(r"carpet|sled", str(l.get("LiftType", "")) + " " + str(l.get("Name", "")), re.I):
+                        continue    # magic carpets and the Cirque sled are not in the resort's lift count
+                    lifts.append({"name": l.get("Name", ""), "status": str(l.get("StatusEnglish", "")).lower(),
+                                  "wait": l.get("WaitTime"), "wait_status": l.get("WaitTimeStatus")})
+            sold = str((data.get("LayoutOptions") or {}).get("soldOut", "")).lower()
+            extra = f"; tickets sold out {sold}" if sold in ("true", "false") else ""
+        public = [l for l in lifts if l["status"].startswith("open") and "school" not in l["status"]]
+        waits = [(l["name"], _wait_minutes(l["wait"])) for l in public]
+        waits = [(n, m) for n, m in waits if m is not None]
+        for n, m in waits:
+            rows.append([NOW_ISO, rk, f"lift_wait:{n}", round(m, 1), "min", "", ""])
+        for l in public:
+            if str(l.get("occ") or "").strip() not in ("", "--"):
+                rows.append([NOW_ISO, rk, f"lift_occupancy:{l['name']}", l["occ"], "raw", "", f"capacity {l.get('cap')}"])
+            if str(l.get("wait_status") or "").strip() not in ("", "--"):
+                rows.append([NOW_ISO, rk, f"lift_wait_status:{l['name']}", l["wait_status"], "raw", "", ""])
+        rows.append([NOW_ISO, rk, "lifts_live", len(public), "open", "",
+                     f"{len(public)} of {len(lifts)} open; {len(waits)} with a wait{extra}"])
+        if waits:
+            avg = sum(m for _, m in waits) / len(waits)
+            top = max(waits, key=lambda w: w[1])
+            b, p, s = WAIT_LEVELS
+            rows.append([NOW_ISO, rk, "lift_waits", round(avg, 1), "min avg", 1 if avg < b else 2 if avg < p else 3 if avg < s else 4,
+                         f"longest {top[1]:g} min at {top[0]}; {len(waits)} lifts"])
+        done.append(f"{rk} {len(public)}/{len(lifts)} open, {len(waits)} waits")
+    append_rows("crowd", ["snapshot_time", "resort", "source", "value", "unit", "level", "detail"], rows)
+    return "; ".join(done)
+
+
+# ---------------------------------------------------------------------------
 # Crowd now (Nov 28): one level per mountain from every crowd signal
 # ---------------------------------------------------------------------------
 # Ian, Nov 28: last-mile traffic is a poor crowd measure on its own. Berthoud and Loveland get slow in snow
@@ -2040,7 +2112,7 @@ def log_crowd_parking(state):
 #     (up before noon, home after), so the slowdown the approach road shows in the OTHER direction is the
 #     weather's share, and is subtracted;
 #   few lifts open raises the level a little when the other signals show people.
-CROWD_WEIGHTS = {"cameras": 3, "parking": 2, "road": 1}
+CROWD_WEIGHTS = {"waits": 3, "cameras": 3, "parking": 2, "road": 1}   # waits listed first: they lead when both are in
 CAM_NORMAL_DAYS, CAM_MIN_DAYS, CAM_MIN_READINGS = 28, 3, 60
 CAM_LIFT_HOURS = (8.5, 16.0)               # the camera normal only uses counts while the lifts run
 CAM_PROVISIONAL = (8, 20, 40)              # people per camera (mean of the two busiest) for Busy, Packed, Slammed
@@ -2177,9 +2249,16 @@ def log_crowd_now(state):
             if live:
                 road["level"] = crowd_level(1 + corrected)
             sig["road"] = road
-        # Lifts open
-        st = status.get(rk) or {}
-        mm = re.match(r"\s*(\d+)\s+of\s+(\d+)", str(st.get("lifts", "")))
+        # Lift waits (Copper, Eldora, Winter Park feeds)
+        lw = [r for r in rows if r["resort"] == rk and r["source"] == "lift_waits"]
+        if lw and _age_min(lw[-1]["snapshot_time"]) <= 30 and lw[-1]["level"]:
+            sig["waits"] = {"avg": float(lw[-1]["value"]), "level": int(lw[-1]["level"]), "detail": lw[-1]["detail"], "at": lw[-1]["snapshot_time"]}
+        # Lifts open: the live count from the lift feeds when fresh, else the Worker's twice-daily report
+        live = [r for r in rows if r["resort"] == rk and r["source"] == "lifts_live"]
+        mm = re.match(r"\s*(\d+)\s+of\s+(\d+)", live[-1]["detail"]) if live and _age_min(live[-1]["snapshot_time"]) <= 30 else None
+        if not mm:
+            st = status.get(rk) or {}
+            mm = re.match(r"\s*(\d+)\s+of\s+(\d+)", str(st.get("lifts", "")))
         lifts = {"open": int(mm.group(1)), "total": int(mm.group(2))} if mm and int(mm.group(2)) else None
         # Combine
         parts = [(CROWD_WEIGHTS[k], sig[k]["level"]) for k in CROWD_WEIGHTS if k in sig and sig[k].get("level")]
@@ -2194,7 +2273,7 @@ def log_crowd_now(state):
                     why.append(f"{lifts['open']} of {lifts['total']} lifts")
             level = max(1, min(4, int(raw + 0.5)))
             lead = max((k for k in CROWD_WEIGHTS if k in sig and sig[k].get("level")), key=lambda k: CROWD_WEIGHTS[k])
-            why.insert(0, {"cameras": "cameras", "parking": "parking", "road": "road"}[lead])
+            why.insert(0, {"waits": "lift waits", "cameras": "cameras", "parking": "parking", "road": "road"}[lead])
         if sig.get("road", {}).get("weather"):
             why.append(f"{sig['road']['ref']['name']} slow both ways (weather)")
         now_all[rk] = {"level": level, "at": NOW_ISO, "signals": sig, "lifts": lifts, "why": why}
@@ -2367,7 +2446,7 @@ def main():
     jobs = [("snotel", log_snotel), ("forecast", log_forecast), ("afd", log_afd),
             ("events", log_events), ("cdot", log_cdot), ("resort_status", log_resort_status),
             ("routes", log_routes), ("plows", log_plows), ("cameras", log_cameras), ("outlook", log_outlook), ("traffic_model", log_traffic_model), ("recent", log_recent),
-            ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("crowd_now", log_crowd_now), ("daily_predictions", log_daily_predictions), ("dashboard", build_dashboard)]
+            ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("lift_waits", log_lift_waits), ("crowd_now", log_crowd_now), ("daily_predictions", log_daily_predictions), ("dashboard", build_dashboard)]
     for name, fn in jobs:
         try:
             print(f"{name}: {fn(state)}")
