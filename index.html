@@ -305,7 +305,9 @@ function crowdWhy(cr) {
   if (!cr || !cr.level) return "No reading yet";
   const n = cr.now; if (!n) return `${CROWD_WORD[cr.level]} · last mile ${cr.ratio > 1.02 ? pctUp(cr.ratio) + "% slower" : "moving freely"}`;
   const s = n.signals || {}, lead = (n.why || [])[0], cam = s.cameras, pk = s.parking, rd = s.road;
-  const txt = lead === "cameras" && cam ? `${cam.n} ${cam.n === 1 ? "person" : "people"} on camera${cam.mode === "normal" ? `, normal ${cam.normal}` : ""}`
+  const wt = s.waits;
+  const txt = lead === "lift waits" && wt ? `${wt.avg} min average lift wait`
+    : lead === "cameras" && cam ? `${cam.n} ${cam.n === 1 ? "person" : "people"} on camera${cam.mode === "normal" ? `, normal ${cam.normal}` : ""}`
     : lead === "parking" && pk ? `lots ${(PARK_WORD[String(pk.word).toLowerCase()] || pk.word).toLowerCase()}`
     : rd ? (rd.weather ? "road slow both ways: weather" : rd.corrected > 1.02 ? `last mile +${pctUp(rd.corrected)}% after weather` : "last mile moving freely") : "";
   return `${CROWD_WORD[cr.level]}${txt ? " · " + txt : ""}`;
@@ -678,9 +680,11 @@ function crowdStrip(k, iso, hour, phone) {
     <span style="font-size:12px;color:#9FB2C1;margin-top:-6px">White tick is ${usual}. Striped hours are forecast. Estimated from traffic into the base area until the crowd log has a season.</span>`;
 }
 const LOTS_ROAD = { copper: "CO 91 into the lots", abasin: "US 6 into the lots", winterpark: "US 40 into the lots", eldora: "Eldora Rd into the lots" };
-const EV_NAME = (key, k) => ({ cameras: "Base-area cameras", parking: "Parking", last_mile: LOTS_ROAD[k], lifts: "Lifts open" })[key] || null;
+const EV_NAME = (key, k) => ({ waits: "Lift waits", cameras: "Base-area cameras", parking: "Parking", last_mile: LOTS_ROAD[k], lifts: "Lifts open" })[key] || null;
+const WAIT_FEEDS = ["copper", "eldora", "winterpark"];
 function evNow(key, k, n) {
   const s = n.signals || {};
+  if (key === "waits") { const w = s.waits; return w ? `${w.avg} min average · ${w.detail}` : WAIT_FEEDS.includes(k) ? "reads 7 AM to 5 PM" : "no wait feed found yet"; }
   if (key === "cameras") { const c = s.cameras; if (!c) return CAMS_FOR_CROWD.includes(k) ? "counts from 7 AM to 5 PM" : "no usable camera yet";
     return `${c.n} ${c.n === 1 ? "person" : "people"}${c.cams > 1 ? ` on ${c.cams} cameras` : ""}${c.counts > 1 && c.latest !== c.n ? ` (middle of the last ${c.counts} counts; latest ${c.latest})` : ""} · ${CROWD_WORD[c.level].toLowerCase()}${c.mode === "normal" ? ` for ${MTS[k].name} (normal ${c.normal})` : `, provisional scale until day 3 (day ${Math.min(3, (c.days || 0) + 1)})`}`; }
   if (key === "parking") { const p = s.parking; return p ? `Lots ${(PARK_WORD[String(p.word).toLowerCase()] || p.word).toLowerCase()}, ${fmtTime(p.at)}` : k === "abasin" ? "reads from 6 AM to 6 PM" : "no public lot status"; }
@@ -692,10 +696,10 @@ function evNow(key, k, n) {
   return "not collected yet";
 }
 function evidence(k, cr) {
-  const order = ["cameras", "parking", "last_mile", "lifts"];
+  const order = ["waits", "cameras", "parking", "last_mile", "lifts"];
   if (cr && cr.now) { const rows = ((D.sources || {}).crowd_sources || []).filter(c => c.status !== "skipped" && EV_NAME(c.key, k)).sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key))
       .map(c => `<li style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #22364A;font-size:12px"><span style="color:#9FB2C1;white-space:nowrap">${esc(EV_NAME(c.key, k))}</span><span style="text-align:right">${esc(evNow(c.key, k, cr.now))}</span></li>`).join("");
-    return `<div class="kick">Crowd: what it's based on</div><ul style="margin:0;padding:0;list-style:none">${rows}</ul><div style="font-size:11px;color:#9FB2C1;margin-top:4px">Cameras count three times, parking twice, the last mile once. Slowdown the pass shows in the other direction is taken off as weather.</div>`; }
+    return `<div class="kick">Crowd: what it's based on</div><ul style="margin:0;padding:0;list-style:none">${rows}</ul><div style="font-size:11px;color:#9FB2C1;margin-top:4px">Lift waits and cameras count three times, parking twice, the last mile once. Slowdown the pass shows in the other direction is taken off as weather.</div>`; }
   const rows = ((D.sources || {}).crowd_sources || []).filter(c => c.status !== "skipped" && EV_NAME(c.key, k)).sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key)).map(c => { const cam = c.key === "cameras" ? camOf(k) : null;
     const pk = c.key === "parking" ? parkOf(k) : null;
     const txt = c.key === "cameras" ? (cam ? `${cam.n} ${cam.n === 1 ? "person" : "people"} in view${cam.cams > 1 ? ` across ${cam.cams} cameras` : ""}, ${fmtTime(cam.at)}` : (CAMS_FOR_CROWD.includes(k) ? "counts from 7 AM to 5 PM" : "no usable camera yet"))
@@ -1073,9 +1077,9 @@ function renderData() {
     ["SNOTEL snow", "Hourly", src.snotel ? src.snotel.replace(" ", "T") + ":00-07:00" : null, "", "snotel"], ["Resort lifts and trails", "Twice a day", null, (D.status || {}).checked || "", "resort_status"],
     ["COtrip cameras", "Daily", src.cameras, "", "cameras"]].map(([n, cad, at, x, key]) => { const e = errs[key] || 0, a = age(at), st = e >= 3 ? "a" : a != null && a > 240 && !/Daily|Twice/.test(cad) ? "a" : "g";
       return `<li class="row" style="gap:10px;align-items:flex-start"><span class="dot" style="width:8px;height:8px;margin-top:6px;background:${TONE[st]}"></span><span style="flex:1;min-width:0"><b style="display:block">${n}</b><span class="small muted">${cad}${at ? " · " + esc(fmtDayTime(at)) : ""}${x ? " · " + esc(x) : ""}${e ? ` · ${e} error${e > 1 ? "s" : ""} in 48 h, retried` : ""}</span></span><span class="small" style="font-weight:600;color:${TONE_T[st]}">${st === "g" ? "OK" : "Flaky"}</span></li>`; }).join("") +
-    (() => { const cs = src.crowd_sources || [], on = cs.filter(c => c.status === "trial").map(c => ({ last_mile: "last mile", cameras: "cameras", parking: "parking", lifts: "lifts open" })[c.key] || c.key), next = cs.filter(c => c.status === "not yet").map(c => ({ parking: "parking" })[c.key] || c.key), skip = cs.filter(c => c.status === "skipped").map(c => ({ app_waits: "app lift waits" })[c.key] || c.key);
+    (() => { const cs = src.crowd_sources || [], on = cs.filter(c => c.status === "trial").map(c => ({ last_mile: "last mile", cameras: "cameras", parking: "parking", lifts: "lifts open", waits: "lift waits" })[c.key] || c.key), next = cs.filter(c => c.status === "not yet").map(c => ({ parking: "parking" })[c.key] || c.key), skip = cs.filter(c => c.status === "skipped").map(c => ({ app_waits: "app lift waits" })[c.key] || c.key);
       const st = on.length ? (crowdOn ? "g" : "a") : "n";
-      return `<li class="row" style="gap:10px;align-items:flex-start"><span class="dot" style="width:8px;height:8px;margin-top:6px;background:${st === "n" ? "#5A7184" : TONE[st]}"></span><span style="flex:1;min-width:0"><b style="display:block">Crowd: ${esc([...on, ...next].join(", "))}</b><span class="small muted">${on.length ? `Cameras lead (Copper, A-Basin; x3, against each mountain's own normal after 3 days), A-Basin parking x2, last mile x1 after weather, lifts open nudges it` : "Not started"}${next.length ? ` · ${esc(next.join(", "))} next` : ""}${skip.length ? ` · ${esc(skip.join(", "))} skipped` : ""}${src.crowd ? " · " + esc(fmtDayTime(src.crowd)) : ""}</span></span><span class="small" style="font-weight:600;color:${st === "n" ? "#9FB2C1" : TONE_T[st]}">${st === "g" ? "Trial" : st === "a" ? "Waiting" : "Not yet"}</span></li>`; })();
+      return `<li class="row" style="gap:10px;align-items:flex-start"><span class="dot" style="width:8px;height:8px;margin-top:6px;background:${st === "n" ? "#5A7184" : TONE[st]}"></span><span style="flex:1;min-width:0"><b style="display:block">Crowd: ${esc([...on, ...next].join(", "))}</b><span class="small muted">${on.length ? `Lift waits (Copper, Eldora, Winter Park) and cameras (Copper, A-Basin) lead at x3, A-Basin parking x2, last mile x1 after weather, lifts open nudges it` : "Not started"}${next.length ? ` · ${esc(next.join(", "))} next` : ""}${skip.length ? ` · ${esc(skip.join(", "))} skipped` : ""}${src.crowd ? " · " + esc(fmtDayTime(src.crowd)) : ""}</span></span><span class="small" style="font-weight:600;color:${st === "n" ? "#9FB2C1" : TONE_T[st]}">${st === "g" ? "Trial" : st === "a" ? "Waiting" : "Not yet"}</span></li>`; })();
   // Calendar and conditions
   const today = nowParts().iso, up = (m.holidays || []).filter(([a, b]) => b >= today).slice(0, 4);
   const md = iso => dayMed(iso).replace(/^\w+, /, "");
