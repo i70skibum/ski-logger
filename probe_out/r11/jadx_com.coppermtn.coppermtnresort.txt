@@ -1,0 +1,1705 @@
+files:
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidplatform/servercomm/SLServerURL.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortinfo/resortservercomm/SLResortServerURL.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortinfo/resortservercomm/SLPrefUpdate.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortinfo/info/SLAchievementMgr.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortinfo/info/SLLiftStatusObj.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortinfo/info/SLResortStatusObj.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortinfo/SLAndroidResortInfoPrefs.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLAchievementDetailAdapter.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLMyMountainListAdapter.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLStatsViewAdapter.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLDayDetailAdapter.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLMyMountainActivity.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLLeaderboardPublicDetailActivity.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLSeasonObjListAdapter.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLAchievementsAdapter.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/fragment/PreMountainFragment.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/fragment/MoreFragment.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/fragment/LiftStatusFragment.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/widget/SLPowdrWidgetMgr.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/groupview/SLSkiLynxPowdrFragment.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/groupview/SLLiftMapView.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/groupview/SLSiteFinderActivity.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/SLAndroidPowdrAssets.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/adapter/HomeAdapter.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/adapter/LiftStatusSectionedAdapter.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/adapter/settings/PrefsSettingsAdapter.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/activity/EventsActivity.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/activity/MainActivity.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/activity/NotificationArchiveActivity.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/activity/SLParkingDynamicActivity.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/activity/ActivitiesActivity.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/R.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/databinding/FragmentResortInfoBinding.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/SLAndroidPowdrAppIntents.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/resorttoday/SLResortTodayAdapter.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/resorttoday/SLResortTodayFragment.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/SLAndroidPowdr.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortcopper/SLResortCopperMountain.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortcopper/SLResortCopperMountainBike.java
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortcopper/SLResortCopperMountainBots.java
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidplatform/servercomm/SLServerURL.java
+4-import com.wearlynx.slandroidplatform.datamgr.SLGuid;
+5-import java.util.Locale;
+6-
+7-/* loaded from: classes4.dex */
+8-public class SLServerURL {
+9-    private static SLServerURL b = null;
+10:    private static String c = "https://api.app.skilynx.com";
+11:    private static String d = "https://devapi.app.skilynx.com";
+12-    private static String e = "http://192.168.1.135:8888";
+13-    private a a = a.PRODUCTION;
+14-
+15-    private enum a {
+16-        LOCAL,
+17-        DEVELOPMENT,
+18-        PRODUCTION
+19-    }
+20-
+21-    private SLServerURL() {
+22-    }
+23-
+--
+43-
+44-    public String baseServerURLString() {
+45-        return this.a.ordinal() != 1 ? c : d;
+46-    }
+47-
+48-    public String externalRefIdURL(SLGuid sLGuid) {
+49:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/updateexternalrefid/", sLGuid.guid);
+50-    }
+51-
+52-    public String externalRefIdWithLegacyIdURL(SLGuid sLGuid) {
+53:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/updateexternalrefidwithlegacyid/", sLGuid.guid);
+54-    }
+55-
+56-    public void forceUseDevURL() {
+57-        a aVar = this.a;
+58-        a aVar2 = a.DEVELOPMENT;
+59-        if (aVar != aVar2) {
+60-            this.a = aVar2;
+61-            SLLog.info("Use DEV server: " + baseServerURLString());
+62-        }
+63-    }
+64-
+65-    public void forceUseLocalURL() {
+--
+72-            this.a = aVar2;
+73-            SLLog.info("Use PROD server: " + baseServerURLString());
+74-        }
+75-    }
+76-
+77-    public String groupCreateURL() {
+78:        return baseServerURLString().concat("/api/groups/create_group.json");
+79-    }
+80-
+81-    public String groupJoinURL(String str) {
+82:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/groups/join_group/", str);
+83-    }
+84-
+85-    public String groupLeaveURL(String str) {
+86:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/groups/leave_group/", str);
+87-    }
+88-
+89-    public String groupValidURL(String str) {
+90:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/groups/valid_group/", str);
+91-    }
+92-
+93-    public String groupViewURL(String str) {
+94:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/groups/view_group/", str);
+95-    }
+96-
+97-    public boolean isDev() {
+98-        return this.a == a.DEVELOPMENT;
+99-    }
+100-
+101-    public boolean isLocal() {
+102-        return false;
+103-    }
+104-
+105-    public boolean isProd() {
+106-        return this.a == a.PRODUCTION;
+--
+108-
+109-    public String joinGroupURLString() {
+110-        return this.a.ordinal() != 1 ? c : d;
+111-    }
+112-
+113-    public String liftDataAddURL() {
+114:        return baseServerURLString().concat("/api/resortLiftWaitDatas/add.json");
+115-    }
+116-
+117-    public String locationAddURL(String str) {
+118:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/group_users/add_location/", str);
+119-    }
+120-
+121-    public String messageAddURL() {
+122:        return baseServerURLString().concat("/api/messages/add.json");
+123-    }
+124-
+125-    public String profilePhotoURL(String str) {
+126:        return String.format(Locale.US, "%s/%s.jpg", "https://cdn.skilynx.com/user_profile_photos", str);
+127-    }
+128-
+129-    public String redirectServerURLString() {
+130:        return this.a.ordinal() != 1 ? "https://redirect.app.skilynx.com" : "https://devredirect.app.skilynx.com";
+131-    }
+132-
+133-    public String replayDataAddURL() {
+134:        return baseServerURLString().concat("/api/replayDatas/add.json");
+135-    }
+136-
+137-    public String replayDataRetrieveURL() {
+138:        return baseServerURLString().concat("/api/replayDatas/retrievereplay.json");
+139-    }
+140-
+141-    public String skiCompletedGroupAddURL() {
+142:        return baseServerURLString().concat("/api/skiCompletedGroups/add.json");
+143-    }
+144-
+145-    public String statPatchQueryURL(SLGuid sLGuid) {
+146:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/statPatches/patchquery/", sLGuid.guid);
+147-    }
+148-
+149-    public String statSynchQueryURL(SLGuid sLGuid) {
+150:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/statsynch/", sLGuid.guid);
+151-    }
+152-
+153-    public String tokenUpdateURL(SLGuid sLGuid) {
+154:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/token/", sLGuid.guid);
+155-    }
+156-
+157-    public String userAddURL() {
+158:        return baseServerURLString().concat("/api/users/add.json");
+159-    }
+160-
+161-    public String userAddWithExternalIdURL() {
+162:        return baseServerURLString().concat("/api/users/addwithexternalid.json");
+163-    }
+164-
+165-    public String userAddWithGuidURL() {
+166:        return baseServerURLString().concat("/api/users/addwithguid.json");
+167-    }
+168-
+169-    public String userPhotoURL(SLGuid sLGuid) {
+170:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/updatephoto/", sLGuid.guid);
+171-    }
+172-
+173-    public String userRestoreActionQueryURL(SLGuid sLGuid) {
+174:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/userestorecode/", sLGuid.guid);
+175-    }
+176-
+177-    public String userRestoreCodeQueryURL(SLGuid sLGuid) {
+178:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/generaterestorecode/", sLGuid.guid);
+179-    }
+180-
+181-    public String userUpdateURL(SLGuid sLGuid) {
+182:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/update/", sLGuid.guid);
+183-    }
+184-
+185-    public String userUpdateWithPhotoURL(SLGuid sLGuid) {
+186:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/updatewithphoto/", sLGuid.guid);
+187-    }
+188-}
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortinfo/resortservercomm/SLResortServerURL.java
+24-        return smpInstance;
+25-    }
+26-
+27-    public String achievementDataAddURL(SLGuid sLGuid) {
+28-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+29-        Locale locale = Locale.US;
+30:        return baseServerURLString + "/api/achievements/save_data/" + sLGuid.guid + ".json";
+31-    }
+32-
+33-    public String campaignZIPURL(String str) {
+34-        String str2 = this.mResortZipPathProd;
+35-        if (SLServerURL.getInstance().isLocal()) {
+36-            str2 = this.mResortZipPathLocal;
+37-        } else if (SLServerURL.getInstance().isDev()) {
+38-            str2 = this.mResortZipPathDev;
+39-        }
+40:        return ("https://cdn.skilynx.com/campaigns/" + SLAppInfo.getInstance().skilynxAppGuid + "/") + str2 + "/" + str + ".zip";
+41-    }
+42-
+43-    public String joinLeaderboardURLTextString() {
+44-        return this.mJoinLeaderboardURLTextString;
+45-    }
+46-
+47-    public String leaderboardOptUpdateURL(SLGuid sLGuid) {
+48-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+49-        Locale locale = Locale.US;
+50:        return baseServerURLString + "/api/users/updateleaderboardoptin/" + sLGuid.guid + ".json";
+51-    }
+52-
+53-    public String leaderboardUserQueryURL(SLGuid sLGuid) {
+54-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+55-        Locale locale = Locale.US;
+56:        return baseServerURLString + "/api/leaderboards/entries/" + sLGuid.guid + ".json";
+57-    }
+58-
+59-    public String notificationUserQueryURL(SLGuid sLGuid) {
+60-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+61-        Locale locale = Locale.US;
+62:        return baseServerURLString + "/api/users/notificationquery/" + sLGuid.guid + ".json";
+63-    }
+64-
+65-    public String prefsUpdateURL(SLGuid sLGuid) {
+66-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+67-        Locale locale = Locale.US;
+68:        return baseServerURLString + "/api/users/updateprefs/" + sLGuid.guid + ".json";
+69-    }
+70-
+71-    public String privateLeaderboardCreateQueryURL() {
+72-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+73-        Locale locale = Locale.US;
+74:        return baseServerURLString + "/api/leaderboards/create.json";
+75-    }
+76-
+77-    public String privateLeaderboardJoinQueryURL(String str) {
+78-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+79-        Locale locale = Locale.US;
+80:        return baseServerURLString + "/api/leaderboards/join/" + str + ".json";
+81-    }
+82-
+83-    public String privateLeaderboardLeaveQueryURL(String str) {
+84-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+85-        Locale locale = Locale.US;
+86:        return baseServerURLString + "/api/leaderboards/leave/" + str + ".json";
+87-    }
+88-
+89-    public String privateLeaderboardViewQueryURL() {
+90-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+91-        Locale locale = Locale.US;
+92:        return baseServerURLString + "/api/leaderboards/top.json";
+93-    }
+94-
+95-    public String resortInfoQueryURL() {
+96:        return SLServerURL.getInstance().baseServerURLString().concat("/api/resorts/view/" + SLAppInfo.getInstance().skilynxAppGuid + ".json");
+97-    }
+98-
+99-    public String resortInfoZIPURL() {
+100-        String str = this.mResortZipPathProd;
+101-        if (SLServerURL.getInstance().isLocal()) {
+102-            str = this.mResortZipPathLocal;
+103-        } else if (SLServerURL.getInstance().isDev()) {
+104-            str = this.mResortZipPathDev;
+105-        }
+106-        if (str.isEmpty()) {
+107-            SLLog.error("NO RESORT INFO ZIP URL SPECIFIED");
+108-        }
+109:        return ("https://cdn.skilynx.com/resort_info/" + SLAppInfo.getInstance().skilynxAppGuid + "/") + str + "/resortinfo.zip";
+110-    }
+111-
+112-    public void setJoinLeaderboardURLTextString(String str) {
+113-        this.mJoinLeaderboardURLTextString = str;
+114-    }
+115-
+116-    public void setResortZipPaths(String str, String str2, String str3) {
+117-        this.mResortZipPathProd = str;
+118-        this.mResortZipPathDev = str2;
+119-        this.mResortZipPathLocal = str3;
+120-    }
+121-
+122-    public String stravaLoginURL(SLGuid sLGuid) {
+123-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+124-        Locale locale = Locale.US;
+125:        return baseServerURLString + "/api/users/stravaLogin/" + sLGuid.guid + ".json";
+126-    }
+127-
+128-    public String stravaLogoutURL(SLGuid sLGuid) {
+129-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+130-        Locale locale = Locale.US;
+131:        return baseServerURLString + "/api/users/unlinkstrava/" + sLGuid.guid + ".json";
+132-    }
+133-
+134-    public String stravaOauthAppRedirectUri() {
+135-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+136-        Locale locale = Locale.US;
+137-        return baseServerURLString + "/stravaauthredirect/";
+138-    }
+139-
+140-    public String userDeleteTriggerURL(SLGuid sLGuid) {
+141-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+142-        Locale locale = Locale.US;
+143:        return baseServerURLString + "/api/users/triggeruserdelete/" + sLGuid.guid + ".json";
+144-    }
+145-
+146-    public String userInfoURL(String str) {
+147-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+148-        Locale locale = Locale.US;
+149:        return baseServerURLString + "/api/users/retrieveuserinfofromcompletedobject/" + str + ".json";
+150-    }
+151-}
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortinfo/resortservercomm/SLPrefUpdate.java
+27-        StringBuilder sb2 = new StringBuilder();
+28-        sb2.append(isNotificationsWeatherEnabled ? 1 : 0);
+29-        hashMap.put("notif_weather", sb2.toString());
+30-        boolean isNotificationsResortInfoEnabled = SLAndroidResortInfoPrefs.getInstance().isNotificationsResortInfoEnabled();
+31-        StringBuilder sb3 = new StringBuilder();
+32-        sb3.append(isNotificationsResortInfoEnabled ? 1 : 0);
+33:        hashMap.put("notif_resort_info", sb3.toString());
+34-        boolean isNotificationsMarketingEnabled = SLAndroidResortInfoPrefs.getInstance().isNotificationsMarketingEnabled();
+35-        StringBuilder sb4 = new StringBuilder();
+36-        sb4.append(isNotificationsMarketingEnabled ? 1 : 0);
+37-        hashMap.put("notif_marketing", sb4.toString());
+38-        JSONObject jSONObject = new JSONObject(hashMap);
+39-        SLAndroidResortInfoPrefs.getInstance().pendingPrefsUpdateToServer = true;
+40-        SLServerComm.getInstance().registerVolleyRequest(new JsonObjectRequest(1, prefsUpdateURL, jSONObject, new Response.Listener<JSONObject>() { // from class: com.wearlynx.slandroidresortinfo.resortservercomm.SLPrefUpdate.1
+41-            @Override // com.android.volley.Response.Listener
+42-            public void onResponse(JSONObject jSONObject2) {
+43-                try {
+44-                    if (jSONObject2.getJSONObject("result").getString(NotificationCompat.CATEGORY_STATUS).equalsIgnoreCase("true")) {
+45-                        SLAndroidResortInfoPrefs.getInstance().pendingPrefsUpdateToServer = false;
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortinfo/info/SLAchievementMgr.java
+87-            SLLog.error("Unable to create achievements data path: " + str);
+88-        }
+89-        return str;
+90-    }
+91-
+92-    private void loadAchievements() {
+93:        String str = getPrivateDocsDir() + File.separator + "sl_achievements_data.json";
+94-        File file = new File(str);
+95-        if (!file.exists()) {
+96-            this.mpAchievementSaveData = null;
+97-            createDefaultAchievementSaveData();
+98-            SLLog.info("WARN: No achievement save data found");
+99-            return;
+100-        }
+101-        try {
+102-            FileInputStream fileInputStream = new FileInputStream(file);
+103-            try {
+104-                FileChannel channel = fileInputStream.getChannel();
+105-                String charBuffer = Charset.defaultCharset().decode(channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size())).toString();
+106-                if (charBuffer == null) {
+107:                    SLLog.error("Invalid achievement save data: sl_achievements_data.json");
+108-                    return;
+109-                }
+110-                try {
+111-                    JSONObject jSONObject = new JSONObject(charBuffer);
+112-                    int optInt = jSONObject.optInt("kSLPlatformAchievementsVersion", -1);
+113-                    if (optInt < 0 || optInt > 1) {
+114:                        SLLog.error("Achievement save data version number from future: sl_achievements_data.json");
+115-                        return;
+116-                    }
+117-                    if (jSONObject.optJSONObject("kSLPlatformAchievementsDictionary") == null) {
+118:                        SLLog.error("Achievement save data missing achievements dictionary: sl_achievements_data.json");
+119-                        return;
+120-                    }
+121-                    if (jSONObject.optJSONObject("kSLPlatformMedalsDictionary") == null) {
+122:                        SLLog.error("Achievement save data missing medals dictionary: sl_achievements_data.json");
+123-                        return;
+124-                    }
+125-                    this.mpAchievementSaveData = jSONObject;
+126-                    if (jSONObject.optInt("kSLPlatformAchievementsSaveToServer", -1) < 0) {
+127:                        SLLog.error("Achievement save data server key doesn't exist: sl_achievements_data.json");
+128-                        try {
+129-                            this.mpAchievementSaveData.put("kSLPlatformAchievementsSaveToServer", 0);
+130-                        } catch (JSONException unused) {
+131-                        }
+132-                        this.mSendAchievementSaveDataToServerKey = 0;
+133-                    }
+134-                    if (jSONObject.optString("kSLPlatformAchievementsLastSaveToServerTimestamp", "").isEmpty()) {
+135-                        try {
+136-                            this.mpAchievementSaveData.put("kSLPlatformAchievementsLastSaveToServerTimestamp", "1970-01-01 00:00:01");
+137-                        } catch (JSONException unused2) {
+138-                        }
+139-                    }
+140-                    SLLog.info("Achievement data loaded: " + str);
+141-                } catch (JSONException unused3) {
+142:                    SLLog.error("Unable to parse achievement data: sl_achievements_data.json");
+143-                }
+144-            } catch (Exception unused4) {
+145:                SLLog.error("Invalid achievement save data: sl_achievements_data.json");
+146-            } finally {
+147-                fileInputStream.close();
+148-            }
+149-        } catch (Exception unused5) {
+150:            SLLog.error("Invalid achievement save data: sl_achievements_data.json");
+151-        }
+152-    }
+153-
+154-    private String replaceStringWithValue(String str, int i, String str2) {
+155-        float f = i;
+156-        return (SLAppPrefs.getInstance().getImperialUnits() > 0 ? str.replace("{{vert_units}}", SLAndroidPlatform.getApplication().getString(R.string.feet)).replace("{{dist_units}}", SLAndroidPlatform.getApplication().getString(R.string.miles)) : str.replace("{{vert_units}}", SLAndroidPlatform.getApplication().getString(R.string.metres)).replace("{{dist_units}}", SLAndroidPlatform.getApplication().getString(R.string.km))).replace("{{vert_value}}", SLUnitUtil.verticalFeetToStringNoUnits(f)).replace("{{dist_value}}", SLUnitUtil.distanceMilesToStringNoUnits(f)).replace("{{value}}", NumberFormat.getIntegerInstance().format(i)).replace("{{timestamp}}", str2);
+157-    }
+158-
+159-    private void saveToServerIfDirty() {
+160-        JSONObject jSONObject = this.mpAchievementSaveData;
+161-        if (jSONObject == null || jSONObject.optInt("kSLPlatformAchievementsSaveToServer", 0) <= 0) {
+162-            return;
+--
+1104-            }
+1105-            setSaveToServerDirty();
+1106-        }
+1107-    }
+1108-
+1109-    @Subscribe
+1110:    public void onResortInfoUpdate(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO action_update_resort_info) {
+1111-        int i;
+1112-        int i2;
+1113-        if (this.mAppSupportsAchievements) {
+1114-            JSONObject optJSONObject = this.mpAchievementSaveData.optJSONObject("kSLPlatformAchievementsDictionary");
+1115-            if (optJSONObject == null) {
+1116-                SLLog.error("No Achievement dictionary");
+1117-                return;
+1118-            }
+1119-            ArrayList<SLAchievementObj> arrayList = this.mpAchievementArray;
+1120-            int size = arrayList.size();
+1121-            int i3 = 0;
+1122-            boolean z = false;
+--
+1356-                SLLog.error("No Medal dictionary");
+1357-                return;
+1358-            }
+1359-            SLMedalMgr.getInstance().saveMedals(optJSONObject2);
+1360-            try {
+1361-                String jSONObject = this.mpAchievementSaveData.toString();
+1362:                BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(new File(privateDocsDir, "sl_achievements_data.json")));
+1363-                bufferedWriter.write(jSONObject);
+1364-                bufferedWriter.close();
+1365:                SLLog.debug("Achievement data saved: sl_achievements_data.json");
+1366-                int optInt = this.mpAchievementSaveData.optInt("kSLPlatformAchievementsSaveToServer", 0);
+1367-                if (optInt <= 0 || !SLDataMgr.getInstance().userLocal.guid.exists()) {
+1368-                    return;
+1369-                }
+1370-                this.mpServerTimestamps.put(Integer.valueOf(optInt), SLTimeUtil.currentTimeAsServer());
+1371-                SLResortServerComm.getInstance().achievementDataAdd.doAchievementDataAdd(this.mpAchievementSaveData);
+1372-            } catch (IOException unused) {
+1373:                SLLog.error("Unable to save achievement data: sl_achievements_data.json");
+1374-            }
+1375-        } catch (JSONException unused2) {
+1376-            SLLog.error("Invalid Achievement Data to save");
+1377-        }
+1378-    }
+1379-
+1380-    public int numOfCompletedAchievementsFromResortGuid(SLSkiSeasonDisplay.SLSkiSeasonFilter sLSkiSeasonFilter, String str, String str2) {
+1381-        String str3;
+1382-        int i = 0;
+1383-        if (!this.mAppSupportsAchievements) {
+1384-            return 0;
+1385-        }
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortinfo/info/SLLiftStatusObj.java
+43-    @Json(name = NotificationCompat.CATEGORY_STATUS)
+44-    public int status;
+45-
+46-    @Json(name = WebViewManager.EVENT_TYPE_KEY)
+47-    public int type;
+48-
+49:    @Json(name = "wait_time")
+50:    public int waitTime;
+51-
+52:    @Json(name = "wait_time_string")
+53:    String waitTimeString;
+54-
+55:    @Json(name = "wait_time_string_fr")
+56:    String waitTimeStringFR;
+57-    private static int mTramResId = R.drawable.lift_tram;
+58-    private static int mGondolaResId = R.drawable.lift_gondola;
+59-    private static int mFunitelResId = R.drawable.lift_funitel;
+60-    private static int m1ChairResId = R.drawable.lift_1chair;
+61-    private static int m2ChairResId = R.drawable.lift_2chair;
+62-    private static int m3ChairResId = R.drawable.lift_3chair;
+63-    private static int m4ChairResId = R.drawable.lift_4chair;
+64-    private static int m6ChairResId = R.drawable.lift_6chair;
+65-    private static int m8ChairResId = R.drawable.lift_8chair;
+66-    private static int mCarpetResId = R.drawable.lift_carpet;
+67-    private static int mTBarResId = R.drawable.lift_tbar;
+68-    private static int mRopeResId = R.drawable.lift_rope;
+--
+172-
+173-        public int getValue() {
+174-            return this.id;
+175-        }
+176-    }
+177-
+178:    public enum LiftWaitTime {
+179-        CLOSED(0),
+180-        NOWAIT(1),
+181-        SHORTWAIT(2),
+182-        LONGWAIT(3),
+183-        SCHEDULED(4),
+184-        ONHOLD(5);
+185-
+186-        private final int id;
+187-
+188:        LiftWaitTime(int i) {
+189-            this.id = i;
+190-        }
+191-
+192:        public static LiftWaitTime Get(int i) {
+193:            for (LiftWaitTime liftWaitTime : values()) {
+194-                if (liftWaitTime.Compare(i)) {
+195-                    return liftWaitTime;
+196-                }
+197-            }
+198-            return CLOSED;
+199-        }
+200-
+201-        public boolean Compare(int i) {
+202-            return this.id == i;
+203-        }
+204-
+205-        public int getValue() {
+--
+237-                return mShuttleResId;
+238-            default:
+239-                return m4ChairResId;
+240-        }
+241-    }
+242-
+243:    public static int getLiftIconWaitTimeResId(LiftWaitTime liftWaitTime) {
+244-        int ordinal = liftWaitTime.ordinal();
+245-        return ordinal != 1 ? ordinal != 2 ? ordinal != 3 ? (ordinal == 4 || ordinal == 5) ? R.drawable.icn_lift_wait_sched : R.drawable.icn_lift_wait_closed : R.drawable.icn_lift_wait_long : R.drawable.icn_lift_wait_short : R.drawable.icn_lift_wait_no;
+246-    }
+247-
+248-    public static int getLiftIconWhiteResId(LiftType liftType) {
+249-        switch (liftType.ordinal()) {
+250-            case 1:
+251-                return mTramWhiteResId;
+252-            case 2:
+253-                return mGondolaWhiteResId;
+254-            case 3:
+255-                return m1ChairWhiteResId;
+--
+289-                return R.string.slresortinfo_lift_status_closed;
+290-            }
+291-        }
+292-        return R.string.slresortinfo_lift_status_open;
+293-    }
+294-
+295:    public static Bitmap getWaitTimeImage(LiftWaitTime liftWaitTime) {
+296-        int ordinal = liftWaitTime.ordinal();
+297-        if (ordinal == 1) {
+298-            if (msWaitNo == null) {
+299-                msWaitNo = ((BitmapDrawable) ResourcesCompat.getDrawable(SLAndroidPlatform.getApplication().getResources(), R.drawable.icn_lift_wait_no, SLAndroidPlatform.getApplication().getTheme())).getBitmap();
+300-            }
+301-            return msWaitNo;
+302-        }
+303-        if (ordinal == 2) {
+304-            if (msWaitShort == null) {
+305-                msWaitShort = ((BitmapDrawable) ResourcesCompat.getDrawable(SLAndroidPlatform.getApplication().getResources(), R.drawable.icn_lift_wait_short, SLAndroidPlatform.getApplication().getTheme())).getBitmap();
+306-            }
+307-            return msWaitShort;
+--
+405-        ms4ChairWhite = getWhiteLiftImage(LiftType.CHAIR4);
+406-        ms6ChairWhite = getWhiteLiftImage(LiftType.CHAIR6);
+407-        ms8ChairWhite = getWhiteLiftImage(LiftType.CHAIR8);
+408-        msCarpetWhite = getWhiteLiftImage(LiftType.CARPET);
+409-        msTBarWhite = getWhiteLiftImage(LiftType.TBAR);
+410-        msRopeWhite = getWhiteLiftImage(LiftType.ROPE);
+411:        msWaitNo = getWaitTimeImage(LiftWaitTime.NOWAIT);
+412:        msWaitShort = getWaitTimeImage(LiftWaitTime.SHORTWAIT);
+413:        msWaitLong = getWaitTimeImage(LiftWaitTime.LONGWAIT);
+414:        msWaitSched = getWaitTimeImage(LiftWaitTime.SCHEDULED);
+415:        msWaitClosed = getWaitTimeImage(LiftWaitTime.CLOSED);
+416-    }
+417-
+418-    public static void overrideLiftImageResId(LiftType liftType, int i, int i2) {
+419-        switch (liftType.ordinal()) {
+420-            case 1:
+421-                mTramResId = i;
+422-                mTramWhiteResId = i2;
+423-                break;
+424-            case 2:
+425-                mGondolaResId = i;
+426-                mGondolaWhiteResId = i2;
+427-                break;
+--
+468-            default:
+469-                SLLog.error("Unknown lift icon override: " + liftType);
+470-                break;
+471-        }
+472-    }
+473-
+474:    public static void overrideWaitTimeImage(LiftWaitTime liftWaitTime, Bitmap bitmap) {
+475-        int ordinal = liftWaitTime.ordinal();
+476-        if (ordinal == 1) {
+477-            msWaitNo = bitmap;
+478-            return;
+479-        }
+480-        if (ordinal == 2) {
+481-            msWaitShort = bitmap;
+482-            return;
+483-        }
+484-        if (ordinal == 3) {
+485-            msWaitLong = bitmap;
+486-        } else if (ordinal == 4 || ordinal == 5) {
+--
+489-            msWaitClosed = bitmap;
+490-        }
+491-    }
+492-
+493-    public String getWaitTimeString() {
+494-        String str;
+495:        return (!SLAndroidPlatform.getInstance().isFrench() || (str = this.waitTimeStringFR) == null || str.isEmpty()) ? this.waitTimeString : this.waitTimeStringFR;
+496-    }
+497-}
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortinfo/info/SLResortStatusObj.java
+33-    public int scheduledLifts;
+34-
+35-    @Json(name = "show_liftopenclose")
+36-    public int showLiftOpenClose;
+37-
+38-    @Json(name = "show_liftwaittime")
+39:    public int showLiftWaitTime;
+40-
+41-    @Json(name = "total_lifts")
+42-    public int totalLifts;
+43-
+44-    @Json(name = "total_trails")
+45-    public int totalTrails;
+46-
+47-    @Json(name = "tracking_enabled")
+48-    public int trackingEnabled = 1;
+49-
+50-    @Json(name = "info")
+51-    public String info = "";
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortinfo/SLAndroidResortInfoPrefs.java
+49-        this.sawProfilePrompt = defaultSharedPreferences.getInt("sl_key_saved_saw_profile_prompt", 0);
+50-        this.sawLeaderboardsPrompt = defaultSharedPreferences.getInt("sl_key_saved_saw_leaderboard_prompt", 0);
+51-        this.leaderboardsOptIn = defaultSharedPreferences.getInt("sl_key_saved_leaderboards_optin", 0);
+52-        this.leaderboardsTimeFilter = defaultSharedPreferences.getInt("sl_key_saved_leaderboards_time_filter", 1);
+53-        this.notificationsGroupMessagesEnabled = defaultSharedPreferences.getBoolean("key_notifications_group_messages", true);
+54-        this.notificationsWeatherEnabled = defaultSharedPreferences.getBoolean("sl_key_notifications_weather", true);
+55:        this.notificationsResortInfoEnabled = defaultSharedPreferences.getBoolean("sl_key_notifications_resort_info", true);
+56-        this.notificationsMarketingEnabled = defaultSharedPreferences.getBoolean("sl_key_notifications_marketing", true);
+57-        this.curRegionResortMode = defaultSharedPreferences.getInt("sl_key_saved_cur_region_resort_mode", 0);
+58-        this.externalRefId = defaultSharedPreferences.getString("sl_key_external_ref_id", "");
+59-        this.pendingUserUpdateToServer = defaultSharedPreferences.getBoolean("sl_key_pending_user_update_to_server", false);
+60-        this.pendingPrefsUpdateToServer = defaultSharedPreferences.getBoolean("sl_key_pending_prefs_update_to_server", false);
+61-        this.pendingRegionUpdateToServer = defaultSharedPreferences.getBoolean("sl_key_pending_region_update_to_server", false);
+62-        this.mSeasonMode = defaultSharedPreferences.getInt("sl_key_current_season", 0);
+63-        this.mSeasonString = defaultSharedPreferences.getString("sl_key_current_season_string", "");
+64-        this.strava_connected = defaultSharedPreferences.getInt("sl_key_saved_strava_connected", 0);
+65-    }
+66-
+67-    public void clearCurrentResortInfo() {
+68-        SharedPreferences.Editor edit = PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).edit();
+69:        edit.putString("sl_key_current_resort_info", "");
+70-        edit.apply();
+71-    }
+72-
+73-    public SLResortInfo getCurrentResortInfo() {
+74-        try {
+75-            SharedPreferences defaultSharedPreferences = PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication());
+76-            Moshi build = new Moshi.Builder().build();
+77:            String string = defaultSharedPreferences.getString("sl_key_current_resort_info", "");
+78-            if (string == null || string.isEmpty()) {
+79-                return null;
+80-            }
+81-            return (SLResortInfo) build.adapter(SLResortInfo.class).fromJson(string);
+82-        } catch (JsonDataException | IOException unused) {
+83-            return null;
+84-        }
+85-    }
+86-
+87-    public String getExternalRefId() {
+88-        return this.externalRefId;
+89-    }
+--
+130-
+131-    public boolean isNotificationsMarketingEnabled() {
+132-        return PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).getBoolean("sl_key_notifications_marketing", true);
+133-    }
+134-
+135-    public boolean isNotificationsResortInfoEnabled() {
+136:        return PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).getBoolean("sl_key_notifications_resort_info", true);
+137-    }
+138-
+139-    public boolean isNotificationsSocialEnabled() {
+140-        return PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).getBoolean("sl_key_notifications_social", true);
+141-    }
+142-
+143-    public boolean isNotificationsWeatherEnabled() {
+144-        return PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).getBoolean("sl_key_notifications_weather", true);
+145-    }
+146-
+147-    public void setCurRegionResortMode(int i) {
+148-        if (i != this.curRegionResortMode) {
+--
+152-            edit.apply();
+153-        }
+154-    }
+155-
+156-    public void setCurrentResortInfo(SLResortInfo sLResortInfo) {
+157-        SharedPreferences.Editor edit = PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).edit();
+158:        edit.putString("sl_key_current_resort_info", new Moshi.Builder().build().adapter(SLResortInfo.class).toJson(sLResortInfo));
+159-        edit.apply();
+160-    }
+161-
+162-    public void setExternalRefId(String str) {
+163-        if (this.externalRefId != str) {
+164-            SharedPreferences.Editor edit = PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).edit();
+165-            this.externalRefId = str;
+166-            edit.putString("sl_key_external_ref_id", str);
+167-            edit.apply();
+168-        }
+169-    }
+170-
+--
+199-        edit.apply();
+200-        this.notificationsMarketingEnabled = z;
+201-    }
+202-
+203-    public void setNotificationsResortInfoEnabled(boolean z) {
+204-        SharedPreferences.Editor edit = PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).edit();
+205:        edit.putBoolean("sl_key_notifications_resort_info", z);
+206-        edit.apply();
+207-        this.notificationsResortInfoEnabled = z;
+208-    }
+209-
+210-    public void setNotificationsSocialEnabled(boolean z) {
+211-        SharedPreferences.Editor edit = PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).edit();
+212-        edit.putBoolean("sl_key_notifications_social", z);
+213-        edit.apply();
+214-        this.notificationsSocialEnabled = z;
+215-    }
+216-
+217-    public void setNotificationsWeatherEnabled(boolean z) {
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLAchievementDetailAdapter.java
+68-                if (objectByGuid.dataType == 1) {
+69-                    intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 1);
+70-                } else {
+71-                    intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 2);
+72-                }
+73-                intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_GUID, AchievementItemVH.this.mpStepObj.siteFinderObjectGuid);
+74:                intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID, AchievementItemVH.this.mpStepObj.siteFinderResortGuid);
+75-                this.val$_activity.startActivity(intent);
+76-            }
+77-        }
+78-
+79-        public AchievementItemVH(ItemAchievementDetailBinding itemAchievementDetailBinding, Activity activity) {
+80-            super(itemAchievementDetailBinding.getRoot());
+81-            this.itemBinding = itemAchievementDetailBinding;
+82-            SLViewUtil.setFontFamilyForView(SLAndroidUI.getInstance().getFont(), this.itemBinding.getRoot(), true);
+83-            SLViewUtil.setFontFamilyForView(SLAndroidUI.getInstance().getBoldFont(), this.itemBinding.tvTitle, true);
+84-            SLViewUtil.setFontFamilyForView(SLAndroidUI.getInstance().getBoldFont(), this.itemBinding.tvSeeMap, true);
+85-            this.itemBinding.tvSeeMap.setTextColor(SLAndroidPowdrAssets.getInstance().getCurrentResort().generalButtonColor);
+86-            this.itemBinding.getRoot().setOnClickListener(new AnonymousClass1(activity));
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLMyMountainListAdapter.java
+67-                if (DetailItemVH.this.obj.entryInfo.dataType == 1) {
+68-                    intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 1);
+69-                } else {
+70-                    intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 2);
+71-                }
+72-                intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_GUID, DetailItemVH.this.obj.entryInfo.guid.guid);
+73:                intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID, this.val$resortGuid);
+74-                this.val$activity.startActivity(intent);
+75-            }
+76-        }
+77-
+78-        private DetailItemVH(SlitemSeasonObjListBinding slitemSeasonObjListBinding, Activity activity, String str) {
+79-            super(slitemSeasonObjListBinding.getRoot());
+80-            this.binding = slitemSeasonObjListBinding;
+81-            slitemSeasonObjListBinding.tvTitle.setTypeface(SLAndroidUI.getInstance().getBoldFont());
+82-            slitemSeasonObjListBinding.getRoot().setOnClickListener(new AnonymousClass1(str, activity));
+83-        }
+84-    }
+85-
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLStatsViewAdapter.java
+185-            });
+186-            SLViewUtil.setFontFamilyForView(SLAndroidUI.getInstance().getBoldFont(), itemStatsAllMyMountainBinding.getRoot(), true);
+187-        }
+188-
+189-        private void startMyMountain() {
+190-            Intent intent = new Intent(this.mActivity, (Class<?>) SLMyMountainActivity.class);
+191:            intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID, SLAndroidPowdrAssets.getInstance().getCurrentResort().resortGuid);
+192-            SLMyMountainActivity.setMyMountainData(this.mpCurrentFilter.name, this.mpData);
+193-            this.mActivity.startActivity(intent);
+194-        }
+195-
+196-        /* renamed from: lambda$new$0$com-wearlynx-slandroidpowdr-statsview-SLStatsViewAdapter$StatsPanelMyMountain, reason: not valid java name */
+197-        /* synthetic */ void m433x8e81582e(View view) {
+198-            startMyMountain();
+199-        }
+200-    }
+201-
+202-    static class StatsPanelSeasonRowDaysLiftsTrails extends StatsPanelSeasonRowWrapper {
+203-        final ItemStatsAllDaysLiftsTrailsBinding binding;
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLDayDetailAdapter.java
+201-                if (objectByGuid.dataType == 1) {
+202-                    intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 1);
+203-                } else {
+204-                    intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 2);
+205-                }
+206-                intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_GUID, StatsPanelRowActivityEntry.this.skiObject.guid);
+207:                intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID, str);
+208-                this.val$_activity.startActivity(intent);
+209-            }
+210-        }
+211-
+212-        StatsPanelRowActivityEntry(View view, Activity activity) {
+213-            super(view);
+214-            this.llImageWrapper = (LinearLayout) view.findViewById(R.id.ll_image_wrapper);
+215-            this.ivIcon = (ImageView) view.findViewById(R.id.iv_icon);
+216-            this.tvTitle = (TextView) view.findViewById(R.id.tv_title);
+217-            TextView textView = (TextView) view.findViewById(R.id.tv_detail);
+218-            this.tvDetail = textView;
+219-            SLViewUtil.setFontFamilyForView(SLAndroidUI.getInstance().getBoldFont(), view, true);
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLMyMountainActivity.java
+261-        setContentView(inflate.getRoot());
+262-        bindBaseActivityUI();
+263-        this.mpSeasonString = spSeasonString;
+264-        spSeasonString = null;
+265-        SLSkiSeasonDisplay.SLSkiSeasonData sLSkiSeasonData = spSkiData;
+266-        spSkiData = null;
+267:        SLResortListEntry resortByGuid = SLResortList.getInstance().getResortByGuid(getIntent().getStringExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID));
+268-        if (resortByGuid == null || (sLResortDBData = resortByGuid.resortData) == null) {
+269-            return;
+270-        }
+271-        this.mpResortData = sLResortDBData;
+272-        setSkiSeasonData(sLSkiSeasonData);
+273-        SLResortData sLResortData = this.mpResortData;
+274-        Bitmap bitmap = sLResortData.map;
+275-        if (bitmap == null) {
+276-            sLResortData.loadMap();
+277-            SLResortData sLResortData2 = this.mpResortData;
+278-            bitmap = sLResortData2.map;
+279-            sLResortData2.unloadMap();
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLLeaderboardPublicDetailActivity.java
+334-        if (SLAndroidResortInfoPrefs.getInstance().getLeaderboardsOptIn() == 1) {
+335-            SLLeaderboardMgr.getInstance().doUserLeaderboardQuery();
+336-        }
+337-    }
+338-
+339-    @Subscribe
+340:    public void onEvent(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO action_update_resort_info) {
+341-        this.binding.vSwiperefresh.setRefreshing(false);
+342-        refreshUI();
+343-    }
+344-
+345-    @Override // com.wearlynx.slandroidpowdr.activity.BaseActivity, android.app.Activity
+346-    public boolean onOptionsItemSelected(MenuItem menuItem) {
+347-        if (menuItem.getItemId() != 16908332) {
+348-            return super.onOptionsItemSelected(menuItem);
+349-        }
+350-        onBackPressed();
+351-        return true;
+352-    }
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLSeasonObjListAdapter.java
+60-                if (DetailItemVH.this.obj.objType == 1) {
+61-                    intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 1);
+62-                } else {
+63-                    intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 2);
+64-                }
+65-                intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_GUID, DetailItemVH.this.obj.guid);
+66:                intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID, DetailItemVH.this.obj.resortGuid);
+67-                this.val$activity.startActivity(intent);
+68-            }
+69-        }
+70-
+71-        private DetailItemVH(SlitemSeasonObjListBinding slitemSeasonObjListBinding, Activity activity) {
+72-            super(slitemSeasonObjListBinding.getRoot());
+73-            this.binding = slitemSeasonObjListBinding;
+74-            slitemSeasonObjListBinding.tvTitle.setTypeface(SLAndroidUI.getInstance().getBoldFont());
+75-            slitemSeasonObjListBinding.getRoot().setOnClickListener(new AnonymousClass1(activity));
+76-        }
+77-    }
+78-
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/statsview/SLAchievementsAdapter.java
+85-                        if (objectByGuid.dataType == 1) {
+86-                            intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 1);
+87-                        } else {
+88-                            intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 2);
+89-                        }
+90-                        intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_GUID, AchievementItemVH.this.mpAchievementObj.siteFinderObjectGuid);
+91:                        intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID, AchievementItemVH.this.mpAchievementObj.siteFinderResortGuid);
+92-                        this.val$_activity.startActivity(intent);
+93-                    }
+94-                }
+95-            }
+96-        }
+97-
+98-        AchievementItemVH(View view, BaseActivity baseActivity, ItemAchievementHeaderBinding itemAchievementHeaderBinding, ItemAchievementBinding itemAchievementBinding) {
+99-            super(view);
+100-            this.headerBinding = itemAchievementHeaderBinding;
+101-            this.itemBinding = itemAchievementBinding;
+102-            if (itemAchievementBinding != null) {
+103-                SLViewUtil.setFontFamilyForView(SLAndroidUI.getInstance().getFont(), this.itemBinding.getRoot(), true);
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/fragment/PreMountainFragment.java
+357-            }
+358-            SLLaunchAppMgr.getInstance().clearLaunchParameters();
+359-        } else if (currentLaunchParameter.equalsIgnoreCase("mountainguide")) {
+360-            Intent intent9 = new Intent(getActivity(), (Class<?>) SLSiteFinderActivity.class);
+361-            intent9.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 3);
+362-            if (SLMountainGuideMgr.getInstance().anyMountainGuidesActive(SLAndroidPowdrAssets.getInstance().getCurrentResort().resortGuid)) {
+363:                intent9.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID, SLAndroidPowdrAssets.getInstance().getCurrentResort().resortGuid);
+364-                startActivity(intent9);
+365-            }
+366-            SLLaunchAppMgr.getInstance().clearLaunchParameters();
+367-        }
+368-    }
+369-
+370-    public static boolean showSnowPanel() {
+371-        if (SLAndroidResortInfo.getInstance().getSeason() != 1 || !SLResortInfoMgr.getInstance().isResortInfoValid()) {
+372-            return false;
+373-        }
+374-        SLResortWeatherObj weatherByResortGuid = SLResortInfoMgr.getInstance().resortInfo.info.getWeatherByResortGuid(SLAndroidPowdrAssets.getInstance().getCurrentResort().infoResortGuid, 0);
+375-        boolean z = weatherByResortGuid != null && weatherByResortGuid.snow_24hrs >= 6.0f;
+--
+420-    public void onDestroyView() {
+421-        super.onDestroyView();
+422-        EventBus.getDefault().unregister(this);
+423-    }
+424-
+425-    @Subscribe
+426:    public void onEvent(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO action_update_resort_info) {
+427-        this.binding.vSwiperefresh.setRefreshing(false);
+428-        this.mShowingSnowPanel = showSnowPanel();
+429-        determinePanelList();
+430-        this.mAdapter.notifyDataSetChanged();
+431-        handleCampaignImage();
+432-    }
+433-
+434-    @Override // androidx.fragment.app.Fragment
+435-    public void onResume() {
+436-        super.onResume();
+437-        handleCampaignImage();
+438-        processLaunchAppParameters();
+--
+455-        });
+456-        SLAndroidPlatform.getInstance().screenView("Home");
+457-        EventBus.getDefault().register(this);
+458-    }
+459-
+460-    @Subscribe
+461:    public void onEvent(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO_FAILURE action_update_resort_info_failure) {
+462-        this.binding.vSwiperefresh.setRefreshing(false);
+463-    }
+464-}
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/fragment/MoreFragment.java
+27-    private List<Row> refreshUI() {
+28-        new ArrayList();
+29-        ArrayList arrayList = new ArrayList();
+30-        arrayList.add(new MoreSectionedAdapter.SectionItemRow(SLAndroidPowdr.getInstance().moreEmergencyText, (Object) new PageMoreMenuEvents.ShowMoreEmergencyEvent(), false));
+31-        arrayList.add(new MoreSectionedAdapter.SectionItemRow(R.string.more_item_notifications, (Object) new PageMoreMenuEvents.ShowMoreNotificationsEvent(), false));
+32-        arrayList.add(new MoreSectionedAdapter.SectionHeaderRow(R.string.more_header_explore));
+33:        arrayList.add(new MoreSectionedAdapter.SectionItemRow(R.string.title_resort_info, (Object) new PageMoreMenuEvents.ShowMoreResortInfoEvent(), false));
+34-        if (SLAndroidResortInfo.getInstance().getSeason() == 1) {
+35-            arrayList.add(new MoreSectionedAdapter.SectionItemRow(R.string.more_title_weather, (Object) new PageMoreMenuEvents.ShowMoreWeatherEvent(), false));
+36-        } else {
+37-            arrayList.add(new MoreSectionedAdapter.SectionItemRow(R.string.more_title_weather_summer, (Object) new PageMoreMenuEvents.ShowMoreWeatherEvent(), false));
+38-        }
+39-        if (SLAndroidResortInfo.getInstance().getSeason() == 1) {
+40-            arrayList.add(new MoreSectionedAdapter.SectionItemRow(R.string.more_item_trail_map, (Object) new PageMoreMenuEvents.ShowMoreResortMapEvent(), false));
+41-        } else if (SLAndroidPowdrAssets.getInstance().getCurrentResort().moreCopperSummerMap) {
+42-            arrayList.add(new MoreSectionedAdapter.SectionItemRow(R.string.more_item_summer_trail_map, (Object) new PageMoreMenuEvents.ShowMoreResortMapEvent(), false));
+43-        } else if (SLAndroidPowdrAssets.getInstance().getCurrentResort().activityType == 2) {
+44-            arrayList.add(new MoreSectionedAdapter.SectionItemRow(R.string.more_item_bike_park_map, (Object) new PageMoreMenuEvents.ShowMoreResortMapEvent(), false));
+45-        } else {
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/fragment/LiftStatusFragment.java
+63-    public void onDestroyView() {
+64-        super.onDestroyView();
+65-        EventBus.getDefault().unregister(this);
+66-    }
+67-
+68-    @Subscribe
+69:    public void onEvent(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO action_update_resort_info) {
+70-        this.binding.vSwiperefresh.setRefreshing(false);
+71-        this.binding.tvTimestamp.setText("Updated: " + getLiftStatusModifiedString());
+72-    }
+73-
+74-    @Override // androidx.fragment.app.Fragment
+75-    public void onViewCreated(View view, Bundle bundle) {
+76-        boolean z;
+77-        super.onViewCreated(view, bundle);
+78-        LiftStatusSectionedAdapter liftStatusSectionedAdapter = new LiftStatusSectionedAdapter(getActivity());
+79-        this.binding.vRecycler.setLayoutManager(new LinearLayoutManager(getActivity()));
+80-        this.binding.vRecycler.setBackgroundColor(-1);
+81-        this.binding.vRecycler.setAdapter(liftStatusSectionedAdapter);
+--
+134-        SLViewUtil.setFontFamilyForView(SLAndroidUI.getInstance().getBoldFont(), this.binding.rlLiftStatus, true);
+135-        SLAndroidPlatform.getInstance().screenView("Lift Status");
+136-        EventBus.getDefault().register(this);
+137-    }
+138-
+139-    @Subscribe
+140:    public void onEvent(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO_FAILURE action_update_resort_info_failure) {
+141-        this.binding.vSwiperefresh.setRefreshing(false);
+142-    }
+143-}
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/widget/SLPowdrWidgetMgr.java
+120-            edit.putInt(str2 + KEY_TOTAL_ACHIEVEMENTS, size + size2);
+121-        }
+122-        edit.apply();
+123-    }
+124-
+125-    @Subscribe(threadMode = ThreadMode.MAIN)
+126:    public void onGroupDestroyed(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO action_update_resort_info) {
+127-        Context context = this.mAppContext;
+128-        if (context == null) {
+129-            return;
+130-        }
+131-        writeCurrentStats(context);
+132-        SLWidgetUpdateListener sLWidgetUpdateListener = this.mListener;
+133-        if (sLWidgetUpdateListener != null) {
+134-            sLWidgetUpdateListener.onWidgetUpdateRequired(this.mAppContext);
+135-        }
+136-    }
+137-}
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/groupview/SLSkiLynxPowdrFragment.java
+220-
+221-    /* JADX INFO: Access modifiers changed from: private */
+222-    public void onCreateGroup() {
+223-        SLResortStatusObj statusByResortGuid;
+224-        SLResortListEntry resortByGuid = SLResortList.getInstance().getResortByGuid(SLAndroidPowdrAssets.getInstance().getCurrentResort().resortGuid);
+225-        boolean z = true;
+226:        if (SLResortInfoMgr.getInstance().isResortInfoValid() && (statusByResortGuid = SLResortInfoMgr.getInstance().resortInfo.info.getStatusByResortGuid(resortByGuid.guid.guid)) != null && statusByResortGuid.trackingEnabled <= 0) {
+227-            z = false;
+228-        }
+229-        if (!SLDataMgr.getInstance().userLocal.guid.exists()) {
+230-            SLLog.error("No local user guid set for group creation");
+231-            if (SLAndroidPlatform.getInstance().errorHandler != null) {
+232-                SLAndroidPlatform.getInstance().errorHandler.userNotRegistered();
+233-                return;
+234-            }
+235-            new AlertDialog.Builder(getActivity()).setTitle("Update Profile").setMessage("Please update your profile, including your email to track and receive a detailed recap of your day at " + resortByGuid.name + "!").setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() { // from class: com.wearlynx.slandroidpowdr.groupview.SLSkiLynxPowdrFragment.15
+236-                @Override // android.content.DialogInterface.OnClickListener
+237-                public void onClick(DialogInterface dialogInterface, int i) {
+238-                    SLSkiLynxPowdrFragment.this.startActivity(new Intent(SLSkiLynxPowdrFragment.this.getActivity(), (Class<?>) UpdateActivity.class));
+--
+761-            sLResortDBData = SLResortList.getInstance().getResortByGuid(SLAndroidPowdrAssets.getInstance().getCurrentResort().resortGuid).resortData;
+762-            if (!SLAndroidPowdrAssets.getInstance().getCurrentResort().hasTracking) {
+763-                setOverlayMargins(0);
+764-                this.binding.vStartTracking.setVisibility(8);
+765-            }
+766-        }
+767:        if (!SLResortInfoMgr.getInstance().isResortInfoValid() || (statusByResortGuid = SLResortInfoMgr.getInstance().resortInfo.info.getStatusByResortGuid(sLResortDBData.guid)) == null || statusByResortGuid.trackingEnabled > 0) {
+768-            findViewById.setBackgroundColor(SLAndroidPowdrAssets.getInstance().getCurrentResort().generalButtonColor);
+769-        } else {
+770-            findViewById.setBackgroundResource(R.color.text_disabled);
+771-        }
+772-        this.binding.vGroomingLayersWrapper.setVisibility(8);
+773-        this.binding.vGroomingLayerButton.setVisibility(8);
+774-        this.binding.vMountainGuideLayerButton.setVisibility(8);
+775-        if (SLAndroidPowdrAssets.getInstance().getCurrentResort().hasGroomingMap) {
+776-            this.binding.vGroomingLayerButton.setVisibility(0);
+777-            this.binding.vGroomingLayersWrapper.setOnClickListener(new View.OnClickListener() { // from class: com.wearlynx.slandroidpowdr.groupview.SLSkiLynxPowdrFragment.4
+778-                @Override // android.view.View.OnClickListener
+779-                public void onClick(View view2) {
+--
+849-                this.binding.vMountainGuideLayerButton.setVisibility(0);
+850-                this.binding.vMountainGuideLayerButton.setOnClickListener(new View.OnClickListener() { // from class: com.wearlynx.slandroidpowdr.groupview.SLSkiLynxPowdrFragment.11
+851-                    @Override // android.view.View.OnClickListener
+852-                    public void onClick(View view2) {
+853-                        Intent intent = new Intent(SLSkiLynxPowdrFragment.this.getActivity(), (Class<?>) SLSiteFinderActivity.class);
+854-                        intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 3);
+855:                        intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID, sLResortDBData.guid);
+856-                        SLSkiLynxPowdrFragment.this.getActivity().startActivity(intent);
+857-                    }
+858-                });
+859-            }
+860-        }
+861-        Bitmap bitmap = sLResortDBData.map;
+862-        if (bitmap == null) {
+863-            sLResortDBData.loadMap();
+864-            bitmap = sLResortDBData.map;
+865-            sLResortDBData.unloadMap();
+866-        }
+867-        this._bkgdHeight = bitmap.getHeight();
+--
+894-        this.binding.slidingLayout.setPanelHeight((int) SLViewUtil.convertDpToPixel(125.0f, getContext()));
+895-        this.binding.slidingLayout.setShadowHeight((int) SLViewUtil.convertDpToPixel(4.0f, getContext()));
+896-        this.binding.slidingLayout.setAnchorPoint(0.5f);
+897-    }
+898-
+899-    @Subscribe
+900:    public void onEvent(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO action_update_resort_info) {
+901-        updateOverlayView();
+902-    }
+903-
+904-    private void setLoading(boolean z) {
+905-        View view = this.mViewLoading;
+906-        if (view != null) {
+907-            view.setVisibility(z ? 0 : 8);
+908-        }
+909-    }
+910-
+911-    @Subscribe
+912-    public void onEvent(SLMessageEvents.SL_EVENT_GROUP_CREATED sl_event_group_created) {
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/groupview/SLLiftMapView.java
+237-        SLResortStatusObj statusByResortGuid;
+238-        TouchImageView touchImageView = this._tiv;
+239-        if (touchImageView == null || touchImageView.getCurrentMatrix() == null) {
+240-            return;
+241-        }
+242-        int i = 0;
+243:        if (!SLResortInfoMgr.getInstance().isResortInfoValid() || this.mpResortData == null || (statusByResortGuid = SLResortInfoMgr.getInstance().resortInfo.info.getStatusByResortGuid(this.mpResortData.guid)) == null) {
+244-            z = false;
+245-            z2 = false;
+246-        } else {
+247-            z2 = statusByResortGuid.showLiftOpenClose > 0;
+248:            z = statusByResortGuid.showLiftWaitTime > 0;
+249-        }
+250-        if (z2 && sLiftsLayer) {
+251-            ArrayList<SLLiftInfo> lifts = this.mpResortData.getLifts();
+252-            int size = lifts.size();
+253-            while (i < size) {
+254-                SLLiftInfo sLLiftInfo = lifts.get(i);
+255-                i++;
+256-                drawLiftStatus(canvas, sLLiftInfo, z);
+257-            }
+258-        }
+259-        if (z2 && this.mOverallDrawTrailLayer) {
+260-            drawTrailStatus(canvas);
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/groupview/SLSiteFinderActivity.java
+124-        this.binding = inflate;
+125-        setContentView(inflate.getRoot());
+126-        bindBaseActivityUI();
+127-        Intent intent = getIntent();
+128-        int intExtra = intent.getIntExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 0);
+129-        String stringExtra = intent.getStringExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_GUID);
+130:        String stringExtra2 = intent.getStringExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID);
+131-        this.binding.vGroupOverlay.updateTimer();
+132-        SLResortListEntry resortByGuid = SLResortList.getInstance().getResortByGuid(stringExtra2);
+133-        if (resortByGuid == null || (sLResortDBData = resortByGuid.resortData) == null) {
+134-            return;
+135-        }
+136-        this.mpResortData = sLResortDBData;
+137-        Bitmap bitmap = sLResortDBData.map;
+138-        if (bitmap == null) {
+139-            sLResortDBData.loadMap();
+140-            SLResortData sLResortData = this.mpResortData;
+141-            bitmap = sLResortData.map;
+142-            sLResortData.unloadMap();
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/SLAndroidPowdrAssets.java
+193-            this.homeUllrTerrainParkImage = i;
+194-            this.ullrHTML = "";
+195-            this.killingtonWeatherDisplay = false;
+196-            this.resortLiftStatusLabel = "OPS UPDATES";
+197-            this.homeSatisfiImage = i;
+198-            this.satisfiURL = "";
+199:            int i2 = R.drawable.resort_info_header;
+200-            this.resortInfoHdrImage = i2;
+201-            this.resortInfoLogoImage = 0;
+202-            this.weatherHdrImage = R.drawable.weather_header;
+203-            this.weatherHideWind = false;
+204-            this.statsHdrImage = R.drawable.stats_header;
+205-            int i3 = R.drawable.sl_leaderboard_hdr;
+206-            this.statsDetailHdrImage = i3;
+207-            int i4 = R.drawable.stats_bkgd;
+208-            this.dayListImage = i4;
+209-            this.objListImage = i4;
+210-            this.leaderboardHdrImage = i3;
+211-            this.resortHasAchievements = false;
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/adapter/HomeAdapter.java
+299-            try {
+300-                if (i2 == 33) {
+301-                    intent = new Intent(activity, (Class<?>) UllrTerrainParkActivity.class);
+302-                    SLAndroidPlatform.getInstance().trackEvent("HomePanelParksReport");
+303-                } else if (i2 == 38) {
+304-                    intent = new Intent(activity, (Class<?>) SLMyMountainActivity.class);
+305:                    intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID, SLAndroidPowdrAssets.getInstance().getCurrentResort().resortGuid);
+306-                    SLSkiSeasonDisplay.SLSkiSeasonFilter currentSeasonInstance = SLSkiSeasonDisplay.SLSkiSeasonFilter.currentSeasonInstance();
+307-                    SLMyMountainActivity.setMyMountainData(currentSeasonInstance.name, SLSkiSeasonDisplay.getInstance().generateSeasonDataFromFilterFromResortGuid(currentSeasonInstance, SLAndroidPowdrAssets.getInstance().getCurrentResort().resortGuid));
+308-                    SLAndroidPlatform.getInstance().trackEvent("HomePanelMyMountain");
+309-                } else if (i2 != 40) {
+310-                    switch (i2) {
+311-                        case 14:
+312-                            intent = new Intent(activity, (Class<?>) WebcamsActivity.class);
+313-                            SLAndroidPlatform.getInstance().trackEvent("HomePanelWebcams");
+314-                            break;
+315-                        case 15:
+316-                            intent = new Intent(activity, (Class<?>) EventsActivity.class);
+317-                            SLAndroidPlatform.getInstance().trackEvent("HomePanelEvents");
+--
+381-                            intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_LOCAL_ASSET_PATH, SLAndroidPowdrAssets.getInstance().getCurrentResort().satisfiURL);
+382-                            SLAndroidPlatform.getInstance().trackEvent("HomePanelSatisfi");
+383-                            break;
+384-                        case 29:
+385-                            intent = new Intent(activity, (Class<?>) SLSiteFinderActivity.class);
+386-                            intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 3);
+387:                            intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID, SLAndroidPowdrAssets.getInstance().getCurrentResort().resortGuid);
+388-                            SLAndroidPlatform.getInstance().trackEvent("HomePanelMountainGuide");
+389-                            break;
+390-                        case 30:
+391-                            intent = new Intent(activity, (Class<?>) SLParkingDynamicActivity.class);
+392-                            SLAndroidPlatform.getInstance().trackEvent("HomePanelParking");
+393-                            break;
+394-                        case 31:
+395-                            intent = new Intent(activity, (Class<?>) LodgingActivity.class);
+396-                            SLAndroidPlatform.getInstance().trackEvent("HomePanelLodging");
+397-                            break;
+398-                        default:
+399-                            intent = null;
+--
+692-    public HomeAdapter(Activity activity) {
+693-        this.mActivity = activity;
+694-    }
+695-
+696-    private void tallyLiftAndTrailStatus() {
+697-        if (SLResortInfoMgr.getInstance().isResortInfoValid()) {
+698:            SLResortStatusObj statusByResortGuid = SLResortInfoMgr.getInstance().resortInfo.info.getStatusByResortGuid(SLAndroidPowdrAssets.getInstance().getCurrentResort().resortGuid);
+699-            if (statusByResortGuid != null) {
+700-                this.mOpenLifts = statusByResortGuid.openLifts;
+701-                this.mScheduledLifts = statusByResortGuid.scheduledLifts;
+702-                this.mOpenTrails = statusByResortGuid.openTrails;
+703-                this.mGroomedTrails = statusByResortGuid.groomedTrails;
+704-                return;
+705-            }
+706-            this.mOpenLifts = SLLiftTrailStatusMgr.getInstance().numOpenLiftsByResortGuid(SLAndroidPowdrAssets.getInstance().getCurrentResort().resortGuid);
+707-            this.mScheduledLifts = SLLiftTrailStatusMgr.getInstance().numScheduledLiftsByResortGuid(SLAndroidPowdrAssets.getInstance().getCurrentResort().resortGuid);
+708-            this.mOpenTrails = SLLiftTrailStatusMgr.getInstance().numOpenTrailsByResortGuid(SLAndroidPowdrAssets.getInstance().getCurrentResort().resortGuid);
+709-            this.mGroomedTrails = SLLiftTrailStatusMgr.getInstance().numGroomedTrailsByResortGuid(SLAndroidPowdrAssets.getInstance().getCurrentResort().resortGuid);
+710-        }
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/adapter/LiftStatusSectionedAdapter.java
+92-                        } else if (!SLAndroidPowdrAssets.getInstance().getCurrentResort().hasTracking) {
+93-                            return;
+94-                        } else {
+95-                            intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 2);
+96-                        }
+97-                        intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_GUID, LiftStatusItemVH.this.objGuid);
+98:                        intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID, LiftStatusSectionedAdapter.this.resortGuid);
+99-                        activity.startActivity(intent);
+100-                    }
+101-                });
+102-            }
+103-            this.ivPlusMinus = (ImageView) view.findViewById(R.id.iv_plus_minus);
+104-            this.ivLiftType = (ImageView) view.findViewById(R.id.iv_lift_type);
+105-            this.ivTrailDifficulty = (ImageView) view.findViewById(R.id.iv_trail_difficulty);
+106-            this.tvShowTrails = (TextView) view.findViewById(R.id.tv_show_trails);
+107-            this.tvTitle = (TextView) view.findViewById(R.id.tv_title);
+108-            this.tvStatusCenterNormal = (TextView) view.findViewById(R.id.tv_status_center_normal);
+109-            this.tvStatusCenterBold = (TextView) view.findViewById(R.id.tv_status_center_bold);
+110-            this.tvStatusLowerNormal = (TextView) view.findViewById(R.id.tv_status_lower_normal);
+--
+284-    public void onDetachedFromRecyclerView(RecyclerView recyclerView) {
+285-        super.onDetachedFromRecyclerView(recyclerView);
+286-        EventBus.getDefault().unregister(this);
+287-    }
+288-
+289-    @Subscribe
+290:    public void onEvent(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO action_update_resort_info) {
+291-        notifyDataSetChanged();
+292-    }
+293-
+294-    @Override // com.afollestad.sectionedrecyclerview.SectionedRecyclerViewAdapter
+295-    public void onBindHeaderViewHolder(LiftStatusItemVH liftStatusItemVH, int i, boolean z) {
+296-        LiftTrailSection liftTrailSection = this.mSections.get(i);
+297-        ((RecyclerView.LayoutParams) liftStatusItemVH.itemView.getLayoutParams()).height = 120;
+298-        if (liftTrailSection.mIsZoneHeader) {
+299-            liftStatusItemVH.tvTitle.setText(liftTrailSection.mZoneName);
+300-            liftStatusItemVH.tvTitle.setBackgroundColor(SLAndroidPowdrAssets.getInstance().getCurrentResort().backgroundColor);
+301-        } else {
+302-            boolean z2 = liftTrailSection.mIsTrailListExpanded;
+--
+311-        liftStatusItemVH.vShowTrailOverlay.setVisibility(liftTrailSection.mIsZoneHeader ? 8 : 0);
+312-        liftStatusItemVH.config(liftTrailSection);
+313-    }
+314-
+315-    /* JADX WARN: Code restructure failed: missing block: B:147:0x003b, code lost:
+316-    
+317:        if (r0.showLiftWaitTime == 0) goto L10;
+318-     */
+319-    /* JADX WARN: Removed duplicated region for block: B:120:0x0264  */
+320-    /* JADX WARN: Removed duplicated region for block: B:15:0x0068  */
+321-    /* JADX WARN: Removed duplicated region for block: B:45:0x020e  */
+322-    /* JADX WARN: Removed duplicated region for block: B:46:0x0214  */
+323-    /* JADX WARN: Removed duplicated region for block: B:56:0x0252  */
+324-    /* JADX WARN: Removed duplicated region for block: B:59:0x0318  */
+325-    /* JADX WARN: Removed duplicated region for block: B:62:0x0324  */
+326-    /* JADX WARN: Removed duplicated region for block: B:65:0x032c  */
+327-    /* JADX WARN: Removed duplicated region for block: B:68:0x0341  */
+328-    /* JADX WARN: Removed duplicated region for block: B:77:0x0326  */
+329-    /* JADX WARN: Removed duplicated region for block: B:78:0x031a  */
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/adapter/settings/PrefsSettingsAdapter.java
+67-                SLAndroidResortInfoPrefs.getInstance().setNotificationsWeatherEnabled(true);
+68-                r3.setChecked(true);
+69-                PrefsSettingsAdapter.this.updateUserNotifications();
+70-            }
+71-        }));
+72-        arrayList.add(new DividerRow());
+73:        arrayList.add(new ToggleRow(R.string.settings_notifications_resort_information, new PrefToggleAction() { // from class: com.wearlynx.slandroidpowdr.adapter.settings.PrefsSettingsAdapter.3
+74-            @Override // com.wearlynx.slandroidpowdr.adapter.settings.ToggleRow.ToggleAction
+75-            public boolean getValue() {
+76-                return SLAndroidResortInfoPrefs.getInstance().isNotificationsResortInfoEnabled();
+77-            }
+78-
+79-            @Override // com.wearlynx.slandroidpowdr.adapter.settings.ToggleRow.ToggleAction
+80-            public void offAction(Switch r3) {
+81-                SLAndroidResortInfoPrefs.getInstance().setNotificationsResortInfoEnabled(false);
+82-                r3.setChecked(false);
+83-                PrefsSettingsAdapter.this.updateUserNotifications();
+84-            }
+85-
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/activity/EventsActivity.java
+35-        inflate.vRecycler.getItemAnimator().setChangeDuration(0L);
+36-        SLViewUtil.setFontFamilyForView(SLAndroidUI.getInstance().getFont(), inflate.getRoot(), true);
+37-        SLAndroidPlatform.getInstance().screenView("Events");
+38-    }
+39-
+40-    @Subscribe
+41:    public void onEvent(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO action_update_resort_info) {
+42-        this.mAdapter.notifyDataSetChanged();
+43-    }
+44-}
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/activity/MainActivity.java
+833-        startActivity(new Intent(this, (Class<?>) NotificationArchiveActivity.class));
+834-    }
+835-
+836-    @Subscribe
+837-    public void onShowResortInfo(PageMoreMenuEvents.ShowMoreResortInfoEvent showMoreResortInfoEvent) {
+838-        Intent intent = new Intent(this, (Class<?>) TabbedResortActivity.class);
+839:        intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_TITLE, getString(R.string.title_resort_info));
+840-        intent.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 1);
+841-        startActivity(intent);
+842-    }
+843-
+844-    @Subscribe
+845-    public void onShowResortMap(PageMoreMenuEvents.ShowMoreResortMapEvent showMoreResortMapEvent) {
+846-        selectTabType(2);
+847-    }
+848-
+849-    @Subscribe
+850-    public void onShowSatisfi(PageMoreMenuEvents.ShowMoreSatisfiEvent showMoreSatisfiEvent) {
+851-        Intent intent = new Intent(this, (Class<?>) GenericWebActivity.class);
+--
+903-    @Subscribe
+904-    public void onShowMoreShop(PageMoreMenuEvents.ShowMoreSummerActivityPassesEvent showMoreSummerActivityPassesEvent) {
+905-        startActivity(new Intent("android.intent.action.VIEW", Uri.parse(SLAndroidPowdrAssets.getInstance().getCurrentResort().moreSummerActivityPassesURL)));
+906-    }
+907-
+908-    @Subscribe
+909:    public void onEvent(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO_FAILURE action_update_resort_info_failure) {
+910-        setLoading(false);
+911-    }
+912-
+913-    @Subscribe
+914-    public void onShowMoreShop(PageMoreMenuEvents.ShowMoreSummerHikeParkPassesEvent showMoreSummerHikeParkPassesEvent) {
+915-        startActivity(new Intent("android.intent.action.VIEW", Uri.parse(SLAndroidPowdrAssets.getInstance().getCurrentResort().moreSummerHikeParkPassesURL)));
+916-    }
+917-
+918-    @Subscribe
+919-    public void onEvent(GeneralAppEvents.ACTION_SELECT_TRACKING_TAB action_select_tracking_tab) {
+920-        selectTabType(2);
+921-    }
+--
+923-    @Subscribe
+924-    public void onEvent(SLAndroidResortInfoMessageEvents.LOCAL_RESORT_CHANGED local_resort_changed) {
+925-        showAlert();
+926-    }
+927-
+928-    @Subscribe
+929:    public void onEvent(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO action_update_resort_info) {
+930-        setLoading(false);
+931-        if (SLResortInfoMgr.getInstance().isResortInfoValid() && !SLResortInfoMgr.getInstance().isResortInfoEventFromCache()) {
+932-            showAlert();
+933-        }
+934-        int selectedTabPosition = this.binding.tabLayout.getSelectedTabPosition();
+935-        this.binding.vSnowflake.setVisibility(8);
+936-        if (selectedTabPosition == 0 && PreMountainFragment.showSnowPanel()) {
+937-            this.binding.vSnowflake.setVisibility(0);
+938-        }
+939-        int toolbarPosition = getToolbarPosition(4);
+940-        if (toolbarPosition >= 0) {
+941-            setupTab(this.binding.tabLayout.getTabAt(toolbarPosition), toolbarPosition, toolbarPosition == this.mCurrentTabIndex);
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/activity/NotificationArchiveActivity.java
+111-        onEvent(new SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO());
+112-        SLNotificationMgr.getInstance().doUserNotificationQuery();
+113-        SLAndroidPlatform.getInstance().screenView("Notification Archive");
+114-    }
+115-
+116-    @Subscribe
+117:    public void onEvent(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO action_update_resort_info) {
+118-        this.binding.vSwiperefresh.setRefreshing(false);
+119-        refreshUI();
+120-    }
+121-
+122-    @Subscribe
+123-    public void onEvent(SLAndroidResortInfoMessageEvents.DATA_SERVER_NOTIFICATION_USER_UPDATE data_server_notification_user_update) {
+124-        refreshUI();
+125-    }
+126-}
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/activity/SLParkingDynamicActivity.java
+105-            }
+106-        });
+107-        onEvent(new SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO());
+108-    }
+109-
+110-    @Subscribe
+111:    public void onEvent(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO action_update_resort_info) {
+112-        String str;
+113-        String str2;
+114-        if (SLResortInfoMgr.getInstance().isResortInfoValid()) {
+115:            SLResortStatusObj statusByResortGuid = SLResortInfoMgr.getInstance().resortInfo.info.getStatusByResortGuid(SLAndroidPowdrAssets.getInstance().getCurrentResort().infoResortGuid);
+116-            str = "";
+117-            if (statusByResortGuid != null) {
+118-                String str3 = statusByResortGuid.info;
+119-                str = str3 != null ? str3 : "";
+120-                if (SLAndroidPlatform.getInstance().isFrench() && (str2 = statusByResortGuid.infoFR) != null && !str2.isEmpty()) {
+121-                    str = statusByResortGuid.infoFR;
+122-                }
+123-            }
+124-            this.binding.webview.loadDataWithBaseURL("file:///android_asset/", HTMLWrapper.getHTMLHeader() + str + HTMLWrapper.getHTMLFooter(), "text/html", Key.STRING_CHARSET_NAME, "");
+125-        }
+126-        this.mAdapter.refreshUI();
+127-        this.mAdapter.notifyDataSetChanged();
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/activity/ActivitiesActivity.java
+40-        inflate.vRecycler.getItemAnimator().setChangeDuration(0L);
+41-        SLViewUtil.setFontFamilyForView(SLAndroidUI.getInstance().getFont(), inflate.getRoot(), true);
+42-        SLAndroidPlatform.getInstance().screenView(stringExtra);
+43-    }
+44-
+45-    @Subscribe
+46:    public void onEvent(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO action_update_resort_info) {
+47-        this.mAdapter.notifyDataSetChanged();
+48-    }
+49-}
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/R.java
+243-        public static final int powdr_gondola_white = 0x7f0701ad;
+244-        public static final int powdr_tram = 0x7f0701ae;
+245-        public static final int powdr_tram_white = 0x7f0701af;
+246-        public static final int prev_button = 0x7f0701b2;
+247-        public static final int prev_button_blue = 0x7f0701b3;
+248-        public static final int prev_button_bold = 0x7f0701b4;
+249:        public static final int resort_info_header = 0x7f0701b6;
+250-        public static final int s_stats_lift_white_icon = 0x7f0701b7;
+251-        public static final int setup_1 = 0x7f0701b8;
+252-        public static final int sl_circle_unselected = 0x7f0701b9;
+253-        public static final int sl_leaderboard_hdr = 0x7f0701bb;
+254-        public static final int sl_next_button_bold = 0x7f0701bc;
+255-        public static final int sl_sort_arrow = 0x7f0701bd;
+256-        public static final int sl_user_stats = 0x7f0701be;
+257-        public static final int snowflake_1 = 0x7f0701bf;
+258-        public static final int snowflake_2 = 0x7f0701c0;
+259-        public static final int snowflake_3 = 0x7f0701c1;
+260-        public static final int star = 0x7f0701c2;
+261-        public static final int stats_achievement_check = 0x7f0701c3;
+--
+836-        public static final int fragment_dining_shopping = 0x7f0b005e;
+837-        public static final int fragment_group_view_powdr = 0x7f0b0061;
+838-        public static final int fragment_lift_trail_status = 0x7f0b0062;
+839-        public static final int fragment_on_mountain = 0x7f0b0063;
+840-        public static final int fragment_post_mountain = 0x7f0b0064;
+841-        public static final int fragment_pre_mountain = 0x7f0b0065;
+842:        public static final int fragment_resort_info = 0x7f0b0066;
+843-        public static final int fragment_resort_today = 0x7f0b0067;
+844-        public static final int fragment_shop = 0x7f0b0068;
+845-        public static final int fragment_weather = 0x7f0b0069;
+846-        public static final int fragment_weather_header = 0x7f0b006a;
+847-        public static final int header_lift_status = 0x7f0b006b;
+848-        public static final int header_more = 0x7f0b006c;
+849-        public static final int include_loading = 0x7f0b006e;
+850-        public static final int include_no_connection = 0x7f0b006f;
+851-        public static final int include_notification = 0x7f0b0070;
+852-        public static final int include_storm_alert = 0x7f0b0071;
+853-        public static final int item_achievement = 0x7f0b0072;
+854-        public static final int item_achievement_award_all = 0x7f0b0073;
+--
+1141-        public static final int settings_logout_title = 0x7f100191;
+1142-        public static final int settings_my_name = 0x7f100192;
+1143-        public static final int settings_notifications = 0x7f100193;
+1144-        public static final int settings_notifications_condition_alert = 0x7f100194;
+1145-        public static final int settings_notifications_group_messages = 0x7f100195;
+1146-        public static final int settings_notifications_offers = 0x7f100196;
+1147:        public static final int settings_notifications_resort_information = 0x7f100197;
+1148-        public static final int settings_prompt_message_logout = 0x7f100198;
+1149-        public static final int settings_prompt_title_logout = 0x7f100199;
+1150-        public static final int settings_rate = 0x7f10019a;
+1151-        public static final int settings_receive_test_notifications = 0x7f10019b;
+1152-        public static final int settings_restore = 0x7f10019c;
+1153-        public static final int settings_restore_stats = 0x7f10019d;
+1154-        public static final int settings_season = 0x7f10019e;
+1155-        public static final int settings_season_auto = 0x7f10019f;
+1156-        public static final int settings_season_summer = 0x7f1001a0;
+1157-        public static final int settings_season_winter = 0x7f1001a1;
+1158-        public static final int settings_settings = 0x7f1001a2;
+1159-        public static final int settings_setup_screens = 0x7f1001a3;
+--
+1315-        public static final int title_privacy_settings = 0x7f10024f;
+1316-        public static final int title_public_leaderboards = 0x7f100250;
+1317-        public static final int title_quick_message = 0x7f100251;
+1318-        public static final int title_recent = 0x7f100252;
+1319-        public static final int title_resort_activities = 0x7f100253;
+1320-        public static final int title_resort_dining = 0x7f100254;
+1321:        public static final int title_resort_info = 0x7f100255;
+1322-        public static final int title_resort_maps = 0x7f100256;
+1323-        public static final int title_resort_shopping = 0x7f100257;
+1324-        public static final int title_resort_today = 0x7f100258;
+1325-        public static final int title_restore = 0x7f100259;
+1326-        public static final int title_rt_happening = 0x7f10025a;
+1327-        public static final int title_rt_more = 0x7f10025b;
+1328-        public static final int title_satisfi = 0x7f10025c;
+1329-        public static final int title_save = 0x7f10025d;
+1330-        public static final int title_saving_data = 0x7f10025e;
+1331-        public static final int title_scheduled_lift = 0x7f10025f;
+1332-        public static final int title_scheduled_lifts = 0x7f100260;
+1333-        public static final int title_season = 0x7f100261;
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/databinding/FragmentResortInfoBinding.java
+43-
+44-    public static FragmentResortInfoBinding inflate(LayoutInflater layoutInflater) {
+45-        return inflate(layoutInflater, null, false);
+46-    }
+47-
+48-    public static FragmentResortInfoBinding inflate(LayoutInflater layoutInflater, ViewGroup viewGroup, boolean z) {
+49:        View inflate = layoutInflater.inflate(R.layout.fragment_resort_info, viewGroup, false);
+50-        if (z) {
+51-            viewGroup.addView(inflate);
+52-        }
+53-        return bind(inflate);
+54-    }
+55-
+56-    @Override // androidx.viewbinding.ViewBinding
+57-    public RelativeLayout getRoot() {
+58-        return this.rootView;
+59-    }
+60-}
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/SLAndroidPowdrAppIntents.java
+10-    public static final String EXTRA_INT_MODE = "SLAndroidPowdrAppIntents.EXTRA_INT_MODE";
+11-    public static final String EXTRA_STRING_DIALOG_MESSAGE = "SLAndroidPowdrAppIntents.EXTRA_STRING_DIALOG_MESSAGE";
+12-    public static final String EXTRA_STRING_DIALOG_TITLE = "SLAndroidPowdrAppIntents.EXTRA_STRING_DIALOG_TITLE";
+13-    public static final String EXTRA_STRING_GUID = "SLAndroidPowdrAppIntents.EXTRA_STRING_GUID";
+14-    public static final String EXTRA_STRING_LEADERBOARD_GUID = "SLAndroidPowdrAppIntents.EXTRA_STRING_LEADERBOARD_GUID";
+15-    public static final String EXTRA_STRING_LOCAL_ASSET_PATH = "SLAndroidPowdrAppIntents.EXTRA_STRING_LOCAL_ASSET_PATH";
+16:    public static final String EXTRA_STRING_RESORT_GUID = "SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID";
+17-    public static final String EXTRA_STRING_SHOW_STORE_URL = "SLAndroidPowdrAppIntents.EXTRA_STRING_SHOW_STORE_URL";
+18-    public static final String EXTRA_STRING_STRAVA_FAILURE_MESSAGE = "SLAndroidPowdrAppIntents.EXTRA_STRING_STRAVA_FAILURE_MESSAGE";
+19-    public static final String EXTRA_STRING_STRAVA_LOGIN = "SLAndroidPowdrAppIntents.EXTRA_STRING_STRAVA_LOGIN";
+20-    public static final String EXTRA_STRING_STRAVA_LOGIN_STATE = "SLAndroidPowdrAppIntents.EXTRA_STRING_STRAVA_LOGIN_STATE";
+21-    public static final String EXTRA_STRING_TITLE = "SLAndroidPowdrAppIntents.EXTRA_STRING_TITLE";
+22-}
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/resorttoday/SLResortTodayAdapter.java
+289-            if (i == 10) {
+290-                SLLiftStatusObj liftStatus = SLLiftTrailStatusMgr.getInstance().getLiftStatus(sLResortTodayObj.objGuid);
+291-                if (liftStatus != null) {
+292-                    Intent intent5 = new Intent(this.mActivity, (Class<?>) SLSiteFinderActivity.class);
+293-                    intent5.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 1);
+294-                    intent5.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_GUID, sLResortTodayObj.objGuid);
+295:                    intent5.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID, liftStatus.resortGUID);
+296-                    this.mActivity.startActivity(intent5);
+297-                    return;
+298-                }
+299-                return;
+300-            }
+301-            if (i == 11) {
+302-                SLTrailStatusObj trailStatus = SLLiftTrailStatusMgr.getInstance().getTrailStatus(sLResortTodayObj.objGuid);
+303-                if (trailStatus != null) {
+304-                    Intent intent6 = new Intent(this.mActivity, (Class<?>) SLSiteFinderActivity.class);
+305-                    intent6.putExtra(SLAndroidPowdrAppIntents.EXTRA_INT_MODE, 2);
+306-                    intent6.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_GUID, sLResortTodayObj.objGuid);
+307:                    intent6.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_RESORT_GUID, trailStatus.resortGUID);
+308-                    this.mActivity.startActivity(intent6);
+309-                    return;
+310-                }
+311-                return;
+312-            }
+313-            if (i == 12) {
+314-                SLAchievementObj achievementByGuid = SLAchievementMgr.getInstance().getAchievementByGuid(sLResortTodayObj.objGuid);
+315-                if (achievementByGuid == null || !achievementByGuid.hasStepDescriptions()) {
+316-                    return;
+317-                }
+318-                Intent intent7 = new Intent(this.mActivity, (Class<?>) SLAchievementDetailActivity.class);
+319-                intent7.putExtra(SLAndroidPowdrAppIntents.EXTRA_STRING_GUID, sLResortTodayObj.objGuid);
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/resorttoday/SLResortTodayFragment.java
+95-        super.onDestroyView();
+96-        this.adapter = null;
+97-        EventBus.getDefault().unregister(this);
+98-    }
+99-
+100-    @Subscribe
+101:    public void onEvent(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO action_update_resort_info) {
+102-        refreshData();
+103-    }
+104-
+105-    @Override // androidx.fragment.app.Fragment
+106-    public void onViewCreated(View view, Bundle bundle) {
+107-        super.onViewCreated(view, bundle);
+108-        SLViewUtil.setFontFamilyForView(SLAndroidUI.getInstance().getBoldFont(), this.binding.getRoot(), true);
+109-        SLResortTodayAdapter sLResortTodayAdapter = new SLResortTodayAdapter(getActivity());
+110-        this.adapter = sLResortTodayAdapter;
+111-        sLResortTodayAdapter.refreshUI();
+112-        this.binding.vRecycler.setLayoutManager(new LinearLayoutManager(getActivity()));
+113-        this.binding.vRecycler.setAdapter(this.adapter);
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidpowdr/SLAndroidPowdr.java
+82-        void setOneSignalexternalUserId();
+83-    }
+84-
+85-    private SLAndroidPowdr() {
+86-        mConnectMgr = (ConnectivityManager) SLAndroidPlatform.getApplication().getSystemService("connectivity");
+87-        SLServerURL.overrideLocalAPIURL("http://powdr.test:8888");
+88:        SLServerURL.overrideDevAPIURL("https://powdr.devapi.app.skilynx.com");
+89-        SLAndroidPlatform.getInstance().setDefaultGroupLengthInMinutes(660);
+90-        Thread.setDefaultUncaughtExceptionHandler(new CustomUncaughtExceptionHandler(Thread.getDefaultUncaughtExceptionHandler()));
+91-    }
+92-
+93-    public static SLAndroidPowdr getInstance() {
+94-        if (smpInstance == null) {
+95-            smpInstance = new SLAndroidPowdr();
+96-        }
+97-        return smpInstance;
+98-    }
+99-
+100-    public static void hideKeyboard(View view) {
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortcopper/SLResortCopperMountain.java
+4-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+5-
+6-/* loaded from: classes.dex */
+7-public abstract class SLResortCopperMountain extends SLResortDBData {
+8-    public SLResortCopperMountain() {
+9-        this.name = "Copper Mountain";
+10:        this.guid = SLAndroidResortCopper.COPPER_MOUNTAIN_RESORT_GUID;
+11-        this.timezone = "America/Denver";
+12-        this.mapId = R.drawable.copper_trail_map;
+13-        this.extents.shippedDefaultMapPos = new ClVector2d(0.43f, 0.4f);
+14-        this.extents.shippedDefaultMapZoom = 0.5f;
+15-        bootstrap();
+16-    }
+17-}
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortcopper/SLResortCopperMountainBike.java
+4-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+5-
+6-/* loaded from: classes.dex */
+7-public abstract class SLResortCopperMountainBike extends SLResortDBData {
+8-    public SLResortCopperMountainBike() {
+9-        this.name = "Copper Mountain Bike";
+10:        this.guid = SLAndroidResortCopper.COPPER_MOUNTAIN_BIKE_RESORT_GUID;
+11-        this.timezone = "America/Denver";
+12-        this.activityType = 2;
+13-        this.mapId = R.drawable.copper_bike_trail_map;
+14-        this.extents.shippedDefaultMapPos = new ClVector2d(0.43f, 0.4f);
+15-        this.extents.shippedDefaultMapZoom = 0.5f;
+16-        this.mAccurateBowlArea = true;
+17-        bootstrap();
+18-    }
+19-}
+################ src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidresortcopper/SLResortCopperMountainBots.java
+44-            this.g = length3;
+45-            int[] iArr = {length, length2, length3};
+46-            this.j = iArr;
+47-            ClVector2d[] clVector2dArr4 = this.k;
+48-            int length4 = clVector2dArr4.length;
+49-            this.l = length4;
+50:            this.mpResortGuid = SLAndroidResortCopper.COPPER_MOUNTAIN_RESORT_GUID;
+51-            this.mNumBots = 3;
+52-            this.mpBotGPS = this.i;
+53-            this.mpBotGPSCount = iArr;
+54-            this.mpUserGPS = clVector2dArr4;
+55-            this.mUserGPSCount = length4;
+56-            this.mpBotData = this.h;
+57-            this.mpUserData = new SLBotData.ResortBotData.BotData();
+58-        }
+59-    }
+60-
+61-    private static class b extends SLBotData.ResortBotData {
+62-        private final int a = 1;
+--
+77-            this.g = clVector2dArr3;
+78-            this.d = new SLBotData.ResortBotData.BotData[]{new SLBotData.ResortBotData.BotData()};
+79-            this.c = 1;
+80-            int[] iArr = {1};
+81-            this.f = iArr;
+82-            this.h = 12;
+83:            this.mpResortGuid = SLAndroidResortCopper.COPPER_MOUNTAIN_BIKE_RESORT_GUID;
+84-            this.mNumBots = 1;
+85-            this.mpBotGPS = clVector2dArr2;
+86-            this.mpBotGPSCount = iArr;
+87-            this.mpUserGPS = clVector2dArr3;
+88-            this.mUserGPSCount = 12;
+89-            this.mpBotData = this.d;
+90-            this.mpUserData = new SLBotData.ResortBotData.BotData();
+91-        }
+92-    }
+93-
+94-    public static void setBotData() {
+95-        SLBotData.setBotData(a);

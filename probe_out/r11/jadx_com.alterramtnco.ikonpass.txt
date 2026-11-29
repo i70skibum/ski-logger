@@ -1,0 +1,1392 @@
+files:
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidplatform/servercomm/SLServerURL.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidresortinfo/resortservercomm/SLResortServerURL.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidresortinfo/resortservercomm/SLPrefUpdate.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidresortinfo/info/SLAchievementMgr.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidresortinfo/info/SLLiftStatusObj.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidresortinfo/info/SLResortStatusObj.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidresortinfo/SLAndroidResortInfoPrefs.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/statsview/leaderboards/SLLeaderboardPublicDetailActivity.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/statsview/SLIkonPassStatsActivity.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/h.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortSteamboat.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/h.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortDeerValley.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortMtBachelor.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortAspenMountain.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortSnowValley.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortBlueMountainON.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortArapahoeBasin.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/k0.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/g0.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/f0.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/z.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/c.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/f.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/t.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortAlyeska.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortAlpental.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/r0.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortSnowmass.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortWindham.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortCopperMountain.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortLakeLouise.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortSnowbasin.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortStratton.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortCypress.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortBrighton.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortRevelstoke.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortMtNorquay.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/e0.java
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/g.java
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidplatform/servercomm/SLServerURL.java
+8-public class SLServerURL {
+9-
+10-    /* renamed from: b, reason: collision with root package name */
+11-    private static SLServerURL f1086b = null;
+12-
+13-    /* renamed from: c, reason: collision with root package name */
+14:    private static String f1087c = "https://api.app.skilynx.com";
+15-
+16-    /* renamed from: d, reason: collision with root package name */
+17:    private static String f1088d = "https://devapi.app.skilynx.com";
+18-
+19-    /* renamed from: e, reason: collision with root package name */
+20-    private static String f1089e = "http://192.168.4.78:8888";
+21-
+22-    /* renamed from: a, reason: collision with root package name */
+23-    private b f1090a = b.PRODUCTION;
+24-
+25-    static /* synthetic */ class a {
+26-
+27-        /* renamed from: a, reason: collision with root package name */
+28-        static final /* synthetic */ int[] f1091a;
+29-
+--
+72-
+73-    public String baseServerURLString() {
+74-        return a.f1091a[this.f1090a.ordinal()] != 1 ? f1087c : f1088d;
+75-    }
+76-
+77-    public String externalRefIdURL(SLGuid sLGuid) {
+78:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/updateexternalrefid/", sLGuid.guid);
+79-    }
+80-
+81-    public void forceUseDevURL() {
+82-        b bVar = this.f1090a;
+83-        b bVar2 = b.DEVELOPMENT;
+84-        if (bVar != bVar2) {
+85-            this.f1090a = bVar2;
+86-            SLLog.info("Use DEV server: " + baseServerURLString());
+87-        }
+88-    }
+89-
+90-    public void forceUseLocalURL() {
+--
+97-            this.f1090a = bVar2;
+98-            SLLog.info("Use PROD server: " + baseServerURLString());
+99-        }
+100-    }
+101-
+102-    public String groupCreateURL() {
+103:        return baseServerURLString().concat("/api/groups/create_group.json");
+104-    }
+105-
+106-    public String groupJoinURL(String str) {
+107:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/groups/join_group/", str);
+108-    }
+109-
+110-    public String groupLeaveURL(String str) {
+111:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/groups/leave_group/", str);
+112-    }
+113-
+114-    public String groupValidURL(String str) {
+115:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/groups/valid_group/", str);
+116-    }
+117-
+118-    public String groupViewURL(String str) {
+119:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/groups/view_group/", str);
+120-    }
+121-
+122-    public boolean isDev() {
+123-        return this.f1090a == b.DEVELOPMENT;
+124-    }
+125-
+126-    public boolean isLocal() {
+127-        return false;
+128-    }
+129-
+130-    public boolean isProd() {
+131-        return this.f1090a == b.PRODUCTION;
+--
+133-
+134-    public String joinGroupURLString() {
+135-        return a.f1091a[this.f1090a.ordinal()] != 1 ? f1087c : f1088d;
+136-    }
+137-
+138-    public String liftDataAddURL() {
+139:        return baseServerURLString().concat("/api/resortLiftWaitDatas/add.json");
+140-    }
+141-
+142-    public String locationAddURL(String str) {
+143:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/group_users/add_location/", str);
+144-    }
+145-
+146-    public String messageAddURL() {
+147:        return baseServerURLString().concat("/api/messages/add.json");
+148-    }
+149-
+150-    public String profilePhotoURL(String str) {
+151:        return String.format(Locale.US, "%s/%s.jpg", "https://cdn.skilynx.com/user_profile_photos", str);
+152-    }
+153-
+154-    public String redirectServerURLString() {
+155:        return a.f1091a[this.f1090a.ordinal()] != 1 ? "https://redirect.app.skilynx.com" : "https://devredirect.app.skilynx.com";
+156-    }
+157-
+158-    public String replayDataAddURL() {
+159:        return baseServerURLString().concat("/api/replayDatas/add.json");
+160-    }
+161-
+162-    public String replayDataRetrieveURL() {
+163:        return baseServerURLString().concat("/api/replayDatas/retrievereplay.json");
+164-    }
+165-
+166-    public String skiCompletedGroupAddURL() {
+167:        return baseServerURLString().concat("/api/skiCompletedGroups/add.json");
+168-    }
+169-
+170-    public String statPatchQueryURL(SLGuid sLGuid) {
+171:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/statPatches/patchquery/", sLGuid.guid);
+172-    }
+173-
+174-    public String statSynchQueryURL(SLGuid sLGuid) {
+175:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/statsynch/", sLGuid.guid);
+176-    }
+177-
+178-    public String tokenUpdateURL(SLGuid sLGuid) {
+179:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/token/", sLGuid.guid);
+180-    }
+181-
+182-    public String userAddURL() {
+183:        return baseServerURLString().concat("/api/users/add.json");
+184-    }
+185-
+186-    public String userAddWithExternalIdURL() {
+187:        return baseServerURLString().concat("/api/users/addwithexternalid.json");
+188-    }
+189-
+190-    public String userAddWithGuidURL() {
+191:        return baseServerURLString().concat("/api/users/addwithguid.json");
+192-    }
+193-
+194-    public String userPhotoURL(SLGuid sLGuid) {
+195:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/updatephoto/", sLGuid.guid);
+196-    }
+197-
+198-    public String userRestoreActionQueryURL(SLGuid sLGuid) {
+199:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/userestorecode/", sLGuid.guid);
+200-    }
+201-
+202-    public String userRestoreCodeQueryURL(SLGuid sLGuid) {
+203:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/generaterestorecode/", sLGuid.guid);
+204-    }
+205-
+206-    public String userUpdateURL(SLGuid sLGuid) {
+207:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/update/", sLGuid.guid);
+208-    }
+209-
+210-    public String userUpdateWithPhotoURL(SLGuid sLGuid) {
+211:        return String.format(Locale.US, "%s%s%s.json", baseServerURLString(), "/api/users/updatewithphoto/", sLGuid.guid);
+212-    }
+213-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidresortinfo/resortservercomm/SLResortServerURL.java
+24-        return smpInstance;
+25-    }
+26-
+27-    public String achievementDataAddURL(SLGuid sLGuid) {
+28-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+29-        Locale locale = Locale.US;
+30:        return baseServerURLString + "/api/achievements/save_data/" + sLGuid.guid + ".json";
+31-    }
+32-
+33-    public String campaignZIPURL(String str) {
+34-        String str2 = this.mResortZipPathProd;
+35-        if (SLServerURL.getInstance().isLocal()) {
+36-            str2 = this.mResortZipPathLocal;
+37-        } else if (SLServerURL.getInstance().isDev()) {
+38-            str2 = this.mResortZipPathDev;
+39-        }
+40:        return ("https://cdn.skilynx.com/campaigns/" + SLAppInfo.getInstance().skilynxAppGuid + "/") + str2 + "/" + str + ".zip";
+41-    }
+42-
+43-    public String joinLeaderboardURLTextString() {
+44-        return this.mJoinLeaderboardURLTextString;
+45-    }
+46-
+47-    public String leaderboardOptUpdateURL(SLGuid sLGuid) {
+48-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+49-        Locale locale = Locale.US;
+50:        return baseServerURLString + "/api/users/updateleaderboardoptin/" + sLGuid.guid + ".json";
+51-    }
+52-
+53-    public String leaderboardUserQueryURL(SLGuid sLGuid) {
+54-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+55-        Locale locale = Locale.US;
+56:        return baseServerURLString + "/api/leaderboards/entries/" + sLGuid.guid + ".json";
+57-    }
+58-
+59-    public String notificationUserQueryURL(SLGuid sLGuid) {
+60-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+61-        Locale locale = Locale.US;
+62:        return baseServerURLString + "/api/users/notificationquery/" + sLGuid.guid + ".json";
+63-    }
+64-
+65-    public String prefsUpdateURL(SLGuid sLGuid) {
+66-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+67-        Locale locale = Locale.US;
+68:        return baseServerURLString + "/api/users/updateprefs/" + sLGuid.guid + ".json";
+69-    }
+70-
+71-    public String privateLeaderboardCreateQueryURL() {
+72-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+73-        Locale locale = Locale.US;
+74:        return baseServerURLString + "/api/leaderboards/create.json";
+75-    }
+76-
+77-    public String privateLeaderboardJoinQueryURL(String str) {
+78-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+79-        Locale locale = Locale.US;
+80:        return baseServerURLString + "/api/leaderboards/join/" + str + ".json";
+81-    }
+82-
+83-    public String privateLeaderboardLeaveQueryURL(String str) {
+84-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+85-        Locale locale = Locale.US;
+86:        return baseServerURLString + "/api/leaderboards/leave/" + str + ".json";
+87-    }
+88-
+89-    public String privateLeaderboardViewQueryURL() {
+90-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+91-        Locale locale = Locale.US;
+92:        return baseServerURLString + "/api/leaderboards/top.json";
+93-    }
+94-
+95-    public String resortInfoQueryURL() {
+96:        return SLServerURL.getInstance().baseServerURLString().concat("/api/resorts/view/" + SLAppInfo.getInstance().skilynxAppGuid + ".json");
+97-    }
+98-
+99-    public String resortInfoZIPURL() {
+100-        String str = this.mResortZipPathProd;
+101-        if (SLServerURL.getInstance().isLocal()) {
+102-            str = this.mResortZipPathLocal;
+103-        } else if (SLServerURL.getInstance().isDev()) {
+104-            str = this.mResortZipPathDev;
+105-        }
+106-        if (str.isEmpty()) {
+107-            SLLog.error("NO RESORT INFO ZIP URL SPECIFIED");
+108-        }
+109:        return ("https://cdn.skilynx.com/resort_info/" + SLAppInfo.getInstance().skilynxAppGuid + "/") + str + "/resortinfo.zip";
+110-    }
+111-
+112-    public void setJoinLeaderboardURLTextString(String str) {
+113-        this.mJoinLeaderboardURLTextString = str;
+114-    }
+115-
+116-    public void setResortZipPaths(String str, String str2, String str3) {
+117-        this.mResortZipPathProd = str;
+118-        this.mResortZipPathDev = str2;
+119-        this.mResortZipPathLocal = str3;
+120-    }
+121-
+122-    public String stravaLoginURL(SLGuid sLGuid) {
+123-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+124-        Locale locale = Locale.US;
+125:        return baseServerURLString + "/api/users/stravaLogin/" + sLGuid.guid + ".json";
+126-    }
+127-
+128-    public String stravaLogoutURL(SLGuid sLGuid) {
+129-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+130-        Locale locale = Locale.US;
+131:        return baseServerURLString + "/api/users/unlinkstrava/" + sLGuid.guid + ".json";
+132-    }
+133-
+134-    public String stravaOauthAppRedirectUri() {
+135-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+136-        Locale locale = Locale.US;
+137-        return baseServerURLString + "/stravaauthredirect/";
+138-    }
+139-
+140-    public String userDeleteTriggerURL(SLGuid sLGuid) {
+141-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+142-        Locale locale = Locale.US;
+143:        return baseServerURLString + "/api/users/triggeruserdelete/" + sLGuid.guid + ".json";
+144-    }
+145-
+146-    public String userInfoURL(String str) {
+147-        String baseServerURLString = SLServerURL.getInstance().baseServerURLString();
+148-        Locale locale = Locale.US;
+149:        return baseServerURLString + "/api/users/retrieveuserinfofromcompletedobject/" + str + ".json";
+150-    }
+151-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidresortinfo/resortservercomm/SLPrefUpdate.java
+27-        StringBuilder sb2 = new StringBuilder();
+28-        sb2.append(isNotificationsWeatherEnabled ? 1 : 0);
+29-        hashMap.put("notif_weather", sb2.toString());
+30-        boolean isNotificationsResortInfoEnabled = SLAndroidResortInfoPrefs.getInstance().isNotificationsResortInfoEnabled();
+31-        StringBuilder sb3 = new StringBuilder();
+32-        sb3.append(isNotificationsResortInfoEnabled ? 1 : 0);
+33:        hashMap.put("notif_resort_info", sb3.toString());
+34-        boolean isNotificationsMarketingEnabled = SLAndroidResortInfoPrefs.getInstance().isNotificationsMarketingEnabled();
+35-        StringBuilder sb4 = new StringBuilder();
+36-        sb4.append(isNotificationsMarketingEnabled ? 1 : 0);
+37-        hashMap.put("notif_marketing", sb4.toString());
+38-        JSONObject jSONObject = new JSONObject(hashMap);
+39-        SLAndroidResortInfoPrefs.getInstance().pendingPrefsUpdateToServer = true;
+40-        SLServerComm.getInstance().registerVolleyRequest(new JsonObjectRequest(1, prefsUpdateURL, jSONObject, new Response.Listener<JSONObject>() { // from class: com.wearlynx.slandroidresortinfo.resortservercomm.SLPrefUpdate.1
+41-            @Override // com.android.volley.Response.Listener
+42-            public void onResponse(JSONObject jSONObject2) {
+43-                try {
+44-                    if (jSONObject2.getJSONObject("result").getString("status").equalsIgnoreCase(BooleanUtils.TRUE)) {
+45-                        SLAndroidResortInfoPrefs.getInstance().pendingPrefsUpdateToServer = false;
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidresortinfo/info/SLAchievementMgr.java
+87-            SLLog.error("Unable to create achievements data path: " + str);
+88-        }
+89-        return str;
+90-    }
+91-
+92-    private void loadAchievements() {
+93:        String str = getPrivateDocsDir() + File.separator + "sl_achievements_data.json";
+94-        File file = new File(str);
+95-        if (!file.exists()) {
+96-            this.mpAchievementSaveData = null;
+97-            createDefaultAchievementSaveData();
+98-            SLLog.info("WARN: No achievement save data found");
+99-            return;
+100-        }
+101-        try {
+102-            FileInputStream fileInputStream = new FileInputStream(file);
+103-            try {
+104-                try {
+105-                    FileChannel channel = fileInputStream.getChannel();
+106-                    String charBuffer = Charset.defaultCharset().decode(channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size())).toString();
+107-                    if (charBuffer == null) {
+108:                        SLLog.error("Invalid achievement save data: sl_achievements_data.json");
+109-                        return;
+110-                    }
+111-                    try {
+112-                        JSONObject jSONObject = new JSONObject(charBuffer);
+113-                        int optInt = jSONObject.optInt("kSLPlatformAchievementsVersion", -1);
+114-                        if (optInt < 0 || optInt > 1) {
+115:                            SLLog.error("Achievement save data version number from future: sl_achievements_data.json");
+116-                            return;
+117-                        }
+118-                        if (jSONObject.optJSONObject("kSLPlatformAchievementsDictionary") == null) {
+119:                            SLLog.error("Achievement save data missing achievements dictionary: sl_achievements_data.json");
+120-                            return;
+121-                        }
+122-                        if (jSONObject.optJSONObject("kSLPlatformMedalsDictionary") == null) {
+123:                            SLLog.error("Achievement save data missing medals dictionary: sl_achievements_data.json");
+124-                            return;
+125-                        }
+126-                        this.mpAchievementSaveData = jSONObject;
+127-                        if (jSONObject.optInt("kSLPlatformAchievementsSaveToServer", -1) < 0) {
+128:                            SLLog.error("Achievement save data server key doesn't exist: sl_achievements_data.json");
+129-                            try {
+130-                                this.mpAchievementSaveData.put("kSLPlatformAchievementsSaveToServer", 0);
+131-                            } catch (JSONException unused) {
+132-                            }
+133-                            this.mSendAchievementSaveDataToServerKey = 0;
+134-                        }
+135-                        if (jSONObject.optString("kSLPlatformAchievementsLastSaveToServerTimestamp", "").isEmpty()) {
+136-                            try {
+137-                                this.mpAchievementSaveData.put("kSLPlatformAchievementsLastSaveToServerTimestamp", "1970-01-01 00:00:01");
+138-                            } catch (JSONException unused2) {
+139-                            }
+140-                        }
+141-                        SLLog.info("Achievement data loaded: " + str);
+142-                    } catch (JSONException unused3) {
+143:                        SLLog.error("Unable to parse achievement data: sl_achievements_data.json");
+144-                    }
+145-                } catch (Exception unused4) {
+146:                    SLLog.error("Invalid achievement save data: sl_achievements_data.json");
+147-                }
+148-            } finally {
+149-                fileInputStream.close();
+150-            }
+151-        } catch (Exception unused5) {
+152:            SLLog.error("Invalid achievement save data: sl_achievements_data.json");
+153-        }
+154-    }
+155-
+156-    private String replaceStringWithValue(String str, int i, String str2) {
+157-        float f = i;
+158-        return (SLAppPrefs.getInstance().getImperialUnits() > 0 ? str.replace("{{vert_units}}", SLAndroidPlatform.getApplication().getString(R.string.feet)).replace("{{dist_units}}", SLAndroidPlatform.getApplication().getString(R.string.miles)) : str.replace("{{vert_units}}", SLAndroidPlatform.getApplication().getString(R.string.metres)).replace("{{dist_units}}", SLAndroidPlatform.getApplication().getString(R.string.km))).replace("{{vert_value}}", SLUnitUtil.verticalFeetToStringNoUnits(f)).replace("{{dist_value}}", SLUnitUtil.distanceMilesToStringNoUnits(f)).replace("{{value}}", NumberFormat.getIntegerInstance().format(i)).replace("{{timestamp}}", str2);
+159-    }
+160-
+161-    private void saveToServerIfDirty() {
+162-        JSONObject jSONObject = this.mpAchievementSaveData;
+163-        if (jSONObject == null || jSONObject.optInt("kSLPlatformAchievementsSaveToServer", 0) <= 0) {
+164-            return;
+--
+1106-            }
+1107-            setSaveToServerDirty();
+1108-        }
+1109-    }
+1110-
+1111-    @Subscribe
+1112:    public void onResortInfoUpdate(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO action_update_resort_info) {
+1113-        int i;
+1114-        int i2;
+1115-        if (this.mAppSupportsAchievements) {
+1116-            JSONObject optJSONObject = this.mpAchievementSaveData.optJSONObject("kSLPlatformAchievementsDictionary");
+1117-            if (optJSONObject == null) {
+1118-                SLLog.error("No Achievement dictionary");
+1119-                return;
+1120-            }
+1121-            ArrayList<SLAchievementObj> arrayList = this.mpAchievementArray;
+1122-            int size = arrayList.size();
+1123-            int i3 = 0;
+1124-            boolean z = false;
+--
+1358-                SLLog.error("No Medal dictionary");
+1359-                return;
+1360-            }
+1361-            SLMedalMgr.getInstance().saveMedals(optJSONObject2);
+1362-            try {
+1363-                String jSONObject = this.mpAchievementSaveData.toString();
+1364:                BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(new File(privateDocsDir, "sl_achievements_data.json")));
+1365-                bufferedWriter.write(jSONObject);
+1366-                bufferedWriter.close();
+1367:                SLLog.debug("Achievement data saved: sl_achievements_data.json");
+1368-                int optInt = this.mpAchievementSaveData.optInt("kSLPlatformAchievementsSaveToServer", 0);
+1369-                if (optInt <= 0 || !SLDataMgr.getInstance().userLocal.guid.exists()) {
+1370-                    return;
+1371-                }
+1372-                this.mpServerTimestamps.put(Integer.valueOf(optInt), SLTimeUtil.currentTimeAsServer());
+1373-                SLResortServerComm.getInstance().achievementDataAdd.doAchievementDataAdd(this.mpAchievementSaveData);
+1374-            } catch (IOException unused) {
+1375:                SLLog.error("Unable to save achievement data: sl_achievements_data.json");
+1376-            }
+1377-        } catch (JSONException unused2) {
+1378-            SLLog.error("Invalid Achievement Data to save");
+1379-        }
+1380-    }
+1381-
+1382-    public int numOfCompletedAchievementsFromResortGuid(SLSkiSeasonDisplay.SLSkiSeasonFilter sLSkiSeasonFilter, String str, String str2) {
+1383-        String str3;
+1384-        int i = 0;
+1385-        if (!this.mAppSupportsAchievements) {
+1386-            return 0;
+1387-        }
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidresortinfo/info/SLLiftStatusObj.java
+40-    @Json(name = "status")
+41-    public int status;
+42-
+43-    @Json(name = "type")
+44-    public int type;
+45-
+46:    @Json(name = "wait_time")
+47:    public int waitTime;
+48-
+49:    @Json(name = "wait_time_string")
+50:    String waitTimeString;
+51-
+52:    @Json(name = "wait_time_string_fr")
+53:    String waitTimeStringFR;
+54-    private static int mTramResId = R.drawable.lift_tram;
+55-    private static int mGondolaResId = R.drawable.lift_gondola;
+56-    private static int mFunitelResId = R.drawable.lift_funitel;
+57-    private static int m1ChairResId = R.drawable.lift_1chair;
+58-    private static int m2ChairResId = R.drawable.lift_2chair;
+59-    private static int m3ChairResId = R.drawable.lift_3chair;
+60-    private static int m4ChairResId = R.drawable.lift_4chair;
+61-    private static int m6ChairResId = R.drawable.lift_6chair;
+62-    private static int m8ChairResId = R.drawable.lift_8chair;
+63-    private static int mCarpetResId = R.drawable.lift_carpet;
+64-    private static int mTBarResId = R.drawable.lift_tbar;
+65-    private static int mRopeResId = R.drawable.lift_rope;
+--
+101-    public int hideLineDrawing = 0;
+102-
+103-    /* renamed from: com.wearlynx.slandroidresortinfo.info.SLLiftStatusObj$1, reason: invalid class name */
+104-    public static /* synthetic */ class AnonymousClass1 {
+105-        static final /* synthetic */ int[] $SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftStatus;
+106-        static final /* synthetic */ int[] $SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftType;
+107:        static final /* synthetic */ int[] $SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftWaitTime;
+108-
+109-        static {
+110-            int[] iArr = new int[LiftStatus.values().length];
+111-            $SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftStatus = iArr;
+112-            try {
+113-                iArr[LiftStatus.OPEN.ordinal()] = 1;
+114-            } catch (NoSuchFieldError unused) {
+115-            }
+116-            try {
+117-                $SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftStatus[LiftStatus.OPEN_TO_MID.ordinal()] = 2;
+118-            } catch (NoSuchFieldError unused2) {
+119-            }
+--
+126-            } catch (NoSuchFieldError unused4) {
+127-            }
+128-            try {
+129-                $SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftStatus[LiftStatus.CLOSED.ordinal()] = 5;
+130-            } catch (NoSuchFieldError unused5) {
+131-            }
+132:            int[] iArr2 = new int[LiftWaitTime.values().length];
+133:            $SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftWaitTime = iArr2;
+134-            try {
+135:                iArr2[LiftWaitTime.NOWAIT.ordinal()] = 1;
+136-            } catch (NoSuchFieldError unused6) {
+137-            }
+138-            try {
+139:                $SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftWaitTime[LiftWaitTime.SHORTWAIT.ordinal()] = 2;
+140-            } catch (NoSuchFieldError unused7) {
+141-            }
+142-            try {
+143:                $SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftWaitTime[LiftWaitTime.LONGWAIT.ordinal()] = 3;
+144-            } catch (NoSuchFieldError unused8) {
+145-            }
+146-            try {
+147:                $SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftWaitTime[LiftWaitTime.SCHEDULED.ordinal()] = 4;
+148-            } catch (NoSuchFieldError unused9) {
+149-            }
+150-            try {
+151:                $SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftWaitTime[LiftWaitTime.ONHOLD.ordinal()] = 5;
+152-            } catch (NoSuchFieldError unused10) {
+153-            }
+154-            try {
+155:                $SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftWaitTime[LiftWaitTime.CLOSED.ordinal()] = 6;
+156-            } catch (NoSuchFieldError unused11) {
+157-            }
+158-            int[] iArr3 = new int[LiftType.values().length];
+159-            $SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftType = iArr3;
+160-            try {
+161-                iArr3[LiftType.TRAM.ordinal()] = 1;
+162-            } catch (NoSuchFieldError unused12) {
+163-            }
+164-            try {
+165-                $SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftType[LiftType.GONDOLA.ordinal()] = 2;
+166-            } catch (NoSuchFieldError unused13) {
+167-            }
+--
+285-
+286-        public int getValue() {
+287-            return this.id;
+288-        }
+289-    }
+290-
+291:    public enum LiftWaitTime {
+292-        CLOSED(0),
+293-        NOWAIT(1),
+294-        SHORTWAIT(2),
+295-        LONGWAIT(3),
+296-        SCHEDULED(4),
+297-        ONHOLD(5);
+298-
+299-        private final int id;
+300-
+301:        LiftWaitTime(int i) {
+302-            this.id = i;
+303-        }
+304-
+305:        public static LiftWaitTime Get(int i) {
+306:            for (LiftWaitTime liftWaitTime : values()) {
+307-                if (liftWaitTime.Compare(i)) {
+308-                    return liftWaitTime;
+309-                }
+310-            }
+311-            return CLOSED;
+312-        }
+313-
+314-        public boolean Compare(int i) {
+315-            return this.id == i;
+316-        }
+317-
+318-        public int getValue() {
+--
+350-                return mShuttleResId;
+351-            default:
+352-                return m4ChairResId;
+353-        }
+354-    }
+355-
+356:    public static int getLiftIconWaitTimeResId(LiftWaitTime liftWaitTime) {
+357:        int i = AnonymousClass1.$SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftWaitTime[liftWaitTime.ordinal()];
+358-        return i != 1 ? i != 2 ? i != 3 ? (i == 4 || i == 5) ? R.drawable.icn_lift_wait_sched : R.drawable.icn_lift_wait_closed : R.drawable.icn_lift_wait_long : R.drawable.icn_lift_wait_short : R.drawable.icn_lift_wait_no;
+359-    }
+360-
+361-    public static int getLiftIconWhiteResId(LiftType liftType) {
+362-        switch (AnonymousClass1.$SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftType[liftType.ordinal()]) {
+363-            case 1:
+364-                return mTramWhiteResId;
+365-            case 2:
+366-                return mGondolaWhiteResId;
+367-            case 3:
+368-                return mFunitelWhiteResId;
+369-            case 4:
+--
+391-
+392-    public static int getLiftStatusStringResId(LiftStatus liftStatus) {
+393-        int i = AnonymousClass1.$SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftStatus[liftStatus.ordinal()];
+394-        return (i == 1 || i == 2) ? R.string.slresortinfo_lift_status_open : i != 3 ? i != 4 ? R.string.slresortinfo_lift_status_closed : R.string.slresortinfo_lift_status_scheduled : R.string.slresortinfo_lift_status_on_hold;
+395-    }
+396-
+397:    public static Bitmap getWaitTimeImage(LiftWaitTime liftWaitTime) {
+398:        int i = AnonymousClass1.$SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftWaitTime[liftWaitTime.ordinal()];
+399-        if (i == 1) {
+400-            if (msWaitNo == null) {
+401-                msWaitNo = ((BitmapDrawable) ResourcesCompat.getDrawable(SLAndroidPlatform.getApplication().getResources(), R.drawable.icn_lift_wait_no, SLAndroidPlatform.getApplication().getTheme())).getBitmap();
+402-            }
+403-            return msWaitNo;
+404-        }
+405-        if (i == 2) {
+406-            if (msWaitShort == null) {
+407-                msWaitShort = ((BitmapDrawable) ResourcesCompat.getDrawable(SLAndroidPlatform.getApplication().getResources(), R.drawable.icn_lift_wait_short, SLAndroidPlatform.getApplication().getTheme())).getBitmap();
+408-            }
+409-            return msWaitShort;
+410-        }
+--
+507-        ms4ChairWhite = getWhiteLiftImage(LiftType.CHAIR4);
+508-        ms6ChairWhite = getWhiteLiftImage(LiftType.CHAIR6);
+509-        ms8ChairWhite = getWhiteLiftImage(LiftType.CHAIR8);
+510-        msCarpetWhite = getWhiteLiftImage(LiftType.CARPET);
+511-        msTBarWhite = getWhiteLiftImage(LiftType.TBAR);
+512-        msRopeWhite = getWhiteLiftImage(LiftType.ROPE);
+513:        msWaitNo = getWaitTimeImage(LiftWaitTime.NOWAIT);
+514:        msWaitShort = getWaitTimeImage(LiftWaitTime.SHORTWAIT);
+515:        msWaitLong = getWaitTimeImage(LiftWaitTime.LONGWAIT);
+516:        msWaitSched = getWaitTimeImage(LiftWaitTime.SCHEDULED);
+517:        msWaitClosed = getWaitTimeImage(LiftWaitTime.CLOSED);
+518-    }
+519-
+520-    public static void overrideLiftImageResId(LiftType liftType, int i, int i2) {
+521-        switch (AnonymousClass1.$SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftType[liftType.ordinal()]) {
+522-            case 1:
+523-                mTramResId = i;
+524-                mTramWhiteResId = i2;
+525-                break;
+526-            case 2:
+527-                mGondolaResId = i;
+528-                mGondolaWhiteResId = i2;
+529-                break;
+--
+570-            default:
+571-                SLLog.error("Unknown lift icon override: " + liftType);
+572-                break;
+573-        }
+574-    }
+575-
+576:    public static void overrideWaitTimeImage(LiftWaitTime liftWaitTime, Bitmap bitmap) {
+577:        int i = AnonymousClass1.$SwitchMap$com$wearlynx$slandroidresortinfo$info$SLLiftStatusObj$LiftWaitTime[liftWaitTime.ordinal()];
+578-        if (i == 1) {
+579-            msWaitNo = bitmap;
+580-            return;
+581-        }
+582-        if (i == 2) {
+583-            msWaitShort = bitmap;
+584-            return;
+585-        }
+586-        if (i == 3) {
+587-            msWaitLong = bitmap;
+588-        } else if (i == 4 || i == 5) {
+589-            msWaitSched = bitmap;
+--
+591-            msWaitClosed = bitmap;
+592-        }
+593-    }
+594-
+595-    public String getWaitTimeString() {
+596-        String str;
+597:        return (!SLAndroidPlatform.getInstance().isFrench() || (str = this.waitTimeStringFR) == null || str.isEmpty()) ? this.waitTimeString : this.waitTimeStringFR;
+598-    }
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidresortinfo/info/SLResortStatusObj.java
+33-    public int scheduledLifts;
+34-
+35-    @Json(name = "show_liftopenclose")
+36-    public int showLiftOpenClose;
+37-
+38-    @Json(name = "show_liftwaittime")
+39:    public int showLiftWaitTime;
+40-
+41-    @Json(name = "total_lifts")
+42-    public int totalLifts;
+43-
+44-    @Json(name = "total_trails")
+45-    public int totalTrails;
+46-
+47-    @Json(name = "tracking_enabled")
+48-    public int trackingEnabled = 1;
+49-
+50-    @Json(name = "info")
+51-    public String info = "";
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidresortinfo/SLAndroidResortInfoPrefs.java
+49-        this.sawProfilePrompt = defaultSharedPreferences.getInt("sl_key_saved_saw_profile_prompt", 0);
+50-        this.sawLeaderboardsPrompt = defaultSharedPreferences.getInt("sl_key_saved_saw_leaderboard_prompt", 0);
+51-        this.leaderboardsOptIn = defaultSharedPreferences.getInt("sl_key_saved_leaderboards_optin", 0);
+52-        this.leaderboardsTimeFilter = defaultSharedPreferences.getInt("sl_key_saved_leaderboards_time_filter", 1);
+53-        this.notificationsGroupMessagesEnabled = defaultSharedPreferences.getBoolean("key_notifications_group_messages", true);
+54-        this.notificationsWeatherEnabled = defaultSharedPreferences.getBoolean("sl_key_notifications_weather", true);
+55:        this.notificationsResortInfoEnabled = defaultSharedPreferences.getBoolean("sl_key_notifications_resort_info", true);
+56-        this.notificationsMarketingEnabled = defaultSharedPreferences.getBoolean("sl_key_notifications_marketing", true);
+57-        this.curRegionResortMode = defaultSharedPreferences.getInt("sl_key_saved_cur_region_resort_mode", 0);
+58-        this.externalRefId = defaultSharedPreferences.getString("sl_key_external_ref_id", "");
+59-        this.pendingUserUpdateToServer = defaultSharedPreferences.getBoolean("sl_key_pending_user_update_to_server", false);
+60-        this.pendingPrefsUpdateToServer = defaultSharedPreferences.getBoolean("sl_key_pending_prefs_update_to_server", false);
+61-        this.pendingRegionUpdateToServer = defaultSharedPreferences.getBoolean("sl_key_pending_region_update_to_server", false);
+62-        this.mSeasonMode = defaultSharedPreferences.getInt("sl_key_current_season", 0);
+63-        this.mSeasonString = defaultSharedPreferences.getString("sl_key_current_season_string", "");
+64-        this.strava_connected = defaultSharedPreferences.getInt("sl_key_saved_strava_connected", 0);
+65-    }
+66-
+67-    public void clearCurrentResortInfo() {
+68-        SharedPreferences.Editor edit = PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).edit();
+69:        edit.putString("sl_key_current_resort_info", "");
+70-        edit.apply();
+71-    }
+72-
+73-    public SLResortInfo getCurrentResortInfo() {
+74-        try {
+75-            SharedPreferences defaultSharedPreferences = PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication());
+76-            Moshi build = new Moshi.Builder().build();
+77:            String string = defaultSharedPreferences.getString("sl_key_current_resort_info", "");
+78-            if (string == null || string.isEmpty()) {
+79-                return null;
+80-            }
+81-            return (SLResortInfo) build.adapter(SLResortInfo.class).fromJson(string);
+82-        } catch (JsonDataException | IOException unused) {
+83-            return null;
+84-        }
+85-    }
+86-
+87-    public String getExternalRefId() {
+88-        return this.externalRefId;
+89-    }
+--
+130-
+131-    public boolean isNotificationsMarketingEnabled() {
+132-        return PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).getBoolean("sl_key_notifications_marketing", true);
+133-    }
+134-
+135-    public boolean isNotificationsResortInfoEnabled() {
+136:        return PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).getBoolean("sl_key_notifications_resort_info", true);
+137-    }
+138-
+139-    public boolean isNotificationsSocialEnabled() {
+140-        return PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).getBoolean("sl_key_notifications_social", true);
+141-    }
+142-
+143-    public boolean isNotificationsWeatherEnabled() {
+144-        return PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).getBoolean("sl_key_notifications_weather", true);
+145-    }
+146-
+147-    public void setCurRegionResortMode(int i) {
+148-        if (i != this.curRegionResortMode) {
+--
+152-            edit.apply();
+153-        }
+154-    }
+155-
+156-    public void setCurrentResortInfo(SLResortInfo sLResortInfo) {
+157-        SharedPreferences.Editor edit = PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).edit();
+158:        edit.putString("sl_key_current_resort_info", new Moshi.Builder().build().adapter(SLResortInfo.class).toJson(sLResortInfo));
+159-        edit.apply();
+160-    }
+161-
+162-    public void setExternalRefId(String str) {
+163-        if (this.externalRefId != str) {
+164-            SharedPreferences.Editor edit = PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).edit();
+165-            this.externalRefId = str;
+166-            edit.putString("sl_key_external_ref_id", str);
+167-            edit.apply();
+168-        }
+169-    }
+170-
+--
+199-        edit.apply();
+200-        this.notificationsMarketingEnabled = z;
+201-    }
+202-
+203-    public void setNotificationsResortInfoEnabled(boolean z) {
+204-        SharedPreferences.Editor edit = PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).edit();
+205:        edit.putBoolean("sl_key_notifications_resort_info", z);
+206-        edit.apply();
+207-        this.notificationsResortInfoEnabled = z;
+208-    }
+209-
+210-    public void setNotificationsSocialEnabled(boolean z) {
+211-        SharedPreferences.Editor edit = PreferenceManager.getDefaultSharedPreferences(SLAndroidPlatform.getApplication()).edit();
+212-        edit.putBoolean("sl_key_notifications_social", z);
+213-        edit.apply();
+214-        this.notificationsSocialEnabled = z;
+215-    }
+216-
+217-    public void setNotificationsWeatherEnabled(boolean z) {
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/statsview/leaderboards/SLLeaderboardPublicDetailActivity.java
+233-        hashtable.put("TimePeriod", str4);
+234-        hashtable.put("Type", str3);
+235-        sLAndroidPlatform.screenView("Leaderboards", hashtable);
+236-    }
+237-
+238-    @Subscribe
+239:    public void onEvent(SLAndroidResortInfoMessageEvents.ACTION_UPDATE_RESORT_INFO action_update_resort_info) {
+240-        this.f.vSwiperefresh.setRefreshing(false);
+241-        a();
+242-    }
+243-
+244-    @Override // android.app.Activity
+245-    public boolean onOptionsItemSelected(MenuItem menuItem) {
+246-        if (menuItem.getItemId() != 16908332) {
+247-            return super.onOptionsItemSelected(menuItem);
+248-        }
+249-        onBackPressed();
+250-        return true;
+251-    }
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/statsview/SLIkonPassStatsActivity.java
+29-    public static SLIkonPassStatsView f528c;
+30-
+31-    /* renamed from: a, reason: collision with root package name */
+32-    public String f529a;
+33-
+34-    public static void startActivity(String str, Activity activity) {
+35:        if (str.equalsIgnoreCase(SLAndroidAlterra.ALPINE_RESORT_GUID) || str.equalsIgnoreCase(SLAndroidAlterra.PALISADES_RESORT_GUID)) {
+36:            str = SLAndroidAlterra.PALISADES_TAHOE_RESORT_GUID;
+37-        }
+38-        SLSkiSeasonDisplay.getInstance().mergeGroupsIntoOneDay = true;
+39-        f527b = str;
+40-        activity.startActivity(new Intent(activity, (Class<?>) SLIkonPassStatsActivity.class));
+41-    }
+42-
+43-    public static void startActivityJoinPrivateLeaderboard(String str, Activity activity) {
+44-        SLLaunchAppMgr.getInstance().setLaunchString("joinprivateleaderboard/" + str);
+45-        SLSkiSeasonDisplay.getInstance().mergeGroupsIntoOneDay = true;
+46-        f527b = "00000000-0000-0000-0000-000000000000";
+47-        startActivity(SLGuid.getOutofResortGuid(), activity);
+48-    }
+49-
+50-    public static void startActivityShowToday(String str, Activity activity) {
+51:        if (str.equalsIgnoreCase(SLAndroidAlterra.ALPINE_RESORT_GUID) || str.equalsIgnoreCase(SLAndroidAlterra.PALISADES_RESORT_GUID)) {
+52:            str = SLAndroidAlterra.PALISADES_TAHOE_RESORT_GUID;
+53-        }
+54-        SLLaunchAppMgr.getInstance().setLaunchString("showtoday");
+55-        SLSkiSeasonDisplay.getInstance().mergeGroupsIntoOneDay = true;
+56-        f527b = str;
+57-        activity.startActivity(new Intent(activity, (Class<?>) SLIkonPassStatsActivity.class));
+58-    }
+59-
+60-    @Override // androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
+61-    public void onCreate(Bundle bundle) {
+62-        String str;
+63-        super.onCreate(bundle);
+64-        SlactivityIkonPassStatsBinding inflate = SlactivityIkonPassStatsBinding.inflate(getLayoutInflater());
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/h.java
+4-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+5-import com.wearlynx.slandroidplatform.skiinfo.SLResortListEntry;
+6-
+7-/* loaded from: classes5.dex */
+8-public final class h extends SLResortListEntry {
+9-    public h() {
+10:        super("Camelback Resort", SLAndroidAlterra.CAMELBACK_RESORT_GUID, "America/New_York", 41.0491d, -75.3531d, true, "resort_camelback");
+11-    }
+12-
+13-    @Override // com.wearlynx.slandroidplatform.skiinfo.SLResortListEntry
+14-    public final SLResortDBData makeResortData() {
+15-        return new SLResortCamelbackData();
+16-    }
+17-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortSteamboat.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortSteamboat extends SLResortDBData {
+10-    public SLResortSteamboat() {
+11-        this.name = "Steamboat";
+12:        this.guid = SLAndroidAlterra.STEAMBOAT_RESORT_GUID;
+13-        this.timezone = "America/Denver";
+14-        this.mapId = R.drawable.steamboat_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.6f, 0.5f);
+16-        this.extents.shippedDefaultMapZoom = 0.5f;
+17-        this.mAccurateBuilding = true;
+18-        this.mAccurateBowlArea = true;
+19-        this.mAccurateSkiZone = true;
+20-        this.mAccurateBaseArea = true;
+21-        bootstrap();
+22-    }
+23-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/h.java
+7-/* loaded from: classes5.dex */
+8-public final class h extends SLBotData.ResortBotData {
+9-    public h() {
+10-        ClVector2d[][] clVector2dArr = {new ClVector2d[]{new ClVector2d(34.227345d, -116.861677d)}};
+11-        ClVector2d[] clVector2dArr2 = {new ClVector2d(34.219287d, -116.854174d), new ClVector2d(34.210226d, -116.850718d), new ClVector2d(34.210726d, -116.851119d), new ClVector2d(34.212525d, -116.85165d), new ClVector2d(34.21471d, -116.853242d), new ClVector2d(34.215203d, -116.85306d), new ClVector2d(34.218637d, -116.854128d)};
+12-        SLBotData.ResortBotData.BotData[] botDataArr = {new SLBotData.ResortBotData.BotData()};
+13:        this.mpResortGuid = SLAndroidAlterra.BIG_BEAR_MOUNTAIN_RESORT_GUID;
+14-        this.mNumBots = 1;
+15-        this.mpBotGPS = clVector2dArr;
+16-        this.mpBotGPSCount = new int[]{1};
+17-        this.mpUserGPS = clVector2dArr2;
+18-        this.mUserGPSCount = 7;
+19-        this.mpBotData = botDataArr;
+20-        this.mpUserData = new SLBotData.ResortBotData.BotData();
+21-    }
+22-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortDeerValley.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortDeerValley extends SLResortDBData {
+10-    public SLResortDeerValley() {
+11-        this.name = "Deer Valley";
+12:        this.guid = SLAndroidAlterra.DEER_VALLEY_RESORT_GUID;
+13-        this.timezone = "America/Denver";
+14-        this.mapId = R.drawable.deervalley_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.45f, 0.5f);
+16-        this.extents.shippedDefaultMapZoom = 0.55f;
+17-        this.mAccurateBuilding = true;
+18-        this.mAccurateBowlArea = true;
+19-        this.mAccurateSkiZone = true;
+20-        this.mAccurateBaseArea = true;
+21-        bootstrap();
+22-    }
+23-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortMtBachelor.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortMtBachelor extends SLResortDBData {
+10-    public SLResortMtBachelor() {
+11-        this.name = "Mount Bachelor";
+12:        this.guid = SLAndroidAlterra.MT_BACHELOR_RESORT_GUID;
+13-        this.timezone = "America/Los_Angeles";
+14-        this.mapId = R.drawable.mtbachelor_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.25f, 0.5f);
+16-        this.extents.shippedDefaultMapZoom = 0.5f;
+17-        bootstrap();
+18-    }
+19-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortAspenMountain.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortAspenMountain extends SLResortDBData {
+10-    public SLResortAspenMountain() {
+11-        this.name = "Aspen Mountain";
+12:        this.guid = SLAndroidAlterra.ASPEN_MOUNTAIN_RESORT_GUID;
+13-        this.timezone = "America/Denver";
+14-        this.mapId = R.drawable.aspenmountain_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.25f, 0.3f);
+16-        this.extents.shippedDefaultMapZoom = 0.4f;
+17-        bootstrap();
+18-    }
+19-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortSnowValley.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortSnowValley extends SLResortDBData {
+10-    public SLResortSnowValley() {
+11-        this.name = "Snow Valley";
+12:        this.guid = SLAndroidAlterra.SNOW_VALLEY_RESORT_GUID;
+13-        this.timezone = "America/Los_Angeles";
+14-        this.mapId = R.drawable.snowvalley_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.4f, 0.7f);
+16-        this.extents.shippedDefaultMapZoom = 0.35f;
+17-        this.mAccurateBuilding = true;
+18-        this.mAccurateBowlArea = true;
+19-        this.mAccurateSkiZone = true;
+20-        this.mAccurateBaseArea = true;
+21-        bootstrap();
+22-    }
+23-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortBlueMountainON.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortBlueMountainON extends SLResortDBData {
+10-    public SLResortBlueMountainON() {
+11-        this.name = "Blue Mountain ON";
+12:        this.guid = SLAndroidAlterra.BLUE_MOUNTAIN_ON_RESORT_GUID;
+13-        this.timezone = "America/New_York";
+14-        this.mapId = R.drawable.bluemountainon_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.47f, 0.55f);
+16-        this.extents.shippedDefaultMapZoom = 0.6f;
+17-        this.mAccurateBuilding = true;
+18-        this.mAccurateBowlArea = true;
+19-        this.mAccurateSkiZone = true;
+20-        this.mAccurateBaseArea = true;
+21-        bootstrap();
+22-    }
+23-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortArapahoeBasin.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortArapahoeBasin extends SLResortDBData {
+10-    public SLResortArapahoeBasin() {
+11-        this.name = "Arapahoe Basin";
+12:        this.guid = SLAndroidAlterra.ARAPAHOE_BASIN_RESORT_GUID;
+13-        this.timezone = "America/Denver";
+14-        this.mapId = R.drawable.abasin_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.27f, 0.5f);
+16-        this.extents.shippedDefaultMapZoom = 0.65f;
+17-        this.mAccurateBuilding = true;
+18-        this.mAccurateBowlArea = true;
+19-        this.mAccurateSkiZone = true;
+20-        this.mAccurateBaseArea = true;
+21-        bootstrap();
+22-    }
+23-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/k0.java
+38-            this.f497d[i] = new SLBotData.ResortBotData.BotData();
+39-            i++;
+40-        }
+41-        int[] iArr = {this.f494a.length, this.f495b.length, this.f496c.length};
+42-        ClVector2d[] clVector2dArr4 = this.f;
+43-        int length = clVector2dArr4.length;
+44:        this.mpResortGuid = SLAndroidAlterra.SNOWBIRD_RESORT_GUID;
+45-        this.mNumBots = 3;
+46-        this.mpBotGPS = this.f498e;
+47-        this.mpBotGPSCount = iArr;
+48-        this.mpUserGPS = clVector2dArr4;
+49-        this.mUserGPSCount = length;
+50-        this.mpBotData = this.f497d;
+51-        this.mpUserData = new SLBotData.ResortBotData.BotData();
+52-    }
+53-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/g0.java
+6-
+7-/* loaded from: classes5.dex */
+8-public final class g0 extends SLBotData.ResortBotData {
+9-    public g0() {
+10-        ClVector2d[][] clVector2dArr = {new ClVector2d[]{new ClVector2d(38.800596d, -120.0790746d)}};
+11-        SLBotData.ResortBotData.BotData[] botDataArr = {new SLBotData.ResortBotData.BotData()};
+12:        this.mpResortGuid = SLAndroidAlterra.SIERRAATTAHOE_RESORT_GUID;
+13-        this.mNumBots = 1;
+14-        this.mpBotGPS = clVector2dArr;
+15-        this.mpBotGPSCount = new int[]{1};
+16-        this.mpUserGPS = null;
+17-        this.mUserGPSCount = 0;
+18-        this.mpBotData = botDataArr;
+19-        this.mpUserData = new SLBotData.ResortBotData.BotData();
+20-    }
+21-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/f0.java
+6-
+7-/* loaded from: classes5.dex */
+8-public final class f0 extends SLBotData.ResortBotData {
+9-    public f0() {
+10-        ClVector2d[][] clVector2dArr = {new ClVector2d[]{new ClVector2d(48.368346d, -116.623498d)}};
+11-        SLBotData.ResortBotData.BotData[] botDataArr = {new SLBotData.ResortBotData.BotData()};
+12:        this.mpResortGuid = SLAndroidAlterra.SCHWEITZER_RESORT_GUID;
+13-        this.mNumBots = 1;
+14-        this.mpBotGPS = clVector2dArr;
+15-        this.mpBotGPSCount = new int[]{1};
+16-        this.mpUserGPS = null;
+17-        this.mUserGPSCount = 0;
+18-        this.mpBotData = botDataArr;
+19-        this.mpUserData = new SLBotData.ResortBotData.BotData();
+20-    }
+21-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/z.java
+6-
+7-/* loaded from: classes5.dex */
+8-public final class z extends SLBotData.ResortBotData {
+9-    public z() {
+10-        ClVector2d[][] clVector2dArr = {new ClVector2d[]{new ClVector2d(44.0564572d, -71.629776d)}};
+11-        SLBotData.ResortBotData.BotData[] botDataArr = {new SLBotData.ResortBotData.BotData()};
+12:        this.mpResortGuid = SLAndroidAlterra.LOON_MOUNTAIN_RESORT_GUID;
+13-        this.mNumBots = 1;
+14-        this.mpBotGPS = clVector2dArr;
+15-        this.mpBotGPSCount = new int[]{1};
+16-        this.mpUserGPS = null;
+17-        this.mUserGPSCount = 0;
+18-        this.mpBotData = botDataArr;
+19-        this.mpUserData = new SLBotData.ResortBotData.BotData();
+20-    }
+21-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/c.java
+6-
+7-/* loaded from: classes5.dex */
+8-public final class c extends SLBotData.ResortBotData {
+9-    public c() {
+10-        ClVector2d[][] clVector2dArr = {new ClVector2d[]{new ClVector2d(60.970041d, -149.0964441d)}};
+11-        SLBotData.ResortBotData.BotData[] botDataArr = {new SLBotData.ResortBotData.BotData()};
+12:        this.mpResortGuid = SLAndroidAlterra.ALYESKA_RESORT_GUID;
+13-        this.mNumBots = 1;
+14-        this.mpBotGPS = clVector2dArr;
+15-        this.mpBotGPSCount = new int[]{1};
+16-        this.mpUserGPS = null;
+17-        this.mUserGPSCount = 0;
+18-        this.mpBotData = botDataArr;
+19-        this.mpUserData = new SLBotData.ResortBotData.BotData();
+20-    }
+21-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/f.java
+7-/* loaded from: classes5.dex */
+8-public final class f extends SLBotData.ResortBotData {
+9-    public f() {
+10-        ClVector2d[][] clVector2dArr = {new ClVector2d[]{new ClVector2d(39.152254d, -106.820381d), new ClVector2d(39.155218d, -106.823389d), new ClVector2d(39.159145d, -106.823088d), new ClVector2d(39.160842d, -106.822874d), new ClVector2d(39.164144d, -106.823013d), new ClVector2d(39.164821d, -106.822387d), new ClVector2d(39.158382d, -106.821359d), new ClVector2d(39.152488d, -106.820336d)}};
+11-        ClVector2d[] clVector2dArr2 = {new ClVector2d(39.152254d, -106.820381d), new ClVector2d(39.155218d, -106.823389d), new ClVector2d(39.159145d, -106.823088d), new ClVector2d(39.160842d, -106.822874d), new ClVector2d(39.164144d, -106.823013d), new ClVector2d(39.164821d, -106.822387d), new ClVector2d(39.158382d, -106.821359d), new ClVector2d(39.152488d, -106.820336d)};
+12-        SLBotData.ResortBotData.BotData[] botDataArr = {new SLBotData.ResortBotData.BotData()};
+13:        this.mpResortGuid = SLAndroidAlterra.ASPEN_MOUNTAIN_RESORT_GUID;
+14-        this.mNumBots = 1;
+15-        this.mpBotGPS = clVector2dArr;
+16-        this.mpBotGPSCount = new int[]{8};
+17-        this.mpUserGPS = clVector2dArr2;
+18-        this.mUserGPSCount = 8;
+19-        this.mpBotData = botDataArr;
+20-        this.mpUserData = new SLBotData.ResortBotData.BotData();
+21-    }
+22-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/t.java
+7-/* loaded from: classes5.dex */
+8-public final class t extends SLBotData.ResortBotData {
+9-    public t() {
+10-        ClVector2d[][] clVector2dArr = {new ClVector2d[]{new ClVector2d(40.613866d, -111.485368d), new ClVector2d(40.615851d, -111.486808d), new ClVector2d(40.61778d, -111.486541d), new ClVector2d(40.618549d, -111.486826d), new ClVector2d(40.619921d, -111.48768d), new ClVector2d(40.621043d, -111.488611d), new ClVector2d(40.609438d, -111.482347d), new ClVector2d(40.610157d, -111.482981d), new ClVector2d(40.611639d, -111.484971d)}};
+11-        ClVector2d[] clVector2dArr2 = {new ClVector2d(40.621043d, -111.488611d), new ClVector2d(40.609438d, -111.482347d), new ClVector2d(40.610157d, -111.482981d), new ClVector2d(40.611639d, -111.484971d), new ClVector2d(40.613866d, -111.485368d), new ClVector2d(40.615851d, -111.486808d), new ClVector2d(40.61778d, -111.486541d), new ClVector2d(40.618549d, -111.486826d), new ClVector2d(40.619921d, -111.48768d)};
+12-        SLBotData.ResortBotData.BotData[] botDataArr = {new SLBotData.ResortBotData.BotData()};
+13:        this.mpResortGuid = SLAndroidAlterra.DEER_VALLEY_RESORT_GUID;
+14-        this.mNumBots = 1;
+15-        this.mpBotGPS = clVector2dArr;
+16-        this.mpBotGPSCount = new int[]{9};
+17-        this.mpUserGPS = clVector2dArr2;
+18-        this.mUserGPSCount = 9;
+19-        this.mpBotData = botDataArr;
+20-        this.mpUserData = new SLBotData.ResortBotData.BotData();
+21-    }
+22-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortAlyeska.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortAlyeska extends SLResortDBData {
+10-    public SLResortAlyeska() {
+11-        this.name = "Alyeska";
+12:        this.guid = SLAndroidAlterra.ALYESKA_RESORT_GUID;
+13-        this.timezone = "America/Anchorage";
+14-        this.mapId = R.drawable.alyeska_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.5f, 0.5f);
+16-        this.extents.shippedDefaultMapZoom = 0.35f;
+17-        bootstrap();
+18-    }
+19-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortAlpental.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortAlpental extends SLResortDBData {
+10-    public SLResortAlpental() {
+11-        this.name = "Alpental";
+12:        this.guid = SLAndroidAlterra.ALPENTAL_RESORT_GUID;
+13-        this.timezone = "America/Denver";
+14-        this.mapId = R.drawable.alpental_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.7f, 0.6f);
+16-        this.extents.shippedDefaultMapZoom = 0.6f;
+17-        bootstrap();
+18-    }
+19-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/r0.java
+6-
+7-/* loaded from: classes5.dex */
+8-public final class r0 extends SLBotData.ResortBotData {
+9-    public r0() {
+10-        ClVector2d[][] clVector2dArr = {new ClVector2d[]{new ClVector2d(45.0447016d, -70.312218d)}};
+11-        SLBotData.ResortBotData.BotData[] botDataArr = {new SLBotData.ResortBotData.BotData()};
+12:        this.mpResortGuid = SLAndroidAlterra.SUGARLOAF_RESORT_GUID;
+13-        this.mNumBots = 1;
+14-        this.mpBotGPS = clVector2dArr;
+15-        this.mpBotGPSCount = new int[]{1};
+16-        this.mpUserGPS = null;
+17-        this.mUserGPSCount = 0;
+18-        this.mpBotData = botDataArr;
+19-        this.mpUserData = new SLBotData.ResortBotData.BotData();
+20-    }
+21-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortSnowmass.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortSnowmass extends SLResortDBData {
+10-    public SLResortSnowmass() {
+11-        this.name = "Snowmass";
+12:        this.guid = SLAndroidAlterra.SNOWMASS_RESORT_GUID;
+13-        this.timezone = "America/Denver";
+14-        this.mapId = R.drawable.snowmass_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.57f, 0.5f);
+16-        this.extents.shippedDefaultMapZoom = 0.8f;
+17-        bootstrap();
+18-    }
+19-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortWindham.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortWindham extends SLResortDBData {
+10-    public SLResortWindham() {
+11-        this.name = "Windham";
+12:        this.guid = SLAndroidAlterra.WINDHAM_RESORT_GUID;
+13-        this.timezone = "America/New_York";
+14-        this.mapId = R.drawable.windham_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.45f, 0.65f);
+16-        this.extents.shippedDefaultMapZoom = 0.4f;
+17-        bootstrap();
+18-    }
+19-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortCopperMountain.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortCopperMountain extends SLResortDBData {
+10-    public SLResortCopperMountain() {
+11-        this.name = "Copper Mountain";
+12:        this.guid = SLAndroidAlterra.COPPER_MOUNTAIN_RESORT_GUID;
+13-        this.timezone = "America/Denver";
+14-        this.mapId = R.drawable.copper_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.43f, 0.4f);
+16-        this.extents.shippedDefaultMapZoom = 0.5f;
+17-        bootstrap();
+18-    }
+19-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortLakeLouise.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortLakeLouise extends SLResortDBData {
+10-    public SLResortLakeLouise() {
+11-        this.name = "Lake Louise";
+12:        this.guid = SLAndroidAlterra.LAKE_LOUISE_RESORT_GUID;
+13-        this.timezone = "America/Denver";
+14-        this.mapId = R.drawable.lakelouise_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.6f, 0.45f);
+16-        this.extents.shippedDefaultMapZoom = 0.3f;
+17-        bootstrap();
+18-    }
+19-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortSnowbasin.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortSnowbasin extends SLResortDBData {
+10-    public SLResortSnowbasin() {
+11-        this.name = "Snowbasin";
+12:        this.guid = SLAndroidAlterra.SNOWBASIN_RESORT_GUID;
+13-        this.timezone = "America/Denver";
+14-        this.mapId = R.drawable.snowbasin_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.5f, 0.5f);
+16-        this.extents.shippedDefaultMapZoom = 0.65f;
+17-        bootstrap();
+18-    }
+19-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortStratton.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortStratton extends SLResortDBData {
+10-    public SLResortStratton() {
+11-        this.name = "Stratton";
+12:        this.guid = SLAndroidAlterra.STRATTON_RESORT_GUID;
+13-        this.timezone = "America/New_York";
+14-        this.mapId = R.drawable.stratton_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.55f, 0.4f);
+16-        this.extents.shippedDefaultMapZoom = 0.45f;
+17-        this.mAccurateBuilding = true;
+18-        this.mAccurateBowlArea = true;
+19-        this.mAccurateSkiZone = true;
+20-        this.mAccurateBaseArea = true;
+21-        bootstrap();
+22-    }
+23-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortCypress.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortCypress extends SLResortDBData {
+10-    public SLResortCypress() {
+11-        this.name = "Cypress Mountain";
+12:        this.guid = SLAndroidAlterra.CYPRESS_MOUNTAIN_RESORT_GUID;
+13-        this.timezone = "America/Denver";
+14-        this.mapId = R.drawable.cypress_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.7f, 0.8f);
+16-        this.extents.shippedDefaultMapZoom = 0.55f;
+17-        bootstrap();
+18-    }
+19-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortBrighton.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortBrighton extends SLResortDBData {
+10-    public SLResortBrighton() {
+11-        this.name = "Brighton";
+12:        this.guid = SLAndroidAlterra.BRIGHTON_RESORT_GUID;
+13-        this.timezone = "America/Denver";
+14-        this.mapId = R.drawable.brighton_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.5f, 0.42f);
+16-        this.extents.shippedDefaultMapZoom = 0.6f;
+17-        bootstrap();
+18-    }
+19-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortRevelstoke.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortRevelstoke extends SLResortDBData {
+10-    public SLResortRevelstoke() {
+11-        this.name = "Revelstoke";
+12:        this.guid = SLAndroidAlterra.REVELSTOKE_RESORT_GUID;
+13-        this.timezone = "America/Los_Angeles";
+14-        this.mapId = R.drawable.revelstoke_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.45f, 0.45f);
+16-        this.extents.shippedDefaultMapZoom = 0.5f;
+17-        bootstrap();
+18-    }
+19-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/SLResortMtNorquay.java
+6-import com.wearlynx.slandroidplatform.skiinfo.SLResortDBData;
+7-
+8-/* loaded from: classes5.dex */
+9-public abstract class SLResortMtNorquay extends SLResortDBData {
+10-    public SLResortMtNorquay() {
+11-        this.name = "Mount Norquay";
+12:        this.guid = SLAndroidAlterra.MT_NORQUAY_RESORT_GUID;
+13-        this.timezone = "America/Los_Angeles";
+14-        this.mapId = R.drawable.mtnorquay_trail_map;
+15-        this.extents.shippedDefaultMapPos = new ClVector2d(0.25f, 0.5f);
+16-        this.extents.shippedDefaultMapZoom = 0.5f;
+17-        bootstrap();
+18-    }
+19-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/e0.java
+6-
+7-/* loaded from: classes5.dex */
+8-public final class e0 extends SLBotData.ResortBotData {
+9-    public e0() {
+10-        ClVector2d[][] clVector2dArr = {new ClVector2d[]{new ClVector2d(50.988438d, -118.111902d)}};
+11-        SLBotData.ResortBotData.BotData[] botDataArr = {new SLBotData.ResortBotData.BotData()};
+12:        this.mpResortGuid = SLAndroidAlterra.REVELSTOKE_RESORT_GUID;
+13-        this.mNumBots = 1;
+14-        this.mpBotGPS = clVector2dArr;
+15-        this.mpBotGPSCount = new int[]{1};
+16-        this.mpUserGPS = null;
+17-        this.mUserGPSCount = 0;
+18-        this.mpBotData = botDataArr;
+19-        this.mpUserData = new SLBotData.ResortBotData.BotData();
+20-    }
+21-}
+################ src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/resortdata/g.java
+6-
+7-/* loaded from: classes5.dex */
+8-public final class g extends SLBotData.ResortBotData {
+9-    public g() {
+10-        ClVector2d[][] clVector2dArr = {new ClVector2d[]{new ClVector2d(51.0787229d, -115.781527d)}};
+11-        SLBotData.ResortBotData.BotData[] botDataArr = {new SLBotData.ResortBotData.BotData()};
+12:        this.mpResortGuid = SLAndroidAlterra.BANFF_SUNSHINE_RESORT_GUID;
+13-        this.mNumBots = 1;
+14-        this.mpBotGPS = clVector2dArr;
+15-        this.mpBotGPSCount = new int[]{1};
+16-        this.mpUserGPS = null;
+17-        this.mUserGPSCount = 0;
+18-        this.mpBotData = botDataArr;
+19-        this.mpUserData = new SLBotData.ResortBotData.BotData();
+20-    }
+21-}
