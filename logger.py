@@ -1947,7 +1947,7 @@ CROWD_SOURCES = [
     {"key": "lifts", "name": "Share of lifts open", "status": "trial",
      "note": "Raises the level when under 40% of lifts are open and other signals show people"},
     {"key": "waits", "name": "Lift wait times from the resorts' lift feeds", "status": "trial",
-     "note": "Weight 3. Copper and Eldora lift feeds and Winter Park's Mtn Powder feed (what the apps read), 7 AM to 5 PM; A-Basin not found yet. Ian approved using them Nov 28"},
+     "note": "Weight 3. Copper and Eldora lift feeds and the Mtn Powder feed for Winter Park and A-Basin (what the apps read), 7 AM to 5 PM. Ian approved using them Nov 28"},
     {"key": "parking", "name": "Parking lot status and reservations left", "status": "trial",
      "note": "Weight 2. A-Basin lot status from its parking page; Copper, Winter Park and Eldora publish no lot status or reservations"},
 ]
@@ -1996,6 +1996,53 @@ def log_crowd(state):
     return f"{len(rows)} rows"
 
 
+# YouTube live cams (Nov 28, Ian approved): Winter Park's cams are YouTube streams embedded through camstreamer.
+# YouTube's live thumbnail (maxresdefault_live.jpg, 1280x720) refreshes
+# every 5 minutes (measured Nov 28, probe round 4), plenty for 15-minute runs. Video ids are looked up twice a day,
+# since a restarted stream gets a new id; the snow stake cam is skipped.
+YT_CAM_SOURCES = {
+    "winterpark": {"camstreamer": ["8v334V7UDYwodQScLzh63Y6BaqoAQNmj5qhEjsjF", "FkuQtJjEJaLOpalZiTsiVrZUw5IG3fCjMS3Vcc8h",
+                                   "c909b9be0f94f0d/S-50783", "e6H5OSc0NDBQR7KCR0zZnKCV0qqX1YF1b8egwy8x",
+                                   "mXhcYGDptt4PPiSEJVwxPNmUZjj1CNAjSkrBdj3s"]},
+}
+# Eldora: its YouTube channel has no live streams (probe round 5), so no Eldora camera yet.
+YT_SKIP = {"yj-5Q1vBMaA"}           # Winter Park snow stake
+YT_REFRESH = timedelta(hours=12)
+
+
+def _yt_ids_from(html):
+    html = html.replace("\\/", "/")
+    ids = re.findall(r"youtube(?:-nocookie)?\.com/(?:embed|live)/([A-Za-z0-9_-]{11})", html)
+    ids += re.findall(r'"videoId"\s*:\s*"([A-Za-z0-9_-]{11})"', html)
+    out = []
+    for i in ids:
+        if i not in out and i not in YT_SKIP:
+            out.append(i)
+    return out
+
+
+def youtube_cams(state):
+    """{resort: [(key, name, url)]} for the YouTube cams, from ids cached in state and refreshed twice a day."""
+    cache = state.setdefault("yt_cams", {})
+    out = {}
+    for rk, src in YT_CAM_SOURCES.items():
+        c = cache.get(rk) or {}
+        if not c.get("ids") or NOW_UTC - datetime.fromisoformat(c.get("at", "2000-01-01T00:00:00+00:00")) > YT_REFRESH:
+            ids = []
+            try:
+                for e in src.get("camstreamer", []):
+                    ids += [i for i in _yt_ids_from(fetch(f"https://camstreamer.com/embed/{e}", {"User-Agent": "Mozilla/5.0"}))[:1] if i not in ids]
+                if src.get("channel"):
+                    ids += [i for i in _yt_ids_from(fetch(f"https://www.youtube.com/channel/{src['channel']}/streams",
+                                                          {"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US"}))[:8] if i not in ids]
+            except Exception as ex:
+                log_error(f"crowd_cam:{rk}:youtube_ids", str(ex)[:300])
+            if ids:
+                c = cache[rk] = {"ids": ids, "at": NOW_UTC.isoformat()}
+        out[rk] = [(f"yt_{i}", f"YouTube live cam {i}", f"https://i.ytimg.com/vi/{i}/maxresdefault_live.jpg") for i in c.get("ids") or []]
+    return out
+
+
 def log_crowd_cams(state):
     """Count people in each base-area webcam frame. Once a day (the 11 o'clock run) keep a small frame with the
     boxes drawn, so the counts can be checked by eye."""
@@ -2010,7 +2057,10 @@ def log_crowd_cams(state):
     import urllib.request
     model = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "yolov8n.onnx")
     rows = []
-    for rk, cams in CROWD_CAMS.items():
+    all_cams = {rk: list(v) for rk, v in CROWD_CAMS.items()}
+    for rk, v in youtube_cams(state).items():
+        all_cams.setdefault(rk, []).extend(v)
+    for rk, cams in all_cams.items():
         for key, name, url in cams:
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "ski-logger (github.com/i70skibum/ski-logger)"})
@@ -2070,6 +2120,7 @@ LIFT_FEEDS = {
     "copper": ("powdr", "https://api.coppercolorado.com/api/v1/dor/drupal/lifts"),
     "eldora": ("powdr", "https://api.eldora.com/api/v1/dor/drupal/lifts"),
     "winterpark": ("mtnpowder", "https://mtnpowder.com/feed?resortId=5"),
+    "abasin": ("mtnpowder", "https://mtnpowder.com/feed?resortId=93"),      # found by probe round 5
 }
 LIFT_WAIT_HOURS = (7, 17)
 WAIT_LEVELS = (3, 7, 12)        # mean minutes across open lifts for Busy, Packed, Slammed
@@ -2108,6 +2159,14 @@ def log_lift_waits(state):
                                   "wait": l.get("WaitTime"), "wait_status": l.get("WaitTimeStatus")})
             sold = str((data.get("LayoutOptions") or {}).get("soldOut", "")).lower()
             extra = f"; tickets sold out {sold}" if sold in ("true", "false") else ""
+            # Parking: the feed lists each lot (Winter Park's app advertises live lot status). Log anything beyond the
+            # static name and position, and any lot alerts, so live lot data is captured if the feed carries it.
+            lots = [{k: v for k, v in (lot or {}).items() if k not in ("Lat", "Lng", "SanityID")} for lot in data.get("ParkingLots") or []]
+            live_lots = [l for l in lots if set(l) - {"Name", "NumberOfSpots"} or (l.get("NumberOfSpots") or 0) > 0]
+            alerts = data.get("ParkingLotAlerts") or []
+            if (live_lots or alerts) and NOW.minute < 15:
+                rows.append([NOW_ISO, rk, "parking_feed", len(live_lots), "lots", "",
+                             json.dumps({"lots": live_lots, "alerts": alerts}, separators=(",", ":"))[:1500]])
         public = [l for l in lifts if l["status"].startswith("open") and "school" not in l["status"]]
         waits = [(l["name"], _wait_minutes(l["wait"])) for l in public]
         waits = [(n, m) for n, m in waits if m is not None]
