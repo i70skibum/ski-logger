@@ -45,11 +45,16 @@ const CROWD_WORD = ["No reading", "Light", "Busy", "Packed", "Slammed"];
 
 // ---- Mountains --------------------------------------------------------------------------------------
 const BAND_KEYS = ["i25_golden", "golden_us6", "us6_floyd", "floyd_idaho", "idaho_empire", "empire_georgetown", "georgetown_216", "x216_silverthorne", "silverthorne_copper"];
+// base: minutes from Coors Field on an empty road. It is what every drive time adds its delay to, so it has to match the
+// stretches the delay is measured on. Measured Nov 29, 2026 as the sum of those stretches heading home (the direction CDOT
+// covers end to end): TomTom's empty-road time for the I-25 stretch and the side road, CDOT's normal time for each I-70
+// stretch, and TomTom's whole Eldora route. The old guesses (Copper 90, A-Basin 90, Winter Park 96, Eldora 66) ran up to
+// 15 minutes long, so a Winter Park card read "1:38" over "1:15 on an empty road".
 const MTS = {
-  copper: { name: "Copper", short: "Copper", route: "I-70", way: "I-70", base: 90, bands: 9, seg: null, lat: 39.5022, lon: -106.1497, open: [9, 9], close: 16, events: [["I70", 195, 262]] },
-  abasin: { name: "A-Basin", short: "A-Basin", route: "Loveland Pass", way: "Loveland Pass", base: 90, bands: 7, seg: ["pass", "x216>abasin"], lat: 39.6423, lon: -105.8717, open: [9, 8.5], close: 16, events: [["I70", 216, 262], ["US6", 216, 230]] },
-  winterpark: { name: "Winter Park", short: "W. Park", route: "Berthoud", way: "Berthoud Pass", base: 96, bands: 5, seg: ["berthoud", "empire>winterpark"], lat: 39.8868, lon: -105.7625, open: [8.5, 8.5], close: 16, events: [["I70", 232, 262], ["US40", 231, 259]] },
-  eldora: { name: "Eldora", short: "Eldora", route: "Nederland", way: "Boulder Canyon", base: 66, bands: 0, seg: null, eldora: true, lat: 39.9372, lon: -105.5827, open: [8.5, 8.5], close: 16, events: [["CO119", 25, 42]] },
+  copper: { name: "Copper", short: "Copper", route: "I-70", way: "I-70", base: 86, bands: 9, seg: null, lat: 39.5022, lon: -106.1497, open: [9, 9], close: 16, events: [["I70", 195, 262]] },
+  abasin: { name: "A-Basin", short: "A-Basin", route: "Loveland Pass", way: "Loveland Pass", base: 76, bands: 7, seg: ["pass", "x216>abasin"], lat: 39.6423, lon: -105.8717, open: [9, 8.5], close: 16, events: [["I70", 216, 262], ["US6", 216, 230]] },
+  winterpark: { name: "Winter Park", short: "W. Park", route: "Berthoud", way: "Berthoud Pass", base: 82, bands: 5, seg: ["berthoud", "empire>winterpark"], lat: 39.8868, lon: -105.7625, open: [8.5, 8.5], close: 16, events: [["I70", 232, 262], ["US40", 231, 259]] },
+  eldora: { name: "Eldora", short: "Eldora", route: "Nederland", way: "Boulder Canyon", base: 67, bands: 0, seg: null, eldora: true, lat: 39.9372, lon: -105.5827, open: [8.5, 8.5], close: 16, events: [["CO119", 25, 42]] },
 };
 const MKEYS = Object.keys(MTS);
 // Winter Park opens at 8 on weekends from Dec 5 to Apr 4 this season.
@@ -120,7 +125,7 @@ function g70Lane(r, pk) {
     if (w) seg += `<span style="position:absolute;left:${g70x(w[0])}%;width:${(g70x(w[1]) - g70x(w[0])).toFixed(2)}%;top:0;bottom:0;border-radius:4px;background:#F5B841;opacity:${r.peak ? 0.35 : 0.9}"></span>`;
     if (r.peak) seg += `<span style="position:absolute;left:${g70x(k[0])}%;width:${(g70x(k[1]) - g70x(k[0])).toFixed(2)}%;top:0;bottom:0;border-radius:4px;background:#F5B841"></span>`;
     if (!w) seg = `<span style="position:absolute;left:0;right:0;top:3px;border-top:2px dotted #5A7184"></span>`; }
-  const dot = pk ? `<span title="Logged peak ${plusMin(pk[1])} min at ${clock(pk[0])}" style="position:absolute;left:${g70x(pk[0] + 0.5)}%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:${TONE[tone(pk[1] / 90)]};border:2px solid #15232F"></span>` : "";
+  const dot = pk ? `<span title="Logged peak ${plusMin(pk[1])} min at ${clock(pk[0])}" style="position:absolute;left:${g70x(pk[0] + 0.5)}%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:${TONE[tone(pk[1] / MTS.copper.base)]};border:2px solid #15232F"></span>` : "";
   return `<div style="position:relative;height:8px;border-radius:4px;background:#1E3040">${seg}${dot}</div>`;
 }
 const g70Right = (r, g, pk) => { if (!g && pk && r && (r.none || r.window)) { const w = r.window, hit = r.none ? pk[1] < 15 : pk[1] >= 15 && pk[0] >= w[0] - 1 && pk[0] <= w[1];
@@ -457,10 +462,10 @@ function tripParts(k, dir) {
   return out;
 }
 function destTip(k, dir) {
-  const t = tripNow(k, dir), shut = closedFor(k, dir), parts = tripParts(k, dir), free = parts.reduce((a, p) => a + (p[2] || 0), 0);
+  const t = tripNow(k, dir), shut = closedFor(k, dir), parts = tripParts(k, dir);
   const slow = parts.filter(p => p[3] >= 1).sort((a, b) => b[3] - a[3]).slice(0, 2);
   return { name: MTS[k].name, sub: `${dir === "W" ? "From Coors Field" : "Back to Coors Field"} · ${MTS[k].way}`, shut,
-    now: t.nodata ? null : { min: t.minutes, free: free || t.minutes - t.delay, delay: t.delay }, laws: tractionFor(k), surf: roadCond(k) && roadCond(k) !== "Dry" ? [roadCond(k).toLowerCase()] : [],
+    now: t.nodata ? null : { min: t.minutes, free: t.minutes - t.delay, delay: t.delay }, laws: tractionFor(k), surf: roadCond(k) && roadCond(k) !== "Dry" ? [roadCond(k).toLowerCase()] : [],
     slow: slow.map(p => `${p[0]} ${plusMin(p[3])}`), note: destNote(k, dir, parts) };
 }
 // What the card should say about readings it couldn't use: Eldora's drive up standing in for the drive home, or side roads
@@ -1231,7 +1236,7 @@ function renderHistory(H) {
   if (!H) return picker + `<div class="skel">Loading ${dayMed(iso)}…</div>`;
   if (!day) return picker + `<div class="card"><p class="muted" style="margin:0">Nothing logged for ${dayMed(iso)}. The logger started ${dayMed(D.model.first_day || iso)}.</p></div>`;
   // Everything below follows the picked mountain's own drive: its I-70 legs plus its side road (Eldora: Boulder Canyon).
-  const k = UI.histM || dest(), M = MTS[k], base = M.eldora ? 66 : M.base;
+  const k = UI.histM || dest(), M = MTS[k], base = M.base;
   const shutAt = (dir, h) => !M.eldora && loggedClosed(day, dir, h, k);
   const worstIn = (dir, a, b) => { let w = null; for (let h = a; h < b; h++) { const v = loggedAt(day, dir, h, null, k); if (v != null && !shutAt(dir, h) && (!w || v > w.v)) w = { h, v }; } return w; };
   // Closed runs over the whole day each way ([from, to) hours), and the longest one touching the ski window.
