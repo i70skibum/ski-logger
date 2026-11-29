@@ -1350,6 +1350,7 @@ def day_info(d, dis):
     out = {"type": kind, "tags": tags}
     if note:
         out["note"] = note
+        out["base"] = "holiday" if hol else "break" if areas else "typical"   # what the day is under the disruption
     return out
 # The windows that matter for ski days: (weekday 0=Mon, start hour, end hour, direction).
 KEY_WINDOWS = {"fri_pm_W": (4, 14, 20, "W"), "sat_am_W": (5, 5, 10, "W"), "sun_am_W": (6, 5, 10, "W"),
@@ -1359,8 +1360,38 @@ WINDOW_TARGET = 6      # weekends per window for "Solid"
 GENERIC = {"W": {4: {14: 5, 15: 10, 16: 15, 17: 15, 18: 10, 19: 5},
                  5: {5: 2, 6: 6, 7: 15, 8: 20, 9: 15, 10: 8, 11: 4},
                  6: {6: 3, 7: 10, 8: 12, 9: 10, 10: 5}},
-           "E": {5: {12: 3, 13: 8, 14: 15, 15: 20, 16: 20, 17: 15, 18: 8, 19: 3},
-                 6: {12: 5, 13: 15, 14: 30, 15: 40, 16: 40, 17: 30, 18: 15, 19: 5}}}
+           "E": {5: {12: 3, 13: 8, 14: 15, 15: 20, 16: 20, 17: 15, 18: 8, 19: 3, 20: 1},
+                 6: {12: 5, 13: 15, 14: 30, 15: 40, 16: 40, 17: 30, 18: 15, 19: 5, 20: 2, 21: 1}}}
+# Logged days are blended with GENERIC, which counts as this many days, so a slot with one quiet evening can't stand in
+# for "a typical Saturday" (the page uses the same rule).
+PRIOR_DAYS = 2
+
+
+def typical_at(slots, gen, dow, h, d):
+    """Typical delay for a weekday, hour and direction: logged slots blended with the generic pattern when there is one.
+    Returns (minutes, source) with source "profile", "blend" or "estimate"."""
+    got = [slots[k] for k in (f"{dow}-{h:02d}00-{d}", f"{dow}-{h:02d}30-{d}") if k in slots]
+    g_day = (gen.get(d) or {}).get(str(dow)) or (gen.get(d) or {}).get(dow)
+    g = None if g_day is None else g_day.get(str(h), g_day.get(h, 0))
+    if not got:
+        return (g or 0), "estimate"
+    m = sum(x["median"] for x in got) / len(got)
+    n = sum(x.get("n", 1) for x in got) / len(got)
+    if g is None:
+        return m, "profile"
+    return (n * m + PRIOR_DAYS * g) / (n + PRIOR_DAYS), "blend"
+
+
+def base_type(info):
+    """A disrupted day that is also a holiday or school break keeps that type for scaling."""
+    if info.get("type") != "disrupted":
+        return info.get("type", "typical")
+    if info.get("base"):
+        return info["base"]
+    tags = info.get("tags") or []
+    if any(not (t.endswith("blackout") or t.startswith("School break")) for t in tags):
+        return "holiday"
+    return "break" if any(t.startswith("School break") for t in tags) else "typical"
 POWDER_STATIONS = ("copper", "abasin", "winterpark", "loveland", "keystone", "vail")
 
 
@@ -1588,9 +1619,8 @@ def log_traffic_model(state):
             win = {}
             for k, (dow, h0, h1, d) in KEY_WINDOWS.items():
                 prof = window_mean(slots, dow, h0, h1, d) if key_cov[k]["n"] else {}
-                gen = GENERIC.get(d, {}).get(dow, {})
                 win[k] = {"source": "profile" if prof else "estimate",
-                          "by_hour": {str(h): prof.get(h, gen.get(h, 0)) for h in range(h0, h1)}}
+                          "by_hour": {str(h): round(typical_at(slots, GENERIC, dow, h, d)[0], 1) for h in range(h0, h1)}}
             for rk in ROUTE_POINTS:
                 for w, (dow, h0, h1, dr) in ROUTE_WINDOWS.items():
                     prof = route_window(rslots, rk, dow, h0, h1, dr) if rinfo[rk]["coverage"][w]["n"] else {}
@@ -1802,27 +1832,26 @@ def log_recent(state):
 DAILY_UP, DAILY_HOME = (5, 11, "W"), (11, 19, "E")
 
 
+DAILY_V = 2   # 2: thin slots blended with the generic pattern; holiday scaling kept on disrupted holidays (Nov 28, 2026)
+
+
 def daily_forecast(model, day):
-    """Expected I-70 delay (minutes) by hour for one day, from the typical profile for its weekday, scaled for
-    holidays and breaks by how far those days have run above typical. Falls back to the generic pattern."""
+    """Expected I-70 delay (minutes) by hour for one day, from the typical profile for its weekday blended with the
+    generic pattern, scaled for holidays and breaks by how far those days have run above typical."""
     slots, gen = model.get("slots", {}), model.get("generic", {})
     dow = day.weekday()
-    kind = (model.get("days", {}).get(day.isoformat()) or {}).get("type", "typical")
-    lift = ((model.get("day_types", {}).get(kind) or {}).get("lift") or (1.4 if kind in ("holiday", "break") else 1.0)) if kind != "typical" else 1.0
+    info = model.get("days", {}).get(day.isoformat()) or {}
+    kind, base = info.get("type", "typical"), base_type(info)
+    lift = ((model.get("day_types", {}).get(base) or {}).get("lift") or (1.4 if base in ("holiday", "break") else 1.0)) if base != "typical" else 1.0
     out, src = {}, set()
     for h0, h1, d in (DAILY_UP, DAILY_HOME):
         out[d] = {}
         for h in range(h0, h1):
-            got = [slots[k]["median"] for k in (f"{dow}-{h:02d}00-{d}", f"{dow}-{h:02d}30-{d}") if k in slots]
-            if got:
-                v = sum(got) / len(got)
-                src.add("profile")
-            else:
-                g = (gen.get(d) or {}).get(str(dow)) or (gen.get(d) or {}).get(dow) or {}
-                v = g.get(str(h), g.get(h, 0))
-                src.add("estimate")
+            v, s = typical_at(slots, gen, dow, h, d)
+            src.add(s)
             out[d][str(h)] = round(v * lift, 1)
-    return {"type": kind, "lift": lift, "source": "profile" if src == {"profile"} else "estimate" if src == {"estimate"} else "mixed", "by_hour": out}
+    return {"v": DAILY_V, "type": kind, "base": base, "lift": lift,
+            "source": "profile" if src == {"profile"} else "estimate" if src == {"estimate"} else "mixed", "by_hour": out}
 
 
 def log_daily_predictions(state):
@@ -1843,7 +1872,8 @@ def log_daily_predictions(state):
     want.append((today, NOW.hour >= 5))
     for day, late in want:
         k = day.isoformat()
-        if k not in preds:
+        # A day still ahead is remade when the forecast rules change; today's stays as made, so it's graded fairly.
+        if k not in preds or (day > today and preds[k].get("v") != DAILY_V and "graded" not in preds[k]):
             preds[k] = {"made": NOW_ISO, "late": late, **daily_forecast(model, day)}
             made += 1
     # Grade every past day that has logged hours.
@@ -2390,7 +2420,7 @@ def build_dashboard(state):
     model = {k: m.get(k) for k in ("updated", "first_day", "days_logged", "daily", "coverage", "key_windows", "conditions_seen",
                                    "holidays", "days", "day_types", "pass_blackouts", "graded", "slots", "generic")}
     model["confidence"] = conf
-    model["routes"] = {rk: {"first_day": r.get("first_day"), "coverage": r.get("coverage")} for rk, r in (m.get("routes") or {}).items()}
+    model["routes"] = {rk: {"first_day": r.get("first_day"), "coverage": r.get("coverage"), "generic": r.get("generic")} for rk, r in (m.get("routes") or {}).items()}
     daily = _read_json("daily_predictions.json", {}) or {}
     # Sources: when each last ran, and errors in the last 48 hours.
     cut = (NOW - timedelta(hours=48)).isoformat()
