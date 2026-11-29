@@ -13,13 +13,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: "true"
-        continue-on-error: true
-      - run: |
-          curl -sL -o apkeep https://github.com/EFForg/apkeep/releases/latest/download/apkeep-x86_64-unknown-linux-gnu && chmod +x apkeep && mkdir -p apks
-          bash probe/jadx11.sh
+      - run: python probe/probe12.py
         continue-on-error: true
       - run: |
           git config user.name probe && git config user.email probe@users.noreply.github.com
-          git add probe_out && git commit -qm "probe11 output [skip ci]" || exit 0
+          git add probe_out && git commit -qm "probe12 output [skip ci]" || exit 0
           for i in 1 2 3; do git pull -q --rebase && git push -q origin HEAD:probe-crowd && break; sleep 5; done
