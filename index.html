@@ -391,12 +391,26 @@ function dayProfile(iso) {
 }
 
 // ---- Roads now ----------------------------------------------------------------------------------------
-const band = (key, dir) => ((D.i70_stretches || {})[key] || {})[dir] || null;
-const segOf = (rk, key, dir) => { const r = (D.roads || {})[rk]; const x = r && r[dir]; return x ? (x.segs || []).find(s => s.key === key) || null : null; };
+// A reading over 45 minutes old isn't the road now (Nov 29). TomTom times the side roads 5 AM to 10 PM and CDOT's I-70
+// sensors report all night, so outside those hours (or if a run is missed) both maps draw the road grey, trips count it
+// as an empty road, and its card says when it was last read. segAny and bandAny still give the old reading for that.
+const STALE_MIN = 45;
+const fresh = at => !!at && (Date.now() - Date.parse(at)) / 6e4 <= STALE_MIN;
+const ttHours = () => { const h = (((D.sources || {}).tomtom_hours) || {}).routing || [5, 22]; return `${clock(h[0])} to ${clock(h[1])}`; };
+const bandAny = (key, dir) => ((D.i70_stretches || {})[key] || {})[dir] || null;
+const band = (key, dir) => fresh((D.i70_stretches || {}).at) ? bandAny(key, dir) : null;
+const segAny = (rk, key, dir) => { const r = (D.roads || {})[rk]; const x = r && r[dir]; return x ? (x.segs || []).find(s => s.key === key) || null : null; };
+const segOf = (rk, key, dir) => { const r = (D.roads || {})[rk]; const x = r && r[dir]; return x && fresh(x.at) ? segAny(rk, key, dir) : null; };
+const segAt = (rk, dir) => (((D.roads || {})[rk] || {})[dir] || {}).at;
+// A stale stretch counts as an empty road: its usual time, no delay.
+const asEmpty = s => s ? { ...s, minutes: s.free_min || s.minutes, delay_min: 0, stale: true } : null;
 const stub = dir => segOf("canyon", "coors>i25i70", dir) || segOf("eldora_boulder", "coors>i25i70", dir);
+const stubOrEmpty = dir => stub(dir) || asEmpty(segAny("canyon", "coors>i25i70", dir) || segAny("eldora_boulder", "coors>i25i70", dir));
+// Eldora is timed in the ski direction only: the reading for this direction if it's fresh, else the drive up if that is.
+const eldoraRead = dir => { const er = (D.roads || {}).eldora_boulder || {}; return [[er[dir], dir], [er.W, "W"]].find(([x]) => x && fresh(x.at)) || [null, null]; };
 function tripNow(k, dir) {
   const M = MTS[k];
-  if (M.eldora) { const r = ((D.roads || {}).eldora_boulder || {})[dir] || ((D.roads || {}).eldora_boulder || {}).W; if (!r) return { minutes: M.base, delay: 0, pct: 0, nodata: true };
+  if (M.eldora) { const [r] = eldoraRead(dir); if (!r) return { minutes: M.base, delay: 0, pct: 0, nodata: true };
     return { minutes: r.minutes, delay: Math.max(0, r.delay_min || 0), pct: (r.delay_min || 0) / (r.free_min || M.base) }; }
   let delay = 0, have = 0; const st = stub(dir); if (st) delay += Math.max(0, st.delay_min || 0);
   BAND_KEYS.slice(0, M.bands).forEach(b => { const x = band(b, dir); if (x) { delay += x.delay_min || 0; have++; } });
@@ -582,25 +596,28 @@ function stretchTip(name, dir, now, other, src, m, shut) {
 function i70Tip(key, name, dir) {
   const b = band(key, dir), o = band(key, dir === "W" ? "E" : "W"), m = [["I70", ...I70_MP[key]]];
   const at = (D.i70_stretches || {}).at;
-  return stretchTip(name.replace(/^I-70, /, "I-70 · "), dir, b ? { min: (b.norm_min || 0) + (b.delay_min || 0), free: b.norm_min, delay: b.delay_min || 0 } : null,
+  const t = stretchTip(name.replace(/^I-70, /, "I-70 · "), dir, b ? { min: (b.norm_min || 0) + (b.delay_min || 0), free: b.norm_min, delay: b.delay_min || 0 } : null,
     o ? (o.delay_min || 0) : null, `CDOT sensors${at ? ", " + fmtTime(at) : ""}`, m, i70Shut(key, dir));
+  if (!b && at && bandAny(key, dir)) t.note = `No CDOT reading since ${fmtTime(at)}.`;
+  return t;
 }
 function altTip(rk, key, name, dir) {
   const r = (D.roads || {})[rk] || {}, s = segOf(rk, key, dir) || (rk.startsWith("eldora") ? segOf(rk, key, "W") : null), o = segOf(rk, key, dir === "W" ? "E" : "W");
-  const at = (r[dir] || r.W || {}).at, shut = segShut(rk, key, dir);
+  const at = s ? (segOf(rk, key, dir) ? r[dir] : r.W).at : [segAt(rk, dir), segAt(rk, "W")].filter(Boolean).sort().pop(), shut = segShut(rk, key, dir);
   const t = stretchTip(name, dir, s ? { min: s.minutes, free: s.free_min, delay: s.delay_min || 0 } : null, o ? (o.delay_min || 0) : null,
     `TomTom${at ? ", " + fmtTime(at) : ""}`, SEG_EV[rk + "|" + key], shut);
   if (r.closed && !shut.length) t.shutNote = "TomTom finds no way through. COtrip lists no closure, so check before going.";
-  if (rk.startsWith("eldora") && !segOf(rk, key, dir)) t.note = "Eldora is timed in the ski direction only.";
+  if (!s && at) t.note = `No TomTom reading since ${fmtTime(at)}. Side roads are timed ${ttHours()}.`;
+  else if (rk.startsWith("eldora") && s && !segOf(rk, key, dir)) t.note = "Eldora is timed in the ski direction only.";
   return t;
 }
 // The stretches on a trip, from Coors Field out: [name, now, free, delay].
 function tripParts(k, dir) {
   const M = MTS[k], out = [], nm = key => ((MAP.alts.find(a => a[6] === key) || [])[4]) || key;
-  if (M.eldora) { const r = ((D.roads || {}).eldora_boulder || {})[dir] || ((D.roads || {}).eldora_boulder || {}).W; (r && r.segs || []).forEach(s => out.push([nm(s.key), s.minutes, s.free_min, s.delay_min || 0])); return out; }
-  const st = stub(dir); if (st) out.push(["I-25, Coors Field to I-70", st.minutes, st.free_min, st.delay_min || 0]);
+  if (M.eldora) { const [r] = eldoraRead(dir); (r && r.segs || []).forEach(s => out.push([nm(s.key), s.minutes, s.free_min, s.delay_min || 0])); return out; }
+  const st = stubOrEmpty(dir); if (st) out.push(["I-25, Coors Field to I-70", st.minutes, st.free_min, st.delay_min || 0, st.stale && [segAt("canyon", dir), segAt("eldora_boulder", dir)].filter(Boolean).sort().pop()]);
   BAND_KEYS.slice(0, M.bands).forEach(b => { const x = band(b, dir); if (x) out.push([MAP.i70.find(p => p[5] === b)[4].replace(/^I-70, /, "I-70 "), (x.norm_min || 0) + (x.delay_min || 0), x.norm_min, x.delay_min || 0]); });
-  if (M.seg) { const s = segOf(M.seg[0], M.seg[1], dir); if (s) out.push([nm(M.seg[1]), s.minutes, s.free_min, s.delay_min || 0]); }
+  if (M.seg) { const s = segOf(M.seg[0], M.seg[1], dir) || asEmpty(segAny(M.seg[0], M.seg[1], dir)); if (s) out.push([nm(M.seg[1]), s.minutes, s.free_min, s.delay_min || 0, s.stale && segAt(M.seg[0], dir)]); }
   return out;
 }
 function destTip(k, dir) {
@@ -608,7 +625,15 @@ function destTip(k, dir) {
   const slow = parts.filter(p => p[3] >= 1).sort((a, b) => b[3] - a[3]).slice(0, 2);
   return { name: MTS[k].name, sub: `${dir === "W" ? "From Coors Field" : "Back to Coors Field"} · ${MTS[k].way}`, shut,
     now: t.nodata ? null : { min: t.minutes, free: free || t.minutes - t.delay, delay: t.delay }, laws: tractionFor(k), surf: roadCond(k) && roadCond(k) !== "Dry" ? [roadCond(k).toLowerCase()] : [],
-    slow: slow.map(p => `${p[0]} ${plusMin(p[3])}`), note: MTS[k].eldora && dir === "E" ? "Eldora is timed in the ski direction only; this is the drive up." : "" };
+    slow: slow.map(p => `${p[0]} ${plusMin(p[3])}`), note: destNote(k, dir, parts) };
+}
+// What the card should say about readings it couldn't use: Eldora's drive up standing in for the drive home, or side roads
+// with no reading since the evening (counted as an empty road).
+function destNote(k, dir, parts) {
+  if (MTS[k].eldora) { const [r, d] = eldoraRead(dir); if (!r) { const at = [segAt("eldora_boulder", dir), segAt("eldora_boulder", "W")].filter(Boolean).sort().pop(); return at ? `No TomTom reading since ${fmtTime(at)}. Side roads are timed ${ttHours()}.` : ""; }
+    return d !== dir ? "Eldora is timed in the ski direction only; this is the drive up." : ""; }
+  const old = parts.filter(p => p[4]), at = old.map(p => p[4]).sort().pop();
+  return old.length ? `No TomTom reading on ${old.map(p => p[0]).join(" or ")} since ${fmtTime(at)}, so ${old.length > 1 ? "they count" : "it counts"} as an empty road. Side roads are timed ${ttHours()}.` : "";
 }
 // A stop on I-70: the drive from Coors Field to it (going up) or from it to Coors Field (going home).
 function stopTip(x, y, dir) {
@@ -619,12 +644,14 @@ function stopTip(x, y, dir) {
   if (i < 0 && id !== "1200,340") {
     const nr = NODE_ROUTE[id], r = nr && (D.roads || {})[nr[0]]; if (!r) return { name };
     const wSegs = (r.W || {}).segs || [], upTo = wSegs.findIndex(s => s.key.endsWith(">" + nr[1])); if (upTo < 0) return { name };
-    const keys = new Set(wSegs.slice(0, upTo + 1).map(s => s.key)), useDir = (r[dir] || {}).segs ? dir : "W", segs = ((r[useDir] || {}).segs || []).filter(s => keys.has(s.key));
+    const keys = new Set(wSegs.slice(0, upTo + 1).map(s => s.key)), useDir = (r[dir] || {}).segs && fresh((r[dir] || {}).at) ? dir : "W", segs = ((r[useDir] || {}).segs || []).filter(s => keys.has(s.key));
+    if (!fresh((r[useDir] || {}).at)) { const at = [(r[dir] || {}).at, (r.W || {}).at].filter(Boolean).sort().pop();
+      return { name, sub: `${dir === "W" ? "From" : "To"} Coors Field by ${nr[2]}`, now: null, note: at ? `No TomTom reading since ${fmtTime(at)}. Side roads are timed ${ttHours()}.` : "" }; }
     if (segs.length < keys.size) return { name, sub: `${dir === "W" ? "From" : "To"} Coors Field by ${nr[2]}`, now: null };
     const m = segs.reduce((a, s) => a + s.minutes, 0), f = segs.reduce((a, s) => a + (s.free_min || s.minutes), 0);
     return { name, sub: `${useDir === "W" ? "From" : "To"} Coors Field by ${nr[2]}`, now: { min: m, free: f, delay: Math.max(0, m - f) }, note: useDir !== dir ? "Timed in the ski direction only; this is the drive up." : "" };
   }
-  let min = 0, free = 0, have = 0; const st = stub(dir); if (st) { min += st.minutes; free += st.free_min || st.minutes; have++; }
+  let min = 0, free = 0, have = 0; const st = stubOrEmpty(dir); if (st) { min += st.minutes; free += st.free_min || st.minutes; have += st.stale ? 0 : 1; }
   MAP.i70.slice(0, i + 1).forEach(p => { const b = band(p[5], dir); if (b) { min += (b.norm_min || 0) + (b.delay_min || 0); free += b.norm_min || 0; have++; } });
   return { name, sub: dir === "W" ? "From Coors Field by I-70" : "To Coors Field by I-70", now: have ? { min, free, delay: Math.max(0, min - free) } : null };
 }
@@ -732,7 +759,7 @@ function lineMap(phone, dir) {
   (phone ? Object.entries(M.phoneDest).map(([kk, p]) => [kk, p[0], p[1]]) : M.dest.map(([kk, x, y]) => [kk, ...tfD(x, y)])).forEach(([kk, cx, cy]) => {
     const t = tripNow(kk, dir), shut = closedFor(kk, dir).length > 0, lab = MTS[kk].name, tm = shut ? "Closed" : hm(t.minutes), wbox = 26 + 7.4 * lab.length + 8 * tm.length, on = kk === best, i = tipOf(destTip(kk, dir));
     out.push(`<g data-mt="${i}" data-mv="${i}" tabindex="0" role="button" aria-label="${esc(lab)} ${tm}" style="cursor:pointer;outline:none"><rect x="${(cx - wbox / 2).toFixed(1)}" y="${(cy - 14).toFixed(1)}" width="${wbox.toFixed(1)}" height="28" rx="14" fill="#15232F" stroke="${on ? "#7FD1FF" : "#3A5266"}" stroke-width="${on ? 2 : 1}"></rect>` +
-      `<text x="${(cx - wbox / 2 + 12).toFixed(1)}" y="${(cy + 4.5).toFixed(1)}" font-size="13" font-weight="600" fill="#EAF1F6" style="pointer-events:none">${esc(lab)} <tspan fill="${shut ? TONE_T.r : TONE_T[tone(t.pct)]}" font-weight="500">${tm}</tspan></text></g>`);
+      `<text x="${(cx - wbox / 2 + 12).toFixed(1)}" y="${(cy + 4.5).toFixed(1)}" font-size="13" font-weight="600" fill="#EAF1F6" style="pointer-events:none">${esc(lab)} <tspan fill="${shut ? TONE_T.r : t.nodata ? TONE_T.n : TONE_T[tone(t.pct)]}" font-weight="500">${tm}</tspan></text></g>`);
   });
   out.push(`</svg>`);
   return out.join("");
@@ -1475,12 +1502,12 @@ function renderData() {
     rows.map(r => r ? `<div style="display:grid;${gtc};gap:4px;align-items:center"><span style="font-size:13px">${r[0]}</span>${cell(r[1])}${cell(r[2])}${[...Array(ccols)].map(() => cell(crowdDays, "#8C7FE0")).join("")}</div>` : `<div style="height:1px;background:var(--line);margin:4px 0"></div>`).join("");
   // Sources
   const age = iso => iso ? (Date.now() - Date.parse(iso)) / 6e4 : null;
-  const tt = src.tomtom_use || {}, month = nowParts().iso.slice(0, 7), ttCalls = ["routing", "flow", "crowd"].reduce((a, k) => a + (((tt[k] || {})[month]) || 0), 0), dayOfMonth = +nowParts().iso.slice(8);
-  const srcRows = [["TomTom routes and stretches", "Every 15 min", src.tomtom_routing, `about ${Math.round(ttCalls / Math.max(1, dayOfMonth))} of 2,500 free calls a day`, "routes"],
+  const tt = src.tomtom_use || {}, month = nowParts().iso.slice(0, 7);
+  const srcRows = [["TomTom routes and stretches", `Every 15 min, ${ttHours()}`, src.tomtom_routing, `${(((tt.routing || {})[month]) || 0).toLocaleString("en-US")} of 20,000 free routing calls this month`, "routes"],
     ["CDOT speeds and travel times", "Every 15 min", src.last_run, "", "cdot"], ["NWS forecast", "Hourly", src.forecast, "", "forecast"], ["Open-Meteo outlook", "Every 3 hours", src.outlook, "", "outlook"],
     ["SNOTEL snow", "Hourly", src.snotel ? src.snotel.replace(" ", "T") + ":00-07:00" : null, "", "snotel"], ["Resort lifts and trails", "Twice a day", null, (D.status || {}).checked || "", "resort_status"],
     ["COtrip cameras", "Daily", src.cameras, "", "cameras"],
-    ["GoI70 travel forecast", "Every 3 hours (posted Thursdays)", (D.goi70 || {}).checked, (() => { const b = (D.goi70 || {}).backfill; return b ? (b.left ? `past seasons: ${b.done} of ${b.done + b.left} archived pages read` : `past seasons: ${b.done} archived pages read`) : ""; })(), "goi70"]].map(([n, cad, at, x, key]) => { const e = errs[key] || 0, a = age(at), st = e >= 3 ? "a" : a != null && a > 240 && !/Daily|Twice/.test(cad) ? "a" : "g";
+    ["GoI70 travel forecast", "Every 3 hours (posted Thursdays)", (D.goi70 || {}).checked, (() => { const b = (D.goi70 || {}).backfill; return b ? (b.left ? `past seasons: ${b.done} of ${b.done + b.left} archived pages read` : `past seasons: ${b.done} archived pages read`) : ""; })(), "goi70"]].map(([n, cad, at, x, key]) => { const e = errs[key] || 0, a = age(at), offHours = key === "routes" && (h => h < ((src.tomtom_hours || {}).routing || [5, 22])[0] || h >= ((src.tomtom_hours || {}).routing || [5, 22])[1] + 3)(nowParts().hour), st = e >= 3 ? "a" : a != null && a > 240 && !offHours && !/Daily|Twice/.test(cad) ? "a" : "g";
       return `<li class="row" style="gap:10px;align-items:flex-start"><span class="dot" style="width:8px;height:8px;margin-top:6px;background:${TONE[st]}"></span><span style="flex:1;min-width:0"><b style="display:block">${n}</b><span class="small muted">${cad}${at ? " · " + esc(fmtDayTime(at)) : ""}${x ? " · " + esc(x) : ""}${e ? ` · ${e} error${e > 1 ? "s" : ""} in 48 h, retried` : ""}</span></span><span class="small" style="font-weight:600;color:${TONE_T[st]}">${st === "g" ? "OK" : "Flaky"}</span></li>`; }).join("") +
     (() => { const cs = src.crowd_sources || [], on = cs.filter(c => c.status === "trial").map(c => ({ last_mile: "last mile", cameras: "cameras", parking: "parking", lifts: "lifts open", waits: "lift waits" })[c.key] || c.key), next = cs.filter(c => c.status === "not yet").map(c => ({ parking: "parking" })[c.key] || c.key), skip = cs.filter(c => c.status === "skipped").map(c => ({ app_waits: "app lift waits" })[c.key] || c.key);
       const st = on.length ? (crowdOn ? "g" : "a") : "n";
@@ -1494,7 +1521,7 @@ function renderData() {
         const ds = (pb.dates || []).filter(([a, b]) => b >= today).slice(0, 3).map(([a, b]) => `${md(a)} to ${md(b)}`).join(", ");
         return `<span class="muted">${esc(pb.pass.replace(" Base and Session", ""))}</span><span>${ours ? "No blackouts at Copper, Winter Park, A-Basin or Eldora" : `Blackouts ${esc(ds || "none left this season")}`}${mine ? "" : " · not your pass"}</span>`; }).join("")}
       <span class="muted">Seen so far</span><span>${Object.entries(m.conditions_seen || {}).filter(([, v]) => v.length).map(([k, v]) => `${v.length} ${k === "disrupted" ? "storm or closure" : k} weekend${v.length > 1 ? "s" : ""}`).join(", ") || "Nothing special yet"}</span></div>`;
-  const FDESC = { "dashboard.json": ["Everything the page shows, one file · Every run", 1], travel: ["CDOT travel times · 15 min"], routes: ["TomTom trip times, every route · 15 min"], speed: ["Speeds by stretch · 15 min"], forecast: ["NWS forecasts as issued · Hourly"],
+  const FDESC = { "dashboard.json": ["Everything the page shows, one file · Every run", 1], travel: ["CDOT travel times · 15 min"], routes: [`TomTom trip times, every route · 15 min, ${ttHours()}`], routes_derived: ["I-25 direct, built from CDOT's I-70 sensors and the I-25 stretch other routes time · 15 min", 1], "cdot_coverage.json": ["What CDOT's free feeds cover beyond I-70 · Once, Nov 29", 1], speed: ["Speeds by stretch · 15 min"], forecast: ["NWS forecasts as issued · Hourly"],
     snotel: ["Snow depth and temps · Hourly"], outlook: ["Five-model snow outlook · Every 3 hours"], history: ["Delay by hour, every day · Daily"], "traffic_model.json": ["Model, coverage and grades · Daily"], crowd: ["Crowd readings by source · 30 min", 1],
     "daily_predictions.json": ["Each day's forecast and its grade · Daily", 1], errors: ["Every failed fetch · As they happen"], events: ["COtrip closures and traction laws · 15 min"], road_conditions: ["CDOT road surface reports · When they change"], resort_status: ["Lifts and trails · Twice a day"],
     "cameras.json": ["COtrip camera list · Daily"], "calendar.json": ["Holidays, breaks and blackouts"], "resort_status.json": ["Latest lifts and trails"], "routes_now.json": ["Latest trip times with route shapes · 15 min"], "outlook.json": ["Latest five-model outlook"], "recent.json": ["Last 14 days, by hour"], "state.json": ["Logger state between runs"], "goi70.json": ["GoI70 forecasts as issued, past seasons from the Wayback Machine, and grades · Every 3 hours", 1] };
