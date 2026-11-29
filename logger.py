@@ -2671,7 +2671,9 @@ def _cam_runs(rows, rk):
 def log_crowd_now(state):
     """One crowd level per mountain from cameras, parking, the weather-corrected last mile and lifts open.
     Writes a "combined" row to the crowd log and state["crowd_now"] for the dashboard."""
-    if not (6 <= NOW.hour < 18):
+    # Only while the lifts can draw a crowd (7 AM to 4:30 PM; lifts run about 8:30 to 4). Later, traffic on the last
+    # mile is people driving home, which read Winter Park as "Packed" at 5:46 PM on Nov 28. The page matches this window.
+    if not (7 <= NOW.hour + NOW.minute / 60 < 16.5):
         return "outside crowd hours"
     months = [(NOW.replace(day=1) - timedelta(days=1)).strftime("%Y-%m"), NOW.strftime("%Y-%m")]
     rows = []
