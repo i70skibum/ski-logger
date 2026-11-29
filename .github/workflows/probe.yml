@@ -5,16 +5,32 @@ on:
 permissions:
   contents: write
 jobs:
-  probe:
+  discover:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python probe/probe3.py
-        env:
-          TOMTOM_API_KEY: ${{ secrets.TOMTOM_API_KEY }}
+      - run: python probe/probe4.py
+        continue-on-error: true
+      - run: bash probe/apk.sh com.coppermtn.coppermtnresort com.alterra.ikonpass com.ikonpass.app
+        continue-on-error: true
       - run: |
           git config user.name probe && git config user.email probe@users.noreply.github.com
-          git add probe_img && git commit -qm "probe output [skip ci]" && git push -q origin HEAD:probe-crowd
+          git add probe_out && git commit -qm "probe4 output [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q origin HEAD:probe-crowd && break; sleep 5; done
+  thumbs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python probe/thumbs.py
+      - run: |
+          git config user.name probe && git config user.email probe@users.noreply.github.com
+          git add probe_img && git commit -qm "thumbs output [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q origin HEAD:probe-crowd && break; sleep 5; done
