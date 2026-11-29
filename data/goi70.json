@@ -1,10 +1,339 @@
 {
  "backfill": {
-  "done": 16,
+  "done": 20,
   "failed": 0,
-  "left": 124
+  "left": 120
  },
  "forecasts": {
+  "2025-01-17": {
+   "days": {
+    "2025-01-17": {
+     "E": {
+      "delay": [
+       20,
+       20
+      ],
+      "label": "Friday EB",
+      "none": false,
+      "peak": null,
+      "text": "Returning day-skiers will generate traffic congestion between 3:00 and 6:00 p.m. Last year on this day, there were 20 minutes of delay between Silverthorne and C470.",
+      "times": [
+       15.0,
+       18.0
+      ],
+      "window": [
+       15.0,
+       18.0
+      ]
+     },
+     "W": {
+      "delay": [
+       10,
+       15
+      ],
+      "label": "Friday WB",
+      "none": false,
+      "peak": null,
+      "text": "Traffic will cause 10-15 minutes of delay between 7:00 a.m. and 10:30 a.m. as day-skiers head to the mountains. Traffic volume will also be high from 3:00-7:00 p.m. with approximately 20 minutes additional travel time.",
+      "times": [
+       7.0,
+       10.5,
+       15.0,
+       19.0
+      ],
+      "window": [
+       7.0,
+       19.0
+      ]
+     }
+    },
+    "2025-01-18": {
+     "E": {
+      "delay": [
+       30,
+       30
+      ],
+      "label": "Saturday EB",
+      "none": false,
+      "peak": null,
+      "text": "Congestion is likely between 2:30 p.m. and 7:30 p.m. The forecasted snow could result in additional delays. Last year on this day, roads were also snowy and delays were over 30 minutes from Silverthorne to C470.",
+      "times": [
+       14.5,
+       19.5
+      ],
+      "window": [
+       14.5,
+       19.5
+      ]
+     },
+     "W": {
+      "delay": null,
+      "label": "Saturday WB",
+      "none": false,
+      "peak": null,
+      "text": "Traffic will build quickly starting at 6:00 a.m. and could last as late as Noon. Last year on this date, travelers experienced an hour of extra travel time from C470 to Silverthorne. With snow in the forecast, snowy roads and potential accidents could further slow travel.",
+      "times": [
+       6.0,
+       12.0
+      ],
+      "window": [
+       6.0,
+       12.0
+      ]
+     }
+    },
+    "2025-01-19": {
+     "E": {
+      "delay": null,
+      "label": "Sunday EB",
+      "none": false,
+      "peak": null,
+      "text": "Traffic will build around Noon and continue until approximately 9:00 p.m. Last year on this day travelers experienced over an hour of additional travel time between Silverthorne and C470.",
+      "times": [
+       12.0,
+       21.0
+      ],
+      "window": [
+       12.0,
+       21.0
+      ]
+     },
+     "W": {
+      "delay": [
+       45,
+       45
+      ],
+      "label": "Sunday WB",
+      "none": false,
+      "peak": null,
+      "text": "Traffic will be slow from 6:00-10:30 a.m. as day skiers head to the mountains. Expect approximately 45 minutes of delay.",
+      "times": [
+       6.0,
+       10.5
+      ],
+      "window": [
+       6.0,
+       10.5
+      ]
+     }
+    },
+    "2025-01-20": {
+     "E": {
+      "delay": [
+       20,
+       20
+      ],
+      "label": "Monday EB",
+      "none": false,
+      "peak": [
+       14.0,
+       17.0
+      ],
+      "text": "This will be a big travel day! Traffic will build quickly after 10:00 a.m., peak between 2:00 and 5:00 p.m., and abate around 8:00 p.m. Last year on this day, travelers experienced one hour and 20 minutes of additional travel time.",
+      "times": [
+       10.0,
+       14.0,
+       17.0,
+       20.0
+      ],
+      "window": [
+       10.0,
+       20.0
+      ]
+     },
+     "W": {
+      "delay": [
+       20,
+       20
+      ],
+      "label": "Monday WB",
+      "none": false,
+      "peak": null,
+      "text": "Traffic will be slow from 6:00-11:30 a.m. Expect approximately 20 minutes of delay.",
+      "times": [
+       6.0,
+       11.5
+      ],
+      "window": [
+       6.0,
+       11.5
+      ]
+     }
+    }
+   },
+   "end": "2025-01-20",
+   "issued": "2025-01-16T10:50:41-07:00",
+   "raw": "The MLK Holiday will bring lots of folks to the mountains this weekend! The weather will be mild with the exception of snow from Friday night through Saturday. Be prepared for winter travel on Saturday and adequate tires will be a must. The Vail Valley could get some snow Sunday morning. Enjoy the long weekend!\nFriday WB \u2013 Traffic will cause 10-15 minutes of delay between 7:00 a.m. and 10:30 a.m. as day-skiers head to the mountains. Traffic volume will also be high from 3:00-7:00 p.m. with approximately 20 minutes additional travel time.\nFriday EB \u2013 Returning day-skiers will generate traffic congestion between 3:00 and 6:00 p.m. Last year on this day, there were 20 minutes of delay between Silverthorne and C470.\nSaturday WB \u2013 Traffic will build quickly starting at 6:00 a.m. and could last as late as Noon. Last year on this date, travelers experienced an hour of extra travel time from C470 to Silverthorne. With snow in the forecast, snowy roads and potential accidents could further slow travel.\nSaturday EB \u2013 Congestion is likely between 2:30 p.m. and 7:30 p.m. The forecasted snow could result in additional delays. Last year on this day, roads were also snowy and delays were over 30 minutes from Silverthorne to C470.\nSunday WB \u2013 Traffic will be slow from 6:00-10:30 a.m. as day skiers head to the mountains. Expect approximately 45 minutes of delay.\nSunday EB \u2013 Traffic will build around Noon and continue until approximately 9:00 p.m. Last year on this day travelers experienced over an hour of additional travel time between Silverthorne and C470.\nMonday WB \u2013 Traffic will be slow from 6:00-11:30 a.m. Expect approximately 20 minutes of delay.\nMonday EB \u2013 This will be a big travel day! Traffic will build quickly after 10:00 a.m., peak between 2:00 and 5:00 p.m., and abate around 8:00 p.m. Last year on this day, travelers experienced one hour and 20 minutes of additional travel time.\n*The GoI70.com Travel Forecast is based on historical data, along with an estimation of how weather, construction, public events and other factors might impact travel.\nI-70 DAILY SNOW\nPowered by\nUpdate:\nLight snow and very cold air on Monday. Coldest temps of the winter on Monday night and into Tuesday. Warmer and mostly dry Wednesday through Friday. Our next chance for moderate to heavy snowfall arrives during the upcoming weekend, January 25/26.\nRead this post at OpenSnow",
+   "source": "wayback 20250122103914",
+   "start": "2025-01-17",
+   "summary": [
+    "The MLK Holiday will bring lots of folks to the mountains this weekend! The weather will be mild with the exception of snow from Friday night through Saturday. Be prepared for winter travel on Saturday and adequate tires will be a must. The Vail Valley could get some snow Sunday morning. Enjoy the long weekend!"
+   ],
+   "title": "Holiday Weekend Travel Forecast: January 17-20",
+   "unplaced": [],
+   "update": "Light snow and very cold air on Monday. Coldest temps of the winter on Monday night and into Tuesday. Warmer and mostly dry Wednesday through Friday. Our next chance for moderate to heavy snowfall arrives during the upcoming weekend, January 25/26."
+  },
+  "2025-02-14": {
+   "days": {
+    "2025-02-14": {
+     "E": {
+      "delay": [
+       20,
+       20
+      ],
+      "label": "Friday EB",
+      "none": false,
+      "peak": null,
+      "text": "Last year, there was some slowing from 2:00-6:30 p.m. and 20 minutes delay. Snow could further impact travel.",
+      "times": [
+       14.0,
+       18.5
+      ],
+      "window": [
+       14.0,
+       18.5
+      ]
+     },
+     "W": {
+      "delay": [
+       45,
+       45
+      ],
+      "label": "Friday WB",
+      "none": false,
+      "peak": null,
+      "text": "Plan for light traffic between 7:00 a.m.-Noon with up to an hour delay. Travelers will also experience high volumes from 3:00-9:30 p.m. with delays of up to 45 minutes. Winter weather could cause additional delays.",
+      "times": [
+       7.0,
+       12.0,
+       15.0,
+       21.5
+      ],
+      "window": [
+       7.0,
+       21.5
+      ]
+     }
+    },
+    "2025-02-15": {
+     "E": {
+      "delay": [
+       20,
+       20
+      ],
+      "label": "Saturday EB",
+      "none": false,
+      "peak": null,
+      "text": "Travel will be slow due to volume from 3:00-7:30 p.m. with 20 minutes of extra travel time. Snowy roads could further impact travel.",
+      "times": [
+       15.0,
+       19.5
+      ],
+      "window": [
+       15.0,
+       19.5
+      ]
+     },
+     "W": {
+      "delay": null,
+      "label": "Saturday WB",
+      "none": false,
+      "peak": null,
+      "text": "Last year on this weekend, traffic developed quickly at 5:30 a.m. and lasted until 1:00 p.m. The peak of the traffic will occur around 7:00 a.m. with one hour of extra travel time between C470 and Silverthorne.",
+      "times": [
+       5.5,
+       13.0,
+       7.0
+      ],
+      "window": [
+       5.5,
+       13.0
+      ]
+     }
+    },
+    "2025-02-16": {
+     "E": {
+      "delay": null,
+      "label": "Sunday EB",
+      "none": false,
+      "peak": null,
+      "text": "Traffic will start to build by 10:00 a.m. and abate soon after 7:00 p.m. Metering at the Eisenhower Tunnel is likely. Delays could result in one hour of extra travel time from Silverthorne to C470.",
+      "times": [
+       10.0,
+       19.0
+      ],
+      "window": [
+       10.0,
+       19.0
+      ]
+     },
+     "W": {
+      "delay": [
+       15,
+       15
+      ],
+      "label": "Sunday WB",
+      "none": false,
+      "peak": null,
+      "text": "On this day the last three years, there were delays from 6:00-9:00 a.m. with only 15 minutes of extra travel time.",
+      "times": [
+       6.0,
+       9.0
+      ],
+      "window": [
+       6.0,
+       9.0
+      ]
+     }
+    },
+    "2025-02-17": {
+     "E": {
+      "delay": [
+       50,
+       50
+      ],
+      "label": "Monday EB",
+      "none": false,
+      "peak": null,
+      "text": "The traffic pattern will mimic a typical Sunday. If you want to avoid delays, head eastbound before 10:00 a.m. or after 6:30 p.m. The last three years on this day, the delays were (surprisingly) only 50 minutes. If winter weather moves in, delays will be more significant.",
+      "times": [
+       10.0,
+       18.5
+      ],
+      "window": [
+       10.0,
+       18.5
+      ]
+     },
+     "W": {
+      "delay": null,
+      "label": "Monday WB",
+      "none": false,
+      "peak": null,
+      "text": "Between 6:30 a.m. and 10:30 a.m. there were only minor delays on this Monday holiday the last three years. Snow could complicate travel so check the roads before you head out.",
+      "times": [
+       6.5,
+       10.5
+      ],
+      "window": [
+       6.5,
+       10.5
+      ]
+     }
+    }
+   },
+   "end": "2025-02-17",
+   "issued": "2025-02-11T17:27:11-07:00",
+   "raw": "This holiday weekend will bring snow to the mountains, and lots of people who want to play in it! Heavy snow is forecasted all along the I-70 mountain corridor from Thursday night through Saturday with off-and-on snow continuing through the Monday holiday. Plan for heavy traffic volumes coupled with winter travel conditions. Check those tires because any without a M+S or Snowflake or Mountain icon or a traction device are not going to cut it! The below travel forecast details are based on historical traffic volumes but winter weather is always a huge wildcard.\nFriday WB \u2013 Plan for light traffic between 7:00 a.m.-Noon with up to an hour delay. Travelers will also experience high volumes from 3:00-9:30 p.m. with delays of up to 45 minutes. Winter weather could cause additional delays.\nFriday EB \u2013 Last year, there was some slowing from 2:00-6:30 p.m. and 20 minutes delay. Snow could further impact travel.\nSaturday WB \u2013 Last year on this weekend, traffic developed quickly at 5:30 a.m. and lasted until 1:00 p.m. The peak of the traffic will occur around 7:00 a.m. with one hour of extra travel time between C470 and Silverthorne.\nSaturday EB \u2013Travel will be slow due to volume from 3:00-7:30 p.m. with 20 minutes of extra travel time. Snowy roads could further impact travel.\nSunday WB \u2013 On this day the last three years, there were delays from 6:00-9:00 a.m. with only 15 minutes of extra travel time.\nSunday EB \u2013 Traffic will start to build by 10:00 a.m. and abate soon after 7:00 p.m. Metering at the Eisenhower Tunnel is likely. Delays could result in one hour of extra travel time from Silverthorne to C470.\nMonday WB \u2013 Between 6:30 a.m. and 10:30 a.m. there were only minor delays on this Monday holiday the last three years. Snow could complicate travel so check the roads before you head out.\nMonday EB \u2013The traffic pattern will mimic a typical Sunday. If you want to avoid delays, head eastbound before 10:00 a.m. or after 6:30 p.m. The last three years on this day, the delays were (surprisingly) only 50 minutes. If winter weather moves in, delays will be more significant.\n*The GoI70.com Travel Forecast is based on historical data, along with an estimation of how weather, construction, public events and other factors might impact travel.\nI-70 DAILY SNOW\nPowered by\nUpdate:\nSunny and warmer on Thursday. Snow returns on Thursday night and will consistently fall through Saturday night. Conditions will get deeper and fluffier from Friday afternoon through Saturday night. Difficult travel conditions on Friday and Saturday. Multiple rounds of snow follow next week.\nRead this post at OpenSnow",
+   "source": "wayback 20250214074339",
+   "start": "2025-02-14",
+   "summary": [
+    "This holiday weekend will bring snow to the mountains, and lots of people who want to play in it! Heavy snow is forecasted all along the I-70 mountain corridor from Thursday night through Saturday with off-and-on snow continuing through the Monday holiday. Plan for heavy traffic volumes coupled with winter travel conditions. Check those tires because any without a M+S or Snowflake or Mountain icon or a traction device are not going to cut it! The below travel forecast details are based on histor"
+   ],
+   "title": "Holiday Weekend Travel Forecast: Feb 14-17",
+   "unplaced": [],
+   "update": "Sunny and warmer on Thursday. Snow returns on Thursday night and will consistently fall through Saturday night. Conditions will get deeper and fluffier from Friday afternoon through Saturday night. Difficult travel conditions on Friday and Saturday. Multiple rounds of snow follow next week."
+  },
   "2025-04-18": {
    "days": {
     "2025-04-18": {
@@ -1507,5 +1836,5 @@
   }
  },
  "typical_as_of": "2025-09-18T17:09:54-06:00",
- "updated": "2026-11-28T20:00:54-07:00"
+ "updated": "2026-11-28T20:15:54-07:00"
 }

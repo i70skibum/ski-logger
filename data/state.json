@@ -350,32 +350,32 @@
    "title": "I-70 eastbound: Passenger vehicle traction law.",
    "type": "standard"
   },
-  "chainLaws:CDOT-36641874468EB": {
+  "chainLaws:CDOT-36641874468WB": {
    "began": "2026-11-28T11:47:34-07:00",
    "class": "chainLaws",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36641874468EB",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36641874468WB",
    "lat": 39.53106,
    "lon": -106.21617,
-   "mp_end": 196.00046959884946,
-   "mp_start": 190.00647076056157,
+   "mp_end": 196.0003725444261,
+   "mp_start": 190.00648817541213,
    "pos_bearing": "E",
    "route": "I-70",
-   "title": "I-70 eastbound: Commercial motor vehicle chain law.",
+   "title": "I-70 westbound: Commercial motor vehicle chain law.",
    "type": "standard"
   },
-  "chainLaws:CDOT-36641955877EB": {
+  "chainLaws:CDOT-36641955877WB": {
    "began": "2026-11-28T11:53:28-07:00",
    "class": "chainLaws",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36641955877EB",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36641955877WB",
    "lat": 39.53106,
    "lon": -106.21617,
-   "mp_end": 196.00046959884946,
-   "mp_start": 190.00647076056157,
+   "mp_end": 196.0003725444261,
+   "mp_start": 190.00648817541213,
    "pos_bearing": "E",
    "route": "I-70",
-   "title": "I-70 eastbound: Passenger vehicle traction law.",
+   "title": "I-70 westbound: Passenger vehicle traction law.",
    "type": "standard"
   },
   "chainLaws:CDOT-36642144721EB": {
@@ -1168,20 +1168,6 @@
    "pos_bearing": "E",
    "route": "US 6",
    "title": "US 6 in both directions: Safety closure.",
-   "type": "critical"
-  },
-  "roadReports:CDOT-36644922852WB": {
-   "began": "2026-11-28T15:31:11-07:00",
-   "class": "roadReports",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36644922852WB",
-   "lat": 39.7167,
-   "lon": -105.69633,
-   "mp_end": "",
-   "mp_start": 228.0002707342741,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Road closed.",
    "type": "critical"
   },
   "roadReports:CDOT-36646866861EB": {
@@ -3833,14 +3819,10 @@
  },
  "forecast_last": "2026-11-29T01:46:04+00:00",
  "goi70_backfill": {
-  "done": 16,
+  "done": 20,
   "failed": [],
   "listed": "2026-11-28T19:16:04-07:00",
   "todo": [
-   "20250214074339",
-   "20250206185143",
-   "20250125050857",
-   "20250122103914",
    "20250121222313",
    "20241227013750",
    "20241226073055",
@@ -3964,7 +3946,7 @@
   ]
  },
  "goi70_last": "2026-11-29T02:16:04+00:00",
- "last_run": "2026-11-28T20:00:54-07:00",
+ "last_run": "2026-11-28T20:15:54-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-28": {
@@ -4705,7 +4687,7 @@
   "98": "4s-9 - wet in areas, icy spots"
  },
  "snotel_last": {
-  "abasin": "2026-11-28 18:00",
+  "abasin": "2026-11-28 19:00",
   "aspen": "2026-11-28 18:00",
   "beavercreek": "2026-11-28 18:00",
   "breck": "2026-11-28 18:00",
@@ -4715,7 +4697,7 @@
   "echo": "2026-11-28 18:00",
   "eldora": "2026-11-28 18:00",
   "granby": "2026-11-28 18:00",
-  "keystone": "2026-11-28 18:00",
+  "keystone": "2026-11-28 19:00",
   "loveland": "2026-11-28 18:00",
   "monarch": "2026-11-28 18:00",
   "powderhorn": "2026-11-28 18:00",
