@@ -1,10 +1,405 @@
 {
  "backfill": {
-  "done": 8,
+  "done": 12,
   "failed": 0,
-  "left": 132
+  "left": 128
  },
  "forecasts": {
+  "2025-04-18": {
+   "days": {
+    "2025-04-18": {
+     "E": {
+      "delay": null,
+      "label": "Friday EB",
+      "none": false,
+      "peak": null,
+      "text": "Returning day-skiers will generate light traffic congestion between 2:00 and 5:00 p.m. but winter weather could further slow travel.",
+      "times": [
+       14.0,
+       17.0
+      ],
+      "window": [
+       14.0,
+       17.0
+      ]
+     },
+     "W": {
+      "delay": null,
+      "label": "Friday WB",
+      "none": false,
+      "peak": null,
+      "text": "Traffic could be slow from 4:00-8:00 p.m., especially in the Floyd Hill area.",
+      "times": [
+       16.0,
+       20.0
+      ],
+      "window": [
+       16.0,
+       20.0
+      ]
+     }
+    },
+    "2025-04-19": {
+     "E": {
+      "delay": null,
+      "label": "Saturday EB",
+      "none": false,
+      "peak": null,
+      "text": "Congestion is possible between 2:00 and 5:00 p.m.",
+      "times": [
+       14.0,
+       17.0
+      ],
+      "window": [
+       14.0,
+       17.0
+      ]
+     },
+     "W": {
+      "delay": null,
+      "label": "Saturday WB",
+      "none": false,
+      "peak": null,
+      "text": "There might be some slowing from 6:00-11:00 skiers and riders head to the mountains.",
+      "times": [
+       6.0,
+       11.0
+      ],
+      "window": [
+       6.0,
+       11.0
+      ]
+     }
+    },
+    "2025-04-20": {
+     "E": {
+      "delay": [
+       20,
+       20
+      ],
+      "label": "Sunday EB",
+      "none": false,
+      "peak": null,
+      "text": "Moderate traffic volumes will develop by 1:00 p.m. and end at approximately 7:00 p.m. The last year on this day, travelers experienced an extra 20 minutes of travel time between Silverthorne and C470.",
+      "times": [
+       13.0,
+       19.0
+      ],
+      "window": [
+       13.0,
+       19.0
+      ]
+     },
+     "W": {
+      "delay": null,
+      "label": "Sunday WB",
+      "none": false,
+      "peak": null,
+      "text": "There should not be any volume-related delays.",
+      "times": [],
+      "window": null
+     }
+    }
+   },
+   "end": "2025-04-20",
+   "issued": "2025-04-17T09:05:53-06:00",
+   "raw": "Winter returns for the entire corridor starting on Friday early morning and continuing throughout the day. This time of year, traffic volumes are typically on the decline, but snowy weather might lead to significant delay.\nFriday WB \u2013Traffic could be slow from 4:00-8:00 p.m., especially in the Floyd Hill area.\nFriday EB \u2013 Returning day-skiers will generate light traffic congestion between 2:00 and 5:00 p.m. but winter weather could further slow travel.\nSaturday WB \u2013 There might be some slowing from 6:00-11:00 skiers and riders head to the mountains.\nSaturday EB \u2013 Congestion is possible between 2:00 and 5:00 p.m.\nSunday WB \u2013 There should not be any volume-related delays.\nSunday EB \u2013 Moderate traffic volumes will develop by 1:00 p.m. and end at approximately 7:00 p.m. The last year on this day, travelers experienced an extra 20 minutes of travel time between Silverthorne and C470.\n*The GoI70.com Travel Forecast is based on historical data, along with an estimation of how weather, construction, public events and other factors might impact travel.\nI-70 DAILY SNOW\nPowered by\nUpdate:\nThat's a wrap on the 2024-25 winter season! Stay tuned to the OpenSnow app and OpenSnow.com to catch the best weather window for your next adventure, no matter the season. Thank you so much for your continued support of OpenSnow, and we'll see you back here in November 2025.\nRead this post at OpenSnow",
+   "source": "wayback 20250422155252",
+   "start": "2025-04-18",
+   "summary": [
+    "Winter returns for the entire corridor starting on Friday early morning and continuing throughout the day. This time of year, traffic volumes are typically on the decline, but snowy weather might lead to significant delay."
+   ],
+   "title": "Weekend Travel Forecast: April 18-20",
+   "unplaced": [],
+   "update": "That's a wrap on the 2024-25 winter season! Stay tuned to the OpenSnow app and OpenSnow.com to catch the best weather window for your next adventure, no matter the season. Thank you so much for your continued support of OpenSnow, and we'll see you back here in November 2025."
+  },
+  "2025-07-18": {
+   "days": {
+    "2025-07-18": {
+     "W": {
+      "delay": [
+       60,
+       90
+      ],
+      "label": "Friday WB",
+      "none": false,
+      "peak": [
+       12.0,
+       17.0
+      ],
+      "text": "Traffic will start to build around 8:00 a.m. and peak between 12:00 and 5:00 p.m. Expect 60-90 minutes or more of delay. Congestion should lessen around 7:00 p.m. Last year on this weekend there were delays of one hour.",
+      "times": [
+       8.0,
+       12.0,
+       17.0,
+       19.0
+      ],
+      "window": [
+       8.0,
+       19.0
+      ]
+     }
+    },
+    "2025-07-19": {
+     "E": {
+      "delay": null,
+      "label": "Saturday EB",
+      "none": false,
+      "peak": null,
+      "text": "Expect moderate traffic between 2:30 and 6:00 p.m. Last year there was significant traffic with delays of over an hour, but no/little delays the previous two years.",
+      "times": [
+       14.5,
+       18.0
+      ],
+      "window": [
+       14.5,
+       18.0
+      ]
+     },
+     "W": {
+      "delay": [
+       30,
+       60
+      ],
+      "label": "Saturday WB",
+      "none": false,
+      "peak": null,
+      "text": "Traffic will begin to increase around 9:00 am but begin to lessen by 4:00 p.m. Traffic delays will be between 30-60 minutes. Peak traffic is expected between 11:00-3:00 pm.",
+      "times": [
+       9.0,
+       16.0,
+       23.0,
+       15.0
+      ],
+      "window": [
+       9.0,
+       23.0
+      ]
+     }
+    },
+    "2025-07-20": {
+     "E": {
+      "delay": null,
+      "label": "Sunday EB",
+      "none": false,
+      "peak": null,
+      "text": "Traffic volumes will develop around 9:00 am and end around 9:00 p.m. as everyone will be trying to get home after a long holiday weekend. Allow at least an extra hour of travel time and consider an early or late start to avoid the worse of it.",
+      "times": [
+       9.0,
+       21.0
+      ],
+      "window": [
+       9.0,
+       21.0
+      ]
+     },
+     "W": {
+      "delay": [
+       30,
+       60
+      ],
+      "label": "Sunday WB",
+      "none": true,
+      "peak": null,
+      "text": "There were no traffic-related delays last year, but in the previous two years accidents contributed to delays of up to an hour.",
+      "times": [],
+      "window": null
+     }
+    }
+   },
+   "end": "2025-07-20",
+   "issued": "2025-07-17T17:40:20-06:00",
+   "raw": "Mid-summer traffic patterns and delays will be the norm this weekend. Expect long traffic waits on Friday afternoon heading west and Sunday heading east.\nThere are scattered afternoon thunderstorms on Friday and Sunday which may complicate traffic flow and increase the likelihood of accidents. To avoid the peak travel times, check out the weekend travel forecast below!\nFriday WB \u2013 Traffic will start to build around 8:00 a.m. and peak between 12:00 and 5:00 p.m. Expect 60-90 minutes or more of delay. Congestion should lessen around 7:00 p.m. Last year on this weekend there were delays of one hour.\nSaturday WB \u2013 Traffic will begin to increase around 9:00 am but begin to lessen by 4:00 p.m. Traffic delays will be between 30-60 minutes. Peak traffic is expected between 11:00-3:00 pm.\nSaturday EB \u2013 Expect moderate traffic between 2:30 and 6:00 p.m. Last year there was significant traffic with delays of over an hour, but no/little delays the previous two years.\nSunday WB \u2013 There were no traffic-related delays last year, but in the previous two years accidents contributed to delays of up to an hour.\nSunday EB \u2013 Traffic volumes will develop around 9:00 am and end around 9:00 p.m. as everyone will be trying to get home after a long holiday weekend. Allow at least an extra hour of travel time and consider an early or late start to avoid the worse of it.\n*The GoI70.com Travel Forecast is based on historical data, along with an estimation of how weather, construction, public events and other factors might impact\nI-70 DAILY SNOW\nPowered by\nUpdate:\nThat's a wrap on the 2024-25 winter season! Stay tuned to the OpenSnow app and OpenSnow.com to catch the best weather window for your next adventure, no matter the season. Thank you so much for your continued support of OpenSnow, and we'll see you back here in November 2025.\nRead this post at OpenSnow",
+   "source": "wayback 20250718070333",
+   "start": "2025-07-18",
+   "summary": [
+    "Mid-summer traffic patterns and delays will be the norm this weekend. Expect long traffic waits on Friday afternoon heading west and Sunday heading east.",
+    "There are scattered afternoon thunderstorms on Friday and Sunday which may complicate traffic flow and increase the likelihood of accidents. To avoid the peak travel times, check out the weekend travel forecast below!"
+   ],
+   "title": "Weekend Travel Forecast: July 18-20",
+   "unplaced": [],
+   "update": "That's a wrap on the 2024-25 winter season! Stay tuned to the OpenSnow app and OpenSnow.com to catch the best weather window for your next adventure, no matter the season. Thank you so much for your continued support of OpenSnow, and we'll see you back here in November 2025."
+  },
+  "2025-08-08": {
+   "days": {
+    "2025-08-08": {
+     "W": {
+      "delay": [
+       30,
+       45
+      ],
+      "label": "Friday WB",
+      "none": false,
+      "peak": [
+       13.0,
+       17.5
+      ],
+      "text": "Traffic will start to build around 10:00 a.m. and begin to subside by 5:00 p.m. Peak delays will be between 1:00 and 5:30 p.m. resulting delays of 30-45 minutes.",
+      "times": [
+       10.0,
+       17.0,
+       13.0,
+       17.5
+      ],
+      "window": [
+       10.0,
+       17.5
+      ]
+     }
+    },
+    "2025-08-09": {
+     "E": {
+      "delay": null,
+      "label": "Saturday EB",
+      "none": true,
+      "peak": null,
+      "text": "No traffic delays are expected.",
+      "times": [],
+      "window": null
+     },
+     "W": {
+      "delay": null,
+      "label": "Saturday WB",
+      "none": false,
+      "peak": null,
+      "text": "Minor traffic patterns will develop late in the afternoon with no anticipated delays",
+      "times": [],
+      "window": null
+     }
+    },
+    "2025-08-10": {
+     "E": {
+      "delay": null,
+      "label": "Sunday EB",
+      "none": true,
+      "peak": null,
+      "text": "No traffic delays are expected.",
+      "times": [],
+      "window": null
+     },
+     "W": {
+      "delay": null,
+      "label": "Sunday WB",
+      "none": false,
+      "peak": [
+       12.0,
+       17.0
+      ],
+      "text": "Peak traffic delays of around 1 hour can be expected between noon and 5:00 p.m. Congestion begins to build at 10:00am and will lessen by 6:00 p.m.",
+      "times": [
+       12.0,
+       17.0,
+       10.0,
+       18.0
+      ],
+      "window": [
+       10.0,
+       18.0
+      ]
+     }
+    }
+   },
+   "end": "2025-08-10",
+   "issued": "2025-08-07T13:51:05-06:00",
+   "raw": "Regular summer weekend I-70 travel with delays on Friday westbound and Sunday eastbound are to be expected. A stray shower or thunderstorm is possible on Sunday afternoon, but the rest of the weekend looks rain-free. To avoid the peak travel times, check out the weekend travel forecast below!\nFriday WB \u2013 Traffic will start to build around 10:00 a.m. and begin to subside by 5:00 p.m. Peak delays will be between 1:00 and 5:30 p.m. resulting delays of 30-45 minutes.\nSaturday WB \u2013 Minor traffic patterns will develop late in the afternoon with no anticipated delays\nSaturday EB \u2013 No traffic delays are expected.\nSunday WB \u2013 Peak traffic delays of around 1 hour can be expected between noon and 5:00 p.m. Congestion begins to build at 10:00am and will lessen by 6:00 p.m.\nSunday EB \u2013 No traffic delays are expected.\n*The GoI70.com Travel Forecast is based on historical data, along with an estimation of how weather, construction, public events and other factors might impact\nI-70 DAILY SNOW\nPowered by\nUpdate:\nThat's a wrap on the 2024-25 winter season! Stay tuned to the OpenSnow app and OpenSnow.com to catch the best weather window for your next adventure, no matter the season. Thank you so much for your continued support of OpenSnow, and we'll see you back here in November 2025.\nRead this post at OpenSnow",
+   "source": "wayback 20250814135653",
+   "start": "2025-08-08",
+   "summary": [
+    "Regular summer weekend I-70 travel with delays on Friday westbound and Sunday eastbound are to be expected. A stray shower or thunderstorm is possible on Sunday afternoon, but the rest of the weekend looks rain-free. To avoid the peak travel times, check out the weekend travel forecast below!"
+   ],
+   "title": "Weekend Travel Forecast: August 8-10",
+   "unplaced": [],
+   "update": "That's a wrap on the 2024-25 winter season! Stay tuned to the OpenSnow app and OpenSnow.com to catch the best weather window for your next adventure, no matter the season. Thank you so much for your continued support of OpenSnow, and we'll see you back here in November 2025."
+  },
+  "2025-09-05": {
+   "days": {
+    "2025-09-05": {
+     "W": {
+      "delay": [
+       15,
+       25
+      ],
+      "label": "Friday WB",
+      "none": false,
+      "peak": [
+       13.0,
+       17.0
+      ],
+      "text": "Traffic will start to build around 12:00 p.m. and subside by 6:00 p.m. Peak delays will be between 1:00 and 5:00 p.m. resulting delays of 15-25 minutes.",
+      "times": [
+       12.0,
+       18.0,
+       13.0,
+       17.0
+      ],
+      "window": [
+       12.0,
+       18.0
+      ]
+     }
+    },
+    "2025-09-06": {
+     "E": {
+      "delay": null,
+      "label": "Saturday EB",
+      "none": true,
+      "peak": null,
+      "text": "No traffic-related delays are anticipated.",
+      "times": [],
+      "window": null
+     },
+     "W": {
+      "delay": null,
+      "label": "Saturday WB",
+      "none": true,
+      "peak": null,
+      "text": "No traffic-related delays are anticipated.",
+      "times": [],
+      "window": null
+     }
+    },
+    "2025-09-07": {
+     "E": {
+      "delay": [
+       10,
+       15
+      ],
+      "label": "Sunday EB",
+      "none": false,
+      "peak": null,
+      "text": "Slight delays between 12:00 pm and 5:00 pm of around 10-15 minutes.",
+      "times": [
+       12.0,
+       17.0
+      ],
+      "window": [
+       12.0,
+       17.0
+      ]
+     },
+     "W": {
+      "delay": null,
+      "label": "Sunday WB",
+      "none": true,
+      "peak": null,
+      "text": "No traffic-related delays are anticipated.",
+      "times": [],
+      "window": null
+     }
+    }
+   },
+   "end": "2025-09-07",
+   "issued": "2025-09-04T14:08:57-06:00",
+   "raw": "A lull between Labor Day and the start of leaf peeping traffic will create some low traffic scenarios for the next several weekends. Thunderstorms are forecasted for each afternoon and could contribute to delays. To avoid the peak travel times, check out the weekend travel forecast below!\nFriday WB \u2013 Traffic will start to build around 12:00 p.m. and subside by 6:00 p.m. Peak delays will be between 1:00 and 5:00 p.m. resulting delays of 15-25 minutes.\nSaturday WB \u2013 No traffic-related delays are anticipated.\nSaturday EB \u2013 No traffic-related delays are anticipated.\nSunday WB \u2013 No traffic-related delays are anticipated.\nSunday EB \u2013 Slight delays between 12:00 pm and 5:00 pm of around 10-15 minutes.\n*The GoI70.com Travel Forecast is based on historical data, along with an estimation of how weather, construction, public events and other factors might impact\nI-70 DAILY SNOW\nPowered by\nUpdate:\nThat's a wrap on the 2024-25 winter season! Stay tuned to the OpenSnow app and OpenSnow.com to catch the best weather window for your next adventure, no matter the season. Thank you so much for your continued support of OpenSnow, and we'll see you back here in November 2025.\nRead this post at OpenSnow",
+   "source": "wayback 20250910083628",
+   "start": "2025-09-05",
+   "summary": [
+    "A lull between Labor Day and the start of leaf peeping traffic will create some low traffic scenarios for the next several weekends. Thunderstorms are forecasted for each afternoon and could contribute to delays. To avoid the peak travel times, check out the weekend travel forecast below!"
+   ],
+   "title": "Weekend Travel Forecast: Sept 5th -7th",
+   "unplaced": [],
+   "update": "That's a wrap on the 2024-25 winter season! Stay tuned to the OpenSnow app and OpenSnow.com to catch the best weather window for your next adventure, no matter the season. Thank you so much for your continued support of OpenSnow, and we'll see you back here in November 2025."
+  },
   "2025-09-19": {
    "days": {
     "2025-09-19": {
@@ -1112,5 +1507,5 @@
   }
  },
  "typical_as_of": "2025-09-18T17:09:54-06:00",
- "updated": "2026-11-28T19:31:00-07:00"
+ "updated": "2026-11-28T19:45:56-07:00"
 }
