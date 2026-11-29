@@ -5,7 +5,7 @@
  "cdot_coverage_v": 1,
  "crowd_now": {
   "abasin": {
-   "at": "2026-11-29T11:30:55-07:00",
+   "at": "2026-11-29T11:46:05-07:00",
    "level": 3,
    "lifts": {
     "open": 3,
@@ -13,15 +13,15 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T11:30:55-07:00",
+     "at": "2026-11-29T11:46:05-07:00",
      "cams": 1,
      "counts": 3,
      "days": 2,
-     "latest": 59,
+     "latest": 55,
      "level": 4,
      "mode": "provisional",
-     "n": 53,
-     "per_cam": 53.0
+     "n": 55,
+     "per_cam": 55.0
     },
     "parking": {
      "at": "2026-11-29T11:30:55-07:00",
@@ -48,45 +48,46 @@
    ]
   },
   "copper": {
-   "at": "2026-11-29T11:30:55-07:00",
-   "level": 3,
+   "at": "2026-11-29T11:46:05-07:00",
+   "level": 4,
    "lifts": {
     "open": 6,
     "total": 23
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T11:30:55-07:00",
+     "at": "2026-11-29T11:46:05-07:00",
      "cams": 4,
      "counts": 3,
      "days": 2,
-     "latest": 87,
-     "level": 3,
+     "latest": 124,
+     "level": 4,
      "mode": "provisional",
-     "n": 87,
-     "per_cam": 37.0
+     "n": 124,
+     "per_cam": 55.0
     },
     "road": {
      "at": "2026-11-29T11:30:55-07:00",
-     "corrected": 1.16,
-     "level": 2,
+     "corrected": 1.1,
+     "level": 1,
      "live": true,
      "ratio": 1.32,
      "ref": {
-      "down": 0.16,
+      "down": 0.22,
       "name": "I-70 Frisco to Copper",
-      "up": 0.44
+      "up": 0.14
      },
-     "weather": false
+     "weather": true
     }
    },
    "why": [
     "cameras",
-    "6 of 23 lifts"
+    "6 of 23 lifts",
+    "I-70 Frisco to Copper slow both ways (weather)"
    ]
   },
   "eldora": {
-   "at": "2026-11-29T11:30:55-07:00",
+   "at": "2026-11-29T11:46:05-07:00",
    "level": 1,
    "lifts": {
     "open": 2,
@@ -107,7 +108,7 @@
    ]
   },
   "winterpark": {
-   "at": "2026-11-29T11:30:55-07:00",
+   "at": "2026-11-29T11:46:05-07:00",
    "level": 2,
    "lifts": {
     "open": 6,
@@ -115,15 +116,15 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T11:30:55-07:00",
+     "at": "2026-11-29T11:46:05-07:00",
      "cams": 2,
      "counts": 3,
      "days": 1,
-     "latest": 16,
+     "latest": 10,
      "level": 1,
      "mode": "provisional",
-     "n": 13,
-     "per_cam": 6.5
+     "n": 10,
+     "per_cam": 5.0
     },
     "road": {
      "at": "2026-11-29T11:30:55-07:00",
@@ -310,48 +311,6 @@
    "lon": -107.71355,
    "mp_end": 95.00109489848064,
    "mp_start": 80.00012510369761,
-   "pos_bearing": "N",
-   "route": "US 550",
-   "title": "US 550 northbound: Passenger vehicle traction law.",
-   "type": "standard"
-  },
-  "chainLaws:CDOT-36646505420NB": {
-   "began": "2026-11-28T17:26:58-07:00",
-   "class": "chainLaws",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36646505420NB",
-   "lat": 37.89619,
-   "lon": -107.71355,
-   "mp_end": 95.00109489848064,
-   "mp_start": 80.00012510369761,
-   "pos_bearing": "N",
-   "route": "US 550",
-   "title": "US 550 northbound: Commercial motor vehicle chain law.",
-   "type": "standard"
-  },
-  "chainLaws:CDOT-36646670832NB": {
-   "began": "2026-11-28T17:39:12-07:00",
-   "class": "chainLaws",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36646670832NB",
-   "lat": 37.73765,
-   "lon": -107.69796,
-   "mp_end": 80.00012510369761,
-   "mp_start": 63.985403419143076,
-   "pos_bearing": "N",
-   "route": "US 550",
-   "title": "US 550 northbound: Commercial motor vehicle chain law.",
-   "type": "standard"
-  },
-  "chainLaws:CDOT-36646771687NB": {
-   "began": "2026-11-28T17:46:29-07:00",
-   "class": "chainLaws",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36646771687NB",
-   "lat": 37.73765,
-   "lon": -107.69796,
-   "mp_end": 80.00012510369761,
-   "mp_start": 63.985403419143076,
    "pos_bearing": "N",
    "route": "US 550",
    "title": "US 550 northbound: Passenger vehicle traction law.",
@@ -981,6 +940,34 @@
    "title": "US 160 in both directions: Traffic impacts.",
    "type": "routine"
   },
+  "roadReports:CDOT-36646505420NB": {
+   "began": "2026-11-28T17:26:58-07:00",
+   "class": "roadReports",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36646505420NB",
+   "lat": 37.89619,
+   "lon": -107.71355,
+   "mp_end": 95.00109489848064,
+   "mp_start": 80.00012510369761,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550 northbound: Roadway reopened to traffic.",
+   "type": "urgent"
+  },
+  "roadReports:CDOT-36646670832NB": {
+   "began": "2026-11-28T17:39:12-07:00",
+   "class": "roadReports",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36646670832NB",
+   "lat": 37.73765,
+   "lon": -107.69796,
+   "mp_end": 80.00012510369761,
+   "mp_start": 63.985403419143076,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550 northbound: Roadway reopened to traffic.",
+   "type": "urgent"
+  },
   "roadReports:CDOT-36659554485EB": {
    "began": "2026-11-29T09:27:51-07:00",
    "class": "roadReports",
@@ -1007,6 +994,20 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70 eastbound: Right lane closed.",
+   "type": "routine"
+  },
+  "roadReports:CDOT-36661160684WB": {
+   "began": "2026-11-29T11:26:46-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36661160684WB",
+   "lat": 38.43628,
+   "lon": -106.3859,
+   "mp_end": "",
+   "mp_start": 192.01769051786692,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50 westbound: Crash.",
    "type": "routine"
   },
   "roadWork:CDOT-35509814419BOTH": {
@@ -3273,7 +3274,7 @@
  },
  "goi70_last": "2026-11-29T17:31:01+00:00",
  "history_v": 5,
- "last_run": "2026-11-29T11:30:55-07:00",
+ "last_run": "2026-11-29T11:46:05-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-29": {
@@ -4015,7 +4016,7 @@
  },
  "snotel_last": {
   "abasin": "2026-11-29 10:00",
-  "aspen": "2026-11-29 09:00",
+  "aspen": "2026-11-29 10:00",
   "beavercreek": "2026-11-29 10:00",
   "breck": "2026-11-29 10:00",
   "cooper": "2026-11-29 10:00",
@@ -4023,14 +4024,14 @@
   "crestedbutte": "2026-11-29 10:00",
   "echo": "2026-11-29 10:00",
   "eldora": "2026-11-29 10:00",
-  "granby": "2026-11-29 09:00",
+  "granby": "2026-11-29 10:00",
   "keystone": "2026-11-29 10:00",
   "loveland": "2026-11-29 10:00",
-  "monarch": "2026-11-29 09:00",
+  "monarch": "2026-11-29 10:00",
   "powderhorn": "2026-11-29 10:00",
   "purgatory": "2026-11-29 10:00",
   "steamboat": "2026-11-29 10:00",
-  "sunlight": "2026-11-29 09:00",
+  "sunlight": "2026-11-29 10:00",
   "telluride": "2026-11-29 09:00",
   "vail": "2026-11-29 10:00",
   "winterpark": "2026-11-29 10:00",
@@ -4292,7 +4293,7 @@
  ],
  "tomtom_crowd_last": "2026-11-29T18:30:55+00:00",
  "tomtom_flow_last": "2026-11-29T18:30:55+00:00",
- "tomtom_routing_last": "2026-11-29T18:30:55+00:00",
+ "tomtom_routing_last": "2026-11-29T18:46:05+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-11": 144
@@ -4301,7 +4302,7 @@
    "2026-11": 4068
   },
   "routing": {
-   "2026-11": 4628
+   "2026-11": 4633
   }
  },
  "traffic_model_last": "2026-11-29T17:31:01+00:00",
