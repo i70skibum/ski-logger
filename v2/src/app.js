@@ -256,7 +256,11 @@ const statusOf = k => (((D.status || {}).resorts) || {})[k] || {};
 const isOpen = k => statusOf(k).open !== false;
 // Crowd now (Nov 28): one level per mountain from cameras (x3, against the mountain's own normal), parking (x2),
 // the last mile with the weather taken off (x1) and lifts open. The raw last mile is only a fallback.
-const crowdOf = k => { const n = (D.crowd_now || {})[k];
+// Crowd is only read while the lifts can draw a crowd: from 1.5 hours before they open to half an hour after they close.
+// Outside that, traffic on the last mile is people driving home, not lift lines, so the level is "Lifts closed".
+const liftsShut = k => { const { iso, hour, minute } = nowParts(), t = hour + minute / 60; return t < liftOpen(k, iso) - 1.5 || t >= MTS[k].close + 0.5; };
+const crowdWord = cr => !cr ? "No reading" : cr.closed ? "Lifts closed" : cr.level ? CROWD_WORD[cr.level] : "No reading";
+const crowdOf = k => { if (liftsShut(k)) return { level: 0, closed: true }; const n = (D.crowd_now || {})[k];
   if (n && n.at && (Date.now() - Date.parse(n.at)) / 36e5 <= 1) { const rd = (n.signals || {}).road || {};
     return n.level ? { level: n.level, ratio: num(rd.ratio), at: n.at, now: n } : null; }
   const c = ((D.crowd || {})[k] || {}).last_mile; if (!c) return null; const age = (Date.now() - Date.parse(c.snapshot_time)) / 36e5;
@@ -264,6 +268,7 @@ const crowdOf = k => { const n = (D.crowd_now || {})[k];
 const pctUp = r => Math.round((r - 1) * 100);
 // One line on what is driving the level, for the "Crowd now" box.
 function crowdWhy(cr) {
+  if (cr && cr.closed) return "Lifts closed for the day";
   if (!cr || !cr.level) return "No reading yet";
   const n = cr.now; if (!n) return `${CROWD_WORD[cr.level]} · last mile ${cr.ratio > 1.02 ? pctUp(cr.ratio) + "% slower" : "moving freely"}`;
   const s = n.signals || {}, lead = (n.why || [])[0], cam = s.cameras, pk = s.parking, rd = s.road;
@@ -621,7 +626,7 @@ const liftsDelta = k => { const a = ((PREV.snap || {}).lifts || {})[k], b = stat
 // Flags for one mountain, in the mockup's chip styles.
 function flagChips(r, { crowd = true, short = false } = {}) {
   const k = r.k, s = r.s, out = [], cr = r.crowd, { iso } = nowParts();
-  if (crowd) out.push(`<span class="chip" style="border-color:#4A4682;color:#C1B6FF">Crowd ${cr && cr.level ? CROWD_WORD[cr.level].toLowerCase() : "no reading"}</span>`);
+  if (crowd && !(cr && cr.closed)) out.push(`<span class="chip" style="border-color:#4A4682;color:#C1B6FF">Crowd ${crowdWord(cr).toLowerCase()}</span>`);
   if (s.gust >= 35) out.push(`<span class="chip" style="${s.gust >= 50 ? "border-color:#7A3A35;color:#FF8A7F" : "border-color:#7A6A35;color:#FFC566"}">Gusts ${Math.round(s.gust)}${short ? "" : " mph"}</span>`);
   const rc = roadCond(k); if (rc) out.push(`<span class="chip"${rc === "Snowy" || rc === "Icy" ? ' style="border-color:#7A6A35;color:#FFC566"' : ""}>${rc}${short ? "" : " roads"}</span>`);
   if (tractionFor(k).length) out.push(`<span class="chip" style="border-color:#7A6A35;color:#FFC566">Traction law</span>`);
@@ -710,7 +715,7 @@ function renderCall(iso, hour, v, dir, phone) {
     recap = `${dir === "W" ? "This morning" : "This afternoon"} (logged): worst ${plusMin(w[1])} min at ${clock(w[0])}${calm < seen.length ? `, near an empty road since ${clock(seen[calm][0]).replace(/:00/, "").replace(" AM", "").replace(" PM", "")}` : ""}.`; }
   const stat = (kick, big, sub, subc, btn) => `<div>${btn ? `<button data-pick style="padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer" aria-label="Change destination">` : ""}<div class="kick">${kick}</div><div class="sg" style="font-size:${phone ? 20 : 24}px;font-weight:600">${big}${btn ? ` <span style="font-size:13px;color:#7FD1FF">▾</span>` : ""}</div><div style="font-size:12px;color:${subc}">${sub}</div>${btn ? "</button>" : ""}</div>`;
   const stats = `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 0;border-top:1px solid #22364A;border-bottom:1px solid #22364A">
-    ${stat("Go to", esc(phone ? M.short.replace("W. Park", "W. Park") : M.name), cr && cr.level ? `crowd ${CROWD_WORD[cr.level].toLowerCase()}` : "crowd: no reading", "#C1B6FF", true)}
+    ${stat("Go to", esc(phone ? M.short.replace("W. Park", "W. Park") : M.name), cr && cr.closed ? "lifts closed" : cr && cr.level ? `crowd ${CROWD_WORD[cr.level].toLowerCase()}` : "crowd: no reading", "#C1B6FF", true)}
     ${stat("Leave", leave, leaveSub, "#9FB2C1")}
     ${shut.length ? stat("Drive", "Closed", "COtrip", TXT_T("r")) : stat("Drive", hm(t.minutes), `${plusMin(t.delay)} min`, TXT_T(tone(t.pct)))}</div>`;
   const sw = (d, n) => `<button data-dir="${d}" style="height:38px;${phone ? "" : "padding:0 28px;"}border:0;border-radius:999px;background:${dir === d ? "#EAF1F6" : "transparent"};color:${dir === d ? "#0E1A24" : "#C9D6E0"};font:${dir === d ? 600 : 500} 14px Inter;cursor:pointer">${n}</button>`;
@@ -872,6 +877,7 @@ function evNow(key, k, n) {
 }
 function evidence(k, cr) {
   const order = ["waits", "cameras", "parking", "last_mile", "lifts"];
+  if (cr && cr.closed) return `<div class="kick">Crowd: what it's based on</div><p style="margin:0;font-size:12px;color:#9FB2C1">Lifts are closed, so there's no crowd reading. Lift waits, cameras and the road into the lots are read again from ${clock(liftOpen(k, nowParts().iso) - 1.5)}.</p>`;
   if (cr && cr.now) { const rows = ((D.sources || {}).crowd_sources || []).filter(c => c.status !== "skipped" && EV_NAME(c.key, k)).sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key))
       .map(c => `<li style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #22364A;font-size:12px"><span style="color:#9FB2C1;white-space:nowrap">${esc(EV_NAME(c.key, k))}</span><span style="text-align:right">${esc(evNow(c.key, k, cr.now))}</span></li>`).join("");
     return `<div class="kick">Crowd: what it's based on</div><ul style="margin:0;padding:0;list-style:none">${rows}</ul><div style="font-size:11px;color:#9FB2C1;margin-top:4px">Lift waits and cameras count three times, parking twice, the last mile once. Slowdown the pass shows in the other direction is taken off as weather.</div>`; }
@@ -879,7 +885,9 @@ function evidence(k, cr) {
     const pk = c.key === "parking" ? parkOf(k) : null;
     const txt = c.key === "cameras" ? (cam ? `${cam.n} ${cam.n === 1 ? "person" : "people"} in view${cam.cams > 1 ? ` across ${cam.cams} cameras` : ""}, ${fmtTime(cam.at)}` : (CAMS_FOR_CROWD.includes(k) ? "counts from 7 AM to 5 PM" : "no usable camera yet"))
       : c.key === "parking" ? (pk ? `Lots ${pk.word.toLowerCase()}, ${fmtTime(pk.at)}` : k === "abasin" ? "reads from 6 AM to 6 PM" : "no public lot status")
-      : c.key === "last_mile" || c.status === "trial" ? (cr ? `${cr.ratio > 1.02 ? "+" + Math.round((cr.ratio - 1) * 100) + "%" : "moving freely"}, ${fmtTime(cr.at)}` : "no reading yet") : "not collected yet";
+      : c.key === "last_mile" ? (cr ? `${cr.ratio > 1.02 ? "+" + Math.round((cr.ratio - 1) * 100) + "%" : "moving freely"}, ${fmtTime(cr.at)}` : "no reading yet")
+      : c.key === "lifts" ? (statusOf(k).lifts ? `${statusOf(k).lifts} open` : "no report")
+      : c.key === "waits" ? (WAIT_FEEDS.includes(k) ? "no reading in the last hour" : "no wait feed found yet") : "not collected yet";
     return `<li style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #22364A;font-size:12px"><span style="color:#9FB2C1">${esc(EV_NAME(c.key, k))}</span><span style="text-align:right">${esc(txt)}</span></li>`; }).join("");
   return `<div class="kick">Crowd: what it's based on</div><ul style="margin:0;padding:0;list-style:none">${rows}</ul>`;
 }
@@ -904,7 +912,7 @@ function snowBlock(r) {
 function whyBlock(r, i, R) {
   const s = r.s, cr = r.crowd, rc = roadCond(r.k), f = r.f;
   const rows = [["Snow", f.snow / 40, `${r1(s.new24 + s.fc24)} in`], ["Drive", 1 + f.drive / 15, plusMin(r.t.delay)], ["Wind", 1 + f.wind / 20, s.gust != null ? Math.round(s.gust) + " mph" : "n/a"],
-    ["Crowd", 1 + f.crowd / 9, cr && cr.level ? CROWD_WORD[cr.level] : "n/a"], [`${rc && rc !== "Dry" ? rc : "Dry"} roads`, 1 + f.roads / 9, f.roads ? String(f.roads).replace("-", "−") : "0"]];
+    ["Crowd", 1 + f.crowd / 9, cr && cr.closed ? "closed" : cr && cr.level ? CROWD_WORD[cr.level] : "n/a"], [`${rc && rc !== "Dry" ? rc : "Dry"} roads`, 1 + f.roads / 9, f.roads ? String(f.roads).replace("-", "−") : "0"]];
   if (r.closed) rows.push(["Closures", 0, "−40"]);
   const bar = ([n, v, t]) => `<div class="row" style="font-size:12px"><span style="width:76px;color:#9FB2C1">${n}</span><span style="flex:1;height:6px;border-radius:3px;background:#22364A"><span style="display:block;width:${Math.round(Math.max(0.03, Math.min(1, v)) * 100)}%;height:6px;border-radius:3px;background:#7FD1FF"></span></span><span style="width:52px;text-align:right">${esc(t)}</span></div>`;
   let line;
@@ -923,7 +931,7 @@ function renderMountains(R, dir, phone) {
       return `<tr style="background:${on ? "#13283A" : "transparent"}"><td class="sg" style="font-weight:700;color:#9FB2C1">${i + 1}</td>
         <td><button data-m="${r.k}" aria-expanded="${on}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:#EAF1F6;font:inherit;text-align:left;cursor:pointer"><span class="pip mid" style="${on ? "" : "background:#7FD1FF"}" aria-hidden="true"></span><span><span class="sg" style="display:block;font-size:18px;font-weight:600">${esc(M.name)}</span><span style="display:block;font-size:12px;color:#9FB2C1">${sub(r)}</span></span></button></td>
         <td>${r1(r.s.new24)} in</td><td style="color:#7FD1FF;font-weight:600">${r1(r.s.fc24)} in</td><td>${lifts(r.k)}</td>
-        <td style="white-space:nowrap">${meterBig(cr && cr.level, 8, 12)} <span style="margin-left:6px;color:#C1B6FF">${cr && cr.level ? CROWD_WORD[cr.level] : "No reading"}</span></td>
+        <td style="white-space:nowrap">${meterBig(cr && cr.level, 8, 12)} <span style="margin-left:6px;color:#C1B6FF">${crowdWord(cr)}</span></td>
         <td style="white-space:nowrap"><span class="sg" style="font-weight:600">${hm(t.minutes)}</span> <span style="color:${TXT_T(tone(t.pct))};font-size:12px">${plusMin(t.delay)}</span></td>
         <td>${flagChips(r, { crowd: false, short: true })}</td>
         <td><div class="row" style="gap:8px"><span style="flex:1;height:6px;border-radius:3px;background:#22364A"><span style="display:block;width:${r.score}%;height:6px;border-radius:3px;background:#7FD1FF"></span></span><span>${r.score}</span></div></td></tr>` +

@@ -51,6 +51,8 @@ h2.t { margin: 0; font-family: "Space Grotesk", Inter, sans-serif; font-size: 20
 .closed .pip { background: var(--accent); }
 .mbody { display: flex; flex-direction: column; gap: 12px; }
 .closed > .mbody { display: none; }
+/* Phone modules lay their bodies out with an inline display:flex, which beat the rule above, so collapsing did nothing. */
+@media (max-width: 899px) { .closed > .mbody { display: none !important; } }
 .pip.mid { align-self: center; margin-top: 0; }
 .mt2 td, .mt2 th { padding: 12px 10px; border-top: 1px solid #22364A; text-align: left; vertical-align: middle; }
 .mt2 th { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #9FB2C1; border-top: 0; }
