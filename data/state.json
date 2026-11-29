@@ -3382,34 +3382,6 @@
    "title": "US 550: Snow.",
    "type": "standard"
   },
-  "winterDriving:COSEG-590339": {
-   "began": "2026-11-28T14:00:29.596000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590339",
-   "lat": 39.74493,
-   "lon": -105.5379,
-   "mp_end": 252.37015997775518,
-   "mp_start": 238.72646079049417,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70: Wet in areas.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-590340": {
-   "began": "2026-11-28T14:34:55.768000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590340",
-   "lat": 39.71279,
-   "lon": -105.31491,
-   "mp_end": 259.7767666351,
-   "mp_start": 252.37015997775518,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70: Wet in areas.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-590381": {
    "began": "2026-11-28T23:14:26.053000-07:00",
    "class": "winterDriving",
@@ -3549,9 +3521,23 @@
    "route": "I-70",
    "title": "I-70: Snow with icy and snow packed spots.",
    "type": "standard"
+  },
+  "winterDriving:COSEG-590415": {
+   "began": "2026-11-29T04:02:56.312000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-590415",
+   "lat": 39.74493,
+   "lon": -105.5379,
+   "mp_end": 259.7767666351,
+   "mp_start": 238.72646079049417,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70: Wet in areas with icy spots.",
+   "type": "standard"
   }
  },
- "forecast_last": "2026-11-29T08:15:58+00:00",
+ "forecast_last": "2026-11-29T11:15:59+00:00",
  "goi70_backfill": {
   "done": 140,
   "failed": [],
@@ -3559,7 +3545,7 @@
   "todo": []
  },
  "goi70_last": "2026-11-29T08:30:59+00:00",
- "last_run": "2026-11-29T04:00:57-07:00",
+ "last_run": "2026-11-29T04:15:59-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-29": {
@@ -4300,7 +4286,7 @@
   "98": "4s-9 - wet in areas, icy spots"
  },
  "snotel_last": {
-  "abasin": "2026-11-29 02:00",
+  "abasin": "2026-11-29 03:00",
   "aspen": "2026-11-29 02:00",
   "beavercreek": "2026-11-29 02:00",
   "breck": "2026-11-29 02:00",
@@ -4310,12 +4296,12 @@
   "echo": "2026-11-29 02:00",
   "eldora": "2026-11-29 02:00",
   "granby": "2026-11-29 02:00",
-  "keystone": "2026-11-29 02:00",
+  "keystone": "2026-11-29 03:00",
   "loveland": "2026-11-29 02:00",
   "monarch": "2026-11-29 02:00",
   "powderhorn": "2026-11-29 02:00",
   "purgatory": "2026-11-29 02:00",
-  "steamboat": "2026-11-29 02:00",
+  "steamboat": "2026-11-29 03:00",
   "sunlight": "2026-11-29 02:00",
   "telluride": "2026-11-29 02:00",
   "vail": "2026-11-29 02:00",
@@ -4590,5 +4576,5 @@
    "2026-11": 4390
   }
  },
- "traffic_model_last": "2026-11-29T08:15:58+00:00"
+ "traffic_model_last": "2026-11-29T11:15:59+00:00"
 }
