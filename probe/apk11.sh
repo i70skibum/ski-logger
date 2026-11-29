@@ -30,5 +30,8 @@ for f in apks/*; do
   grep -oE "/api/[A-Za-z0-9_]+(/[A-Za-z0-9_{}.:-]+)*" all.txt | sort | uniq -c | sort -rn > "probe_out/r11/$(basename "$f").apipaths.txt"
   grep -iE "liftwait|lift_wait|waittime|wait_time|LiftWait|waitData|waitTimes" all.txt | grep -viE "datadog|opentelemetry|WAIT_TIME_MS" | sort -u | cut -c1-400 > "probe_out/r11/$(basename "$f").waits.txt"
   grep -iE "app\.skilynx\.com|x-api|api[_-]?key|apikey|authorization|bearer|resort_?id|resortid|access_?token|client_?secret" all.txt | grep -viE "datadog|opentelemetry|mapbox|google|firebase|onesignal|sanity" | sort -u | cut -c1-300 | head -300 > "probe_out/r11/$(basename "$f").auth.txt"
+  # Round 11d: where lift status (and its wait_time) is read from: resort_info files, guids, .json names.
+  grep -iE "resort_?info|lift_?status|liftstatus|resort_?guid|resortGuid|\.json|/resorts?/|getstatus|lifts" all.txt | grep -viE "datadog|opentelemetry|mapbox|google|firebase|onesignal|sanity|swmansion|reanimated|babel|react|webpack|rspack|manifest|package\.json|tsconfig|schema\.json" | sort -u | cut -c1-300 | head -500 > "probe_out/r11/$(basename "$f").status.txt"
+  grep -oE "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}" all.txt | sort | uniq -c | sort -rn | head -40 > "probe_out/r11/$(basename "$f").guids.txt"
   wc -l probe_out/r11/$(basename "$f").*.txt
 done
