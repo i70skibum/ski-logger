@@ -5,7 +5,7 @@
  "cdot_coverage_v": 1,
  "crowd_now": {
   "abasin": {
-   "at": "2026-11-29T07:45:58-07:00",
+   "at": "2026-11-29T08:01:04-07:00",
    "level": 2,
    "lifts": {
     "open": 0,
@@ -13,42 +13,43 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T07:45:58-07:00",
+     "at": "2026-11-29T08:01:04-07:00",
      "cams": 1,
      "counts": 3,
      "days": 1,
-     "latest": 15,
+     "latest": 9,
      "level": 2,
      "mode": "provisional",
-     "n": 8,
-     "per_cam": 8.0
+     "n": 9,
+     "per_cam": 9.0
     },
     "parking": {
-     "at": "2026-11-29T07:31:00-07:00",
+     "at": "2026-11-29T08:01:04-07:00",
      "level": 1,
      "word": "Empty"
     },
     "road": {
-     "at": "2026-11-29T07:31:00-07:00",
+     "at": "2026-11-29T08:01:04-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.0,
+      "down": 0.12,
       "name": "Loveland Pass",
-      "up": 0.0
+      "up": 0.23
      },
-     "weather": false
+     "weather": true
     }
    },
    "why": [
     "cameras",
-    "0 of 7 lifts"
+    "0 of 7 lifts",
+    "Loveland Pass slow both ways (weather)"
    ]
   },
   "copper": {
-   "at": "2026-11-29T07:45:58-07:00",
+   "at": "2026-11-29T08:01:04-07:00",
    "level": 1,
    "lifts": {
     "open": 6,
@@ -56,26 +57,26 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T07:45:58-07:00",
+     "at": "2026-11-29T08:01:04-07:00",
      "cams": 4,
      "counts": 3,
      "days": 1,
-     "latest": 10,
+     "latest": 13,
      "level": 1,
      "mode": "provisional",
      "n": 10,
      "per_cam": 4.5
     },
     "road": {
-     "at": "2026-11-29T07:31:00-07:00",
+     "at": "2026-11-29T08:01:04-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.19,
+      "down": 0.21,
       "name": "I-70 Frisco to Copper",
-      "up": 0.34
+      "up": 0.38
      },
      "weather": true
     }
@@ -86,7 +87,7 @@
    ]
   },
   "eldora": {
-   "at": "2026-11-29T07:45:58-07:00",
+   "at": "2026-11-29T08:01:04-07:00",
    "level": 1,
    "lifts": {
     "open": 2,
@@ -94,7 +95,7 @@
    },
    "signals": {
     "road": {
-     "at": "2026-11-29T07:31:00-07:00",
+     "at": "2026-11-29T08:01:04-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
@@ -107,40 +108,41 @@
    ]
   },
   "winterpark": {
-   "at": "2026-11-29T07:45:58-07:00",
-   "level": 1,
+   "at": "2026-11-29T08:01:04-07:00",
+   "level": 2,
    "lifts": {
     "open": 1,
     "total": 22
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T07:45:58-07:00",
+     "at": "2026-11-29T08:01:04-07:00",
      "cams": 4,
      "counts": 3,
      "days": 0,
      "latest": 4,
      "level": 1,
      "mode": "provisional",
-     "n": 5,
+     "n": 4,
      "per_cam": 2.0
     },
     "road": {
-     "at": "2026-11-29T07:31:00-07:00",
-     "corrected": 1.0,
-     "level": 1,
+     "at": "2026-11-29T08:01:04-07:00",
+     "corrected": 1.4,
+     "level": 3,
      "live": true,
-     "ratio": 1.0,
+     "ratio": 1.47,
      "ref": {
-      "down": 0.1,
+      "down": 0.07,
       "name": "Berthoud Pass",
-      "up": 0.01
+      "up": 0.0
      },
      "weather": false
     }
    },
    "why": [
-    "cameras"
+    "cameras",
+    "1 of 22 lifts"
    ]
   }
  },
@@ -2729,34 +2731,6 @@
    "title": "US 50 eastbound: Roadwork.",
    "type": "urgent"
   },
-  "winterDriving:COSEG-522804": {
-   "began": "2026-11-29T00:43:27.505000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522804",
-   "lat": 39.7546,
-   "lon": -105.23634,
-   "mp_end": 18.849000019326922,
-   "mp_start": 0,
-   "pos_bearing": "N",
-   "route": "CO 93",
-   "title": "CO 93: Icy spots.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-522847": {
-   "began": "2026-11-29T01:20:14.717000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522847",
-   "lat": 39.86639,
-   "lon": -105.24617,
-   "mp_end": 29.37799997854745,
-   "mp_start": 10.963946290100612,
-   "pos_bearing": "E",
-   "route": "CO 72",
-   "title": "CO 72: Snow with icy and snow packed spots.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-522872": {
    "began": "2026-11-28T06:59:01.869000-07:00",
    "class": "winterDriving",
@@ -3023,20 +2997,6 @@
    "title": "US 285: Wet in areas.",
    "type": "standard"
   },
-  "winterDriving:COSEG-589721": {
-   "began": "2026-11-28T23:14:41.921000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-589721",
-   "lat": 39.4661,
-   "lon": -105.39509,
-   "mp_end": 250.07666474452282,
-   "mp_start": 228.95438196973706,
-   "pos_bearing": "N",
-   "route": "US 285",
-   "title": "US 285: Wet in areas with icy spots.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-589853": {
    "began": "2026-11-29T07:25:30.189000-07:00",
    "class": "winterDriving",
@@ -3119,34 +3079,6 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70: High wind.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-590055": {
-   "began": "2026-11-27T09:13:08.677000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590055",
-   "lat": 39.70337,
-   "lon": -105.70516,
-   "mp_end": 238.72646079049417,
-   "mp_start": 226.92501014010733,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70: High wind.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-590087": {
-   "began": "2026-11-28T16:19:25.372000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590087",
-   "lat": 39.74524,
-   "lon": -105.4401,
-   "mp_end": 271.54037509806517,
-   "mp_start": 257.07899995123444,
-   "pos_bearing": "E",
-   "route": "US 6",
-   "title": "US 6: Snow.",
    "type": "standard"
   },
   "winterDriving:COSEG-590121": {
@@ -3289,20 +3221,6 @@
    "title": "CO 145: Snow.",
    "type": "standard"
   },
-  "winterDriving:COSEG-590381": {
-   "began": "2026-11-28T23:14:26.053000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590381",
-   "lat": 39.74631,
-   "lon": -105.39782,
-   "mp_end": 25.07837844427398,
-   "mp_start": 0,
-   "pos_bearing": "N",
-   "route": "CO 119",
-   "title": "CO 119: Wet in areas with icy spots.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-590394": {
    "began": "2026-11-29T01:09:07.404000-07:00",
    "class": "winterDriving",
@@ -3373,34 +3291,6 @@
    "title": "CO 145: Icy spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-590426": {
-   "began": "2026-11-29T06:00:00.786000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590426",
-   "lat": 39.74493,
-   "lon": -105.5379,
-   "mp_end": 252.37015997775518,
-   "mp_start": 238.72646079049417,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70: Wet in areas with icy spots.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-590427": {
-   "began": "2026-11-29T06:00:00.786000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590427",
-   "lat": 39.71279,
-   "lon": -105.31491,
-   "mp_end": 259.7767666351,
-   "mp_start": 252.37015997775518,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70: Wet in areas with icy spots.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-590431": {
    "began": "2026-11-29T05:24:47.232000-07:00",
    "class": "winterDriving",
@@ -3467,7 +3357,7 @@
  },
  "goi70_last": "2026-11-29T14:31:00+00:00",
  "history_v": 5,
- "last_run": "2026-11-29T07:45:58-07:00",
+ "last_run": "2026-11-29T08:01:04-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-29": {
@@ -4124,13 +4014,13 @@
   "wolfcreek": "https://api.weather.gov/gridpoints/PUB/15,36"
  },
  "outlook_last": "2026-11-29T13:02:30+00:00",
- "parking_last": "2026-11-29T07:31:00-07:00",
+ "parking_last": "2026-11-29T08:01:04-07:00",
  "road_conditions": {
   "100": "4 - wet; 9 - icy spots",
   "101": "4 - wet; 9 - icy spots",
   "102": "seasonal closure",
   "118": "9 - icy spots",
-  "131": "4s-9 - wet in areas, icy spots",
+  "131": "3 - dry",
   "132": "3 - dry",
   "141": "4s-9 - wet in areas, icy spots",
   "150": "4s-9 - wet in areas, icy spots",
@@ -4156,14 +4046,14 @@
   "249": "4s-9 - wet in areas, icy spots",
   "261": "3 - dry",
   "262": "3 - dry",
-  "270": "7 - slushy; 9 - icy spots",
-  "271": "4s-9 - wet in areas, icy spots",
-  "272": "4s-9 - wet in areas, icy spots",
-  "273": "4s-9 - wet in areas, icy spots",
+  "270": "4 - wet; 9 - icy spots",
+  "271": "3 - dry",
+  "272": "3 - dry",
+  "273": "3 - dry",
   "274": "3 - dry",
   "275": "3 - dry",
   "322": "3 - dry",
-  "335": "4s-9 - wet in areas, icy spots",
+  "335": "3 - dry",
   "336": "3 - dry",
   "390": "4s-9 - wet in areas, icy spots",
   "393": "3 - dry",
@@ -4176,7 +4066,7 @@
   "410": "9 - icy spots",
   "411": "9-11 icy spots, snow packed spots",
   "412": "9-11 icy spots, snow packed spots",
-  "413": "4s-9 - wet in areas, icy spots",
+  "413": "3 - dry",
   "414": "3 - dry",
   "429": "3 - dry",
   "430": "9-11 icy spots, snow packed spots",
@@ -4188,23 +4078,23 @@
   "456": "4 - wet; 7-9-11 - slushy, icy spots, snow packed spots",
   "457": "4 - wet; 7-9-11 - slushy, icy spots, snow packed spots",
   "458": "4 - wet; 7-9-11 - slushy, icy spots, snow packed spots",
-  "459": "7 - slushy; 9 - icy spots",
+  "459": "4 - wet; 9 - icy spots",
   "47": "9 - icy spots",
   "483": "4s-9 - wet in areas, icy spots",
   "484": "4s-9 - wet in areas, icy spots",
   "485": "4s-9 - wet in areas, icy spots",
-  "486": "6-9-11 snow, icy spots, snow packed spots",
+  "486": "7-9-11 - slushy, icy spots, snow packed spots",
   "489": "3 - dry; 9 - icy spots",
   "49": "9-11 icy spots, snow packed spots",
   "490": "6-8-10 snow, icy, snow packed",
-  "491": "6-9-11 snow, icy spots, snow packed spots",
+  "491": "7-9-11 - slushy, icy spots, snow packed spots",
   "492": "4s-9 - wet in areas, icy spots",
   "501": "3 - dry",
   "516": "3 - dry",
   "517": "3 - dry",
   "70": "4s-9 - wet in areas, icy spots",
   "72": "11 - snow packed spots; 8 - icy",
-  "97": "4s-9 - wet in areas, icy spots",
+  "97": "3 - dry",
   "98": "3 - dry"
  },
  "snotel_last": {
@@ -4225,7 +4115,7 @@
   "purgatory": "2026-11-29 06:00",
   "steamboat": "2026-11-29 06:00",
   "sunlight": "2026-11-29 06:00",
-  "telluride": "2026-11-29 05:00",
+  "telluride": "2026-11-29 06:00",
   "vail": "2026-11-29 06:00",
   "winterpark": "2026-11-29 06:00",
   "wolfcreek": "2026-11-29 06:00"
@@ -4484,18 +4374,18 @@
   "I70W083",
   "I70W088"
  ],
- "tomtom_crowd_last": "2026-11-29T14:31:00+00:00",
- "tomtom_flow_last": "2026-11-29T14:31:00+00:00",
- "tomtom_routing_last": "2026-11-29T14:45:58+00:00",
+ "tomtom_crowd_last": "2026-11-29T15:01:04+00:00",
+ "tomtom_flow_last": "2026-11-29T15:01:04+00:00",
+ "tomtom_routing_last": "2026-11-29T15:01:04+00:00",
  "tomtom_use": {
   "crowd": {
-   "2026-11": 112
+   "2026-11": 116
   },
   "flow": {
-   "2026-11": 3940
+   "2026-11": 3956
   },
   "routing": {
-   "2026-11": 4497
+   "2026-11": 4509
   }
  },
  "traffic_model_last": "2026-11-29T14:31:00+00:00",
