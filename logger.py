@@ -1759,6 +1759,61 @@ def log_plows(state):
     return f"{tot} plows fresh, {box} in the corridor"
 
 
+# Road cameras shown for each mountain: picked by road and milepost (not straight-line distance, which put a Winter Park
+# camera across the Divide under Eldora), checked every run. A view counts as down when COtrip serves its "temporarily
+# unavailable" placeholder or the picture is more than CAM_STALE old (working cameras refresh every few minutes; the
+# Mary Jane Rd camera's placeholder dated from Nov 18 when this was added, Nov 28).
+CAM_PICKS = {"copper": [("CO 91", 22.2), ("I-70", 195.25), ("I-70", 195.85)],
+             "abasin": [("US 6", 226.25), ("I-70", 215.6), ("I-70", 215.9)],
+             "winterpark": [("US 40", 234.6), ("US 40", 248.85), ("US 40", 224.15)],
+             "eldora": []}    # COtrip has no camera on Boulder Canyon, Coal Creek or CO 119 near Nederland
+CAM_PLACEHOLDERS = {"ae66c5341fc59c3d37017b9af2029b9a1f5dbab6"}    # "This camera view is temporarily unavailable", 19,251 bytes
+CAM_STALE = timedelta(hours=3)
+
+
+def _cam_mp(name):
+    m = re.search(r"MP (\d+(?:\.\d+)?)", name or "")
+    return float(m.group(1)) if m else None
+
+
+def log_camera_health(state):
+    """data/camera_health.json and dashboard.json "cam_picks": each mountain's chosen road cameras, every view checked."""
+    import hashlib
+    from email.utils import parsedate_to_datetime
+    cams = (_read_json("cameras.json", {}) or {}).get("cameras") or []
+    seen, out, down = {}, {}, 0
+    for k, picks in CAM_PICKS.items():
+        out[k] = []
+        for route, mp in picks:
+            cand = [c for c in cams if c.get("route") == route and _cam_mp(c.get("name")) is not None and abs(_cam_mp(c["name"]) - mp) <= 0.3]
+            if not cand:
+                continue
+            cam = min(cand, key=lambda c: abs(_cam_mp(c["name"]) - mp))
+            views = []
+            for vname, url in cam.get("views") or []:
+                if url not in seen:
+                    ok, age, why = True, None, ""
+                    try:
+                        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+                        with urllib.request.urlopen(req, timeout=15) as r:
+                            body, lm = r.read(), r.headers.get("Last-Modified")
+                        if hashlib.sha1(body).hexdigest() in CAM_PLACEHOLDERS:
+                            ok, why = False, "COtrip says the view is temporarily unavailable"
+                        if lm:
+                            age = round((NOW_UTC - parsedate_to_datetime(lm)).total_seconds() / 60)
+                            if ok and age > CAM_STALE.total_seconds() / 60:
+                                ok, why = False, f"picture is {age // 60} hours old"
+                    except Exception as e:
+                        ok, why = False, short_err(e)
+                    seen[url] = {"ok": ok, "age_min": age, "why": why}
+                views.append({"name": vname, "url": url, **seen[url]})
+            down += sum(1 for v in views if not v["ok"])
+            out[k].append({"id": cam.get("id"), "name": cam.get("name"), "views": views})
+    with open(os.path.join(DATA, "camera_health.json"), "w") as f:
+        json.dump({"updated": NOW_ISO, "picks": out}, f, separators=(",", ":"))
+    return f"{len(seen)} views checked, {down} down"
+
+
 def log_cameras(state):
     """data/cameras.json: the COtrip still cameras in the ski corridor, with their image links, for the dashboard."""
     last = state.get("cameras_last")
@@ -2858,7 +2913,7 @@ def build_dashboard(state):
     dash = {"updated": NOW_ISO, "today": NOW.date().isoformat(), "roads": roads, "i70": i70, "i70_stretches": stretches,
             "status": _read_json("resort_status.json", {}), "snow": snow, "forecast24": fc, "outlook": _read_json("outlook.json", {}),
             "recent": _read_json("recent.json", {}), "crowd": crowd, "crowd_now": state.get("crowd_now") or {}, "model": model, "daily_predictions": daily,
-            "weekend_predictions": _read_json("traffic_predictions.json", {}), "goi70": goi70_dashboard(), "events": events, "conditions": list(conds.values()), "sources": sources, "files": files}
+            "weekend_predictions": _read_json("traffic_predictions.json", {}), "goi70": goi70_dashboard(), "cam_picks": (_read_json("camera_health.json", {}) or {}).get("picks"), "events": events, "conditions": list(conds.values()), "sources": sources, "files": files}
     with open(os.path.join(DATA, "dashboard.json"), "w") as f:
         json.dump(dash, f, separators=(",", ":"))
     return f"{os.path.getsize(os.path.join(DATA, 'dashboard.json')) // 1024} KB"
@@ -2871,7 +2926,7 @@ def main():
     state = STATE_REF
     jobs = [("snotel", log_snotel), ("forecast", log_forecast), ("afd", log_afd),
             ("events", log_events), ("cdot", log_cdot), ("resort_status", log_resort_status),
-            ("routes", log_routes), ("plows", log_plows), ("cameras", log_cameras), ("outlook", log_outlook), ("traffic_model", log_traffic_model), ("recent", log_recent),
+            ("routes", log_routes), ("plows", log_plows), ("cameras", log_cameras), ("camera_health", log_camera_health), ("outlook", log_outlook), ("traffic_model", log_traffic_model), ("recent", log_recent),
             ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("lift_waits", log_lift_waits), ("crowd_now", log_crowd_now), ("daily_predictions", log_daily_predictions), ("goi70", log_goi70), ("dashboard", build_dashboard)]
     for name, fn in jobs:
         try:
