@@ -1935,6 +1935,7 @@ GOI70_URL = "https://goi70.com/travel/"
 GOI70_EVERY = timedelta(hours=3)
 GOI70_CDX = ("https://web.archive.org/cdx/search/cdx?url=goi70.com/travel/&output=json&collapse=digest"
              "&filter=statuscode:200&fl=timestamp")
+GOI70_PARSER = 3   # bump to re-parse every kept issue from its saved text
 GOI70_BACKFILL_PER_RUN, GOI70_BACKFILL_SECONDS = 4, 45     # every run until the archive is read (about 150 pages)
 DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 MONTH_NAMES = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
@@ -1983,7 +1984,8 @@ def goi70_line(text, d):
     times = goi70_times(text, d)
     none = bool(re.search(r"\bno (?:significant |major )?(?:delays|traffic|congestion)\b|\bminimal (?:delays|traffic)\b", text, re.I))
     delay = None
-    m = re.search(r"(\d+)\s*(?:-|–|to)\s*(\d+)\s*min", text, re.I) or re.search(r"(?:up to|about|around)\s+(\d+)\s*min", text, re.I)
+    m = (re.search(r"(\d+)\s*(?:-|–|to)\s*(\d+)\s*min", text, re.I) or re.search(r"(?:up to|about|around)\s+(\d+)\s*min", text, re.I)
+         or re.search(r"(\d+)\s*min", text, re.I))
     if m:
         delay = [int(m.group(1)), int(m.group(2) if m.lastindex and m.lastindex >= 2 else m.group(1))]
     elif re.search(r"up to (?:one|an|1) hour", text, re.I):
@@ -1991,7 +1993,7 @@ def goi70_line(text, d):
     pk = re.search(r"(?:highest|peak|worst|heaviest)\b.*", text, re.I | re.S)
     pt = goi70_times(pk.group(0), d)[:2] if pk else []
     return {"text": text.strip()[:400], "none": none and not times, "times": times,
-            "window": [times[0], times[-1]] if len(times) >= 2 and times[-1] > times[0] else None,
+            "window": [min(times), max(times)] if len(times) >= 2 and max(times) > min(times) else None,
             "peak": [pt[0], pt[-1]] if len(pt) >= 2 and pt[-1] > pt[0] else None, "delay": delay}
 
 
@@ -2058,8 +2060,8 @@ def parse_goi70(text, issued):
                         if a <= c <= (b or c):
                             iso = c.isoformat()
                 elif wd and a and b:
-                    c = a
-                    while c <= b and iso is None:
+                    c = a      # a holiday Monday can sit just past the title's range ("January 16th-18th", then Monday)
+                    while c <= b + timedelta(days=3) and iso is None:
                         if c.weekday() == DAY_NAMES.index(wd):
                             iso = c.isoformat()
                         c += timedelta(days=1)
@@ -2191,10 +2193,16 @@ def log_goi70(state):
     last = state.get("goi70_last")
     live_due = not last or NOW_UTC - datetime.fromisoformat(last) >= GOI70_EVERY
     bf = state.setdefault("goi70_backfill", {})
-    if not live_due and bf.get("listed") and not bf.get("todo"):
+    if not live_due and bf.get("listed") and not bf.get("todo") and (_read_json("goi70.json", {}) or {}).get("parser") == GOI70_PARSER:
         return 0
     path = os.path.join(DATA, "goi70.json")
     store = _read_json("goi70.json", None) or {"forecasts": {}, "typical": {}, "notes": []}
+    if store.get("parser") != GOI70_PARSER:
+        for f in store["forecasts"].values():
+            if f.get("raw") and f.get("title"):
+                p = parse_goi70(f["title"] + "\n" + f["raw"], datetime.fromisoformat(f["issued"]).date())
+                f.update({k: p.get(k) for k in ("days", "unplaced", "summary", "update")})
+        store["parser"], store["graded"] = GOI70_PARSER, {}
     parsed = {}
     if live_due:
         page = fetch(GOI70_URL)
