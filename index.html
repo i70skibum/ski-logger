@@ -305,7 +305,7 @@ const tractionFor = k => (D.events || []).filter(e => started(e) && e.class === 
 const snowOf = k => { const s = (D.snow || {})[k] || {}, f = (D.forecast24 || {})[k] || {};
   return { new24: num(s.new24_in) || 0, depth: num(s.depth_in), temp: num(s.temp_f), fc24: num(f.snow_in) || 0, gust: num(f.gust_max_mph), tmin: num(f.temp_min_f), tmax: num(f.temp_max_f) }; };
 // People counted in a base-area webcam frame (latest, if from the last 2 hours).
-const CAMS_FOR_CROWD = ["abasin", "copper"];
+const CAMS_FOR_CROWD = ["abasin", "copper", "winterpark"];
 const camOf = k => { const c = Object.entries((D.crowd || {})[k] || {}).filter(([src, v]) => src.startsWith("camera:") && (Date.now() - Date.parse(v.snapshot_time)) / 36e5 <= 2);
   if (!c.length) return null; return { n: c.reduce((a, [, v]) => a + (num(v.value) || 0), 0), cams: c.length, at: c.map(([, v]) => v.snapshot_time).sort().pop() }; };
 const PARK_WORD = { "empty": "Empty", "mostly-open": "Mostly open", "filling-up": "Filling up", "filling": "Filling up", "mostly-full": "Mostly full", "full": "Full", "all-lots-full": "All lots full" };
@@ -735,7 +735,7 @@ function crowdStrip(k, iso, hour, phone) {
 }
 const LOTS_ROAD = { copper: "CO 91 into the lots", abasin: "US 6 into the lots", winterpark: "US 40 into the lots", eldora: "Eldora Rd into the lots" };
 const EV_NAME = (key, k) => ({ waits: "Lift waits", cameras: "Base-area cameras", parking: "Parking", last_mile: LOTS_ROAD[k], lifts: "Lifts open" })[key] || null;
-const WAIT_FEEDS = ["copper", "eldora", "winterpark"];
+const WAIT_FEEDS = ["copper", "eldora", "winterpark", "abasin"];
 function evNow(key, k, n) {
   const s = n.signals || {};
   if (key === "waits") { const w = s.waits; return w ? `${w.avg} min average · ${w.detail}` : WAIT_FEEDS.includes(k) ? "reads 7 AM to 5 PM" : "no wait feed found yet"; }
@@ -1133,7 +1133,7 @@ function renderData() {
       return `<li class="row" style="gap:10px;align-items:flex-start"><span class="dot" style="width:8px;height:8px;margin-top:6px;background:${TONE[st]}"></span><span style="flex:1;min-width:0"><b style="display:block">${n}</b><span class="small muted">${cad}${at ? " · " + esc(fmtDayTime(at)) : ""}${x ? " · " + esc(x) : ""}${e ? ` · ${e} error${e > 1 ? "s" : ""} in 48 h, retried` : ""}</span></span><span class="small" style="font-weight:600;color:${TONE_T[st]}">${st === "g" ? "OK" : "Flaky"}</span></li>`; }).join("") +
     (() => { const cs = src.crowd_sources || [], on = cs.filter(c => c.status === "trial").map(c => ({ last_mile: "last mile", cameras: "cameras", parking: "parking", lifts: "lifts open", waits: "lift waits" })[c.key] || c.key), next = cs.filter(c => c.status === "not yet").map(c => ({ parking: "parking" })[c.key] || c.key), skip = cs.filter(c => c.status === "skipped").map(c => ({ app_waits: "app lift waits" })[c.key] || c.key);
       const st = on.length ? (crowdOn ? "g" : "a") : "n";
-      return `<li class="row" style="gap:10px;align-items:flex-start"><span class="dot" style="width:8px;height:8px;margin-top:6px;background:${st === "n" ? "#5A7184" : TONE[st]}"></span><span style="flex:1;min-width:0"><b style="display:block">Crowd: ${esc([...on, ...next].join(", "))}</b><span class="small muted">${on.length ? `Lift waits (Copper, Eldora, Winter Park) and cameras (Copper, A-Basin) lead at x3, A-Basin parking x2, last mile x1 after weather, lifts open nudges it` : "Not started"}${next.length ? ` · ${esc(next.join(", "))} next` : ""}${skip.length ? ` · ${esc(skip.join(", "))} skipped` : ""}${src.crowd ? " · " + esc(fmtDayTime(src.crowd)) : ""}</span></span><span class="small" style="font-weight:600;color:${st === "n" ? "#9FB2C1" : TONE_T[st]}">${st === "g" ? "Trial" : st === "a" ? "Waiting" : "Not yet"}</span></li>`; })();
+      return `<li class="row" style="gap:10px;align-items:flex-start"><span class="dot" style="width:8px;height:8px;margin-top:6px;background:${st === "n" ? "#5A7184" : TONE[st]}"></span><span style="flex:1;min-width:0"><b style="display:block">Crowd: ${esc([...on, ...next].join(", "))}</b><span class="small muted">${on.length ? `Lift waits (all four) and cameras (Copper, A-Basin, Winter Park) lead at x3, A-Basin parking x2, last mile x1 after weather, lifts open nudges it` : "Not started"}${next.length ? ` · ${esc(next.join(", "))} next` : ""}${skip.length ? ` · ${esc(skip.join(", "))} skipped` : ""}${src.crowd ? " · " + esc(fmtDayTime(src.crowd)) : ""}</span></span><span class="small" style="font-weight:600;color:${st === "n" ? "#9FB2C1" : TONE_T[st]}">${st === "g" ? "Trial" : st === "a" ? "Waiting" : "Not yet"}</span></li>`; })();
   // Calendar and conditions
   const today = nowParts().iso, up = (m.holidays || []).filter(([a, b]) => b >= today).slice(0, 4);
   const md = iso => dayMed(iso).replace(/^\w+, /, "");
