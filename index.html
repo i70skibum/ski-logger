@@ -221,20 +221,32 @@ const UI = { dest: null, win: null, compare: false, mapMode: store.get("mapMode"
 
 // ---- Model helpers ----------------------------------------------------------------------------------
 const dayInfo = iso => ((D.model.days || {})[iso]) || { type: "typical", tags: [] };
-const isOffDay = iso => D && ["holiday", "break"].includes(dayInfo(iso).type);
+// What a day is underneath: a disrupted day (closures) that is also a holiday or school break keeps that type for the boost.
+function baseType(iso) {
+  const i = dayInfo(iso); if (i.type !== "disrupted") return i.type;
+  if (i.base) return i.base;
+  const t = i.tags || [];
+  return t.some(x => !/blackout$|^School break/.test(x)) ? "holiday" : t.some(x => /^School break/.test(x)) ? "break" : "typical";
+}
+const isOffDay = iso => D && ["holiday", "break"].includes(baseType(iso));
 const dayTags = iso => dayInfo(iso).tags || [];
 function liftFor(iso) {
-  const t = dayInfo(iso).type; if (t === "typical") return 1;
+  const t = baseType(iso); if (t === "typical") return 1;
   const dt = (D.model.day_types || {})[t] || {}; return dt.lift || (t === "holiday" || t === "break" ? 1.4 : 1);
 }
-// Expected I-70 delay to Copper (minutes) at one hour: the typical profile for the weekday, else the generic pattern, scaled for special days.
-function expected(iso, dir, h) {
-  const slots = D.model.slots || {}, dow = pyDow(iso), hh = String(h).padStart(2, "0");
+// Typical I-70 delay (minutes, Coors to Copper) for a weekday and hour. Logged days are blended with the generic pattern,
+// which counts as PRIOR_DAYS days, so one quiet evening can't stand in for "a typical Saturday". Same rule as the logger.
+const PRIOR_DAYS = 2;
+function typicalAt(dow, dir, h) {
+  const slots = D.model.slots || {}, hh = String(h).padStart(2, "0");
   const got = [`${dow}-${hh}00-${dir}`, `${dow}-${hh}30-${dir}`].map(k => slots[k]).filter(Boolean);
-  const gen = (((D.model.generic || {})[dir] || {})[dow] || {});
-  const v = got.length ? got.reduce((a, x) => a + x.median, 0) / got.length : (gen[h] || 0);
-  return r1(v * liftFor(iso));
+  const day = ((D.model.generic || {})[dir] || {})[dow], g = day ? (day[h] || 0) : null;
+  if (!got.length) return g || 0;
+  const m = got.reduce((a, x) => a + x.median, 0) / got.length, n = got.reduce((a, x) => a + (x.n || 1), 0) / got.length;
+  return g == null ? m : (n * m + PRIOR_DAYS * g) / (n + PRIOR_DAYS);
 }
+// Expected delay for a date and hour: typical for the weekday, scaled for holidays and breaks.
+function expected(iso, dir, h) { return r1(typicalAt(pyDow(iso), dir, h) * liftFor(iso)); }
 const loggedDay = iso => ((D.recent || {}).days || {})[iso] || null;
 function loggedAt(day, dir, h, rk) {
   if (!day) return null;
@@ -271,13 +283,21 @@ function tripNow(k, dir) {
   return { minutes: M.base + delay, delay: r1(delay), pct: delay / M.base, nodata: !have };
 }
 const EV_ROUTE = r => String(r || "").replace(/[\s-]/g, "").toUpperCase();
-const overlaps = (a, b, c, d) => a != null && b != null && Math.max(Math.min(a, b), c) <= Math.min(Math.max(a, b), d);
+// Milepost ranges. COtrip lists many closures at one milepost with no end; those count as a point.
+const overlaps = (a, b, c, d) => { if (a == null) return false; if (b == null) b = a; return Math.max(Math.min(a, b), c) <= Math.min(Math.max(a, b), d); };
 const started = e => !e.began || Date.parse(e.began) <= Date.now();
-const closures = () => (D.events || []).filter(e => started(e) && (e.class === "roadClosures" || /road closed/i.test(e.title || "")));
+// COtrip repeats a closure under several classes (road closure, road report); count each one once.
+const closures = () => { const seen = new Set(); return (D.events || []).filter(e => started(e) && (e.class === "roadClosures" || /road closed/i.test(e.title || ""))).filter(e => { const k = `${EV_ROUTE(e.route)}|${e.title}|${num(e.mp_start)}|${e.began}`; if (seen.has(k)) return false; seen.add(k); return true; }); };
 const plannedClosures = () => { const seen = new Set(); return (D.events || []).filter(e => !started(e) && (e.class === "roadClosures" || /road closed/i.test(e.title || ""))).filter(e => { const k = e.title + e.began; if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => Date.parse(a.began) - Date.parse(b.began)); };
 function closedFor(k, dir) {
   const want = dir === "W" ? /westbound|both/i : /eastbound|both/i;
   return closures().filter(e => MTS[k].events.some(([rt, a, b]) => EV_ROUTE(e.route) === rt && overlaps(num(e.mp_start), num(e.mp_end), a, b)) && (EV_ROUTE(e.route) !== "I70" || want.test(e.title || "")));
+}
+// One line for a set of closures: "I-70 eastbound closed at 3 points since 5:12 PM (COtrip)."
+function closedLine(list) {
+  const ways = [...new Set(list.map(e => String(e.title || "").split(":")[0].trim()).filter(Boolean))];
+  const first = list.map(e => e.began).filter(Boolean).sort()[0];
+  return `${ways.join(" and ") || "Road"} closed${list.length > 1 ? ` at ${list.length} points` : ""}${first ? ` since ${fmtTime(first)}` : ""} (COtrip).`;
 }
 const tractionFor = k => (D.events || []).filter(e => started(e) && e.class === "chainLaws" && !/commercial/i.test(e.title || "") && MTS[k].events.some(([rt, a, b]) => EV_ROUTE(e.route) === rt && overlaps(num(e.mp_start), num(e.mp_end), a, b)));
 
@@ -338,12 +358,14 @@ function verdictNow() {
   const shutW = closedFor("copper", "W"), shutE = closedFor("copper", "E"), canyon = !!((D.roads || {}).canyon || {}).closed;
   const tags = info.tags || [], texas = tags.some(t => /Texas/.test(t));
   const easeAfter = (byHour, from, lim) => Object.keys(byHour).map(Number).filter(h => h > from && byHour[h] < lim)[0];
+  // The hours ahead to Copper from the nowcast (today's road, fading toward typical), the same numbers the planner draws.
+  const ahead = d => Object.fromEntries(hourly("copper", iso, d, hour).vals.map((x, h) => [h, x]).filter(([h]) => h > hour));
   const out = (level, line, why) => ({ level, line, why, top, prof });
   if (morning && shutW.length && canyon) return out("r", "Keep your ass at home.", "I-70 westbound is closed and so is Clear Creek Canyon. There's no way up right now.");
   if (morning && shutW.length) return out("r", "Canyon or couch.", "I-70 westbound is closed. Clear Creek Canyon is open, so it's US 6 or nothing.");
   if (!morning && busy && shutE.length) return out("r", "Order another round.", "I-70 eastbound is closed. Nobody's getting back to Denver for a while.");
-  if (morning && up >= 40) return out("r", `Keep your ass at home until traffic breaks around ${clock(Math.max(hour + 2, easeAfter(prof.up, hour, 10) || 12))}.`, `I-70 westbound is already ${Math.round(up)} minutes slow to Copper.`);
-  if (!morning && busy && home >= 30) return out("a", `Après until ${clock(easeAfter(prof.home, hour, 15) || 19)} or sit in it.`, `I-70 eastbound is ${Math.round(home)} minutes slow and it usually loosens up around then.`);
+  if (morning && up >= 40) return out("r", `Keep your ass at home until traffic breaks around ${clock(Math.max(hour + 2, easeAfter(ahead("W"), hour, 10) || 12))}.`, `I-70 westbound is already ${Math.round(up)} minutes slow to Copper.`);
+  if (!morning && busy && home >= 30) return out("a", `Après until ${clock(easeAfter(ahead("E"), hour, 15) || 21)} or sit in it.`, `I-70 eastbound is ${Math.round(home)} minutes slow and should loosen up around then.`);
   if (morning && up >= 20) return out("a", "Go now or go after lunch.", `I-70 westbound is ${Math.round(up)} minutes slow and it's still building.`);
   const snowyRoads = tractionFor(top.k).length > 0;
   if (top.s.new24 >= 6 && snowyRoads) return out("g", "Powder day. Drive like your skis depend on it.", `${top.s.new24}" new at ${MTS[top.k].name}, but the roads are snowy.`);
@@ -417,9 +439,9 @@ function lineMap(phone, dir) {
   out.push(`</g>`);
   const best = dest();
   (phone ? Object.entries(M.phoneDest).map(([kk, p]) => [kk, p[0], p[1]]) : M.dest.map(([kk, x, y]) => [kk, ...tfD(x, y)])).forEach(([kk, cx, cy]) => {
-    const t = tripNow(kk, dir), lab = MTS[kk].name, tm = hm(t.minutes), wbox = 26 + 7.4 * lab.length + 8 * tm.length, on = kk === best;
+    const t = tripNow(kk, dir), shut = closedFor(kk, dir).length > 0, lab = MTS[kk].name, tm = shut ? "Closed" : hm(t.minutes), wbox = 26 + 7.4 * lab.length + 8 * tm.length, on = kk === best;
     out.push(`<g><rect x="${(cx - wbox / 2).toFixed(1)}" y="${(cy - 14).toFixed(1)}" width="${wbox.toFixed(1)}" height="28" rx="14" fill="#15232F" stroke="${on ? "#7FD1FF" : "#3A5266"}" stroke-width="${on ? 2 : 1}"></rect>` +
-      `<text x="${(cx - wbox / 2 + 12).toFixed(1)}" y="${(cy + 4.5).toFixed(1)}" font-size="13" font-weight="600" fill="#EAF1F6">${esc(lab)} <tspan fill="${TONE_T[tone(t.pct)]}" font-weight="500">${tm}</tspan></text></g>`);
+      `<text x="${(cx - wbox / 2 + 12).toFixed(1)}" y="${(cy + 4.5).toFixed(1)}" font-size="13" font-weight="600" fill="#EAF1F6">${esc(lab)} <tspan fill="${shut ? TONE_T.r : TONE_T[tone(t.pct)]}" font-weight="500">${tm}</tspan></text></g>`);
   });
   out.push(`</svg>`);
   return out.join("");
@@ -451,7 +473,7 @@ async function drawRealMap() {
   const best = dest();
   Object.entries(G.pins).forEach(([k, p]) => { const nm = k === "coors" ? "Coors Field" : MTS[k].name, t = k === "coors" ? null : tripNow(k, dir);
     L.circleMarker(p, { radius: k === "coors" ? 6 : 7, color: k === best ? "#7FD1FF" : "#EAF1F6", weight: 2, fillColor: "#0E1A24", fillOpacity: 1 }).addTo(LMAP)
-      .bindTooltip(t ? `${nm} ${hm(t.minutes)}` : nm, { permanent: true, direction: k === "coors" ? "right" : "top", className: "pinlab" }); });
+      .bindTooltip(t ? `${nm} ${closedFor(k, dir).length ? "Closed" : hm(t.minutes)}` : nm, { permanent: true, direction: k === "coors" ? "right" : "top", className: "pinlab" }); });
   LMAP.fitBounds(L.latLngBounds(Object.values(G.pins)).pad(0.06));
 }
 
@@ -490,15 +512,35 @@ function flagChips(r, { crowd = true, short = false } = {}) {
 }
 const meterBig = (lvl, w = 10, h = 16) => `<span style="display:inline-flex;gap:2px;vertical-align:middle" aria-hidden="true">${[1, 2, 3, 4].map(i => `<span style="width:${w}px;height:${h}px;border-radius:2px;background:${lvl && i <= lvl ? "#8C7FE0" : "#2C3554"}"></span>`).join("")}</span>`;
 
-// Drive by departure hour to one mountain: logged so far today, then the forecast.
+// The road right now on the chart's scale (I-70 corridor share, or Eldora's route), if the reading is under 40 minutes old.
+function liveDelay(k, dir) {
+  const M = MTS[k];
+  if (M.eldora) { const r = ((D.roads || {}).eldora_boulder || {})[dir]; return r && r.delay_min != null && r.at && Date.now() - Date.parse(r.at) < 40 * 6e4 ? Math.max(0, r.delay_min) : null; }
+  const x = D.i70 || {}; if (x[dir] == null || !x.at || Date.now() - Date.parse(x.at) > 40 * 6e4) return null;
+  return x[dir] * M.bands / 9;
+}
+// Eldora has no hourly history yet: the rough pattern for Boulder Canyon from the logger, else an empty road.
+const eldoraTypical = (iso, h) => ((((((D.model.routes || {}).eldora_boulder || {}).generic) || {})[pyDow(iso)] || {})[h] || 0) * liftFor(iso);
+// How much of the gap between the road now and a typical day is left n hours later: 61% after 1, 37% after 2, 22% after 3.
+const FADE_H = 2, fadeLeft = n => Math.exp(-n / FADE_H);
+// Drive by departure hour to one mountain: logged hours so far today, the live reading for this hour, then a nowcast:
+// typical for the hour plus today's gap from typical, fading out over about three hours. While the way is closed, the gap
+// starts from the worse of now and the last logged hour, since a closure doesn't shorten the drive and the backup releases on reopening.
 function hourly(k, iso, dir, hour) {
-  const M = MTS[k], day = loggedDay(iso), share = M.eldora ? 0 : M.bands / 9, vals = [], logged = [];
-  const nowDelay = tripNow(k, dir).delay;
+  const M = MTS[k], day = loggedDay(iso), share = M.eldora ? 0 : M.bands / 9, vals = [], logged = [], live = [];
+  const isToday = iso === nowParts().iso, now = isToday ? liveDelay(k, dir) : null, shut = isToday && closedFor(k, dir).length > 0;
+  const typ = h => M.eldora ? eldoraTypical(iso, h) : expected(iso, dir, h) * share;
+  const past = h => { if (h >= hour) return null; const l = M.eldora ? loggedAt(day, dir, h, "eldora_boulder") : loggedAt(day, dir, h); return l == null ? null : M.eldora ? l : l * share; };
+  let anchor = now;
+  if (shut) { const prev = past(hour - 1); if (prev != null) anchor = Math.max(anchor == null ? 0 : anchor, prev); }
+  const gap = anchor == null ? 0 : anchor - typ(hour);
   for (let h = 0; h < 24; h++) {
-    if (M.eldora) { const l = loggedAt(day, dir, h, "eldora_boulder"); logged.push(h < hour && l != null); vals.push(h < hour && l != null ? l : nowDelay); continue; }
-    const l = loggedAt(day, dir, h); logged.push(h < hour && l != null); vals.push(r1((h < hour && l != null ? l : expected(iso, dir, h)) * share));
+    const p = past(h);
+    if (p != null) { vals.push(r1(p)); logged.push(true); live.push(false); continue; }
+    if (h === hour && now != null) { vals.push(r1(now)); logged.push(true); live.push(true); continue; }
+    vals.push(r1(Math.max(0, typ(h) + (h >= hour ? gap * fadeLeft(h - hour) : 0)))); logged.push(false); live.push(false);
   }
-  return { vals, logged, base: M.base };
+  return { vals, logged, live, base: M.base, shut, nowcast: anchor != null };
 }
 // Hours ahead that sit within 2 minutes of the best (or worst), as one contiguous range from the best (or worst) hour.
 function rangeAt(vals, hrs, pick, hour) {
@@ -512,10 +554,15 @@ function rangeAt(vals, hrs, pick, hour) {
 }
 const WINS = [["Early", 5, 8], ["Morning", 8, 11], ["Midday", 11, 14], ["Afternoon", 14, 17], ["Evening", 17, 20]];
 const winOf = h => { const i = WINS.findIndex(([, a, b]) => h >= a && h < b); return i < 0 ? (h < 5 ? 0 : 4) : i; };
+const homeEnd = hour => Math.min(24, Math.max(20, hour + 3));   // last hour (exclusive) the home direction looks ahead to
 const winLbl = (w, full) => `${w[0]}${full ? ` ${w[1] % 12 || 12}–${w[2] % 12 || 12}` : ""}`;
 
+const pinNow = () => { const { iso, hour } = nowParts(); return `${iso} ${hour}`; };
 function renderToday() {
-  const { iso, hour } = nowParts(), v = verdictNow(), dir = curDir(), R = ranked(), phone = isPhone();
+  const { iso, hour } = nowParts();
+  // A tapped hour or window holds only until the clock moves to the next hour, so the planner never sticks on a past hour.
+  if (UI.pinAt && UI.pinAt !== pinNow()) { UI.selHour = null; UI.win = null; UI.pinAt = null; }
+  const v = verdictNow(), dir = curDir(), R = ranked(), phone = isPhone();
   const offSeason = S.season === "off" || (S.season === "auto" && !MKEYS.some(isOpen));
   if (offSeason) return `<section class="card" style="background:#13283A;border-color:#2B5573"><span class="kick" style="color:#7FD1FF">Off-season</span><h1 class="sg" style="margin:0;font-size:28px;line-height:1.1;font-weight:700">The lifts are closed. See you next winter.</h1><p style="margin:0;color:#9FB2C1">The logger keeps running, so the traffic model keeps learning. Switch modes in settings.</p></section>`;
   const call = renderCall(iso, hour, v, dir, phone), news = renderNews(phone), roads = renderRoads(dir, phone), plan = renderPlanner(iso, dir, hour, phone), mts = renderMountains(R, dir, phone);
@@ -528,10 +575,12 @@ function renderCall(iso, hour, v, dir, phone) {
   const info = dayInfo(iso), k = dest(), M = MTS[k], t = tripNow(k, dir), cr = crowdOf(k);
   const kickTxt = `${info.type !== "typical" ? (info.tags[0] || info.type).replace(/[:;(].*$/, "") + " " : ""}${dayLong(iso)} · ${dir === "W" ? "Going up" : "Heading home"}`;
   // Leave: now, or the best hour ahead in this direction's window; the line under it says how long it stays clear.
-  const H = hourly(k, iso, dir, hour), win = [...Array(24).keys()].filter(h => h >= hour && (dir === "W" ? h < S.flip : h < 20));
+  const H = hourly(k, iso, dir, hour), win = [...Array(24).keys()].filter(h => h >= hour && (dir === "W" ? h < S.flip : h < homeEnd(hour)));
   const green = h => tone(H.vals[h] / H.base) === "g";
   let leave = "Now", leaveSub = "";
-  if (v.prof && dir === "W" && v.prof.leaveH != null && v.prof.leaveH > hour) { leave = clock(v.prof.leaveH); leaveSub = "before the rush"; }
+  const shut = closedFor(k, dir);
+  if (shut.length) { leave = "Wait"; leaveSub = "until it reopens"; }
+  else if (v.prof && dir === "W" && v.prof.leaveH != null && v.prof.leaveH > hour) { leave = clock(v.prof.leaveH); leaveSub = "before the rush"; }
   else if (win.length && green(hour)) { const bad = win.find(h => !green(h)); leaveSub = bad != null ? `clear until ${clock(bad)}` : dir === "W" ? "clear all morning" : "clear all evening"; }
   else if (win.length) { const ok = win.find(h => green(h)); if (ok != null) { leave = clock(ok); leaveSub = `${plusMin(t.delay)} min if you go now`; } else leaveSub = `${plusMin(t.delay)} min now`; }
   // What the road has done so far in this direction today (logged).
@@ -544,7 +593,7 @@ function renderCall(iso, hour, v, dir, phone) {
   const stats = `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 0;border-top:1px solid #22364A;border-bottom:1px solid #22364A">
     ${stat("Go to", esc(phone ? M.short.replace("W. Park", "W. Park") : M.name), cr && cr.level ? `crowd ${CROWD_WORD[cr.level].toLowerCase()}` : "crowd: no reading", "#C1B6FF", true)}
     ${stat("Leave", leave, leaveSub, "#9FB2C1")}
-    ${stat("Drive", hm(t.minutes), `${plusMin(t.delay)} min`, TXT_T(tone(t.pct)))}</div>`;
+    ${shut.length ? stat("Drive", "Closed", "COtrip", TXT_T("r")) : stat("Drive", hm(t.minutes), `${plusMin(t.delay)} min`, TXT_T(tone(t.pct)))}</div>`;
   const sw = (d, n) => `<button data-dir="${d}" style="height:38px;${phone ? "" : "padding:0 28px;"}border:0;border-radius:999px;background:${dir === d ? "#EAF1F6" : "transparent"};color:${dir === d ? "#0E1A24" : "#C9D6E0"};font:${dir === d ? 600 : 500} 14px Inter;cursor:pointer">${n}</button>`;
   const switcher = `<div role="group" aria-label="Direction" style="display:${phone ? "grid" : "inline-grid"};grid-template-columns:repeat(2,minmax(0,1fr));background:#0E1A24;border:1px solid #22364A;border-radius:999px;padding:3px">${sw("W", "Going up")}${sw("E", "Heading home")}</div>`;
   const recapP = recap ? `<p style="margin:0;font-size:12px;color:#9FB2C1">${esc(recap)}</p>` : "";
@@ -625,11 +674,14 @@ function renderRoads(dir, phone) {
 
 function renderPlanner(iso, dir, hour, phone) {
   const k = dest(), M = MTS[k], H = hourly(k, iso, dir, hour), vals = H.vals, base = H.base;
+  // Closed this way (COtrip): the hour now reads Closed and can't be the best; the hours ahead assume it reopens.
+  const shut = closedFor(k, dir);
   const w = UI.win != null ? UI.win : winOf(hour), [wn, wa, wb] = WINS[w];
   const inWin = [...Array(24).keys()].filter(h => h >= Math.max(wa, hour) && h < wb);
   const sel = UI.selHour != null ? UI.selHour : inWin.length ? (UI.win != null ? inWin.reduce((a, h) => vals[h] < vals[a] - 0.5 ? h : a, inWin[0]) : inWin[0]) : Math.max(hour, wa);
-  // Best and worst ahead stay inside this direction's window (up: until the switch hour; home: until 8 PM). Best follows the Best-time rule.
-  const cur = vals[sel] || 0, ahead = [...Array(24).keys()].filter(h => h >= hour && (dir === "W" ? h >= 5 && h < Math.max(S.flip, hour + 1) : h >= S.flip && h < 20));
+  // Best and worst ahead stay inside this direction's window (up: until the switch hour; home: until 8 PM, or 3 hours ahead
+  // in the evening so a late backup still shows where it clears). Best follows the Best-time rule.
+  const cur = vals[sel] || 0, ahead = [...Array(24).keys()].filter(h => h >= hour && !(shut.length && h === hour) && (dir === "W" ? h >= 5 && h < Math.max(S.flip, hour + 1) : h >= S.flip && h < homeEnd(hour)));
   const byH = Object.fromEntries(ahead.map(h => [h, vals[h]])), bh = !ahead.length ? null : dir === "W" ? bestLeave(byH) : ahead.reduce((a, h) => vals[h] < vals[a] - 0.5 ? h : a, ahead[0]);
   const best = bh == null ? null : { start: bh, end: bh, val: vals[bh], lbl: bh === hour ? "Now" : clock(bh) };
   let worst = rangeAt(vals, ahead, "max", hour), flat = !best || !worst || worst.val - Math.min(...ahead.map(h => vals[h])) < 2;
@@ -639,31 +691,33 @@ function renderPlanner(iso, dir, hour, phone) {
   const chip = (i, full) => { const on = i === w; return `<button class="chip" data-win="${i}" style="height:${phone ? 32 : 36}px;${phone ? "padding:0;justify-content:center;" : "padding:0 14px;"}${on ? "background:#EAF1F6;color:#0E1A24;border-color:#EAF1F6;font-weight:600" : "background:none"};cursor:pointer">${winLbl(WINS[i], full)}</button>`; };
   const cmpOn = !!UI.compare;
   const stat = (kick, big, sub, c) => `<div><div class="kick">${kick}</div><div class="sg" style="font-size:${phone ? 20 : 28}px;font-weight:600">${big}</div><div style="font-size:12px;color:${c}">${sub}</div></div>`;
-  const stats = [stat(`At ${clock(sel)}`, hm(base + cur), `${plusMin(cur)} min`, TXT_T(tone(cur / base))),
+  const shutNow = shut.length > 0 && sel === hour;
+  const shutBox = shut.length ? `<div style="padding:10px 12px;border-radius:12px;background:#33201F;border:1px solid #7A3B35;font-size:13px;color:#FFD9D3"><b style="color:#FF8A7F">${esc(closedLine(shut))}</b> Striped hours assume it reopens; expect the backup to clear for a while after it does.</div>` : "";
+  const stats = [shutNow ? stat(`At ${clock(sel)}`, "Closed", "COtrip", TXT_T("r")) : stat(`At ${clock(sel)}`, hm(base + cur), `${plusMin(cur)} min${H.live[sel] ? " now" : ""}`, TXT_T(tone(cur / base))),
     stat("Best ahead", best ? best.lbl : "n/a", best ? `${plusMin(best.val)} min` : "", TXT_T(tone((best || {}).val / base))),
     stat("Worst ahead", flat ? "None" : worst.lbl, flat ? "every hour about the same" : `${plusMin(worst.val)} min`, flat ? "#9FB2C1" : TXT_T(tone(worst.val / base)))];
   const Hpx = phone ? 64 : 110, mx = Math.max(20, ...vals);
-  const bars = vals.map((m, h) => { const p = m / base, c = TONE[tone(p)], fut = !H.logged[h], ring = h === sel ? "outline:2px solid #EAF1F6;outline-offset:" + (phone ? 1 : 2) + "px;" : "";
-    return `<div data-ph="${h}" class="${fut ? "hatch" : ""}" title="${clock(h)}: ${plusMin(m)} min${fut ? " (forecast)" : " (logged)"}" style="flex:1;height:${Math.max(4, Math.round(m / mx * Hpx))}px;border-radius:${phone ? 3 : 4}px ${phone ? 3 : 4}px 0 0;color:${c};background-color:${fut ? "transparent" : c};opacity:${h < 5 && !M.eldora ? 0.55 : 1};${ring}cursor:pointer"></div>`; }).join("");
+  const bars = vals.map((m, h) => { const p = m / base, c = TONE[tone(p)], fut = !H.logged[h], lv = H.live[h], ring = h === sel ? "outline:2px solid #EAF1F6;outline-offset:" + (phone ? 1 : 2) + "px;" : "";
+    return `<div data-ph="${h}" class="${fut ? "hatch" : ""}" title="${clock(h)}: ${plusMin(m)} min${fut ? " (forecast)" : lv ? " (now)" : " (logged)"}" style="flex:1;height:${Math.max(4, Math.round(m / mx * Hpx))}px;border-radius:${phone ? 3 : 4}px ${phone ? 3 : 4}px 0 0;color:${c};background-color:${fut ? "transparent" : c};opacity:${h < 5 && !M.eldora ? 0.55 : 1};${ring}cursor:pointer"></div>`; }).join("");
   const { minute } = nowParts(), nowX = ((hour + minute / 60) / 24 * 100).toFixed(1);
   const chart = `<div style="position:relative;height:${phone ? 96 : 150}px;display:flex;align-items:flex-end;gap:${phone ? 3 : 4}px;border-bottom:1px solid #3A5266;padding-top:${phone ? 20 : 24}px">${bars}<div style="position:absolute;left:${nowX}%;top:0;bottom:0;width:2px;background:#7FD1FF;pointer-events:none"></div><span style="position:absolute;left:${nowX}%;top:-2px;transform:translateX(-50%);font-size:${phone ? 11 : 12}px;font-weight:600;color:#0E1A24;background:#7FD1FF;border-radius:6px;padding:0 ${phone ? 6 : 8}px;white-space:nowrap">${phone ? "Now" : "Now " + clock(hour + minute / 60).replace(/ (AM|PM)$/, "")}</span></div>
     <div class="row" style="justify-content:space-between;font-size:12px;color:#9FB2C1;margin-top:${phone ? -6 : 6}px">${phone ? "<span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span>" : "<span>12 AM</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>12 AM</span>"}</div>`;
   // Compare mountains: the same hour to each mountain, and each one's best hour in the window.
-  const cmp = cmpOn ? `<div style="display:grid;grid-template-columns:repeat(${phone ? 2 : 4},minmax(0,1fr));gap:8px">${MKEYS.filter(isOpen).map(kk => { const h2 = hourly(kk, iso, dir, hour), v2 = h2.vals[sel] || 0, b2 = inWin.length ? inWin.reduce((a, h) => h2.vals[h] < h2.vals[a] - 0.5 ? h : a, inWin[0]) : sel;
-      return `<button data-dest="${kk}" style="display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid ${kk === k ? "#7FD1FF" : "#22364A"};background:${kk === k ? "#13283A" : "none"};color:#EAF1F6;text-align:left;cursor:pointer;font:inherit"><span style="font-weight:600">${esc(MTS[kk].name)}</span><span class="sg" style="font-size:18px;font-weight:600">${hm(h2.base + v2)} <span style="font-size:12px;color:${TXT_T(tone(v2 / h2.base))}">${plusMin(v2)}</span></span><span style="font-size:12px;color:#9FB2C1">best in ${wn.toLowerCase()}: ${clock(b2)}</span></button>`; }).join("")}</div>` : "";
-  const noteP = `Solid bars are logged, striped are forecast. Height is minutes over an empty road; green under 12%, amber 12 to 30%, red over 30%.${M.eldora ? " Eldora has no hourly forecast yet, so striped hours repeat the drive right now." : " Before 5 AM is I-70 sensors only."}`;
+  const cmp = cmpOn ? `<div style="display:grid;grid-template-columns:repeat(${phone ? 2 : 4},minmax(0,1fr));gap:8px">${MKEYS.filter(isOpen).map(kk => { const h2 = hourly(kk, iso, dir, hour), v2 = h2.vals[sel] || 0, w2 = inWin.filter(h => !(h2.shut && h === hour)), b2 = w2.length ? w2.reduce((a, h) => h2.vals[h] < h2.vals[a] - 0.5 ? h : a, w2[0]) : sel, x2 = h2.shut && sel === hour;
+      return `<button data-dest="${kk}" style="display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid ${kk === k ? "#7FD1FF" : "#22364A"};background:${kk === k ? "#13283A" : "none"};color:#EAF1F6;text-align:left;cursor:pointer;font:inherit"><span style="font-weight:600">${esc(MTS[kk].name)}</span><span class="sg" style="font-size:18px;font-weight:600">${x2 ? `<span style="color:${TXT_T("r")}">Closed</span>` : `${hm(h2.base + v2)} <span style="font-size:12px;color:${TXT_T(tone(v2 / h2.base))}">${plusMin(v2)}</span>`}</span><span style="font-size:12px;color:#9FB2C1">best in ${wn.toLowerCase()}: ${clock(b2)}</span></button>`; }).join("")}</div>` : "";
+  const noteP = `Solid bars are logged (this hour is the latest reading), striped are forecast. The forecast starts from the road right now and fades toward a typical ${dayLong(iso)} over about three hours${baseType(iso) !== "typical" ? `, scaled up for the ${baseType(iso) === "break" ? "school break" : "holiday"}` : ""}. Height is minutes over an empty road; green under 12%, amber 12 to 30%, red over 30%.${M.eldora ? " Eldora has no hourly history yet, so it fades toward a rough Boulder Canyon pattern." : " Before 5 AM is I-70 sensors only."}`;
   const note = phone ? `<p style="margin:0;font-size:12px;color:#9FB2C1">Solid = logged, striped = forecast. Height = minutes over an empty road. <span class="ki kr" tabindex="0" style="color:#7FD1FF" aria-label="About the colors">ⓘ<span class="tt">${esc(noteP)}</span></span></p>` : `<p style="margin:0;font-size:12px;color:#9FB2C1">${noteP}</p>`;
-  const titleTxt = dir === "W" ? `Leave Coors at <span style="color:#7FD1FF">${clock(sel)}</span>` : `Head home at <span style="color:#7FD1FF">${clock(sel)}</span>`;
+  const titleTxt = shutNow && UI.selHour == null ? `${dir === "W" ? "Way up" : "Way home"} <span style="color:#FF8A7F">closed</span>` : dir === "W" ? `Leave Coors at <span style="color:#7FD1FF">${clock(sel)}</span>` : `Head home at <span style="color:#7FD1FF">${clock(sel)}</span>`;
   if (phone) {
-    const sum = `${hm(base + cur)}, ${plusMin(cur)} min · best ${best ? (best.lbl === "Now" ? "now" : best.lbl.replace("–", " to ")) : "n/a"} · ${flat ? "no slow hour ahead" : `worst ${worst.lbl.replace(/^Now/, "now").replace("–", " to ")}, ${plusMin(worst.val)}`}`;
+    const sum = `${shutNow ? "Closed now" : `${hm(base + cur)}, ${plusMin(cur)} min`} · best ${best ? (best.lbl === "Now" ? "now" : best.lbl.replace("–", " to ")) : "n/a"} · ${flat ? "no slow hour ahead" : `worst ${worst.lbl.replace(/^Now/, "now").replace("–", " to ")}, ${plusMin(worst.val)}`}`;
     const body = `<div class="row" style="justify-content:space-between">${pick}<button data-compare style="padding:0;border:0;background:none;font:600 12px Inter;color:#7FD1FF;cursor:pointer">${cmpOn ? "Hide compare" : "Compare"}</button></div>
       <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px">${WINS.map((_, i) => chip(i, false)).join("")}</div>
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stats.join("")}</div>${chart}${cmp}${note}`;
+      ${shutBox}<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stats.join("")}</div>${chart}${cmp}${note}`;
     return pmod("plan", titleTxt, sum, body, "Departure planner");
   }
   return `<section class="card" style="display:flex;flex-direction:column;gap:16px;padding:24px" aria-label="Departure planner">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px"><h2 class="sg" style="margin:0;font-size:28px;font-weight:600">${titleTxt} <span style="font-size:16px;font-weight:500">${pick}</span></h2>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">${WINS.map((_, i) => chip(i, true)).join("")}<button class="chip" data-compare style="height:36px;padding:0 14px;color:#7FD1FF;border-color:#2B5573;${cmpOn ? "background:#13283A" : "background:none"};cursor:pointer">Compare mountains</button></div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${WINS.map((_, i) => chip(i, true)).join("")}<button class="chip" data-compare style="height:36px;padding:0 14px;color:#7FD1FF;border-color:#2B5573;${cmpOn ? "background:#13283A" : "background:none"};cursor:pointer">Compare mountains</button></div></div>${shutBox}
     <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end"><div style="display:flex;gap:40px;flex:0 0 auto">${stats.join("")}</div><div style="flex:1 1 520px;min-width:0">${chart}</div></div>${cmp}${note}</section>`;
 }
 
@@ -1174,9 +1228,9 @@ document.addEventListener("click", ev => {
   if (d.hgo) { ev.preventDefault(); UI.histDay = d.hgo; render(); return; }
   if ("pick" in d) { openSheet(renderPicker(), false); return; }
   if (d.dest) { UI.dest = d.dest; UI.selHour = null; $("sheet").classList.remove("on"); }
-  else if (d.win != null) { UI.win = +d.win; UI.selHour = null; }
+  else if (d.win != null) { UI.win = +d.win; UI.selHour = null; UI.pinAt = pinNow(); }
   else if ("compare" in d) UI.compare = !UI.compare;
-  else if (d.ph != null) UI.selHour = +d.ph;
+  else if (d.ph != null) { UI.selHour = +d.ph; UI.pinAt = pinNow(); }
   else if ("dismiss" in d) { const snow = {}; MKEYS.forEach(k => { snow[k] = {}; weekDays().slice(0, 3).forEach(iso => { const x = dayScore(k, iso); if (x) snow[k][iso] = x.during; }); });
     PREV.snap = { at: D.updated, seen: new Date().toISOString(), lifts: Object.fromEntries(MKEYS.map(k => [k, statusOf(k).lifts])), snow }; store.set("snap", PREV.snap); }
   else if (d.goweek) { ev.preventDefault(); UI.weekDay = d.goweek; location.hash = "#week"; return; }
@@ -1190,7 +1244,7 @@ document.addEventListener("click", ev => {
   else if (d.hday) { UI.histDay = addDays(UI.histDay, +d.hday); }
   else if (d.hdir) UI.histDir = d.hdir;
   else if (d.hm) UI.histM = d.hm;
-  else if (d.h != null && t.matches(".bars i")) UI.selHour = +d.h;
+  else if (d.h != null && t.matches(".bars i")) { UI.selHour = +d.h; UI.pinAt = pinNow(); }
   else if ("close" in d) { $("sheet").classList.remove("on"); return; }
   else if (d.alert) { S.alerts[d.alert] = !S.alerts[d.alert]; saveSettings(); $("sheetpane").innerHTML = renderSettings(); return; }
   else if (d.pass) { S.passes[d.pass] = !S.passes[d.pass]; saveSettings(); $("sheetpane").innerHTML = renderSettings(); render(); return; }
