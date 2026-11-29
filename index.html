@@ -216,7 +216,7 @@ const liftOpen = (k, iso) => { const M = MTS[k], we = pyDow(iso) >= 5 || isOffDa
 
 let D = null, MAP = null;
 const PREV = { snap: store.get("snap", null), data: store.get("dataSnap", null) };
-const UI = { dest: null, win: null, compare: false, mapMode: store.get("mapMode", "line"), tab: "today", dir: null, selHour: null, openM: store.get("openM", "copper"), weekDay: null, weekDir: "W", crowdM: null, histDay: null, histDir: "W", histM: "copper",
+const UI = { dest: null, win: null, compare: false, mapMode: store.get("mapMode", "line"), tab: "today", dir: null, selHour: null, openM: null, weekDay: null, weekDir: "W", crowdM: null, histDay: null, histDir: "W", histM: null,
   closed: new Set(store.get("closed", [])) };
 
 // ---- Model helpers ----------------------------------------------------------------------------------
@@ -245,8 +245,34 @@ function typicalAt(dow, dir, h) {
   const m = got.reduce((a, x) => a + x.median, 0) / got.length, n = got.reduce((a, x) => a + (x.n || 1), 0) / got.length;
   return g == null ? m : (n * m + PRIOR_DAYS * g) / (n + PRIOR_DAYS);
 }
+// The weekday whose pattern a date follows. GoI70: when a holiday falls on a Monday, Monday afternoon eastbound runs like a
+// typical Sunday with more volume (the holiday boost adds the volume). That's the Monday a holiday period ends on.
+const patternDow = (iso, dir) => dir === "E" && pyDow(iso) === 0 && (D.model.holidays || []).some(x => x[1] === iso) ? 6 : pyDow(iso);
 // Expected delay for a date and hour: typical for the weekday, scaled for holidays and breaks.
-function expected(iso, dir, h) { return r1(typicalAt(pyDow(iso), dir, h) * liftFor(iso)); }
+function expected(iso, dir, h) { return r1(typicalAt(patternDow(iso, dir), dir, h) * liftFor(iso)); }
+
+// ---- GoI70 (I-70 Coalition travel forecast, posted Thursdays) ----------------------------------------------------
+// Its line for a date and direction: this week's issue, else its forecast for the same holiday last season, else its
+// typical winter pattern for the weekday. window/peak are decimal hours.
+function goi70For(iso, dir) {
+  const G = D.goi70; if (!G) return null;
+  const d = (G.days || {})[iso]; if (d && d[dir]) return { kind: "issue", r: d[dir], issued: d.issued };
+  const p = (G.past || {})[iso]; if (p && p[dir]) return { kind: "past", r: p[dir], date: p.date, holiday: p.holiday };
+  const t = ((G.typical || {})[patternDow(iso, dir)] || {})[dir]; if (t) return { kind: "typical", r: t };
+  return null;
+}
+const goi70Win = x => x && !x.r.none ? (x.r.peak || x.r.window) : null;
+function goi70Note(iso, dir) {
+  const x = goi70For(iso, dir); if (!x) return "";
+  const way = dir === "W" ? "going up" : "heading home", w = goi70Win(x);
+  const lead = x.kind === "issue" ? `GoI70 for ${dayLong(iso)} ${way}` : x.kind === "past" ? `GoI70 for ${esc(x.holiday)} ${x.date.slice(0, 4)}, ${dayLong(x.date)} ${way} (this year's forecast posts Thursday)` : `GoI70's typical ${dayLong(iso)} ${way}`;
+  return `<p style="margin:0;font-size:12px;color:#9FB2C1"><a href="${esc(D.goi70.url)}" target="_blank" rel="noopener">${lead}</a>: ${esc(x.r.text)}${w ? ` <span style="white-space:nowrap">(dashed line: ${clock(w[0])} to ${clock(w[1])})</span>` : ""}</p>`;
+}
+// Its window drawn over a 24-hour bar chart: a dashed line across the hours it names.
+function goi70Mark(iso, dir, top) {
+  const w = goi70Win(goi70For(iso, dir)); if (!w) return "";
+  return `<div title="GoI70: ${clock(w[0])} to ${clock(w[1])}" style="position:absolute;left:${(w[0] / 24 * 100).toFixed(2)}%;width:${((w[1] - w[0]) / 24 * 100).toFixed(2)}%;top:${top}px;border-top:2px dashed #9FB2C1;pointer-events:none"></div>`;
+}
 const loggedDay = iso => ((D.recent || {}).days || {})[iso] || null;
 function loggedAt(day, dir, h, rk) {
   if (!day) return null;
@@ -440,7 +466,7 @@ function lineMap(phone, dir) {
   const best = dest();
   (phone ? Object.entries(M.phoneDest).map(([kk, p]) => [kk, p[0], p[1]]) : M.dest.map(([kk, x, y]) => [kk, ...tfD(x, y)])).forEach(([kk, cx, cy]) => {
     const t = tripNow(kk, dir), shut = closedFor(kk, dir).length > 0, lab = MTS[kk].name, tm = shut ? "Closed" : hm(t.minutes), wbox = 26 + 7.4 * lab.length + 8 * tm.length, on = kk === best;
-    out.push(`<g><rect x="${(cx - wbox / 2).toFixed(1)}" y="${(cy - 14).toFixed(1)}" width="${wbox.toFixed(1)}" height="28" rx="14" fill="#15232F" stroke="${on ? "#7FD1FF" : "#3A5266"}" stroke-width="${on ? 2 : 1}"></rect>` +
+    out.push(`<g data-dest="${kk}" style="cursor:pointer"><title>Make ${esc(lab)} your destination</title><rect x="${(cx - wbox / 2).toFixed(1)}" y="${(cy - 14).toFixed(1)}" width="${wbox.toFixed(1)}" height="28" rx="14" fill="#15232F" stroke="${on ? "#7FD1FF" : "#3A5266"}" stroke-width="${on ? 2 : 1}"></rect>` +
       `<text x="${(cx - wbox / 2 + 12).toFixed(1)}" y="${(cy + 4.5).toFixed(1)}" font-size="13" font-weight="600" fill="#EAF1F6">${esc(lab)} <tspan fill="${shut ? TONE_T.r : TONE_T[tone(t.pct)]}" font-weight="500">${tm}</tspan></text></g>`);
   });
   out.push(`</svg>`);
@@ -473,7 +499,8 @@ async function drawRealMap() {
   const best = dest();
   Object.entries(G.pins).forEach(([k, p]) => { const nm = k === "coors" ? "Coors Field" : MTS[k].name, t = k === "coors" ? null : tripNow(k, dir);
     L.circleMarker(p, { radius: k === "coors" ? 6 : 7, color: k === best ? "#7FD1FF" : "#EAF1F6", weight: 2, fillColor: "#0E1A24", fillOpacity: 1 }).addTo(LMAP)
-      .bindTooltip(t ? `${nm} ${closedFor(k, dir).length ? "Closed" : hm(t.minutes)}` : nm, { permanent: true, direction: k === "coors" ? "right" : "top", className: "pinlab" }); });
+      .bindTooltip(t ? `${nm} ${closedFor(k, dir).length ? "Closed" : hm(t.minutes)}` : nm, { permanent: true, direction: k === "coors" ? "right" : "top", className: "pinlab" })
+      .on("click", () => { if (k !== "coors" && MTS[k]) { setDest(k); render(); } }); });
   LMAP.fitBounds(L.latLngBounds(Object.values(G.pins)).pad(0.06));
 }
 
@@ -483,6 +510,10 @@ const isPhone = () => matchMedia("(max-width: 899px)").matches;
 const curDir = () => UI.dir || (nowParts().hour < S.flip ? "W" : "E");
 // Your destination: what you picked this visit, else the page's best pick.
 const dest = () => { const R = ranked(); return UI.dest && isOpen(UI.dest) ? UI.dest : (R[0] || {}).k || "copper"; };
+// One active mountain across Today and History: picking it anywhere (picker, Mountains, Ways list, either map, History) sets the
+// destination, and the Mountains section opens on it. UI.openM is null to follow the destination, "" when the person collapsed it.
+const openMtn = () => UI.openM == null ? dest() : UI.openM;
+function setDest(k) { UI.dest = k; UI.openM = null; UI.histM = null; UI.selHour = null; if (!CAMS) loadCams(); }
 const passLabel = () => [["ikon", "Ikon"], ["epic", "Epic"], ["indy", "Indy"]].filter(([k]) => S.passes[k]).map(x => x[1]).join(", ") || "No pass";
 const seasonWord = iso => { const m = +iso.slice(5, 7), d = +iso.slice(8, 10); return m >= 5 && m <= 10 ? "off-season" : (m === 11 || (m === 12 && d < 15)) ? "early season" : m >= 3 && m <= 4 ? "spring" : "midwinter"; };
 const PIP = (cls = "") => `<span class="pip${cls ? " " + cls : ""}" aria-hidden="true"></span>`;
@@ -653,8 +684,8 @@ function renderRoads(dir, phone) {
   const map = mode === "real" ? `<div id="realmap" style="height:${phone ? 460 : 520}px;border-radius:14px;overflow:hidden;background:#0B1520"></div>` : lineMap(phone, dir);
   const time = w => w.cl.length ? "Closed" : hm(w.t.minutes), dl = w => w.cl.length ? "" : plusMin(w.t.delay);
   const list = phone
-    ? `<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">${ways.map(w => `<li class="row" style="padding:10px 0;border-top:1px solid #22364A"><span style="width:10px;height:10px;border-radius:50%;background:${TONE[w.c]};flex:none"></span><div style="flex:1"><div style="font-weight:600">${esc(w.nm)}</div><div style="font-size:12px;color:#9FB2C1">${esc(w.to)}</div></div><div style="text-align:right"><div class="sg" style="font-size:16px;font-weight:600">${time(w)}</div><div style="font-size:12px;color:${TXT_T(w.c)}">${dl(w)}</div></div></li>`).join("")}</ul>`
-    : `<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">${ways.map(w => `<div class="row" style="gap:10px;padding:8px 12px;border:1px solid #22364A;border-radius:12px"><span style="width:10px;height:10px;border-radius:50%;background:${TONE[w.c]};flex:none"></span><div style="flex:1;min-width:0;line-height:1.25"><div style="font-weight:600">${esc(w.nm.replace(" Pass", ""))}</div><div style="font-size:12px;color:#9FB2C1">${esc(w.to)}</div></div><div class="sg" style="font-size:18px;font-weight:600;white-space:nowrap">${time(w)} <span style="font-size:13px;color:${TXT_T(w.c)}">${dl(w)}</span></div></div>`).join("")}</div>`;
+    ? `<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">${ways.map(w => `<li class="row" data-dest="${w.k}" role="button" tabindex="0" aria-label="Make ${esc(MTS[w.k].name)} your destination" style="padding:10px 0;border-top:1px solid #22364A;cursor:pointer"><span style="width:10px;height:10px;border-radius:50%;background:${TONE[w.c]};flex:none"></span><div style="flex:1"><div style="font-weight:600">${esc(w.nm)}</div><div style="font-size:12px;color:#9FB2C1">${esc(w.to)}</div></div><div style="text-align:right"><div class="sg" style="font-size:16px;font-weight:600">${time(w)}</div><div style="font-size:12px;color:${TXT_T(w.c)}">${dl(w)}</div></div></li>`).join("")}</ul>`
+    : `<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">${ways.map(w => `<div class="row" data-dest="${w.k}" role="button" tabindex="0" aria-label="Make ${esc(MTS[w.k].name)} your destination" style="gap:10px;padding:8px 12px;border:1px solid ${w.k === dest() ? "#2B5573" : "#22364A"};border-radius:12px;cursor:pointer"><span style="width:10px;height:10px;border-radius:50%;background:${TONE[w.c]};flex:none"></span><div style="flex:1;min-width:0;line-height:1.25"><div style="font-weight:600">${esc(w.nm.replace(" Pass", ""))}</div><div style="font-size:12px;color:#9FB2C1">${esc(w.to)}</div></div><div class="sg" style="font-size:18px;font-weight:600;white-space:nowrap">${time(w)} <span style="font-size:13px;color:${TXT_T(w.c)}">${dl(w)}</span></div></div>`).join("")}</div>`;
   // Footer: closures, traction laws, road surface, planned closures.
   const tr = (D.events || []).filter(e => started(e) && e.class === "chainLaws" && !/commercial/i.test(e.title || "")).length;
   const shut = closures().filter(e => /I70|US6|US40|CO119|CO72|US36|I25|CO58|CO93/.test(EV_ROUTE(e.route))).length, plan = plannedClosures().filter(e => EV_ROUTE(e.route) === "I70");
@@ -700,7 +731,7 @@ function renderPlanner(iso, dir, hour, phone) {
   const bars = vals.map((m, h) => { const p = m / base, c = TONE[tone(p)], fut = !H.logged[h], lv = H.live[h], ring = h === sel ? "outline:2px solid #EAF1F6;outline-offset:" + (phone ? 1 : 2) + "px;" : "";
     return `<div data-ph="${h}" class="${fut ? "hatch" : ""}" title="${clock(h)}: ${plusMin(m)} min${fut ? " (forecast)" : lv ? " (now)" : " (logged)"}" style="flex:1;height:${Math.max(4, Math.round(m / mx * Hpx))}px;border-radius:${phone ? 3 : 4}px ${phone ? 3 : 4}px 0 0;color:${c};background-color:${fut ? "transparent" : c};opacity:${h < 5 && !M.eldora ? 0.55 : 1};${ring}cursor:pointer"></div>`; }).join("");
   const { minute } = nowParts(), nowX = ((hour + minute / 60) / 24 * 100).toFixed(1);
-  const chart = `<div style="position:relative;height:${phone ? 96 : 150}px;display:flex;align-items:flex-end;gap:${phone ? 3 : 4}px;border-bottom:1px solid #3A5266;padding-top:${phone ? 20 : 24}px">${bars}<div style="position:absolute;left:${nowX}%;top:0;bottom:0;width:2px;background:#7FD1FF;pointer-events:none"></div><span style="position:absolute;left:${nowX}%;top:-2px;transform:translateX(-50%);font-size:${phone ? 11 : 12}px;font-weight:600;color:#0E1A24;background:#7FD1FF;border-radius:6px;padding:0 ${phone ? 6 : 8}px;white-space:nowrap">${phone ? "Now" : "Now " + clock(hour + minute / 60).replace(/ (AM|PM)$/, "")}</span></div>
+  const chart = `<div style="position:relative;height:${phone ? 96 : 150}px;display:flex;align-items:flex-end;gap:${phone ? 3 : 4}px;border-bottom:1px solid #3A5266;padding-top:${phone ? 20 : 24}px">${bars}${M.eldora ? "" : goi70Mark(iso, dir, phone ? 24 : 30)}<div style="position:absolute;left:${nowX}%;top:0;bottom:0;width:2px;background:#7FD1FF;pointer-events:none"></div><span style="position:absolute;left:${nowX}%;top:-2px;transform:translateX(-50%);font-size:${phone ? 11 : 12}px;font-weight:600;color:#0E1A24;background:#7FD1FF;border-radius:6px;padding:0 ${phone ? 6 : 8}px;white-space:nowrap">${phone ? "Now" : "Now " + clock(hour + minute / 60).replace(/ (AM|PM)$/, "")}</span></div>
     <div class="row" style="justify-content:space-between;font-size:12px;color:#9FB2C1;margin-top:${phone ? -6 : 6}px">${phone ? "<span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span>" : "<span>12 AM</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>12 AM</span>"}</div>`;
   // Compare mountains: the same hour to each mountain, and each one's best hour in the window.
   const cmp = cmpOn ? `<div style="display:grid;grid-template-columns:repeat(${phone ? 2 : 4},minmax(0,1fr));gap:8px">${MKEYS.filter(isOpen).map(kk => { const h2 = hourly(kk, iso, dir, hour), v2 = h2.vals[sel] || 0, w2 = inWin.filter(h => !(h2.shut && h === hour)), b2 = w2.length ? w2.reduce((a, h) => h2.vals[h] < h2.vals[a] - 0.5 ? h : a, w2[0]) : sel, x2 = h2.shut && sel === hour;
@@ -712,13 +743,13 @@ function renderPlanner(iso, dir, hour, phone) {
     const sum = `${shutNow ? "Closed now" : `${hm(base + cur)}, ${plusMin(cur)} min`} · best ${best ? (best.lbl === "Now" ? "now" : best.lbl.replace("–", " to ")) : "n/a"} · ${flat ? "no slow hour ahead" : `worst ${worst.lbl.replace(/^Now/, "now").replace("–", " to ")}, ${plusMin(worst.val)}`}`;
     const body = `<div class="row" style="justify-content:space-between">${pick}<button data-compare style="padding:0;border:0;background:none;font:600 12px Inter;color:#7FD1FF;cursor:pointer">${cmpOn ? "Hide compare" : "Compare"}</button></div>
       <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px">${WINS.map((_, i) => chip(i, false)).join("")}</div>
-      ${shutBox}<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stats.join("")}</div>${chart}${cmp}${note}`;
+      ${shutBox}<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stats.join("")}</div>${chart}${cmp}${note}${M.eldora ? "" : goi70Note(iso, dir)}`;
     return pmod("plan", titleTxt, sum, body, "Departure planner");
   }
   return `<section class="card" style="display:flex;flex-direction:column;gap:16px;padding:24px" aria-label="Departure planner">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px"><h2 class="sg" style="margin:0;font-size:28px;font-weight:600">${titleTxt} <span style="font-size:16px;font-weight:500">${pick}</span></h2>
       <div style="display:flex;gap:6px;flex-wrap:wrap">${WINS.map((_, i) => chip(i, true)).join("")}<button class="chip" data-compare style="height:36px;padding:0 14px;color:#7FD1FF;border-color:#2B5573;${cmpOn ? "background:#13283A" : "background:none"};cursor:pointer">Compare mountains</button></div></div>${shutBox}
-    <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end"><div style="display:flex;gap:40px;flex:0 0 auto">${stats.join("")}</div><div style="flex:1 1 520px;min-width:0">${chart}</div></div>${cmp}${note}</section>`;
+    <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end"><div style="display:flex;gap:40px;flex:0 0 auto">${stats.join("")}</div><div style="flex:1 1 520px;min-width:0">${chart}</div></div>${cmp}${note}${M.eldora ? "" : goi70Note(iso, dir)}</section>`;
 }
 
 // Crowd by hour for one mountain: estimated from the expected drive up until the crowd log has a season.
@@ -793,7 +824,7 @@ function renderMountains(R, dir, phone) {
   const sub = r => `${esc(MTS[r.k].route)}${r.k === dk ? " · your destination" : ""}`;
   const lifts = k => { const d = liftsDelta(k); return `${esc(statusOf(k).lifts || "n/a")}${d ? ` <span style="color:${d > 0 ? "#5BE3A1" : "#FF8A7F"};font-size:12px">${d > 0 ? "+" : "−"}${Math.abs(d)}</span>` : ""}`; };
   if (!phone) {
-    const rows = R.map((r, i) => { const M = MTS[r.k], on = UI.openM === r.k, t = tripNow(r.k, dir), cr = r.crowd;
+    const rows = R.map((r, i) => { const M = MTS[r.k], on = openMtn() === r.k, t = tripNow(r.k, dir), cr = r.crowd;
       return `<tr style="background:${on ? "#13283A" : "transparent"}"><td class="sg" style="font-weight:700;color:#9FB2C1">${i + 1}</td>
         <td><button data-m="${r.k}" aria-expanded="${on}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:#EAF1F6;font:inherit;text-align:left;cursor:pointer"><span class="pip mid" style="${on ? "" : "background:#7FD1FF"}" aria-hidden="true"></span><span><span class="sg" style="display:block;font-size:18px;font-weight:600">${esc(M.name)}</span><span style="display:block;font-size:12px;color:#9FB2C1">${sub(r)}</span></span></button></td>
         <td>${r1(r.s.new24)} in</td><td style="color:#7FD1FF;font-weight:600">${r1(r.s.fc24)} in</td><td>${lifts(r.k)}</td>
@@ -809,7 +840,7 @@ function renderMountains(R, dir, phone) {
     return `<section class="card" style="display:flex;flex-direction:column;gap:8px;padding:24px 24px 12px" aria-label="Mountains"><div class="row" style="justify-content:space-between"><h2 class="sg" style="margin:0;font-size:20px;font-weight:600">Mountains</h2><span style="font-size:12px;color:#9FB2C1">Tap a mountain for details · ${esc(passLabel())} · lift reports at ${esc((st.checked || "").replace(/^.*, /, ""))} · <a href="#" data-settings>change passes</a></span></div>
       <div style="overflow-x:auto"><table class="mt2" style="width:100%;border-collapse:collapse;min-width:1040px"><thead><tr><th style="width:40px">#</th><th>Mountain</th><th>New 24 h</th><th>Next 24 h</th><th>Lifts</th><th>Crowd now</th><th>Drive now</th><th>Flags</th><th style="width:150px">Score</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
   }
-  const cards = R.map((r, i) => { const M = MTS[r.k], on = UI.openM === r.k, t = tripNow(r.k, dir), cr = r.crowd;
+  const cards = R.map((r, i) => { const M = MTS[r.k], on = openMtn() === r.k, t = tripNow(r.k, dir), cr = r.crowd;
     const head = `<button data-m="${r.k}" aria-expanded="${on}" style="display:flex;align-items:baseline;gap:12px;width:100%;min-height:48px;padding:0;border:0;background:none;color:#EAF1F6;font:inherit;text-align:left;cursor:pointer"><span style="flex:1;min-width:0"><span class="sg" style="display:block;font-size:20px;font-weight:600">${i + 1}.&nbsp;${esc(M.name)}</span><span style="display:block;font-size:12px;color:#9FB2C1">${sub(r)}</span><span style="display:block;font-size:12px;color:#9FB2C1;white-space:nowrap">${r1(r.s.new24)}&nbsp;in new · ${r1(r.s.fc24)}&nbsp;in next 24&nbsp;h</span></span><span style="text-align:right"><span class="sg" style="display:block;font-size:20px;font-weight:600">${hm(t.minutes)}</span><span style="display:block;font-size:12px;color:${TXT_T(tone(t.pct))}">${plusMin(t.delay)}</span></span><span class="pip" style="${on ? "" : "background:#7FD1FF"}" aria-hidden="true"></span></button>`;
     const chips = `<div style="display:flex;flex-wrap:wrap;gap:6px">${flagChips(r)}</div>`;
     const det = on ? `<div style="display:flex;flex-direction:column;gap:12px"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div><div class="kick">New 24 h</div><div style="font-weight:600">${r1(r.s.new24)} in</div></div><div><div class="kick">Next 24 h</div><div style="font-weight:600;color:#7FD1FF">${r1(r.s.fc24)} in</div></div><div><div class="kick">Lifts</div><div style="font-weight:600">${lifts(r.k)}</div></div></div>
@@ -856,7 +887,9 @@ function renderWeek() {
   if (!UI.weekDay || !days.includes(UI.weekDay)) UI.weekDay = days.reduce((a, iso) => (best[iso] && (!best[a] || best[iso].score > best[a].score)) ? iso : a, days[0]);
   const sel = UI.weekDay, phone = isPhone(), b = best[sel] ? best[sel].k : MKEYS[0];
   const grid = weekGrid(days, S2, best, sel, phone);
-  const call = weekCall(sel, b, S2, phone), plan = weekPlanner(sel, b, phone), crowd = weekCrowd(sel, b, phone), why = weekWhy(sel, S2, best, phone), others = weekOthers(sel, S2, best, phone);
+  // The call names each day's best pick; the planner and crowd follow your destination once you've picked one.
+  const mine = UI.dest && isOpen(UI.dest) ? UI.dest : b;
+  const call = weekCall(sel, b, S2, phone), plan = weekPlanner(sel, mine, phone), crowd = weekCrowd(sel, mine, phone), why = weekWhy(sel, S2, best, phone), others = weekOthers(sel, S2, best, phone);
   const foot = `<footer style="font-size:12px;color:#9FB2C1;padding:4px 4px 0">Snow: NWS plus 4 models. Traffic: the logger's model of past days like this one. Crowd: estimated from traffic until the crowd log has a season. <a href="#data">About this dashboard</a></footer>`;
   if (phone) return `${grid}${call}${plan}${crowd}${why}${others}${foot}`;
   return `${grid}<div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start"><div style="display:flex;flex-direction:column;gap:20px">${call}${plan}${crowd}</div><div style="display:flex;flex-direction:column;gap:20px">${why}${others}</div></div>${foot}`;
@@ -932,7 +965,7 @@ function weekPlanner(iso, b, phone) {
   const stats = [st(`At ${clock(at)}`, hm(M.base + vals[at]), `${plusMin(vals[at])} min`, TXT_T(tone(vals[at] / M.base))), st("Clear", clear[0], `${plusMin(clear[1])} min`, "#5BE3A1"),
     st("Worst", vals[worst] < 1 ? "None" : clock(worst), `${plusMin(vals[worst])} min`, TXT_T(tone(vals[worst] / M.base)))];
   const mx = Math.max(30, ...vals), Hp = phone ? 64 : 84;
-  const bars = `<div style="height:${phone ? 90 : 110}px;display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid #3A5266">${vals.map((m, h) => { const c = TONE[tone(m / M.base)];
+  const bars = `<div style="position:relative;height:${phone ? 90 : 110}px;display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid #3A5266">${M.eldora ? "" : goi70Mark(iso, dir, 6)}${vals.map((m, h) => { const c = TONE[tone(m / M.base)];
     return `<div class="hatch" title="${clock(h)}: ${plusMin(m)} min" style="flex:1;height:${Math.max(4, Math.round(m / mx * Hp))}px;border-radius:3px 3px 0 0;color:${c};outline:${h === at ? "2px solid #EAF1F6" : "none"};outline-offset:1px"></div>`; }).join("")}</div>
     <div class="row" style="justify-content:space-between;font-size:12px;color:#9FB2C1;margin-top:${phone ? -6 : 6}px">${phone ? "<span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span>" : "<span>12 AM</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>12 AM</span>"}</div>`;
   const src = trafficSource(iso), tag = (dayTags(iso)[0] || "").replace(/[:;(].*$/, "").trim();
@@ -942,9 +975,9 @@ function weekPlanner(iso, b, phone) {
   const seg = (d, n) => `<button data-wdir="${d}" style="height:32px;padding:0 ${phone ? 12 : 14}px;border:0;border-radius:999px;background:${dir === d ? "#EAF1F6" : "none"};color:${dir === d ? "#0E1A24" : "#9FB2C1"};font:${dir === d ? 600 : 500} 12px Inter;cursor:pointer">${n}</button>`;
   const toggle = `<div role="group" aria-label="Direction" style="display:flex;border:1px solid #22364A;border-radius:999px;padding:2px">${seg("W", phone ? "Up" : "Going up")}${seg("E", phone ? "Home" : "Heading home")}</div>`;
   const sum = `${dir === "W" ? (p.upPeak >= 10 ? `${p.leave}, ${plusMin(vals[at])} min` : "No rush going up") : `Best ${clock(at)}`} · worst ${clock(worst)}, ${plusMin(vals[worst])}`;
-  if (phone) return pmod("wplan", `${dayLong(iso)} to ${esc(M.name)}`, esc(sum), `<div class="row" style="justify-content:space-between">${toggle}</div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stats.join("")}</div>${bars}<p style="margin:0;font-size:12px;color:#9FB2C1">${esc(note)}</p>`, `${dayLong(iso)} departure planner`);
+  if (phone) return pmod("wplan", `${dayLong(iso)} to ${esc(M.name)}`, esc(sum), `<div class="row" style="justify-content:space-between">${toggle}</div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stats.join("")}</div>${bars}<p style="margin:0;font-size:12px;color:#9FB2C1">${esc(note)}</p>${M.eldora ? "" : goi70Note(iso, dir)}`, `${dayLong(iso)} departure planner`);
   return `<section class="card" style="display:flex;flex-direction:column;gap:14px;padding:20px 24px" aria-label="${dayLong(iso)} departure planner"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 class="sg" style="margin:0;font-size:20px;font-weight:600">${dayLong(iso)}, ${dir === "W" ? `Coors to ${esc(M.name)}` : `${esc(M.name)} to Coors`}</h2>${toggle}</div>
-    <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end"><div style="display:flex;gap:32px;flex:0 0 auto">${stats.join("")}</div><div style="flex:1 1 320px;min-width:0">${bars}</div></div><p style="margin:0;font-size:12px;color:#9FB2C1">${esc(note)}</p></section>`;
+    <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end"><div style="display:flex;gap:32px;flex:0 0 auto">${stats.join("")}</div><div style="flex:1 1 320px;min-width:0">${bars}</div></div><p style="margin:0;font-size:12px;color:#9FB2C1">${esc(note)}</p>${M.eldora ? "" : goi70Note(iso, dir)}</section>`;
 }
 function weekCrowd(iso, b, phone) {
   const k = UI.crowdM || b, M = MTS[k], open = liftOpen(k, iso), close = M.close;
@@ -1034,7 +1067,7 @@ function renderHistory(H) {
       <div><div class="kick">Crowd</div><div class="big v">n/a</div><div class="sub muted">crowd log starts with 2.0</div></div></div>`;
   const summary = mod("hsum", `<h1 class="call" style="font-size:26px">${esc(head)}</h1>`, "", sumBody, { call: true, cls: "call", label: "Day summary", kick: `<span class="kick">${esc((dayTags(iso)[0] || dayLong(iso)).replace(/:.*$/, ""))} · logged</span>` });
   // Planner, logged
-  const k = UI.histM, dir = UI.histDir, rk = MTS[k].eldora ? "eldora_boulder" : null, base = MTS[k].eldora ? 66 : MTS[k].base;
+  const k = UI.histM || dest(), dir = UI.histDir, rk = MTS[k].eldora ? "eldora_boulder" : null, base = MTS[k].eldora ? 66 : MTS[k].base;
   const vals = [...Array(24).keys()].map(h => loggedAt(day, dir, h, rk));
   const win = dir === "W" ? [5, 11] : [11, 19], inW = [...Array(win[1] - win[0]).keys()].map(i => i + win[0]).filter(h => vals[h] != null);
   const bH = inW.length ? inW.reduce((a, h) => vals[h] < vals[a] - 0.5 ? h : a, inW[0]) : null, wH = inW.length ? inW.reduce((a, h) => vals[h] > vals[a] ? h : a, inW[0]) : null;
@@ -1074,6 +1107,10 @@ function renderModelDid(iso) {
         ${(() => { const LBL = { fri_pm_W: "Friday evening going up", sat_am_W: "Saturday morning going up", sun_am_W: "Sunday morning going up", sat_pm_E: "Saturday afternoon coming home", sun_pm_E: "Sunday afternoon coming home" }; const miss = Object.entries(g.error_min || {}).filter(([kk, v]) => !kk.includes(":") && v >= 15).sort((a, b) => b[1] - a[1]);
           return `${miss.length ? `<p style="margin:0;font-size:14px;color:#C9D6E0">Biggest misses: ${miss.map(([kk, v]) => `${LBL[kk] || kk} (off ${Math.round(v)} min)`).join(" and ")}. Crowd predictions get graded here too once the crowd log has a season.</p>` : ""}<a href="#history" data-hgo="${g.weekend}" style="font-size:12px;font-weight:600">Open ${esc(dayMed(g.weekend).replace(",", ""))} ›</a>`; })()}` : "");
   }
+  // GoI70's forecast for the day against the logged road, once the day is fully logged.
+  const gg = ((D.goi70 || {}).graded || {})[iso];
+  if (gg) body += `<div style="display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)"><span class="kick">GoI70's forecast</span>${[["W", "Going up"], ["E", "Heading home"]].filter(([d]) => gg[d]).map(([d, n]) => { const x = gg[d];
+      return `<p style="margin:0;font-size:13px;color:#C9D6E0"><b style="color:${x.hit === true ? "#5BE3A1" : x.hit === false ? "var(--ambert)" : "#9FB2C1"}">${n}: ${x.hit === true ? "right" : x.hit === false ? "missed" : "no call"}.</b> Said "${esc(x.said || "")}" Logged peak ${plusMin(x.logged_peak[1])} min at ${clock(x.logged_peak[0])}${x.busy ? `, slow ${clock(x.busy[0])} to ${clock(x.busy[1])}` : ""}.</p>`; }).join("")}<span class="small muted">Right means quiet when it said no delays (logged peak under 15 min) or the peak inside its window. Its minutes are against a normal day, ours against an empty road.</span></div>`;
   return mod("hmodel", "How the model did", p && p.mean_error_min != null ? `Off by ${r1(p.mean_error_min)} min on average` : `No forecast to grade for ${dayLong(iso)}`, body, { label: "How the model did" });
 }
 
@@ -1129,7 +1166,8 @@ function renderData() {
   const srcRows = [["TomTom routes and stretches", "Every 15 min", src.tomtom_routing, `about ${Math.round(ttCalls / Math.max(1, dayOfMonth))} of 2,500 free calls a day`, "routes"],
     ["CDOT speeds and travel times", "Every 15 min", src.last_run, "", "cdot"], ["NWS forecast", "Hourly", src.forecast, "", "forecast"], ["Open-Meteo outlook", "Every 3 hours", src.outlook, "", "outlook"],
     ["SNOTEL snow", "Hourly", src.snotel ? src.snotel.replace(" ", "T") + ":00-07:00" : null, "", "snotel"], ["Resort lifts and trails", "Twice a day", null, (D.status || {}).checked || "", "resort_status"],
-    ["COtrip cameras", "Daily", src.cameras, "", "cameras"]].map(([n, cad, at, x, key]) => { const e = errs[key] || 0, a = age(at), st = e >= 3 ? "a" : a != null && a > 240 && !/Daily|Twice/.test(cad) ? "a" : "g";
+    ["COtrip cameras", "Daily", src.cameras, "", "cameras"],
+    ["GoI70 travel forecast", "Every 3 hours (posted Thursdays)", (D.goi70 || {}).checked, (() => { const b = (D.goi70 || {}).backfill; return b ? (b.left ? `past seasons: ${b.done} of ${b.done + b.left} archived pages read` : `past seasons: ${b.done} archived pages read`) : ""; })(), "goi70"]].map(([n, cad, at, x, key]) => { const e = errs[key] || 0, a = age(at), st = e >= 3 ? "a" : a != null && a > 240 && !/Daily|Twice/.test(cad) ? "a" : "g";
       return `<li class="row" style="gap:10px;align-items:flex-start"><span class="dot" style="width:8px;height:8px;margin-top:6px;background:${TONE[st]}"></span><span style="flex:1;min-width:0"><b style="display:block">${n}</b><span class="small muted">${cad}${at ? " · " + esc(fmtDayTime(at)) : ""}${x ? " · " + esc(x) : ""}${e ? ` · ${e} error${e > 1 ? "s" : ""} in 48 h, retried` : ""}</span></span><span class="small" style="font-weight:600;color:${TONE_T[st]}">${st === "g" ? "OK" : "Flaky"}</span></li>`; }).join("") +
     (() => { const cs = src.crowd_sources || [], on = cs.filter(c => c.status === "trial").map(c => ({ last_mile: "last mile", cameras: "cameras", parking: "parking", lifts: "lifts open", waits: "lift waits" })[c.key] || c.key), next = cs.filter(c => c.status === "not yet").map(c => ({ parking: "parking" })[c.key] || c.key), skip = cs.filter(c => c.status === "skipped").map(c => ({ app_waits: "app lift waits" })[c.key] || c.key);
       const st = on.length ? (crowdOn ? "g" : "a") : "n";
@@ -1146,7 +1184,7 @@ function renderData() {
   const FDESC = { "dashboard.json": ["Everything the page shows, one file · Every run", 1], travel: ["CDOT travel times · 15 min"], routes: ["TomTom trip times, every route · 15 min"], speed: ["Speeds by stretch · 15 min"], forecast: ["NWS forecasts as issued · Hourly"],
     snotel: ["Snow depth and temps · Hourly"], outlook: ["Five-model snow outlook · Every 3 hours"], history: ["Delay by hour, every day · Daily"], "traffic_model.json": ["Model, coverage and grades · Daily"], crowd: ["Crowd readings by source · 30 min", 1],
     "daily_predictions.json": ["Each day's forecast and its grade · Daily", 1], errors: ["Every failed fetch · As they happen"], events: ["COtrip closures and traction laws · 15 min"], road_conditions: ["CDOT road surface reports · When they change"], resort_status: ["Lifts and trails · Twice a day"],
-    "cameras.json": ["COtrip camera list · Daily"], "calendar.json": ["Holidays, breaks and blackouts"], "resort_status.json": ["Latest lifts and trails"], "routes_now.json": ["Latest trip times with route shapes · 15 min"], "outlook.json": ["Latest five-model outlook"], "recent.json": ["Last 14 days, by hour"], "state.json": ["Logger state between runs"] };
+    "cameras.json": ["COtrip camera list · Daily"], "calendar.json": ["Holidays, breaks and blackouts"], "resort_status.json": ["Latest lifts and trails"], "routes_now.json": ["Latest trip times with route shapes · 15 min"], "outlook.json": ["Latest five-model outlook"], "recent.json": ["Last 14 days, by hour"], "state.json": ["Logger state between runs"], "goi70.json": ["GoI70 forecasts as issued, past seasons from the Wayback Machine, and grades · Every 3 hours", 1] };
   const ORDER = ["dashboard.json", "travel", "routes", "speed", "forecast", "snotel", "outlook", "history", "traffic_model.json", "crowd", "daily_predictions.json", "errors"];
   const fkey = pth => FDESC[pth] ? pth : pth.split("/")[0];
   const flist = [{ path: "dashboard.json", bytes: null }].concat((D.files || []).filter(f => /\.[a-z]+$/.test(f.path) && f.path !== "dashboard.json"))
@@ -1220,6 +1258,8 @@ function render() {
   $("main").innerHTML = `<div style="display:flex;flex-direction:column;gap:${isPhone() ? 14 : 20}px">${html}</div>`;
   drawRealMap();
 }
+// Rows that act as buttons (role="button" on a li or div) answer Enter and Space like buttons do.
+document.addEventListener("keydown", ev => { const t = ev.target; if ((ev.key === "Enter" || ev.key === " ") && t && t.getAttribute && t.getAttribute("role") === "button" && t.tagName !== "BUTTON") { ev.preventDefault(); t.click(); } });
 document.addEventListener("click", ev => {
   const t = ev.target.closest("[data-hgo],[data-pick],[data-dest],[data-win],[data-compare],[data-dismiss],[data-goweek],[data-settings],[data-ph],[data-mapmode],[data-tog],[data-dir],[data-m],[data-day],[data-wdir],[data-cm],[data-hday],[data-hdir],[data-hm],[data-close],[data-alert],[data-pass],[data-flip],[data-season],.bars i[data-h]");
   if (!t) return;
@@ -1227,7 +1267,7 @@ document.addEventListener("click", ev => {
   if (d.tog) { if (!isPhone()) return; const sec = $("m-" + d.tog); const c = !sec.classList.contains("closed"); sec.classList.toggle("closed", c); t.setAttribute("aria-expanded", !c); c ? UI.closed.add(d.tog) : UI.closed.delete(d.tog); store.set("closed", [...UI.closed]); return; }
   if (d.hgo) { ev.preventDefault(); UI.histDay = d.hgo; render(); return; }
   if ("pick" in d) { openSheet(renderPicker(), false); return; }
-  if (d.dest) { UI.dest = d.dest; UI.selHour = null; $("sheet").classList.remove("on"); }
+  if (d.dest) { setDest(d.dest); $("sheet").classList.remove("on"); }
   else if (d.win != null) { UI.win = +d.win; UI.selHour = null; UI.pinAt = pinNow(); }
   else if ("compare" in d) UI.compare = !UI.compare;
   else if (d.ph != null) { UI.selHour = +d.ph; UI.pinAt = pinNow(); }
@@ -1237,13 +1277,13 @@ document.addEventListener("click", ev => {
   else if ("settings" in d) { ev.preventDefault(); openSheet(renderSettings(), true); return; }
   else if (d.mapmode) { UI.mapMode = d.mapmode; store.set("mapMode", UI.mapMode); }
   else if (d.dir) { UI.dir = d.dir; UI.selHour = null; UI.win = null; }
-  else if (d.m) { UI.openM = UI.openM === d.m ? "" : d.m; store.set("openM", UI.openM); if (UI.openM && !CAMS) loadCams(); }
+  else if (d.m) { if (d.m === dest() && openMtn() === d.m) UI.openM = ""; else setDest(d.m); }
   else if (d.day) { UI.weekDay = d.day; UI.crowdM = null; }
   else if (d.wdir) UI.weekDir = d.wdir;
-  else if (d.cm) UI.crowdM = d.cm;
+  else if (d.cm) { setDest(d.cm); UI.crowdM = null; }
   else if (d.hday) { UI.histDay = addDays(UI.histDay, +d.hday); }
   else if (d.hdir) UI.histDir = d.hdir;
-  else if (d.hm) UI.histM = d.hm;
+  else if (d.hm) setDest(d.hm);
   else if (d.h != null && t.matches(".bars i")) { UI.selHour = +d.h; UI.pinAt = pinNow(); }
   else if ("close" in d) { $("sheet").classList.remove("on"); return; }
   else if (d.alert) { S.alerts[d.alert] = !S.alerts[d.alert]; saveSettings(); $("sheetpane").innerHTML = renderSettings(); return; }
@@ -1283,7 +1323,7 @@ async function load(first) {
         const dp = store.get("dataSnap", null);
         if (!dp || Date.now() - Date.parse(dp.seen) > 30 * 6e4) store.set("dataSnap", { at: D.updated, seen: new Date().toISOString(), days: D.model.days_logged || 0, conf: Math.round((D.model.confidence || 0) * 100) });
       }
-      if (UI.openM) loadCams();
+      if (openMtn()) loadCams();
     }
   } catch (e) {
     console.error(e);
