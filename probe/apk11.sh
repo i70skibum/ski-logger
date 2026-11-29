@@ -6,10 +6,14 @@ set -u
 curl -sL -o apkeep https://github.com/EFForg/apkeep/releases/latest/download/apkeep-x86_64-unknown-linux-gnu && chmod +x apkeep
 ./apkeep --version 2>&1; ./apkeep --help 2>&1 | sed -n 1,60p
 mkdir -p apks probe_out/r11
+# Ian accepted APKPure's risks at 11:31 (it's an unofficial mirror): the app files are only read as text here, never run.
+echo "-- apkeep's APKPure acknowledgment strings"; strings -n 5 apkeep | grep -iE -B3 -A3 "danger|acknowledg|risk|USAGE-apkpure" | head -40
+OPTS=$(strings -n 5 apkeep | grep -oiE "[a-z_]*(acknowledg|danger|risk|understand|accept)[a-z_]*" | sort -u | tr '\n' ' ')
+echo "-- candidate option names: $OPTS"
 for pkg in "$@"; do
-  for args in "-d apk-pure" "-d apk-pure -o accept_tos=true" "--download-source apk-pure"; do
+  for args in $(for o in $OPTS accept_risks i_understand_the_risks acknowledge_dangers; do echo "-o${o}=true"; done); do
     ls apks | grep -q "$pkg" && break
-    echo ">>> ./apkeep -a $pkg $args apks/"; ./apkeep -a "$pkg" $args apks/ 2>&1 | tail -4
+    echo ">>> ./apkeep -a $pkg -d apk-pure $args apks/"; ./apkeep -a "$pkg" -d apk-pure "$args" apks/ 2>&1 | tail -3
   done
 done
 ls -la apks
