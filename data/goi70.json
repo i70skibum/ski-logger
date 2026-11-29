@@ -1,10 +1,141 @@
 {
  "backfill": {
-  "done": 24,
+  "done": 28,
   "failed": 0,
-  "left": 116
+  "left": 112
  },
  "forecasts": {
+  "2024-12-20": {
+   "days": {
+    "2024-12-20": {
+     "E": {
+      "delay": [
+       30,
+       30
+      ],
+      "label": "Friday EB",
+      "none": false,
+      "peak": null,
+      "text": "Returning day skiers could be plentiful between 2:00 and 6:30 p.m. Last year on this weekend, there were 30 minutes of delay between Silverthorne and C470.",
+      "times": [
+       14.0,
+       18.5
+      ],
+      "window": [
+       14.0,
+       18.5
+      ]
+     },
+     "W": {
+      "delay": [
+       20,
+       20
+      ],
+      "label": "Friday WB",
+      "none": false,
+      "peak": null,
+      "text": "As folks head to the slopes, there could be delays of 20 minutes between 7:00 a.m. and 11:00 a.m. Traffic volume will be moderate 3:30-6:00 p.m. with most of the slowing occurring at Floyd Hill and the Eisenhower Tunnel approach.",
+      "times": [
+       7.0,
+       11.0,
+       15.5,
+       18.0
+      ],
+      "window": [
+       7.0,
+       18.0
+      ]
+     }
+    },
+    "2024-12-21": {
+     "E": {
+      "delay": [
+       30,
+       30
+      ],
+      "label": "Saturday EB",
+      "none": false,
+      "peak": null,
+      "text": "Slow travel is likely between 2:00 p.m. and 6:30 p.m. with 30 minutes of extra travel time.",
+      "times": [
+       14.0,
+       18.5
+      ],
+      "window": [
+       14.0,
+       18.5
+      ]
+     },
+     "W": {
+      "delay": [
+       30,
+       30
+      ],
+      "label": "Saturday WB",
+      "none": false,
+      "peak": null,
+      "text": "There will be moderate traffic congestion between 6:00 a.m. and 11:00 a.m. with approximately 30 minutes extra travel time from C470 to Silverthorne.",
+      "times": [
+       6.0,
+       11.0
+      ],
+      "window": [
+       6.0,
+       11.0
+      ]
+     }
+    },
+    "2024-12-22": {
+     "E": {
+      "delay": [
+       50,
+       50
+      ],
+      "label": "Sunday EB",
+      "none": false,
+      "peak": null,
+      "text": "Traffic will build around 11:30 a.m. and continue until approximately 6:00 p.m. Delays of approximately 50 minutes are possible between Silverthorne and C470.",
+      "times": [
+       11.5,
+       18.0
+      ],
+      "window": [
+       11.5,
+       18.0
+      ]
+     },
+     "W": {
+      "delay": [
+       15,
+       15
+      ],
+      "label": "Sunday WB",
+      "none": false,
+      "peak": null,
+      "text": "Traffic will be slow from 6:30-11:00 a.m. as day skiers head to the mountains. Traffic could result in approximately 15 minutes of delay.",
+      "times": [
+       6.5,
+       11.0
+      ],
+      "window": [
+       6.5,
+       11.0
+      ]
+     }
+    }
+   },
+   "end": "2024-12-22",
+   "issued": "2024-12-18T14:51:54-07:00",
+   "raw": "Mountain weather will be a mix of sun and clouds with temps in the 40s. There is no snow in the forecast. Typical weekend traffic patterns are expected and detailed below.\nFriday WB \u2013 As folks head to the slopes, there could be delays of 20 minutes between 7:00 a.m. and 11:00 a.m. Traffic volume will be moderate 3:30-6:00 p.m. with most of the slowing occurring at Floyd Hill and the Eisenhower Tunnel approach.\nFriday EB \u2013 Returning day skiers could be plentiful between 2:00 and 6:30 p.m. Last year on this weekend, there were 30 minutes of delay between Silverthorne and C470.\nSaturday WB \u2013 There will be moderate traffic congestion between 6:00 a.m. and 11:00 a.m. with approximately 30 minutes extra travel time from C470 to Silverthorne.\nSaturday EB \u2013 Slow travel is likely between 2:00 p.m. and 6:30 p.m. with 30 minutes of extra travel time.\nSunday WB \u2013 Traffic will be slow from 6:30-11:00 a.m. as day skiers head to the mountains. Traffic could result in approximately 15 minutes of delay.\nSunday EB \u2013Traffic will build around 11:30 a.m. and continue until approximately 6:00 p.m. Delays of approximately 50 minutes are possible between Silverthorne and C470.\n*The GoI70.com Travel Forecast is based on historical data, along with an estimation of how weather, construction, public events and other factors might impact travel.\nI-70 DAILY SNOW\nPowered by\nUpdate:\nSunny skies and very mild temps continue through Sunday. Very light snow possible on Monday and Tuesday. Light to moderate snowfall on Christmas Day. Storms should continue to roll through Colorado every 2-3 days as we end 2024 and flip the calendar into 2025.\nRead this post at OpenSnow",
+   "source": "wayback 20241220212102",
+   "start": "2024-12-20",
+   "summary": [
+    "Mountain weather will be a mix of sun and clouds with temps in the 40s. There is no snow in the forecast. Typical weekend traffic patterns are expected and detailed below."
+   ],
+   "title": "Weekend Travel Forecast: December 20-22",
+   "unplaced": [],
+   "update": "Sunny skies and very mild temps continue through Sunday. Very light snow possible on Monday and Tuesday. Light to moderate snowfall on Christmas Day. Storms should continue to roll through Colorado every 2-3 days as we end 2024 and flip the calendar into 2025."
+  },
   "2024-12-23": {
    "days": {},
    "end": "2024-12-26",
@@ -1857,5 +1988,5 @@
   }
  },
  "typical_as_of": "2025-09-18T17:09:54-06:00",
- "updated": "2026-11-28T20:31:01-07:00"
+ "updated": "2026-11-28T20:45:58-07:00"
 }
