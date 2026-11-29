@@ -512,9 +512,14 @@ SPEED_BOX = {"lon": (-107.36, -104.98), "lat": (39.45, 39.85)}   # east edge: I-
 MIN_CONFIDENCE = 50  # CDOT confidence score; below this the speed is left blank
 
 
+CDOT_RAW = {}   # endpoint -> what this run fetched, so the coverage check reuses it
+
+
 def cdot_get(ep, key):
     resp = fetch_json(CDOT_API.format(ep=ep, key=key), {"Accept": "application/json"})
-    return resp.get("features", []) if isinstance(resp, dict) else resp
+    feats = resp.get("features", []) if isinstance(resp, dict) else resp
+    CDOT_RAW[ep] = feats
+    return feats
 
 
 def in_box(lon, lat):
@@ -658,12 +663,96 @@ def log_cdot(state):
         return "skipped (no CDOT_API_KEY yet)"
     results = {}
     for name, fn in [("speed", log_speeds), ("travel", log_travel_times),
-                     ("road_conditions", log_road_conditions)]:
+                     ("road_conditions", log_road_conditions), ("coverage", log_cdot_coverage)]:
         try:
             results[name] = fn(state, key)
         except Exception as e:
             log_error(f"cdot:{name}", e)
     return results
+
+
+# What CDOT's keyed feeds carry beyond I-70 (added Nov 29, 2026). The logger saves only I-70 travel times and I-70,
+# US 6 and US 40 speeds, so anything else CDOT sends (6th Ave, I-25, US 36, CO 58, CO 93, CO 119) was never seen.
+# This writes data/cdot_coverage.json once (again only if COVERAGE_V goes up, so the file doesn't churn the repo):
+# every speed route statewide with a count and box, each speed segment near the ski routes that isn't I-70, every
+# travel time that isn't on I-70, and the message signs near the ski routes. It answers whether any TomTom request
+# could come from CDOT instead. It reuses the feeds this run fetched, plus one request to the signs feed.
+COVERAGE_V = 1
+COVERAGE_BOX = {"lon": (-106.2, -104.8), "lat": (39.45, 40.15)}   # Copper to Boulder and downtown Denver
+
+
+def _flat_coords(f):
+    c = (f.get("geometry") or {}).get("coordinates") or []
+    if c and isinstance(c[0], (int, float)):
+        return [c[:2]]
+    while c and isinstance(c[0], list) and c[0] and isinstance(c[0][0], list):
+        c = [pt for line in c for pt in line]
+    return [pt[:2] for pt in c if isinstance(pt, list) and len(pt) >= 2]
+
+
+def _in_cov(lon, lat):
+    return COVERAGE_BOX["lon"][0] <= lon <= COVERAGE_BOX["lon"][1] and COVERAGE_BOX["lat"][0] <= lat <= COVERAGE_BOX["lat"][1]
+
+
+def log_cdot_coverage(state, key):
+    if state.get("cdot_coverage_v") == COVERAGE_V:
+        return "done"
+    out = {"checked": NOW_ISO, "version": COVERAGE_V, "box": COVERAGE_BOX,
+           "why": "Which roads CDOT's free feeds cover beyond I-70, to see whether any TomTom request could come from CDOT"}
+    sp = CDOT_RAW.get("speed")
+    if sp is None:
+        sp = cdot_get("speed", key)
+    routes, near = {}, []
+    for f in sp:
+        p = f.get("properties") or f
+        route, pts = str(p.get("route_name", "")), _flat_coords(f)
+        r = routes.setdefault(route, {"segments": 0, "with_speed": 0, "near_ski_routes": 0, "box": None})
+        r["segments"] += 1
+        r["with_speed"] += int(p.get("speed") is not None and (p.get("confidence_level") or 0) >= MIN_CONFIDENCE)
+        if pts:
+            xs, ys = [x for x, _ in pts], [y for _, y in pts]
+            b = r["box"] or [180, 90, -180, -90]
+            r["box"] = [round(min(b[0], min(xs)), 3), round(min(b[1], min(ys)), 3), round(max(b[2], max(xs)), 3), round(max(b[3], max(ys)), 3)]
+        if pts and (_in_cov(*pts[0]) or _in_cov(*pts[-1])):
+            r["near_ski_routes"] += 1
+            if not norm_route(route).startswith("I70"):
+                near.append({"id": p.get("segment_id"), "route": route, "name": p.get("name") or p.get("segment_name"),
+                             "start": [round(pts[0][1], 4), round(pts[0][0], 4)], "end": [round(pts[-1][1], 4), round(pts[-1][0], 4)],
+                             "mph": p.get("speed"), "confidence": p.get("confidence_level"), "at": p.get("timestamp")})
+    out["speed"] = {"total": len(sp), "fields": sorted((sp[0].get("properties") or sp[0]).keys()) if sp else [],
+                    "routes": dict(sorted(routes.items())), "near_ski_routes_off_i70": near[:500]}
+    tt = CDOT_RAW.get("destinations")
+    if tt is None:
+        tt = cdot_get("destinations", key)
+    dest = []
+    for f in tt:
+        p = f.get("properties") or f
+        parts = p.get("segmentParts") or [{}]
+        rts = sorted({str(x.get("route", "")) for x in parts if x.get("route")})
+        if rts and all(norm_route(x).startswith("I70") for x in rts):
+            continue
+        dest.append({"id": p.get("id"), "name": p.get("name"), "routes": rts, "start_mp": parts[0].get("startMarker"),
+                     "end_mp": parts[-1].get("endMarker"), "travel_time": p.get("travelTime"), "updated": p.get("lastUpdated")})
+    out["travel_times"] = {"total": len(tt), "fields": sorted((tt[0].get("properties") or tt[0]).keys()) if tt else [],
+                           "off_i70": dest[:800]}
+    try:
+        sg = cdot_get("signs", key)
+        keep = []
+        for f in sg:
+            pts = _flat_coords(f)
+            if pts and _in_cov(*pts[0]):
+                p = f.get("properties") or f
+                keep.append({k: (v if not isinstance(v, str) else v[:240]) for k, v in p.items() if not isinstance(v, (dict, list))} |
+                            {"_messages": json.dumps({k: v for k, v in p.items() if isinstance(v, (dict, list))})[:600]})
+        out["signs"] = {"total": len(sg), "fields": sorted((sg[0].get("properties") or sg[0]).keys()) if sg else [], "near_ski_routes": keep[:250]}
+    except Exception as e:
+        out["signs"] = {"error": redact(str(e))[:300]}
+    with open(os.path.join(DATA, "cdot_coverage.json"), "w") as fh:
+        json.dump(out, fh, indent=1)
+        fh.write("\n")
+    state["cdot_coverage_v"] = COVERAGE_V
+    return {"speed_routes": len(routes), "speed_off_i70_nearby": len(near), "travel_times_off_i70": len(dest),
+            "signs_nearby": len((out.get("signs") or {}).get("near_ski_routes") or [])}
 
 
 # ---------------------------------------------------------------------------
@@ -785,15 +874,14 @@ def log_outlook(state):
 
 
 # ---------------------------------------------------------------------------
-# Passes and alternates: CDOT has no speed sensors off the interstates, so these come from
-# TomTom (free key in the TOMTOM_API_KEY secret), two ways, each on its own free allowance
-# of 20,000 requests a month:
+# Passes and alternates: CDOT's speed feed has nothing off I-70 here (the logger accepts its US 6 and US 40
+# segments and has never found one), so these come from TomTom (free key in the TOMTOM_API_KEY secret), two
+# ways, each on its own free allowance of 20,000 requests a month:
 #   Routing: times each road end to end, in each direction, with live traffic and with none.
-#     The difference is the delay. 3 roads x 2 directions = 6 requests, every 15 minutes
-#     from 5 AM to 10 PM: about 12,600 a month. This is what the model and scores use.
-#   Flow: the speed at 10 points along the roads, which shows where a slowdown is and flags
-#     closures. Every 15 minutes from 5 AM to 8 PM: about 18,600 a month.
+#     The difference is the delay. This is what the maps, the model and the scores use.
+#   Flow: the speed at points along the roads, which flags closures (TomTom's roadClosure).
 # Each has a monthly cap below 20,000, and runs closer than 12 minutes apart are skipped.
+# Request counts per day are worked out above TOMTOM_HOURS.
 
 TOMTOM_ROUTE = "https://api.tomtom.com/routing/1/calculateRoute/{}/json"
 # The junctions drawn as nodes on the dashboard's line map. Every TomTom route is split at the nodes it
@@ -874,11 +962,13 @@ ROUTE_POINTS = {
                        "every": 30, "ski_direction_only": True,
                        "route": [(39.7562, -104.9942), (39.7958, -105.4929), (39.96189, -105.51019), (39.9375, -105.5830)],
                        "points": []},
-    # I-25 and I-70 straight out to Floyd Hill (exit 244), skipping 6th Ave and the canyon. Ski direction only
-    # since Nov 22: 60 requests a day. The waypoints are vertices of TomTom's own geometry on I-70 through
-    # Denver and Wheat Ridge; without them the router takes 6th Ave instead.
+    # I-25 and I-70 straight out to Floyd Hill (exit 244), skipping 6th Ave and the canyon. Timed by TomTom in the
+    # ski direction from Nov 22 to Nov 29, 2026 (60 requests a day; every one of its 223 eastbound readings was a
+    # detour, the router looping it out to 71 km). Since Nov 29 it costs no requests: derive_i25direct() builds
+    # it both ways from the I-25 stretch the canyon and Eldora routes already time and CDOT's I-70 sensors, into
+    # data/routes_derived/. The waypoints stay for the TomTom rows already logged.
     "i25direct": {"name": "I-25 and I-70 direct (Coors Field to I-70 exit 244)", "max_km": 60, "min_km": 40,
-                  "every": 15, "ski_direction_only": True,
+                  "every": 15, "derived": True,
                   "route": [(39.7562, -104.9942), (39.7835, -105.0662), (39.7794, -105.1392), (39.74238, -105.43138)],
                   "points": []},
 }
@@ -890,19 +980,22 @@ FLOW_ONLY = {
                             (39.854, -105.0513), (39.9469, -105.1486), (39.9801, -105.2206),  # US 36 to Boulder
                             (39.7733, -105.1729)]},                                          # CO 58 Golden freeway
 }
-# Route times stop at 8 PM: evenings carry no ski traffic, and it leaves room for the Eldora routes.
-# Routing a day, in requests: Berthoud 120, 6th Ave 120 (both ways), Clear Creek Canyon 60 and Loveland Pass 60
-# (every 30 minutes), Dillon 30 (ski direction), Eldora 120, I-25 direct 60 = 570, about 17,700 in a 31-day month.
-# Flow, since Nov 22: 16 points every 30 minutes, 480 a day, about 14,900 a month (was 10 points every 15 minutes).
+# Route times run 5 AM to 10 PM (to 8 PM before Nov 29, 2026; Ian asked for the side roads to keep updating in the
+# evening, and Sunday traffic home runs past 8). Requests an hour: Berthoud 8 and 6th Ave 8 (both ways, every 15
+# minutes), Clear Creek Canyon 4 and Loveland Pass 4 (both ways, every 30), Dillon 2 (ski direction, every 30),
+# Eldora 8 (ski direction: Boulder Canyon every 15, Coal Creek and CO 119 every 30) = 34. 17 hours = 578 a day,
+# about 17,900 in a 31-day month. I-25 direct was 4 more an hour; it is now built from CDOT (derive_i25direct).
+# Flow stays 5 AM to 8 PM: 16 points every 30 minutes, 480 a day, about 14,900 a month, plus the crowd points
+# below on the same allowance (about 2,900). After 8 PM closures come from COtrip and from routing (no route).
 FLOW_GAP_MIN = 25
-TOMTOM_HOURS = {"routing": (5, 20), "flow": (5, 20)}
+TOMTOM_HOURS = {"routing": (5, 22), "flow": (5, 20)}
 
 
 def route_jobs():
     """(route, direction, points) to time this run, honoring each route's cadence and direction."""
     jobs, slot = [], NOW.minute // 15
     for rk, R in ROUTE_POINTS.items():
-        if not R.get("route"):
+        if not R.get("route") or R.get("derived"):
             continue
         if R.get("every") == 30 and slot % 2:
             continue
@@ -1090,6 +1183,72 @@ def simplify_line(pts, max_pts=380):
     return [[round(pts[k][0], 5), round(pts[k][1], 5)] for k in keep]
 
 
+# I-25 direct without a TomTom request of its own (Nov 29, 2026). Its four stretches, heading up:
+#   coors>i25i70  I-25, Coors Field to I-70: the same stretch the canyon and Eldora routes time (their readings matched
+#                 I-25 direct's within 0.3 minutes in every run they shared, Nov 25 to 28)
+#   i25i70>x261   I-70, I-25 to the Golden freeway: the canyon, Coal Creek and CO 119 routes time it too; CDOT's
+#                 i25_golden band only when none ran in the last 35 minutes (CDOT's westbound sensors start at Federal)
+#   x261>us6      I-70, Golden freeway to US 6: CDOT's golden_us6 band
+#   us6>floyd     I-70, US 6 to Floyd Hill: CDOT's us6_floyd band
+# On CDOT stretches the empty road is the normal time (85th-percentile speed), the same as on the line map.
+# Each run's result goes to data/routes_derived/ (with its sources), never into the TomTom files.
+DERIVED_FRESH_MIN = 35
+I25DIRECT_PARTS = [("coors>i25i70", ("eldora_boulder", "canyon", "eldora_coal", "eldora_119"), None),
+                   ("i25i70>x261", ("canyon", "eldora_coal", "eldora_119"), "i25_golden"),
+                   ("x261>us6", (), "golden_us6"),
+                   ("us6>floyd", (), "us6_floyd")]
+
+
+def derive_i25direct(now):
+    out = now["routes"].setdefault("i25direct", {"name": ROUTE_POINTS["i25direct"]["name"]})
+    try:
+        st = i70_stretches()
+    except Exception as e:
+        log_error("routes:i25direct:cdot", e)
+        st = {}
+    cdot_ok = bool(st.get("at")) and NOW - datetime.fromisoformat(st["at"]) <= timedelta(minutes=20)
+    rows, did = [], {}
+    for d in "WE":
+        segs, srcs = [], []
+        for key, from_routes, band in I25DIRECT_PARTS:
+            best = None
+            for rk in from_routes:
+                v = (now["routes"].get(rk) or {}).get(d) or {}
+                if not v.get("at") or v.get("detour"):
+                    continue
+                at = datetime.fromisoformat(v["at"])
+                g = next((x for x in v.get("segs") or [] if x.get("key") == key), None)
+                if g and NOW - at <= timedelta(minutes=DERIVED_FRESH_MIN) and (best is None or at > best[2]):
+                    best = (g, rk, at)
+            if best:
+                g = best[0]
+                segs.append({k: g.get(k) for k in ("from", "to", "key", "km", "minutes", "free_min", "delay_min")})
+                srcs.append(f"tomtom:{best[1]}")
+                continue
+            b = (st.get(band) or {}).get(d) if band and cdot_ok else None
+            if b and b.get("norm_min"):
+                a, z = key.split(">")
+                segs.append({"from": a if d == "W" else z, "to": z if d == "W" else a, "key": key,
+                             "minutes": round(b["norm_min"] + (b["delay_min"] or 0), 1), "free_min": b["norm_min"],
+                             "delay_min": b["delay_min"] or 0})
+                srcs.append(f"cdot:{band}")
+                continue
+            segs = None
+            break
+        if not segs:
+            continue   # a stretch had no fresh reading: the last result stays, with its time
+        if d == "E":
+            segs.reverse()   # driving order heading home
+        m, fr = round(sum(g["minutes"] for g in segs), 1), round(sum(g["free_min"] for g in segs), 1)
+        dl = round(sum(max(0, g["delay_min"] or 0) for g in segs), 1)
+        src = " + ".join(dict.fromkeys(srcs))
+        out[d] = {"minutes": m, "free_min": fr, "delay_min": dl, "detour": False, "at": NOW_ISO, "derived": src, "segs": segs}
+        rows.append([NOW_ISO, "i25direct", d, m, fr, dl, src])
+        did[d] = dl
+    append_rows("routes_derived", ["snapshot_time", "route", "dir", "minutes", "free_min", "delay_min", "sources"], rows)
+    return did
+
+
 def log_routes(state):
     key = os.environ.get("TOMTOM_API_KEY", "").strip()
     if not key:
@@ -1153,6 +1312,10 @@ def log_routes(state):
         append_rows("route_segments", ["snapshot_time", "route", "dir", "segment", "from", "to", "km",
                                        "minutes", "free_min", "delay_min", "jam_min"], seg_rows)
         did.append("routing")
+        try:
+            derive_i25direct(now)
+        except Exception as e:
+            log_error("routes:i25direct", e)
 
     flow_sets = {**ROUTE_POINTS, **FLOW_ONLY}
     if tomtom_budget(state, "flow", sum(len(R["points"]) for R in flow_sets.values()), FLOW_GAP_MIN):
@@ -1508,6 +1671,12 @@ def route_delays():
                     continue   # went the long way: a detour or a bad waypoint
                 yield (datetime.fromisoformat(r["snapshot_time"]).astimezone(DENVER), r["route"], r["dir"],
                        max(0.0, float(r["travel_s"]) - float(r["no_traffic_s"])) / 60)
+    # Routes built from other readings instead of their own TomTom request (I-25 direct since Nov 29, 2026).
+    for path in sorted(glob.glob(os.path.join(DATA, "routes_derived", "20*.csv"))):
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                if r.get("route") in ROUTE_POINTS and r.get("delay_min") not in (None, ""):
+                    yield (datetime.fromisoformat(r["snapshot_time"]).astimezone(DENVER), r["route"], r["dir"], float(r["delay_min"]))
 
 
 def route_model(today, typical):
@@ -2841,11 +3010,14 @@ def build_dashboard(state):
     rn = _read_json("routes_now.json", {}) or {}
     roads = {}
     for rk, r in (rn.get("routes") or {}).items():
-        x = {"name": r.get("name"), "closed": bool(r.get("closed"))}
+        # TomTom's closure flag comes from the flow points, which stop at 8 PM: it only counts while it's fresh.
+        pa = r.get("points_at")
+        fresh = bool(pa) and NOW - datetime.fromisoformat(pa) <= timedelta(minutes=45)
+        x = {"name": r.get("name"), "closed": bool(r.get("closed")) and fresh, "points_at": pa}
         for d in ("W", "E"):
             v = r.get(d)
             if v:
-                x[d] = {k: v.get(k) for k in ("minutes", "free_min", "delay_min", "detour", "at")}
+                x[d] = {k: v.get(k) for k in ("minutes", "free_min", "delay_min", "detour", "at", "derived") if k in v or k != "derived"}
                 x[d]["segs"] = [{k: sg.get(k) for k in ("key", "name", "minutes", "free_min", "delay_min") if k in sg} for sg in (v.get("segs") or []) if isinstance(sg, dict)]
         roads[rk] = x
     # I-70: latest corridor delay each way (Copper to downtown), same math as the model.
@@ -2898,7 +3070,7 @@ def build_dashboard(state):
                "tomtom_flow": state.get("tomtom_flow_last"), "tomtom_routing": state.get("tomtom_routing_last"),
                "cameras": state.get("cameras_last"), "traffic_model": state.get("traffic_model_last"),
                "snotel": max((state.get("snotel_last") or {}).values(), default=None), "crowd": state.get("tomtom_crowd_last"),
-               "tomtom_use": state.get("tomtom_use"), "tomtom_caps": TOMTOM_CAPS, "errors_48h": errs, "crowd_sources": CROWD_SOURCES}
+               "tomtom_use": state.get("tomtom_use"), "tomtom_caps": TOMTOM_CAPS, "tomtom_hours": TOMTOM_HOURS, "errors_48h": errs, "crowd_sources": CROWD_SOURCES}
     # Files: this month's size for each logged folder, plus the top-level JSON.
     files = []
     for name in sorted(os.listdir(DATA)):

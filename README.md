@@ -16,6 +16,9 @@ It runs on GitHub Actions (free for public repos) and saves everything as CSV fi
 | `data/speed/` | CDOT COtrip (key) | every 15 min | I-70 speeds (mph) from Copper to C-470: one row per snapshot, one column per road segment. `segments.csv` gives each segment's direction and coordinates. Blank means CDOT's confidence was low |
 | `data/road_conditions/` | CDOT COtrip (key) | changes only | Official condition reports (dry, wet, snow packed, icy) for I-70 in the mountains, US 40 including Berthoud Pass, US 6 including Loveland Pass, CO 119 |
 | `data/travel/` | CDOT COtrip (key) | when reported | I-70 segment travel times, kept only when CDOT reports a nonzero value |
+| `data/routes/` | TomTom | every 15-30 min, 5 AM to 10 PM | Trip times for the passes and alternates (Berthoud, Loveland Pass, Clear Creek Canyon, 6th Ave, Dillon, the three Eldora roads), with live traffic and on an empty road. Until Nov 29, 2026 the side roads stopped at 8 PM |
+| `data/routes_derived/` | TomTom + CDOT | every 15 min | I-25 direct (Coors Field to Floyd Hill by I-25 and I-70), built from the I-25 stretch the other routes already time and CDOT's I-70 sensors, so it costs no TomTom requests. Before Nov 29, 2026 it was its own TomTom route in `data/routes/` |
+| `data/cdot_coverage.json` | CDOT COtrip (key) | once (Nov 29, 2026) | What CDOT's feeds carry beyond I-70: every speed route, speed segments and message signs near the ski routes, and travel times off I-70. Used to check whether any TomTom request could come from CDOT |
 | `data/route_segments/` | TomTom | every 15-30 min | The TomTom route times split at each node on the dashboard's line map (I-25 from Coors Field to 6th Ave, 6th Ave to I-70, and so on): minutes, empty-road minutes and delay per stretch, with jams charged to the stretch they are on |
 | `data/errors.csv` | | | Any source that failed on a given run |
 
