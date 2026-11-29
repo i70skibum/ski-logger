@@ -1578,8 +1578,20 @@ def miles(lon0, lat0, lon1, lat1):
     return 2 * 3958.8 * math.asin(math.sqrt(a)) * 1.12
 
 
-def corridor_delays():
-    """Yield (local time, westbound delay, eastbound delay) for every logged speed snapshot."""
+# I-70 legs (Nov 29, Ian: Winter Park and A-Basin get their own drive, not Copper's). Each CDOT speed segment goes to a leg
+# by its midpoint: downtown to Empire (US 40 junction, exit 232), Empire to exit 216 (Loveland Pass), exit 216 through the
+# tunnel to Silverthorne (exit 205), Silverthorne to Copper. Copper drives all four, A-Basin the first two (or three
+# through the tunnel), Winter Park only the first.
+EMPIRE_LON, X216_LON, SILVERTHORNE_LON = -105.6831, -105.8946, -106.0704
+LEGS = ("metro", "empire_216", "tunnel", "summit")
+
+
+def _leg(mid):
+    return "metro" if mid > EMPIRE_LON else "empire_216" if mid > X216_LON else "tunnel" if mid > SILVERTHORNE_LON else "summit"
+
+
+def corridor_legs():
+    """Yield (local time, {"W": {leg: delay minutes} or None, "E": ...}) for every logged speed snapshot."""
     import glob
     segs = []
     with open(os.path.join(DATA, "speed", "segments.csv")) as f:
@@ -1588,27 +1600,169 @@ def corridor_delays():
             mid = (lon0 + lon1) / 2
             if r["route"].startswith("I70") and CORRIDOR_WEST_LON <= mid <= CORRIDOR_EAST_LON:
                 segs.append((r["segment_id"], "W" if r["route"].endswith("W") else "E",
-                             miles(lon0, float(r["start_lat"]), lon1, float(r["end_lat"]))))
+                             miles(lon0, float(r["start_lat"]), lon1, float(r["end_lat"])), _leg(mid)))
     rows = []
     for path in sorted(glob.glob(os.path.join(DATA, "speed", "20*.csv"))):
         with open(path) as f:
             rows.extend(csv.DictReader(f))
     refs = {}
-    for sid, _, _ in segs:
+    for sid, _, _, _ in segs:
         v = sorted(float(r[sid]) for r in rows if r.get(sid))
         ref = v[int(len(v) * 0.85)] if len(v) >= 48 else 58
         refs[sid] = max(45, min(65, ref))
     for r in rows:
         out = {}
         for d in "WE":
-            tot, n = 0.0, 0
-            for sid, sd, ln in segs:
+            legs, n = dict.fromkeys(LEGS, 0.0), 0
+            for sid, sd, ln, lg in segs:
                 if sd != d or not r.get(sid):
                     continue
                 n += 1
-                tot += max(0, ln / max(float(r[sid]), 3) - ln / refs[sid]) * 60
-            out[d] = tot if n else None
-        yield datetime.fromisoformat(r["snapshot_time"]).astimezone(DENVER), out["W"], out["E"]
+                legs[lg] += max(0, ln / max(float(r[sid]), 3) - ln / refs[sid]) * 60
+            out[d] = legs if n else None
+        yield datetime.fromisoformat(r["snapshot_time"]).astimezone(DENVER), out
+
+
+def corridor_delays():
+    """Yield (local time, westbound delay, eastbound delay) for every logged speed snapshot: I-70 Copper to downtown."""
+    for t, out in corridor_legs():
+        yield t, *(None if out[d] is None else sum(out[d].values()) for d in "WE")
+
+
+# Each mountain's way from Coors Field: the I-70 legs it drives, its side road (TomTom route and stretch), and the
+# stretches COtrip can close on it (road, milepost from, milepost to). US 6 mileposts are approximate: Keystone about
+# 216, A-Basin about 221, the I-70 junction at exit 216 about 229. A-Basin goes over Loveland Pass, or through the tunnel
+# and Keystone while the pass is closed.
+MT_WAYS = {
+    "copper": {"legs": LEGS, "side": None, "roads": [("I-70", 195, 262)]},
+    "winterpark": {"legs": ("metro",), "side": ("berthoud", "empire>winterpark"), "roads": [("I-70", 232, 262), ("US 40", 231, 262)]},
+    "abasin": {"legs": ("metro", "empire_216"), "side": ("pass", "x216>abasin"), "roads": [("I-70", 216, 262), ("US 6", 220, 230)]},
+    "abasin_tunnel": {"legs": ("metro", "empire_216", "tunnel"), "side": ("dillon", "silverthorne>keystone"),
+                      "roads": [("I-70", 205, 262), ("US 6", 205, 222)]},
+}
+MT_KEYS = ("copper", "winterpark", "abasin")
+SIDE_MATCH_MIN = 20     # a side-road reading counts for an I-70 snapshot within this many minutes
+
+
+def side_readings():
+    """(route, stretch, direction) -> sorted [(time, delay minutes)] from TomTom: the stretch's own reading where it is
+    logged (Nov 25 on), else the whole route's delay times the stretch's share of the route's empty-road time. Detours
+    and long-way readings are left out, as in route_delays."""
+    import glob
+    from collections import defaultdict
+    whole = defaultdict(list)
+    for t, rk, d, v in route_delays():
+        whole[(rk, d)].append((t, v))
+    seg = defaultdict(list)
+    free = defaultdict(lambda: defaultdict(float))       # (route, dir, time) -> stretch -> free minutes
+    bad = set()
+    for path in sorted(glob.glob(os.path.join(DATA, "routes", "20*.csv"))):
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                if r.get("detour") == "True":
+                    bad.add((r["snapshot_time"], r["route"], r["dir"]))
+    for path in sorted(glob.glob(os.path.join(DATA, "route_segments", "20*.csv"))):
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                if (r["snapshot_time"], r["route"], r["dir"]) in bad or r.get("delay_min") in (None, "") or not r.get("free_min"):
+                    continue
+                t = datetime.fromisoformat(r["snapshot_time"]).astimezone(DENVER)
+                seg[(r["route"], r["segment"], r["dir"])].append((t, max(0.0, float(r["delay_min"]))))
+                free[(r["route"], r["dir"], r["snapshot_time"])][r["segment"]] += float(r["free_min"])
+    share = defaultdict(list)
+    for (rk, d, _), parts in free.items():
+        tot = sum(parts.values())
+        for sk, v in parts.items():
+            if tot:
+                share[(rk, sk)].append(v / tot)
+    out = {}
+    wanted = {w["side"] for w in MT_WAYS.values() if w["side"]}
+    for rk, sk in wanted:
+        sh = sorted(share.get((rk, sk)) or [1.0])
+        f = sh[len(sh) // 2]
+        for d in "WE":
+            own = sorted(seg.get((rk, sk, d), []))
+            first = own[0][0] if own else None
+            older = [(t, v * f) for t, v in whole.get((rk, d), []) if first is None or t < first - timedelta(minutes=SIDE_MATCH_MIN)]
+            out[(rk, sk, d)] = sorted(older + own)
+    return out
+
+
+def _nearest(series, t, within=SIDE_MATCH_MIN):
+    import bisect
+    if not series:
+        return None
+    i = bisect.bisect_left(series, (t,))
+    best = None
+    for j in (i - 1, i):
+        if 0 <= j < len(series):
+            dt = abs((series[j][0] - t).total_seconds()) / 60
+            if dt <= within and (best is None or dt < best[0]):
+                best = (dt, series[j][1])
+    return None if best is None else best[1]
+
+
+def closure_spans():
+    """Full closures (COtrip critical road closures) on I-70, US 6 and US 40: [(road, mp lo, mp hi, dirs, start, end)].
+    dirs is a set of "W" and "E" (westbound is the way up on all three). An open-ended closure runs to now."""
+    import glob
+    spans = {}
+    for path in sorted(glob.glob(os.path.join(DATA, "events", "20*.csv"))):
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                if r.get("class") != "roadClosures" or r.get("type") != "critical" or r.get("route") not in ("I-70", "US 6", "US 40"):
+                    continue
+                if re.search(r"seasonal|ramp", r.get("title", ""), re.I):
+                    continue
+                try:
+                    a = float(r["mp_start"])
+                except (TypeError, ValueError):
+                    continue
+                try:
+                    b = float(r["mp_end"])
+                except (TypeError, ValueError):
+                    b = a
+                title = r.get("title", "").lower()
+                dirs = ({"W", "E"} if "both" in title or r.get("direction") in ("BOTH_DIRECTIONS", "NOT_DIRECTIONAL")
+                        else {"W"} if "westbound" in title or r.get("direction") == "NEGATIVE_DIRECTION" else {"E"})
+                s = spans.setdefault(r["id"], {"road": r["route"], "lo": min(a, b), "hi": max(a, b), "dirs": dirs, "start": None, "end": None})
+                t = datetime.fromisoformat(r["observed_at"])
+                if r["change"] == "start":
+                    began = datetime.fromisoformat(r["began"]) if r.get("began") else t
+                    s["start"] = max(began, t - timedelta(minutes=20))
+                elif r["change"] == "end":
+                    s["end"] = t
+    return [(s["road"], s["lo"], s["hi"], s["dirs"], s["start"].astimezone(DENVER), (s["end"] or NOW).astimezone(DENVER))
+            for s in spans.values() if s["start"]]
+
+
+def _way_closed(spans, way, d, t):
+    return any(road == rd and d in dirs and a <= t < b and max(lo, w0) <= min(hi, w1)
+               for road, lo, hi, dirs, a, b in spans for rd, w0, w1 in MT_WAYS[way]["roads"])
+
+
+def mountain_delays():
+    """Yield (local time, mountain, direction, delay minutes, closed) for every logged I-70 snapshot: the I-70 legs the
+    mountain's way drives plus its side road (no side reading within 20 minutes counts as an empty road; TomTom times the
+    side roads 5 AM to 10 PM). closed: COtrip had that way closed (for A-Basin, both the pass and the tunnel way)."""
+    side, spans = side_readings(), closure_spans()
+
+    def one(way, legs, d, t):
+        W = MT_WAYS[way]
+        v = sum(legs[x] for x in W["legs"])
+        if W["side"]:
+            v += _nearest(side.get((*W["side"], d)), t) or 0.0
+        return v, _way_closed(spans, way, d, t)
+    for t, out in corridor_legs():
+        for d in "WE":
+            legs = out[d]
+            if legs is None:
+                continue
+            for k in MT_KEYS:
+                v, shut = one(k, legs, d, t)
+                if k == "abasin" and shut:
+                    v, shut = one("abasin_tunnel", legs, d, t)
+                yield t, k, d, v, shut
 
 
 def snow_weekends():
@@ -1718,9 +1872,59 @@ def route_window(slots, rk, dow, h0, h1, d):
     return out
 
 
+MODEL_V = 2   # 2: per-mountain profiles for Winter Park and A-Basin (Nov 29, 2026)
+
+
+def mountain_model(typical):
+    """Each mountain's own typical drive (Winter Park, A-Basin), built the way the I-70 profile is: half-hour slots over
+    typical days (closed readings left out), blended with a generic pattern. The generic pattern is the I-70 one scaled to
+    the share of I-70 delay that sits on the legs the mountain drives (pooled over every logged reading with 3 or more
+    minutes of I-70 delay), plus the side road's rough guess (GENERIC_ROUTES: morning hours going up, afternoon home).
+    Copper is the I-70 profile itself. Returns (slots by mountain, generic by mountain, shares)."""
+    from collections import defaultdict
+    per_slot = defaultdict(lambda: defaultdict(list))
+    tot, part = defaultdict(float), defaultdict(float)
+    fallback = {"winterpark": 5 / 9, "abasin": 7 / 9}
+    for t, out in corridor_legs():
+        for d in "WE":
+            legs = out[d]
+            if legs is None:
+                continue
+            c = sum(legs.values())
+            if c >= 3:
+                tot[d] += c
+                for k in fallback:
+                    part[(k, d)] += sum(legs[x] for x in MT_WAYS[k]["legs"])
+    shares = {k: {d: round(part[(k, d)] / tot[d], 3) if tot[d] >= 300 else round(fallback[k], 3) for d in "WE"} for k in fallback}
+    for t, k, d, v, shut in mountain_delays():
+        if k == "copper" or shut or not typical(t.date()):
+            continue
+        per_slot[(k, f"{t.weekday()}-{t.hour:02d}{'00' if t.minute < 30 else '30'}-{d}")][t.date()].append(v)
+    slots = {k: {} for k in fallback}
+    for (k, key), by_day in per_slot.items():
+        means = sorted(sum(v) / len(v) for v in by_day.values())
+        slots[k][key] = {"median": round(means[len(means) // 2], 1), "n": len(means)}
+    gen = {}
+    for k in fallback:
+        side = GENERIC_ROUTES.get(MT_WAYS[k]["side"][0], {})
+        g = {"W": {}, "E": {}}
+        for d in "WE":
+            for dow in set(GENERIC[d]) | set(side):
+                hs = {}
+                for h, v in GENERIC[d].get(dow, {}).items():
+                    hs[h] = v * shares[k][d]
+                for h, v in side.get(dow, {}).items():
+                    if (d == "W") == (h < 12):
+                        hs[h] = hs.get(h, 0) + v
+                if hs:
+                    g[d][dow] = {h: round(v, 1) for h, v in sorted(hs.items())}
+        gen[k] = g
+    return slots, gen, shares
+
+
 def log_traffic_model(state):
     last = state.get("traffic_model_last")
-    if last and NOW_UTC - datetime.fromisoformat(last) < FORECAST_EVERY:
+    if last and NOW_UTC - datetime.fromisoformat(last) < FORECAST_EVERY and state.get("traffic_model_v") == MODEL_V:
         return 0
     from collections import defaultdict
     dis, infos = disruptions(), {}
@@ -1880,9 +2084,11 @@ def log_traffic_model(state):
              "conditions_seen": seen, "holidays": hols, "days": days, "day_types": day_types,
              "pass_blackouts": calendar().get("pass_blackouts", []), "generic": GENERIC, "graded": graded,
              "routes": rinfo, "route_slots": rslots, "route_windows": ROUTE_WINDOWS}
+    model["mt_slots"], model["mt_generic"], model["mt_share"] = mountain_model(typical)
     with open(os.path.join(DATA, "traffic_model.json"), "w") as f:
         json.dump(model, f, separators=(",", ":"))
     state["traffic_model_last"] = NOW_UTC.isoformat()
+    state["traffic_model_v"] = MODEL_V
     return f"{len(dates)} days, {len(slots)} slots"
 
 # ---------------------------------------------------------------------------
@@ -2016,14 +2222,22 @@ def log_cameras(state):
     return f"{len(cams)} cameras"
 
 
+HISTORY_V = 2   # 2: per-mountain drives ("mts") and closures (Nov 29, 2026)
+
+
 def log_recent(state):
     """What the roads actually did, hour by hour, for the dashboard's logged bars. Same delay math as the traffic
     model: I-70 from Copper to downtown, and each TomTom route. recent.json holds yesterday and today (Denver time);
     history/YYYY-MM.json holds every logged day of a month, for the date picker. Only this month and last month are
-    rewritten each run, plus any month that has no file yet."""
+    rewritten each run, plus any month that has no file yet (every month when HISTORY_V changes).
+    "mts" (Nov 29): each mountain's own drive by hour (see mountain_delays), with "c" the share of readings COtrip had
+    that way closed."""
     from collections import defaultdict
     i70 = defaultdict(lambda: defaultdict(list))      # day -> (dir, hour) -> delays
     rts = defaultdict(lambda: defaultdict(list))      # day -> (route, dir, hour) -> delays
+    mts = defaultdict(lambda: defaultdict(list))      # day -> (mountain, dir, hour) -> (delay, closed)
+    for t, k, d, v, shut in mountain_delays():
+        mts[t.date().isoformat()][(k, d, t.hour)].append((v, shut))
     for t, w, e in corridor_delays():
         day = t.date().isoformat()
         for d, v in (("W", w), ("E", e)):
@@ -2034,11 +2248,17 @@ def log_recent(state):
     cell = lambda v: {"mean": round(sum(v) / len(v), 1), "max": round(max(v), 1), "n": len(v)}
 
     def one(day):
-        x = {"i70": {"W": {}, "E": {}}, "routes": {}}
+        x = {"i70": {"W": {}, "E": {}}, "routes": {}, "mts": {}}
         for (d, h), v in i70[day].items():
             x["i70"][d][str(h)] = cell(v)
         for (rk, d, h), v in rts[day].items():
             x["routes"].setdefault(rk, {"W": {}, "E": {}})[d][str(h)] = cell(v)
+        for (k, d, h), v in mts[day].items():
+            c = cell([a for a, _ in v])
+            shut = sum(1 for _, b in v if b) / len(v)
+            if shut:
+                c["c"] = round(shut, 2)
+            x["mts"].setdefault(k, {"W": {}, "E": {}})[d][str(h)] = c
         return x
     recent = [(NOW - timedelta(days=i)).date().isoformat() for i in (1, 0)]
     with open(os.path.join(DATA, "recent.json"), "w") as f:
@@ -2048,15 +2268,17 @@ def log_recent(state):
     all_days = sorted(set(i70) | set(rts))
     months = sorted({d[:7] for d in all_days})
     fresh = {d[:7] for d in recent} | {(NOW.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")}
+    rewrite_all = state.get("history_v") != HISTORY_V
     wrote = 0
     for m in months:
         path = os.path.join(hdir, f"{m}.json")
-        if m in fresh or not os.path.exists(path):
+        if rewrite_all or m in fresh or not os.path.exists(path):
             with open(path, "w") as f:
                 json.dump({"updated": NOW_ISO, "days": {d: one(d) for d in all_days if d.startswith(m)}}, f, separators=(",", ":"))
             wrote += 1
     with open(os.path.join(hdir, "index.json"), "w") as f:
         json.dump({"updated": NOW_ISO, "first_day": all_days[0] if all_days else None, "months": months}, f)
+    state["history_v"] = HISTORY_V
     return f"{len(all_days)} days, {wrote} month files"
 
 
@@ -2069,8 +2291,9 @@ def log_recent(state):
 DAILY_UP, DAILY_HOME = (5, 11, "W"), (11, 19, "E")
 
 
-DAILY_V = 3   # 2: thin slots blended with the generic pattern; holiday scaling kept on disrupted holidays (Nov 28, 2026)
+DAILY_V = 4   # 2: thin slots blended with the generic pattern; holiday scaling kept on disrupted holidays (Nov 28, 2026)
                # 3: generic timing from GoI70's typical winter pattern; holiday Mondays run home like a Sunday
+               # 4: "mts", Winter Park's and A-Basin's own drive by hour, graded against their own logged drive (Nov 29)
 
 
 def daily_forecast(model, day):
@@ -2089,7 +2312,32 @@ def daily_forecast(model, day):
             src.add(s)
             out[d][str(h)] = round(v * lift, 1)
     return {"v": DAILY_V, "type": kind, "base": base, "lift": lift,
-            "source": "profile" if src == {"profile"} else "estimate" if src == {"estimate"} else "mixed", "by_hour": out}
+            "source": "profile" if src == {"profile"} else "estimate" if src == {"estimate"} else "mixed", "by_hour": out,
+            "mts": mountain_forecast(model, day, lift)}
+
+
+def mountain_forecast(model, day, lift):
+    """Winter Park's and A-Basin's expected drive by hour for one day (same windows and scaling as the I-70 forecast)."""
+    out = {}
+    for k, slots in (model.get("mt_slots") or {}).items():
+        gen = (model.get("mt_generic") or {}).get(k) or {}
+        out[k] = {d: {str(h): round(typical_at(slots, gen, pattern_dow(model, day, d), h, d)[0] * lift, 1) for h in range(h0, h1)}
+                  for h0, h1, d in (DAILY_UP, DAILY_HOME)}
+    return out
+
+
+def _grade(by_hour, act):
+    """Mean absolute error over the window's hours with 3 or more readings (80% of them needed), plus both peaks."""
+    res = {}
+    for h0, h1, d in (DAILY_UP, DAILY_HOME):
+        a = act.get(d, {})
+        pairs = [(by_hour[d][str(h)], a[str(h)]["mean"]) for h in range(h0, h1) if str(h) in a and a[str(h)].get("n", 0) >= 3]
+        if len(pairs) >= 0.8 * (h1 - h0):
+            p_pk = max(range(h0, h1), key=lambda h: by_hour[d][str(h)])
+            a_pk = max((h for h in range(h0, h1) if str(h) in a), key=lambda h: a[str(h)]["mean"])
+            res[d] = {"error_min": round(sum(abs(x - y) for x, y in pairs) / len(pairs), 1),
+                      "pred_peak": [p_pk, by_hour[d][str(p_pk)]], "logged_peak": [a_pk, round(a[str(a_pk)]["mean"], 1)]}
+    return res
 
 
 def log_daily_predictions(state):
@@ -2114,6 +2362,11 @@ def log_daily_predictions(state):
         if k not in preds or (day > today and preds[k].get("v") != DAILY_V and "graded" not in preds[k]):
             preds[k] = {"made": NOW_ISO, "late": late, **daily_forecast(model, day)}
             made += 1
+        elif "mts" not in preds[k] and "graded" not in preds[k] and model.get("mt_slots"):
+            # Made before per-mountain forecasts existed (Nov 29): add them, marked as made now. The I-70 part stays as made.
+            preds[k]["mts"] = mountain_forecast(model, day, preds[k].get("lift") or 1.0)
+            preds[k]["mts_made"] = NOW_ISO
+            made += 1
     # Grade every past day that has logged hours.
     hist = {}
     for m in sorted({k[:7] for k in preds}):
@@ -2126,17 +2379,10 @@ def log_daily_predictions(state):
     for k, pr in preds.items():
         if "graded" in pr or k >= today.isoformat() or k not in hist:
             continue
-        res = {}
-        for h0, h1, d in (DAILY_UP, DAILY_HOME):
-            act = hist[k].get("i70", {}).get(d, {})
-            pairs = [(pr["by_hour"][d][str(h)], act[str(h)]["mean"]) for h in range(h0, h1)
-                     if str(h) in act and act[str(h)].get("n", 0) >= 3]
-            if len(pairs) >= 0.8 * (h1 - h0):
-                p_pk = max(range(h0, h1), key=lambda h: pr["by_hour"][d][str(h)])
-                a_pk = max((h for h in range(h0, h1) if str(h) in act), key=lambda h: act[str(h)]["mean"])
-                res[d] = {"error_min": round(sum(abs(a - b) for a, b in pairs) / len(pairs), 1),
-                          "pred_peak": [p_pk, pr["by_hour"][d][str(p_pk)]], "logged_peak": [a_pk, round(act[str(a_pk)]["mean"], 1)]}
+        res = _grade(pr["by_hour"], hist[k].get("i70", {}))
         pr["graded"], pr["result"] = NOW_ISO, res
+        if pr.get("mts"):
+            pr["mts_result"] = {mk: _grade(bh, ((hist[k].get("mts") or {}).get(mk) or {})) for mk, bh in pr["mts"].items()}
         errs = [v["error_min"] for v in res.values()]
         pr["mean_error_min"] = round(sum(errs) / len(errs), 1) if errs else None
         graded += 1
@@ -3025,6 +3271,17 @@ def build_dashboard(state):
     for t, w, e in corridor_delays():
         if t.date() == NOW.date():
             i70 = {"at": t.isoformat(), "W": None if w is None else round(w, 1), "E": None if e is None else round(e, 1)}
+    # Each mountain's own drive at the latest reading, same math as its history (I-70 legs plus side road), and whether
+    # COtrip has its way closed.
+    mts_now, last_t = {}, None
+    for t, k, d, v, shut in mountain_delays():
+        if t.date() != NOW.date():
+            continue
+        if t != last_t:
+            mts_now, last_t = {"at": t.isoformat()}, t
+        mts_now.setdefault(k, {})[d] = round(v, 1)
+        if shut:
+            mts_now[k]["c" + d] = True
     # Snow: latest SNOTEL depth and the change over 24 hours; forecast: the newest 0-24 h NWS window.
     snow = {}
     for r in _read_csv_tail(f"snotel/{month}.csv", 6000):
@@ -3055,7 +3312,8 @@ def build_dashboard(state):
     cov = m.get("coverage") or {}
     conf = round(sum(min(1, (c.get("n") or 0) / 6) for c in cov.values()) / len(cov), 3) if cov else 0
     model = {k: m.get(k) for k in ("updated", "first_day", "days_logged", "daily", "coverage", "key_windows", "conditions_seen",
-                                   "holidays", "days", "day_types", "pass_blackouts", "graded", "slots", "generic")}
+                                   "holidays", "days", "day_types", "pass_blackouts", "graded", "slots", "generic",
+                                   "mt_slots", "mt_generic", "mt_share")}
     model["confidence"] = conf
     model["routes"] = {rk: {"first_day": r.get("first_day"), "coverage": r.get("coverage"), "generic": r.get("generic")} for rk, r in (m.get("routes") or {}).items()}
     daily = _read_json("daily_predictions.json", {}) or {}
@@ -3096,7 +3354,7 @@ def build_dashboard(state):
     except Exception as e:
         log_error("dashboard:i70_stretches", str(e))
         stretches = {}
-    dash = {"updated": NOW_ISO, "today": NOW.date().isoformat(), "roads": roads, "i70": i70, "i70_stretches": stretches,
+    dash = {"updated": NOW_ISO, "today": NOW.date().isoformat(), "roads": roads, "i70": i70, "mts_now": mts_now, "i70_stretches": stretches,
             "status": _read_json("resort_status.json", {}), "snow": snow, "forecast24": fc, "outlook": _read_json("outlook.json", {}),
             "recent": _read_json("recent.json", {}), "crowd": crowd, "crowd_now": state.get("crowd_now") or {}, "model": model, "daily_predictions": daily,
             "weekend_predictions": _read_json("traffic_predictions.json", {}), "goi70": goi70_dashboard(), "cam_picks": (_read_json("camera_health.json", {}) or {}).get("picks"), "events": events, "conditions": list(conds.values()), "sources": sources, "files": files}
