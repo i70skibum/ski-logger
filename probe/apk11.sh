@@ -1,0 +1,25 @@
+#!/bin/bash
+# Round 11 (Ian asked at 11:22 and again at 11:25, Nov 29: find and record lift waits for all four resorts; retry the app
+# route): fetch the SkiLynx-built Copper and Ikon Pass apps and list the hosts and paths they call, to find where their
+# lift wait times come from. Static listing only; no app API is called here.
+set -u
+curl -sL -o apkeep https://github.com/EFForg/apkeep/releases/latest/download/apkeep-x86_64-unknown-linux-gnu && chmod +x apkeep
+./apkeep --version 2>&1; ./apkeep --help 2>&1 | sed -n 1,60p
+mkdir -p apks probe_out/r11
+for pkg in "$@"; do
+  for args in "-d apk-pure" "-d apk-pure -o accept_tos=true" "--download-source apk-pure"; do
+    ls apks | grep -q "$pkg" && break
+    echo ">>> ./apkeep -a $pkg $args apks/"; ./apkeep -a "$pkg" $args apks/ 2>&1 | tail -4
+  done
+done
+ls -la apks
+for f in apks/*; do
+  [ -f "$f" ] || continue
+  d="x_$(basename "$f")"; mkdir -p "$d"
+  unzip -q -o "$f" -d "$d" 2>/dev/null; for a in "$d"/*.apk; do [ -f "$a" ] && unzip -q -o "$a" -d "$d/$(basename "$a").d" 2>/dev/null; done
+  s="probe_out/r11/$(basename "$f").txt"
+  find "$d" -type f \( -name "*.dex" -o -name "*.bundle" -o -name "*.js" -o -name "*.json" -o -name "*.so" -o -name "*.hbc" -o -name "*.xml" \) -print0 | xargs -0 strings -n 6 2>/dev/null > all.txt
+  { echo "== $f"; echo "-- hosts"; grep -oE "https?://[A-Za-z0-9.-]+\.[a-z]{2,}(/[A-Za-z0-9_./{}:%-]*)?" all.txt | sort | uniq -c | sort -rn | grep -viE "google|android|w3\.org|apache|schema|facebook|firebase|crashlytics|apple\.com|mozilla|github|example|gstatic|sentry|xmlsoap|adobe|jetbrains|kotlin|squareup|mapbox\.com/fonts" | head -120
+    echo "-- wait/lift/api strings"; grep -iE "wait_?time|waittime|liftwait|lift_wait|/lifts|skilynx|wearlynx|lynx|/api/|resort_?id" all.txt | sort -u | head -200; } > "$s"
+  head -200 "$s"
+done
