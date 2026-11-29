@@ -1356,12 +1356,16 @@ def day_info(d, dis):
 KEY_WINDOWS = {"fri_pm_W": (4, 14, 20, "W"), "sat_am_W": (5, 5, 10, "W"), "sun_am_W": (6, 5, 10, "W"),
                "sat_pm_E": (5, 13, 19, "E"), "sun_pm_E": (6, 13, 19, "E")}
 WINDOW_TARGET = 6      # weekends per window for "Solid"
-# The well-known I-70 pattern, minutes of delay by hour, used until a window has real data.
+# The well-known I-70 pattern, minutes of delay by hour, blended with logged days (see typical_at). Timing follows
+# GoI70's typical winter pattern (Nov 28, 2026): Friday up moderate 2 to 7 PM; Friday home slowing 2 to 4 PM (day-trippers);
+# Saturday up highest 8 to 10 AM, normal soon after noon; Saturday home worst 2 to 5 PM; Sunday up possible 7 to 10:30 AM;
+# Sunday home builds from 11:30 AM, peaks 3 to 6 PM, drops off soon after 8 PM.
 GENERIC = {"W": {4: {14: 5, 15: 10, 16: 15, 17: 15, 18: 10, 19: 5},
-                 5: {5: 2, 6: 6, 7: 15, 8: 20, 9: 15, 10: 8, 11: 4},
-                 6: {6: 3, 7: 10, 8: 12, 9: 10, 10: 5}},
-           "E": {5: {12: 3, 13: 8, 14: 15, 15: 20, 16: 20, 17: 15, 18: 8, 19: 3, 20: 1},
-                 6: {12: 5, 13: 15, 14: 30, 15: 40, 16: 40, 17: 30, 18: 15, 19: 5, 20: 2, 21: 1}}}
+                 5: {5: 2, 6: 6, 7: 14, 8: 20, 9: 20, 10: 12, 11: 5, 12: 2},
+                 6: {6: 3, 7: 9, 8: 12, 9: 12, 10: 6, 11: 2}},
+           "E": {4: {13: 2, 14: 5, 15: 6, 16: 4, 17: 2},
+                 5: {12: 3, 13: 8, 14: 15, 15: 20, 16: 20, 17: 15, 18: 8, 19: 3, 20: 1},
+                 6: {11: 2, 12: 6, 13: 15, 14: 28, 15: 38, 16: 40, 17: 38, 18: 28, 19: 14, 20: 5, 21: 1}}}
 # Logged days are blended with GENERIC, which counts as this many days, so a slot with one quiet evening can't stand in
 # for "a typical Saturday" (the page uses the same rule).
 PRIOR_DAYS = 2
@@ -1380,6 +1384,15 @@ def typical_at(slots, gen, dow, h, d):
     if g is None:
         return m, "profile"
     return (n * m + PRIOR_DAYS * g) / (n + PRIOR_DAYS), "blend"
+
+
+def pattern_dow(model, day, d):
+    """The weekday whose pattern a day follows. GoI70: when a holiday falls on a Monday, Monday afternoon eastbound runs
+    like a typical Sunday, with more volume (the holiday boost adds that). That is the Monday a holiday period ends on."""
+    iso = day.isoformat()
+    if d == "E" and day.weekday() == 0 and any(h[1] == iso for h in model.get("holidays") or []):
+        return 6
+    return day.weekday()
 
 
 def base_type(info):
@@ -1832,7 +1845,8 @@ def log_recent(state):
 DAILY_UP, DAILY_HOME = (5, 11, "W"), (11, 19, "E")
 
 
-DAILY_V = 2   # 2: thin slots blended with the generic pattern; holiday scaling kept on disrupted holidays (Nov 28, 2026)
+DAILY_V = 3   # 2: thin slots blended with the generic pattern; holiday scaling kept on disrupted holidays (Nov 28, 2026)
+               # 3: generic timing from GoI70's typical winter pattern; holiday Mondays run home like a Sunday
 
 
 def daily_forecast(model, day):
@@ -1847,7 +1861,7 @@ def daily_forecast(model, day):
     for h0, h1, d in (DAILY_UP, DAILY_HOME):
         out[d] = {}
         for h in range(h0, h1):
-            v, s = typical_at(slots, gen, dow, h, d)
+            v, s = typical_at(slots, gen, pattern_dow(model, day, d), h, d)
             src.add(s)
             out[d][str(h)] = round(v * lift, 1)
     return {"v": DAILY_V, "type": kind, "base": base, "lift": lift,
@@ -1908,6 +1922,321 @@ def log_daily_predictions(state):
     with open(path, "w") as f:
         json.dump(preds, f, separators=(",", ":"))
     return f"{made} made, {graded} graded"
+
+
+# ---------------------------------------------------------------------------
+# GoI70 travel forecast (I-70 Coalition; CDOT traffic history, weather and advisories)
+# ---------------------------------------------------------------------------
+# The weekend forecast is posted on Thursdays: a line per day and direction ("Sunday EB - Traffic will begin to build at
+# 1:00 pm and largely subside by 6:00 pm"), holiday notes and a weather update. The page also carries standing advice
+# (Monday holidays run like a Sunday eastbound) and, in some seasons, a typical winter pattern by day. Each issue is kept,
+# older issues are backfilled from the Wayback Machine, and every past day it covered is graded against the logged speeds.
+GOI70_URL = "https://goi70.com/travel/"
+GOI70_EVERY = timedelta(hours=3)
+GOI70_CDX = ("https://web.archive.org/cdx/search/cdx?url=goi70.com/travel/&output=json&collapse=digest"
+             "&filter=statuscode:200&fl=timestamp")
+GOI70_BACKFILL_PER_RUN, GOI70_BACKFILL_SECONDS = 4, 45     # every run until the archive is read (about 150 pages)
+DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+MONTH_NAMES = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+_DIR = r"(WB|EB|West\s*bound|East\s*bound)"
+_TIME = re.compile(r"\b(noon)\b|\b(\d{1,2}):(\d{2})(?:\s*([ap])\.?\s?m\b\.?)?|\b(\d{1,2})\s*([ap])\.?\s?m\b\.?", re.I)
+
+
+def html_text(page):
+    """Visible text of an HTML page, one block per line."""
+    import html as htmllib
+    page = re.sub(r"(?is)<(script|style|noscript|svg|header|footer|nav|iframe)\b.*?</\1>", " ", page)
+    page = re.sub(r"(?i)<br\s*/?>|</(p|div|li|h[1-6]|tr|section|ul|ol|table|figure)>", "\n", page)
+    text = htmllib.unescape(re.sub(r"<[^>]+>", " ", page)).replace("\xa0", " ").replace("​", "")
+    lines = (re.sub(r"[ \t]+", " ", ln).strip() for ln in text.split("\n"))
+    return "\n".join(ln for ln in lines if ln)
+
+
+def goi70_times(text, d):
+    """Clock times in a forecast line as decimal hours, in order. A time without a.m./p.m. takes the next one's
+    ("2:00-7:00 p.m."), else the direction's usual half of the day."""
+    toks = []
+    for m in _TIME.finditer(text):
+        if m.group(1):
+            toks.append([12.0, "p"])
+        elif m.group(2):
+            toks.append([int(m.group(2)) + int(m.group(3)) / 60, (m.group(4) or "").lower() or None])
+        else:
+            toks.append([float(m.group(5)), m.group(6).lower()])
+    for i, t in enumerate(toks):
+        if t[1] is None:
+            nxt = next((x[1] for x in toks[i + 1:] if x[1]), None)
+            t[1] = nxt or ("p" if d == "E" and 1 <= t[0] < 10 else "a" if t[0] >= 5 else "p")
+    out = []
+    for h, ap in toks:
+        if h > 12.99:
+            continue
+        hh = h % 12 + (12 if ap == "p" else 0)
+        if ap == "p" and h >= 12:
+            hh = h
+        out.append(round(hh, 2))
+    return out
+
+
+def goi70_line(text, d):
+    """One day-and-direction line: times, a window, a delay range and whether it says no delays."""
+    times = goi70_times(text, d)
+    none = bool(re.search(r"\bno (?:significant |major )?(?:delays|traffic|congestion)\b|\bminimal (?:delays|traffic)\b", text, re.I))
+    delay = None
+    m = re.search(r"(\d+)\s*(?:-|–|to)\s*(\d+)\s*min", text, re.I) or re.search(r"(?:up to|about|around)\s+(\d+)\s*min", text, re.I)
+    if m:
+        delay = [int(m.group(1)), int(m.group(2) if m.lastindex and m.lastindex >= 2 else m.group(1))]
+    elif re.search(r"up to (?:one|an|1) hour", text, re.I):
+        delay = [30, 60]
+    pk = re.search(r"(?:highest|peak|worst|heaviest)\b.*", text, re.I | re.S)
+    pt = goi70_times(pk.group(0), d)[:2] if pk else []
+    return {"text": text.strip()[:400], "none": none and not times, "times": times,
+            "window": [times[0], times[-1]] if len(times) >= 2 and times[-1] > times[0] else None,
+            "peak": [pt[0], pt[-1]] if len(pt) >= 2 and pt[-1] > pt[0] else None, "delay": delay}
+
+
+def _range_dates(title, issued):
+    """Dates covered by a forecast title like "Weekend Travel Forecast: November 26th-29th"."""
+    from datetime import date
+    m = re.search(r"([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|to|through)\s*(?:([A-Za-z]{3,9})\.?\s+)?(\d{1,2})", title)
+    if not m or m.group(1)[:3].lower() not in MONTH_NAMES:
+        return None, None
+    m0 = MONTH_NAMES[m.group(1)[:3].lower()]
+    m1 = MONTH_NAMES.get((m.group(3) or m.group(1))[:3].lower(), m0)
+    best = None
+    for y in (issued.year - 1, issued.year, issued.year + 1):
+        try:
+            a = date(y, m0, int(m.group(2)))
+            b = date(y + (1 if m1 < m0 else 0), m1, int(m.group(4)))
+        except ValueError:
+            continue
+        gap = abs((a - issued).days)
+        if b >= a and (best is None or gap < best[0]):
+            best = (gap, a, b)
+    return (best[1], best[2]) if best and best[0] <= 45 else (None, None)
+
+
+def parse_goi70(text, issued):
+    """The forecast, standing notes and typical pattern from the page text. issued: the date the version was current."""
+    lines = text.split("\n")
+    out = {"title": None, "start": None, "end": None, "summary": [], "update": None, "days": {}, "unplaced": [],
+           "typical": {}, "notes": []}
+    ti = next((i for i, ln in enumerate(lines) if re.search(r"Forecast\s*:", ln) and re.search(r"\d", ln)), None)
+    stop = re.compile(r"^(TIPS FOR|TYPICAL WINTER|IMPORTANT INFO|TRAVEL FORECAST & TIPS)", re.I)
+    day_re = re.compile(rf"^(.{{0,40}}?)\b{_DIR}(?:\s*(?:&|and|/)\s*{_DIR})?\s*[–—:-]\s*(.+)$", re.I)
+    if ti is not None:
+        out["title"] = lines[ti][:160]
+        a, b = _range_dates(lines[ti], issued)
+        out["start"], out["end"] = (a.isoformat() if a else None), (b.isoformat() if b else None)
+        section, upd = [], None
+        for ln in lines[ti + 1:]:
+            if stop.search(ln):
+                break
+            section.append(ln)
+        out["raw"] = "\n".join(section)[:4000]
+        seen_day = False
+        for i, ln in enumerate(section):
+            if re.match(r"^Update\b", ln, re.I):
+                rest = [x for x in section[i + 1:i + 4] if not re.match(r"^(Read this post|Powered by)", x, re.I)]
+                out["update"] = " ".join(rest)[:600] or None
+                break
+            m = day_re.match(ln)
+            if m and re.search(r"(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|Christmas|New Year|Thanksgiving|MLK|Presidents|Memorial", m.group(1), re.I):
+                seen_day = True
+                dirs = ["W" if x.upper().startswith("W") else "E" for x in (m.group(2), m.group(3)) if x]
+                when = m.group(1)
+                iso = None
+                wd = next((n for n in DAY_NAMES if re.search(n[:3], when, re.I)), None)
+                dm = re.search(r"([A-Za-z]{3,9})\.?\s+(\d{1,2})", when)
+                if dm and dm.group(1)[:3].lower() in MONTH_NAMES and a:
+                    from datetime import date
+                    for y in (a.year, a.year + 1):
+                        try:
+                            c = date(y, MONTH_NAMES[dm.group(1)[:3].lower()], int(dm.group(2)))
+                        except ValueError:
+                            continue
+                        if a <= c <= (b or c):
+                            iso = c.isoformat()
+                elif wd and a and b:
+                    c = a
+                    while c <= b and iso is None:
+                        if c.weekday() == DAY_NAMES.index(wd):
+                            iso = c.isoformat()
+                        c += timedelta(days=1)
+                for d in dirs:
+                    rec = goi70_line(m.group(4), d)
+                    rec["label"] = f"{when.strip()} {('WB' if d == 'W' else 'EB')}".strip()
+                    if iso:
+                        out["days"].setdefault(iso, {})[d] = rec
+                    else:
+                        out["unplaced"].append(rec)
+            elif not seen_day and not re.match(r"^(Powered by|To avoid the peak|\*)", ln, re.I) and len(ln) > 30:
+                out["summary"].append(ln[:500])
+    # Typical winter pattern ("Saturday Westbound - ...") and standing notes (Monday holidays, metering).
+    in_typ = False
+    for ln in lines:
+        if re.match(r"^TYPICAL WINTER", ln, re.I):
+            in_typ = True
+            continue
+        if in_typ and re.match(r"^[A-Z][A-Z &]{6,}$", ln):
+            in_typ = False
+        m = re.match(rf"^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\s+{_DIR}\s*[–—:-]\s*(.+)$", ln, re.I)
+        if in_typ and m:
+            dow = next(i for i, n in enumerate(DAY_NAMES) if n.lower().startswith(m.group(1).lower()))
+            d = "W" if m.group(2).upper().startswith("W") else "E"
+            out["typical"].setdefault(str(dow), {})[d] = goi70_line(m.group(3), d)
+        if re.match(r"^(Holiday Weekends|Metering)\s*[–—:-]", ln) and ln[:500] not in out["notes"]:
+            out["notes"].append(ln[:500])
+    return out
+
+
+def _goi70_store(store, parsed, source, issued_iso):
+    """File one parsed version: forecasts by first day (the latest issue of a weekend wins), typical and notes by recency."""
+    if parsed.get("start"):
+        cur = store["forecasts"].get(parsed["start"])
+        if not cur or cur.get("issued", "") <= issued_iso:
+            store["forecasts"][parsed["start"]] = {k: parsed.get(k) for k in ("title", "start", "end", "summary", "update", "days", "unplaced", "raw")}
+            store["forecasts"][parsed["start"]].update({"issued": issued_iso, "source": source})
+    if parsed.get("typical") and store.get("typical_as_of", "") <= issued_iso:
+        store["typical"], store["typical_as_of"] = parsed["typical"], issued_iso
+    if parsed.get("notes") and store.get("notes_as_of", "") <= issued_iso:
+        store["notes"], store["notes_as_of"] = parsed["notes"], issued_iso
+
+
+def _goi70_grade(store):
+    """Each past day GoI70 covered against the logged I-70 delay (the dashboard's Coors-to-Copper corridor minutes;
+    GoI70's own minutes are against a normal day, so the numbers differ in scale). Quiet = logged peak under 15 min."""
+    hist, graded = {}, store.setdefault("graded", {})
+    today = NOW.date().isoformat()
+    for f in store["forecasts"].values():
+        for iso, dd in (f.get("days") or {}).items():
+            if iso >= today or iso in graded:
+                continue
+            m = iso[:7]
+            if m not in hist:
+                try:
+                    with open(os.path.join(DATA, "history", f"{m}.json")) as fh:
+                        hist[m] = json.load(fh).get("days", {})
+                except (FileNotFoundError, json.JSONDecodeError):
+                    hist[m] = {}
+            day = hist[m].get(iso)
+            if not day:
+                continue
+            res = {}
+            for d, rec in dd.items():
+                act = (day.get("i70") or {}).get(d) or {}
+                h0, h1 = (5, 13) if d == "W" else (11, 21)
+                hrs = [(h, act[str(h)]["mean"]) for h in range(h0, h1) if str(h) in act and act[str(h)].get("n", 0) >= 3]
+                if len(hrs) < 0.8 * (h1 - h0):
+                    continue
+                pk = max(hrs, key=lambda x: x[1])
+                busy = [h for h, v in hrs if v >= max(15, 0.6 * pk[1])]
+                w = rec.get("window")
+                if rec.get("none"):
+                    hit = pk[1] < 15
+                elif w:
+                    hit = pk[1] >= 15 and w[0] - 1 <= pk[0] <= w[1]
+                else:
+                    hit = None
+                res[d] = {"said": rec.get("text"), "none": rec.get("none"), "window": w, "logged_peak": [pk[0], round(pk[1], 1)],
+                          "busy": [busy[0], busy[-1] + 1] if busy else None, "hit": hit}
+            if res:
+                graded[iso] = res
+
+
+def goi70_dashboard():
+    """What the page needs: the forecast lines for the coming days, last year's lines for coming holiday days that have
+    no forecast yet, the typical pattern, standing notes and recent grades."""
+    from datetime import date
+    g = _read_json("goi70.json", None)
+    if not g:
+        return None
+    today = NOW.date()
+    span = [(today + timedelta(days=i)).isoformat() for i in range(-1, 11)]
+    days, issue = {}, None
+    for f in sorted((g.get("forecasts") or {}).values(), key=lambda f: f.get("issued", "")):
+        for iso, dd in (f.get("days") or {}).items():
+            if iso in span:
+                days[iso] = {d: {k: r.get(k) for k in ("text", "none", "window", "peak", "delay", "label")} for d, r in dd.items()}
+                days[iso]["issued"] = f.get("issued")
+        if f.get("start") and f.get("end") and f["start"] <= span[-1] and f["end"] >= span[0]:
+            issue = f
+    by_hol = {}
+    for f in (g.get("forecasts") or {}).values():
+        for iso, dd in (f.get("days") or {}).items():
+            dt = date.fromisoformat(iso)
+            if dt < today - timedelta(days=200):
+                n = holiday_of(dt)
+                if n:
+                    by_hol.setdefault((n, dt.weekday()), []).append((iso, dd))
+    past = {}
+    for iso in span[1:]:
+        dt = date.fromisoformat(iso)
+        n = holiday_of(dt)
+        if not n or iso in days:
+            continue
+        got = sorted(by_hol.get((n, dt.weekday()), []))
+        if got:
+            piso, dd = got[-1]
+            past[iso] = {"date": piso, "holiday": n, **{d: {k: r.get(k) for k in ("text", "none", "window", "peak", "delay")} for d, r in dd.items()}}
+    graded = dict(sorted((g.get("graded") or {}).items())[-30:])
+    return {"url": GOI70_URL, "checked": (g.get("live") or {}).get("checked"), "issued": (issue or {}).get("issued"),
+            "title": (issue or {}).get("title"), "summary": (issue or {}).get("summary") or [], "update": (issue or {}).get("update"),
+            "days": days, "past": past, "typical": g.get("typical") or {}, "notes": g.get("notes") or [],
+            "graded": graded, "backfill": g.get("backfill")}
+
+
+def log_goi70(state):
+    """The live page every 3 hours; the Wayback backfill a few pages every run until it's done."""
+    last = state.get("goi70_last")
+    live_due = not last or NOW_UTC - datetime.fromisoformat(last) >= GOI70_EVERY
+    bf = state.setdefault("goi70_backfill", {})
+    if not live_due and bf.get("listed") and not bf.get("todo"):
+        return 0
+    path = os.path.join(DATA, "goi70.json")
+    store = _read_json("goi70.json", None) or {"forecasts": {}, "typical": {}, "notes": []}
+    parsed = {}
+    if live_due:
+        page = fetch(GOI70_URL)
+        mod = re.search(r'article:modified_time"\s+content="([^"]+)"', page)
+        issued = datetime.fromisoformat(mod.group(1)).astimezone(DENVER) if mod else NOW
+        parsed = parse_goi70(html_text(page), issued.date())
+        _goi70_store(store, parsed, "goi70.com", issued.isoformat())
+        store["live"] = {"checked": NOW_ISO, "modified": issued.isoformat(), "title": parsed.get("title"),
+                         "days": sorted(parsed.get("days", {})), "unplaced": len(parsed.get("unplaced", []))}
+        state["goi70_last"] = NOW_UTC.isoformat()
+    # Backfill from the Wayback Machine, newest first, a few snapshots a run.
+    msg = ""
+    if not bf.get("listed"):
+        try:
+            rows = json.loads(fetch(GOI70_CDX, retries=1, timeout=40))
+            bf["todo"] = sorted((r[0] for r in rows[1:]), reverse=True)
+            bf["listed"], bf["done"], bf["failed"] = NOW_ISO, 0, []
+        except Exception as e:      # try again next time
+            msg = f", wayback list failed: {short_err(e)}"
+    t0 = time.time()
+    n = 0
+    while bf.get("todo") and n < GOI70_BACKFILL_PER_RUN and time.time() - t0 < GOI70_BACKFILL_SECONDS:
+        ts = bf["todo"].pop(0)
+        n += 1
+        try:
+            old = fetch(f"https://web.archive.org/web/{ts}id_/https://goi70.com/travel/", retries=0, timeout=30)
+            om = re.search(r'article:modified_time"\s+content="([^"]+)"', old)
+            when = (datetime.fromisoformat(om.group(1)) if om else
+                    datetime.strptime(ts, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)).astimezone(DENVER)
+            _goi70_store(store, parse_goi70(html_text(old), when.date()), f"wayback {ts}", when.isoformat())
+            bf["done"] = bf.get("done", 0) + 1
+        except Exception as e:
+            bf.setdefault("failed", []).append(ts)
+            msg = f", wayback {ts} failed: {short_err(e)}"
+        time.sleep(1)
+    store["backfill"] = {"done": bf.get("done", 0), "left": len(bf.get("todo") or []), "failed": len(bf.get("failed") or [])}
+    _goi70_grade(store)
+    store["updated"] = NOW_ISO
+    with open(path, "w") as f:
+        json.dump(store, f, indent=1, sort_keys=True)
+        f.write("\n")
+    return f"{'live checked, ' + str(len(parsed.get('days', {}))) + ' days in the issue, ' if live_due else ''}{len(store['forecasts'])} issues kept, backfill {n} this run{msg}"
 
 
 # ---------------------------------------------------------------------------
@@ -2521,7 +2850,7 @@ def build_dashboard(state):
     dash = {"updated": NOW_ISO, "today": NOW.date().isoformat(), "roads": roads, "i70": i70, "i70_stretches": stretches,
             "status": _read_json("resort_status.json", {}), "snow": snow, "forecast24": fc, "outlook": _read_json("outlook.json", {}),
             "recent": _read_json("recent.json", {}), "crowd": crowd, "crowd_now": state.get("crowd_now") or {}, "model": model, "daily_predictions": daily,
-            "weekend_predictions": _read_json("traffic_predictions.json", {}), "events": events, "conditions": list(conds.values()), "sources": sources, "files": files}
+            "weekend_predictions": _read_json("traffic_predictions.json", {}), "goi70": goi70_dashboard(), "events": events, "conditions": list(conds.values()), "sources": sources, "files": files}
     with open(os.path.join(DATA, "dashboard.json"), "w") as f:
         json.dump(dash, f, separators=(",", ":"))
     return f"{os.path.getsize(os.path.join(DATA, 'dashboard.json')) // 1024} KB"
@@ -2535,7 +2864,7 @@ def main():
     jobs = [("snotel", log_snotel), ("forecast", log_forecast), ("afd", log_afd),
             ("events", log_events), ("cdot", log_cdot), ("resort_status", log_resort_status),
             ("routes", log_routes), ("plows", log_plows), ("cameras", log_cameras), ("outlook", log_outlook), ("traffic_model", log_traffic_model), ("recent", log_recent),
-            ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("lift_waits", log_lift_waits), ("crowd_now", log_crowd_now), ("daily_predictions", log_daily_predictions), ("dashboard", build_dashboard)]
+            ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("lift_waits", log_lift_waits), ("crowd_now", log_crowd_now), ("daily_predictions", log_daily_predictions), ("goi70", log_goi70), ("dashboard", build_dashboard)]
     for name, fn in jobs:
         try:
             print(f"{name}: {fn(state)}")
