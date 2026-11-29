@@ -2794,20 +2794,6 @@
    "title": "US 50 eastbound: Roadwork.",
    "type": "urgent"
   },
-  "winterDriving:COSEG-522787": {
-   "began": "2026-11-28T12:01:10.451000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522787",
-   "lat": 40.03651,
-   "lon": -105.25845,
-   "mp_end": 57.11192951103715,
-   "mp_start": 44.23700046062379,
-   "pos_bearing": "N",
-   "route": "CO 119",
-   "title": "CO 119: Scattered showers.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-522799": {
    "began": "2026-11-28T04:53:10.182000-07:00",
    "class": "winterDriving",
@@ -2820,20 +2806,6 @@
    "pos_bearing": "E",
    "route": "CO 72",
    "title": "CO 72: Wet.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-522804": {
-   "began": "2026-11-28T12:01:10.451000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522804",
-   "lat": 39.7546,
-   "lon": -105.23634,
-   "mp_end": 18.849000019326922,
-   "mp_start": 0,
-   "pos_bearing": "N",
-   "route": "CO 93",
-   "title": "CO 93: Scattered showers.",
    "type": "standard"
   },
   "winterDriving:COSEG-522871": {
@@ -3186,20 +3158,6 @@
    "title": "US 50: Icy spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-590021": {
-   "began": "2026-11-28T12:05:02.257000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590021",
-   "lat": 39.95635,
-   "lon": -105.51779,
-   "mp_end": 41.89200004393933,
-   "mp_start": 25.07837844427398,
-   "pos_bearing": "N",
-   "route": "CO 119",
-   "title": "CO 119: Snow.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-590030": {
    "began": "2026-11-28T04:06:19.664000-07:00",
    "class": "winterDriving",
@@ -3466,34 +3424,6 @@
    "title": "US 40: Wet.",
    "type": "standard"
   },
-  "winterDriving:COSEG-590240": {
-   "began": "2026-11-28T14:55:28.369000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590240",
-   "lat": 39.26285,
-   "lon": -103.64687,
-   "mp_end": 444.4169293,
-   "mp_start": 386.0100000422681,
-   "pos_bearing": "E",
-   "route": "US 40",
-   "title": "US 40: High wind.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-590241": {
-   "began": "2026-11-28T12:05:02.257000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590241",
-   "lat": 38.76398,
-   "lon": -102.80898,
-   "mp_end": 486.9240000252903,
-   "mp_start": 444.4169293,
-   "pos_bearing": "E",
-   "route": "US 40",
-   "title": "US 40: Scattered showers.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-590242": {
    "began": "2026-11-28T05:50:24.445000-07:00",
    "class": "winterDriving",
@@ -3679,14 +3609,10 @@
  },
  "forecast_last": "2026-11-29T05:01:01+00:00",
  "goi70_backfill": {
-  "done": 60,
+  "done": 64,
   "failed": [],
   "listed": "2026-11-28T19:16:04-07:00",
   "todo": [
-   "20220315224008",
-   "20220227154836",
-   "20220218220942",
-   "20220124220311",
    "20220118163042",
    "20211017001747",
    "20210801104002",
@@ -3766,7 +3692,7 @@
   ]
  },
  "goi70_last": "2026-11-29T05:30:56+00:00",
- "last_run": "2026-11-28T22:46:01-07:00",
+ "last_run": "2026-11-28T23:00:58-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-28": {
@@ -4428,9 +4354,9 @@
   "100": "4 - wet; 9 - icy spots",
   "101": "4 - wet; 9 - icy spots",
   "102": "seasonal closure",
-  "118": "1 - high wind; 4s - wet in areas",
+  "118": "3 - dry",
   "131": "3 - dry",
-  "132": "4s-9 - wet in areas, icy spots; 6 - snow",
+  "132": "3 - dry",
   "141": "4s - wet in areas; 9 - icy spots",
   "150": "4s - wet in areas; 9 - icy spots",
   "151": "4s - wet in areas; 9 - icy spots",
@@ -4461,9 +4387,9 @@
   "273": "4 - wet; 6 - snow; 9 - icy spots",
   "274": "3 - dry",
   "275": "3 - dry",
-  "322": "1 - high wind; 4s - wet in areas",
+  "322": "3 - dry",
   "335": "4 - wet; 6 - snow; 7 - slushy",
-  "336": "4s - wet in areas",
+  "336": "3 - dry",
   "390": "4s-9 - wet in areas, icy spots",
   "393": "1 - high wind; 3 - dry",
   "394": "1 - high wind; 3 - dry",
@@ -4482,7 +4408,7 @@
   "440": "3 - dry",
   "441": "3 - dry",
   "442": "3 - dry",
-  "447": "4s - wet in areas",
+  "447": "3 - dry",
   "45": "9-11 icy spots, snow packed spots",
   "456": "6-9-11 snow, icy spots, snow packed spots",
   "457": "6-9-11 snow, icy spots, snow packed spots",
@@ -4499,8 +4425,8 @@
   "491": "8-10 icy, snow packed",
   "492": "4s-9 - wet in areas, icy spots",
   "501": "1 - high wind; 3 - dry",
-  "516": "1 - high wind; high wind caution",
-  "517": "1 - high wind; high wind caution",
+  "516": "3 - dry",
+  "517": "3 - dry",
   "70": "4s - wet in areas; 9 - icy spots",
   "72": "14 - drifting snow; 2 - poor visibility; 6-8-10 snow, icy, snow packed",
   "97": "3 - dry",
@@ -4524,7 +4450,7 @@
   "purgatory": "2026-11-28 21:00",
   "steamboat": "2026-11-28 21:00",
   "sunlight": "2026-11-28 21:00",
-  "telluride": "2026-11-28 20:00",
+  "telluride": "2026-11-28 21:00",
   "vail": "2026-11-28 21:00",
   "winterpark": "2026-11-28 21:00",
   "wolfcreek": "2026-11-28 21:00"
