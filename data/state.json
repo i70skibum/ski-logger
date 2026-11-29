@@ -2906,6 +2906,20 @@
    "title": "CO 9: High wind.",
    "type": "standard"
   },
+  "winterDriving:COSEG-522887": {
+   "began": "2026-11-28T22:10:27.367000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-522887",
+   "lat": 37.42725,
+   "lon": -105.41703,
+   "mp_end": 305.37999994492566,
+   "mp_start": 259.047,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160: Icy and snow packed spots.",
+   "type": "standard"
+  },
   "winterDriving:COSEG-522888": {
    "began": "2026-11-28T13:11:48.529000-07:00",
    "class": "winterDriving",
@@ -3735,14 +3749,10 @@
  },
  "forecast_last": "2026-11-29T05:01:01+00:00",
  "goi70_backfill": {
-  "done": 48,
+  "done": 52,
   "failed": [],
   "listed": "2026-11-28T19:16:04-07:00",
   "todo": [
-   "20230928075517",
-   "20230330205753",
-   "20230325103957",
-   "20230204174701",
    "20221215010932",
    "20221207032513",
    "20221101144500",
@@ -3834,7 +3844,7 @@
   ]
  },
  "goi70_last": "2026-11-29T02:16:04+00:00",
- "last_run": "2026-11-28T22:01:01-07:00",
+ "last_run": "2026-11-28T22:16:02-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-28": {
@@ -4512,7 +4522,7 @@
   "215": "3 - dry",
   "226": "9 - icy spots",
   "227": "3 - dry",
-  "228": "3 - dry",
+  "228": "9-11 icy spots, snow packed spots",
   "229": "1 - high wind; 3 - dry",
   "230": "3 - dry",
   "243": "3 - dry",
@@ -4575,7 +4585,7 @@
   "98": "4s-9 - wet in areas, icy spots"
  },
  "snotel_last": {
-  "abasin": "2026-11-28 20:00",
+  "abasin": "2026-11-28 21:00",
   "aspen": "2026-11-28 20:00",
   "beavercreek": "2026-11-28 20:00",
   "breck": "2026-11-28 20:00",
@@ -4585,7 +4595,7 @@
   "echo": "2026-11-28 20:00",
   "eldora": "2026-11-28 20:00",
   "granby": "2026-11-28 20:00",
-  "keystone": "2026-11-28 20:00",
+  "keystone": "2026-11-28 21:00",
   "loveland": "2026-11-28 20:00",
   "monarch": "2026-11-28 20:00",
   "powderhorn": "2026-11-28 20:00",

@@ -1,10 +1,132 @@
 {
  "backfill": {
-  "done": 48,
+  "done": 52,
   "failed": 0,
-  "left": 92
+  "left": 88
  },
  "forecasts": {
+  "2023-03-31": {
+   "days": {
+    "2023-03-31": {
+     "E": {
+      "delay": null,
+      "label": "Friday EB",
+      "none": false,
+      "peak": null,
+      "text": "There will be slowing between 3:00 and 5:00 p.m. and snow showers could complicate travel.",
+      "times": [
+       15.0,
+       17.0
+      ],
+      "window": [
+       15.0,
+       17.0
+      ]
+     },
+     "W": {
+      "delay": null,
+      "label": "Friday WB",
+      "none": false,
+      "peak": null,
+      "text": "Last year there was light congestion between 7:30-10:00 a.m. and again from 3:30-7:00 p.m. Gusty winds in the Idaho Springs area and snow from EJMT and to the West are in the forecast so travel could be slow.",
+      "times": [
+       7.5,
+       10.0,
+       15.5,
+       19.0
+      ],
+      "window": [
+       7.5,
+       19.0
+      ]
+     }
+    },
+    "2023-04-01": {
+     "E": {
+      "delay": null,
+      "label": "Saturday EB",
+      "none": false,
+      "peak": null,
+      "text": "Expect moderate traffic between 2:30 and 6:00 p.m.",
+      "times": [
+       14.5,
+       18.0
+      ],
+      "window": [
+       14.5,
+       18.0
+      ]
+     },
+     "W": {
+      "delay": [
+       20,
+       20
+      ],
+      "label": "Saturday WB",
+      "none": false,
+      "peak": null,
+      "text": "Traffic will develop quickly after 6:00 a.m. and last until approximately 11:00 a.m., peaking around 8:00 a.m. Congestions will result in approximately 20 minutes of extra travel time between C470 and Silverthorne.",
+      "times": [
+       6.0,
+       11.0,
+       8.0
+      ],
+      "window": [
+       6.0,
+       11.0
+      ]
+     }
+    },
+    "2023-04-02": {
+     "E": {
+      "delay": [
+       30,
+       30
+      ],
+      "label": "Sunday EB",
+      "none": false,
+      "peak": null,
+      "text": "Traffic will build around Noon and ended around 7:00 p.m. Traffic peaked between 2:00 and 4:30 p.m. with delays of approximately 30 minutes on a trip from Silverthorne to C470. Metering at the tunnel is very likely.",
+      "times": [
+       12.0,
+       19.0,
+       14.0,
+       16.5
+      ],
+      "window": [
+       12.0,
+       19.0
+      ]
+     },
+     "W": {
+      "delay": null,
+      "label": "Sunday WB",
+      "none": false,
+      "peak": null,
+      "text": "There will be some traffic volume between 7:00 and 9:00 a.m. but with no significant delays.",
+      "times": [
+       7.0,
+       9.0
+      ],
+      "window": [
+       7.0,
+       9.0
+      ]
+     }
+    }
+   },
+   "end": "2023-04-02",
+   "issued": "2023-03-30T14:57:53-06:00",
+   "raw": "After snow showers on Friday, expect quintessential Colorado spring skiing weather for the rest of the weekend! While the typical weekend travel patterns remain, volumes start to decline at this time of year.\nFriday WB \u2013 Last year there was light congestion between 7:30-10:00 a.m. and again from 3:30-7:00 p.m. Gusty winds in the Idaho Springs area and snow from EJMT and to the West are in the forecast so travel could be slow.\nFriday EB \u2013 There will be slowing between 3:00 and 5:00 p.m. and snow showers could complicate travel.\nSaturday WB \u2013Traffic will develop quickly after 6:00 a.m. and last until approximately 11:00 a.m., peaking around 8:00 a.m. Congestions will result in approximately 20 minutes of extra travel time between C470 and Silverthorne.\nSaturday EB \u2013Expect moderate traffic between 2:30 and 6:00 p.m.\nSunday WB \u2013 There will be some traffic volume between 7:00 and 9:00 a.m. but with no significant delays.\nSunday EB \u2013 Traffic will build around Noon and ended around 7:00 p.m. Traffic peaked between 2:00 and 4:30 p.m. with delays of approximately 30 minutes on a trip from Silverthorne to C470. Metering at the tunnel is very likely.\n*The GoI70.com Travel Forecast is based on historical data, a long with an estimation of how weather, construction, public events and other factors might impact travel.\nI-70 Daily Snow\nUpdate\nHeavy snow Thursday night through Friday evening. Dry on Saturday and Sunday. Another round of heavy snow Monday night through Tuesday. Drier and more spring-like weather looks to prevail as we head into the middle of April. Check the Colorado Daily Snow for the latest updates.\nRead the full forecast\nPowered by",
+   "source": "wayback 20230330205753",
+   "start": "2023-03-31",
+   "summary": [
+    "After snow showers on Friday, expect quintessential Colorado spring skiing weather for the rest of the weekend! While the typical weekend travel patterns remain, volumes start to decline at this time of year."
+   ],
+   "title": "Weekend Travel Forecast: March 31-April 2",
+   "unplaced": [],
+   "update": "Heavy snow Thursday night through Friday evening. Dry on Saturday and Sunday. Another round of heavy snow Monday night through Tuesday. Drier and more spring-like weather looks to prevail as we head into the middle of April. Check the Colorado Daily Snow for the latest updates. Read the full forecast"
+  },
   "2024-01-12": {
    "days": {
     "2024-01-12": {
@@ -2802,5 +2924,5 @@
   }
  },
  "typical_as_of": "2025-09-18T17:09:54-06:00",
- "updated": "2026-11-28T22:01:01-07:00"
+ "updated": "2026-11-28T22:16:02-07:00"
 }
