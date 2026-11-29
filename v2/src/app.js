@@ -52,7 +52,7 @@ const BAND_KEYS = ["i25_golden", "golden_us6", "us6_floyd", "floyd_idaho", "idah
 // 15 minutes long, so a Winter Park card read "1:38" over "1:15 on an empty road".
 const MTS = {
   copper: { name: "Copper", short: "Copper", route: "I-70", way: "I-70", base: 86, bands: 9, seg: null, lat: 39.5022, lon: -106.1497, open: [9, 9], close: 16, events: [["I70", 195, 262]] },
-  abasin: { name: "A-Basin", short: "A-Basin", route: "Loveland Pass", way: "Loveland Pass", base: 76, bands: 7, seg: ["pass", "x216>abasin"], lat: 39.6423, lon: -105.8717, open: [9, 8.5], close: 16, events: [["I70", 216, 262], ["US6", 216, 230]] },
+  abasin: { name: "A-Basin", short: "A-Basin", route: "Loveland Pass", way: "Loveland Pass", base: 76, bands: 7, seg: ["pass", "x216>abasin"], lat: 39.6423, lon: -105.8717, open: [9, 8.5], close: 16, events: [["I70", 216, 262], ["US6", 220, 230]] },   // US 6 from A-Basin (MP 219.9) over the pass to I-70
   winterpark: { name: "Winter Park", short: "W. Park", route: "Berthoud", way: "Berthoud Pass", base: 82, bands: 5, seg: ["berthoud", "empire>winterpark"], lat: 39.8868, lon: -105.7625, open: [8.5, 8.5], close: 16, events: [["I70", 232, 262], ["US40", 231, 259]] },
   eldora: { name: "Eldora", short: "Eldora", route: "Nederland", way: "Boulder Canyon", base: 67, bands: 0, seg: null, eldora: true, lat: 39.9372, lon: -105.5827, open: [8.5, 8.5], close: 16, events: [["CO119", 25, 42]] },
 };
