@@ -109,6 +109,31 @@ function goi70Note(iso, dir) {
   const lead = x.kind === "issue" ? `GoI70 for ${dayLong(iso)} ${way}` : x.kind === "past" ? `GoI70 for ${esc(x.holiday)} ${x.date.slice(0, 4)}, ${dayLong(x.date)} ${way} (this year's forecast posts Thursday)` : `GoI70's typical ${dayLong(iso)} ${way}`;
   return `<p style="margin:0;font-size:12px;color:#9FB2C1"><a href="${esc(D.goi70.url)}" target="_blank" rel="noopener">${lead}</a>: ${esc(x.r.text)}${w ? ` <span style="white-space:nowrap">(dashed line: ${clock(w[0])} to ${clock(w[1])})</span>` : ""}</p>`;
 }
+// Today's GoI70 module: this issue's line for today first (with what the road has done so far), then each day of the
+// issue going up and heading home, graded once a day is logged; its notes and weather update. Shown whatever the destination.
+function renderGoi70(iso, hour, dir, phone) {
+  const G = D.goi70; if (!G) return "";
+  const way = d => d === "W" ? "Up" : "Home", gr = G.graded || {};
+  const today = goi70For(iso, dir), cur = hourly("copper", iso, dir, hour);
+  const seen = cur.vals.map((v, h) => [h, v]).filter(([h]) => cur.logged[h] && (dir === "W" ? h >= 5 && h < 13 : h >= 11 && h <= hour));
+  const worst = seen.length ? seen.reduce((a, b) => b[1] > a[1] ? b : a) : null;
+  const kindTxt = x => x.kind === "issue" ? "" : x.kind === "past" ? ` (its ${esc(x.holiday)} ${x.date.slice(0, 4)} forecast; this year's posts Thursday)` : " (its typical pattern; no forecast posted for today)";
+  const lead = today ? `<p style="margin:0;font-size:15px;color:#EAF1F6"><b>Today, ${dir === "W" ? "going up" : "heading home"}:</b> ${esc(today.r.text)}${kindTxt(today)}</p>` +
+    (worst ? `<p style="margin:0;font-size:13px;color:#9FB2C1">Logged so far on I-70: worst <span style="color:${TXT_T(tone(worst[1] / 90))};font-weight:600">${plusMin(worst[1])} min</span> at ${clock(worst[0])}.</p>` : "") : "";
+  const days = Object.keys(G.days || {}).filter(d => d !== iso).sort();
+  const cell = (d, x) => { const r = (G.days[d] || {})[x]; if (!r) return `<span class="muted">n/a</span>`; const g = (gr[d] || {})[x];
+    const tag = g ? ` <span style="font-weight:600;color:${g.hit === true ? "#5BE3A1" : g.hit === false ? "var(--ambert)" : "#9FB2C1"}">${g.hit === true ? "right" : g.hit === false ? "missed" : "no call"}, logged ${plusMin(g.logged_peak[1])} at ${clock(g.logged_peak[0])}</span>` : "";
+    return `${esc(r.text)}${tag}`; };
+  const rows = days.map(d => `<li style="display:flex;flex-direction:column;gap:4px;padding:10px 0;border-top:1px solid #22364A"><b>${dayLong(d)}${d < iso ? " (past)" : ""}</b>${["W", "E"].map(x => `<span style="font-size:13px;color:#C9D6E0"><span class="kick" style="display:inline-block;width:44px">${way(x)}</span>${cell(d, x)}</span>`).join("")}</li>`).join("");
+  const past = Object.entries(G.past || {}).filter(([d]) => d > iso).slice(0, 4).map(([d, p]) => `<li style="display:flex;flex-direction:column;gap:4px;padding:10px 0;border-top:1px solid #22364A"><b>${dayLong(d)} · last year's ${esc(p.holiday)}</b>${["W", "E"].filter(x => p[x]).map(x => `<span style="font-size:13px;color:#C9D6E0"><span class="kick" style="display:inline-block;width:44px">${way(x)}</span>${esc(p[x].text)}</span>`).join("")}</li>`).join("");
+  const sumP = (G.summary || []).slice(0, 2).map(t => `<p style="margin:0;font-size:13px;color:#C9D6E0">${esc(t)}</p>`).join("");
+  const upd = G.update ? `<p style="margin:0;font-size:13px;color:#C9D6E0"><b>Weather update:</b> ${esc(G.update)}</p>` : "";
+  const foot = `<p style="margin:0;font-size:12px;color:#9FB2C1">${G.title ? `${esc(G.title)}, posted ${esc(dayMed(G.issued.slice(0, 10)))}. ` : ""}From <a href="${esc(G.url)}" target="_blank" rel="noopener">GoI70</a> (I-70 Coalition, from CDOT history). Their minutes are over a normal day; ours are over an empty road, so compare timing more than minutes.</p>`;
+  const body = `${lead}${sumP}${rows || past ? `<ul style="margin:0;padding:0;list-style:none">${rows}${past}</ul>` : ""}${upd}${foot}`;
+  const sum = today ? `${dir === "W" ? "Up" : "Home"} today: ${esc(today.r.text.length > 70 ? today.r.text.slice(0, 68) + "…" : today.r.text)}` : esc(G.title || "No forecast posted");
+  if (phone) return pmod("goi70", "GoI70 forecast", sum, body, "GoI70 forecast", 10);
+  return `<section class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px 24px" aria-label="GoI70 forecast"><h2 class="sg" style="margin:0;font-size:20px;font-weight:600">GoI70 forecast</h2>${body}</section>`;
+}
 // Its window drawn over a 24-hour bar chart: a dashed line across the hours it names.
 function goi70Mark(iso, dir, top) {
   const w = goi70Win(goi70For(iso, dir)); if (!w) return "";
@@ -610,10 +635,10 @@ function renderToday() {
   const v = verdictNow(), dir = curDir(), R = ranked(), phone = isPhone();
   const offSeason = S.season === "off" || (S.season === "auto" && !MKEYS.some(isOpen));
   if (offSeason) return `<section class="card" style="background:#13283A;border-color:#2B5573"><span class="kick" style="color:#7FD1FF">Off-season</span><h1 class="sg" style="margin:0;font-size:28px;line-height:1.1;font-weight:700">The lifts are closed. See you next winter.</h1><p style="margin:0;color:#9FB2C1">The logger keeps running, so the traffic model keeps learning. Switch modes in settings.</p></section>`;
-  const call = renderCall(iso, hour, v, dir, phone), news = renderNews(phone), roads = renderRoads(dir, phone), plan = renderPlanner(iso, dir, hour, phone), mts = renderMountains(R, dir, phone);
+  const call = renderCall(iso, hour, v, dir, phone), news = renderNews(phone), roads = renderRoads(dir, phone), plan = renderPlanner(iso, dir, hour, phone), g70 = renderGoi70(iso, hour, dir, phone), mts = renderMountains(R, dir, phone);
   const foot = `<footer style="font-size:12px;color:#9FB2C1;padding:4px 4px 0">Updated ${fmtTime(D.updated)}, next about ${fmtTime(new Date(Date.parse(D.updated) + 15 * 6e4).toISOString())}. Sources: CDOT COtrip, TomTom, USDA SNOTEL, NWS and 4 models, resort lift reports. <a href="#data">About this dashboard</a></footer>`;
-  if (phone) return `${call}${news}${roads}${plan}${mts}${foot}`;
-  return `<div style="display:grid;grid-template-columns:minmax(0,1.29fr) minmax(0,1fr);gap:20px;align-items:stretch">${call}${news}</div>${roads}${plan}${mts}${foot}`;
+  if (phone) return `${call}${news}${roads}${plan}${g70}${mts}${foot}`;
+  return `<div style="display:grid;grid-template-columns:minmax(0,1.29fr) minmax(0,1fr);gap:20px;align-items:stretch">${call}${news}</div>${roads}${plan}${g70}${mts}${foot}`;
 }
 
 function renderCall(iso, hour, v, dir, phone) {
@@ -959,11 +984,14 @@ function weekCall(iso, b, S2, phone) {
     ${st("Leave", lh != null && p.upPeak >= 10 ? `By ${clock(lh)}` : "Any time", lh != null && p.upPeak >= 10 ? `${plusMin(p.up[lh] || 0)} min then` : "no rush", "#9FB2C1")}
     ${st("Home", homeH != null ? `By ${clock(homeH).replace("12 PM", "noon")}` : "Any time", homeAfter != null ? `or after ${clock(homeAfter + 1)}` : "no rush", "#9FB2C1")}</div>`;
   const chips = tags.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${tags.join("")}</div>` : "";
+  // GoI70 for the day, both ways (this week's issue, last season's same holiday, or its typical pattern).
+  const gx = ["W", "E"].map(d => [d, goi70For(iso, d)]).filter(([, x]) => x);
+  const g70 = gx.length ? `<div style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#C9D6E0"><span class="kick">GoI70${gx[0][1].kind === "past" ? ` · last year's ${esc(gx[0][1].holiday)}` : gx[0][1].kind === "typical" ? " · typical, no forecast posted yet" : ""}</span>${gx.map(([d, x]) => `<span><b>${d === "W" ? "Up" : "Home"}:</b> ${esc(x.r.text)}</span>`).join("")}</div>` : "";
   const kick = `<span class="kick" style="color:#7FD1FF">${dayLong(iso)} · forecast</span>`, h1 = `<h1 class="sg" style="margin:0;font-size:${phone ? 26 : 40}px;line-height:1.1;font-weight:700">${esc(line)}</h1>`;
   const whyP = why ? `<p style="margin:0;color:#C9D6E0${phone ? "" : ";font-size:16px"}">${esc(why)}</p>` : "";
-  if (!phone) return `<section class="card" style="background:#13283A;border-color:#2B5573;display:flex;flex-direction:column;gap:12px;padding:24px" aria-label="${dayLong(iso)}'s call">${kick}${h1}${whyP}${stats}${chips}</section>`;
+  if (!phone) return `<section class="card" style="background:#13283A;border-color:#2B5573;display:flex;flex-direction:column;gap:12px;padding:24px" aria-label="${dayLong(iso)}'s call">${kick}${h1}${whyP}${stats}${chips}${g70}</section>`;
   const closed = UI.closed.has("wcall");
-  return `<section class="card${closed ? " closed" : ""}" id="m-wcall" style="background:#13283A;border-color:#2B5573;display:flex;flex-direction:column;gap:10px;padding:16px" aria-label="${dayLong(iso)}'s call"><button data-tog="wcall" aria-expanded="${!closed}" style="display:flex;align-items:flex-start;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;color:#EAF1F6;font:inherit;text-align:left;cursor:pointer"><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">${kick}${h1}</span>${PIP("k")}</button><div class="mbody" style="display:flex;flex-direction:column;gap:10px">${whyP}${stats}${chips}</div></section>`;
+  return `<section class="card${closed ? " closed" : ""}" id="m-wcall" style="background:#13283A;border-color:#2B5573;display:flex;flex-direction:column;gap:10px;padding:16px" aria-label="${dayLong(iso)}'s call"><button data-tog="wcall" aria-expanded="${!closed}" style="display:flex;align-items:flex-start;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;color:#EAF1F6;font:inherit;text-align:left;cursor:pointer"><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">${kick}${h1}</span>${PIP("k")}</button><div class="mbody" style="display:flex;flex-direction:column;gap:10px">${whyP}${stats}${chips}${g70}</div></section>`;
 }
 function weekPlanner(iso, b, phone) {
   const dir = UI.weekDir, M = MTS[b], share = M.eldora ? 0 : M.bands / 9, vals = [...Array(24).keys()].map(h => r1(expected(iso, dir, h) * share)), p = dayProfile(iso);
