@@ -883,13 +883,18 @@ function evidence(k, cr) {
     return `<li style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #22364A;font-size:12px"><span style="color:#9FB2C1">${esc(EV_NAME(c.key, k))}</span><span style="text-align:right">${esc(txt)}</span></li>`; }).join("");
   return `<div class="kick">Crowd: what it's based on</div><ul style="margin:0;padding:0;list-style:none">${rows}</ul>`;
 }
+// Road cameras for a mountain: the logger picks them by road and milepost on that mountain's own approach and checks every
+// view each run (dashboard.json "cam_picks"). A view COtrip marks unavailable, or whose picture is hours old, is skipped.
 function camsBlock(k, phone) {
-  if (!CAMS) return `<div style="font-size:12px;color:#9FB2C1">Loading cameras…</div>`;
-  const M = MTS[k], dd = c => Math.hypot((c.lon - M.lon) * 85, (c.lat - M.lat) * 111);
-  const near = CAMS.filter(c => c.views && c.views.length).map(c => ({ c, d: dd(c) })).filter(x => x.d < 25).sort((a, b) => a.d - b.d).slice(0, 2);
-  if (!near.length) return `<div style="font-size:12px;color:#9FB2C1">No COtrip camera near ${esc(M.name)}.</div>`;
-  return `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${near.map(({ c }) => { const v = c.views.find(v => !/surface/i.test(v[0])) || c.views[0];
-    return `<figure style="margin:0"><a href="${esc(v[1])}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v[1])}" alt="${esc(c.name)}" style="width:100%;height:${phone ? 96 : 100}px;object-fit:cover;border-radius:10px;background:#0E1A24;display:block"></a><figcaption style="font-size:12px;color:#9FB2C1;margin-top:4px">${esc(c.name.replace(/\s*:.*$/, ""))}</figcaption></figure>`; }).join("")}</div>`;
+  const P = D.cam_picks; if (!P) return `<div style="font-size:12px;color:#9FB2C1">Cameras show after the next update.</div>`;
+  const picks = P[k] || [];
+  if (!picks.length) return `<div style="font-size:12px;color:#9FB2C1">COtrip has no cameras on ${esc(MTS[k].name)}'s roads${MTS[k].eldora ? " (Boulder Canyon, Coal Creek or CO 119 near Nederland)" : ""}.</div>`;
+  const up = picks.map(c => ({ c, v: c.views.find(v => v.ok && !/surface|roadway/i.test(v.name)) || c.views.find(v => v.ok) })).filter(x => x.v).slice(0, 2);
+  const dn = picks.filter(c => !c.views.some(v => v.ok)).map(c => c.name.replace(/\s*:.*$/, "").replace(/ at .*$/, ""));
+  const note = dn.length ? `<div style="font-size:12px;color:#9FB2C1">Down: ${esc(dn.join(", "))} (COtrip).</div>` : "";
+  if (!up.length) return `<div style="font-size:12px;color:#9FB2C1">No working COtrip camera near ${esc(MTS[k].name)} right now.</div>${note}`;
+  return `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${up.map(({ c, v }) =>
+    `<figure style="margin:0"><a href="${esc(v.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v.url)}" alt="${esc(c.name)}" style="width:100%;height:${phone ? 96 : 100}px;object-fit:cover;border-radius:10px;background:#0E1A24;display:block"></a><figcaption style="font-size:12px;color:#9FB2C1;margin-top:4px">${esc(c.name.replace(/\s*:.*$/, ""))}${c.views.length > 1 ? ` · ${esc(v.name.toLowerCase())}` : ""}</figcaption></figure>`).join("")}</div>${note}`;
 }
 function nextBigDay(k) { let b = null; weekDays().slice(0, 3).forEach(iso => { const d = dayScore(k, iso); if (d && d.during >= 1 && (!b || d.during > b.during)) b = d; }); return b; }
 function snowBlock(r) {
