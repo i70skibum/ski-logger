@@ -214,6 +214,9 @@ function loggedAt(day, dir, h, rk, k) {
 }
 // Was the mountain's way closed for most of a logged hour (COtrip)?
 const loggedClosed = (day, dir, h, k) => { const m = mtCell(day, dir, h, k || "copper"); return !!(m && (m.c || 0) >= 0.5); };
+// ...but TomTom's live data showed traffic moving through the closed stretch for most of those readings (the logger's
+// "s"; side roads only, I-70 closures aren't cross-checked). COtrip stays the authority: still not best, worst or peak.
+const loggedSeen = (day, dir, h, k) => { const m = mtCell(day, dir, h, k || "copper"); return !!(m && (m.c || 0) >= 0.5 && (m.s || 0) >= m.c / 2); };
 // Best time to leave: the latest hour before the road gets more than halfway from the quietest hour to the worst.
 function bestLeave(byHour) {
   const hs = Object.keys(byHour).map(Number).sort((a, b) => a - b); if (!hs.length) return null;
@@ -250,6 +253,13 @@ const stubOrEmpty = dir => stub(dir) || asEmpty(segAny("canyon", "coors>i25i70",
 const eldoraRead = dir => { const er = (D.roads || {}).eldora_boulder || {}; return [[er[dir], dir], [er.W, "W"]].find(([x]) => x && fresh(x.at)) || [null, null]; };
 function tripNow(k, dir) {
   const M = MTS[k];
+  if (viaKeystone(k, dir)) {
+    let min = 0, have = 0; const st = stubOrEmpty(dir); if (st) min += st.minutes || 0;
+    BAND_KEYS.slice(0, ABASIN_ALT.bands).forEach(b => { const x = band(b, dir) || bandAny(b, dir); if (x) { min += (x.norm_min || 0) + (band(b, dir) ? x.delay_min || 0 : 0); if (band(b, dir)) have++; } });
+    keystoneSegs(dir).forEach(([rk, key, d]) => { const x = segOf(rk, key, d) || asEmpty(segAny(rk, key, d)); min += x ? x.minutes || 0 : 10; });
+    const delay = Math.max(0, min - M.base);
+    return { minutes: r1(min), delay: r1(delay), pct: delay / M.base, nodata: !have, via: "Keystone" };
+  }
   if (M.eldora) { const [r] = eldoraRead(dir); if (!r) return { minutes: M.base, delay: 0, pct: 0, nodata: true };
     return { minutes: r.minutes, delay: Math.max(0, r.delay_min || 0), pct: (r.delay_min || 0) / (r.free_min || M.base) }; }
   let delay = 0, have = 0; const st = stub(dir); if (st) delay += Math.max(0, st.delay_min || 0);
@@ -264,10 +274,25 @@ const started = e => !e.began || Date.parse(e.began) <= Date.now();
 // COtrip repeats a closure under several classes (road closure, road report); count each one once.
 const closures = () => { const seen = new Set(); return (D.events || []).filter(e => started(e) && (e.class === "roadClosures" || /road closed/i.test(e.title || ""))).filter(e => { const k = `${EV_ROUTE(e.route)}|${e.title}|${num(e.mp_start)}|${e.began}`; if (seen.has(k)) return false; seen.add(k); return true; }); };
 const plannedClosures = () => { const seen = new Set(); return (D.events || []).filter(e => !started(e) && (e.class === "roadClosures" || /road closed/i.test(e.title || ""))).filter(e => { const k = e.title + e.began; if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => Date.parse(a.began) - Date.parse(b.began)); };
-function closedFor(k, dir) {
+function closuresOn(events, dir) {
   const want = dir === "W" ? /westbound|both/i : /eastbound|both/i;
-  return closures().filter(e => MTS[k].events.some(([rt, a, b]) => EV_ROUTE(e.route) === rt && overlaps(num(e.mp_start), num(e.mp_end), a, b)) && (EV_ROUTE(e.route) !== "I70" || want.test(e.title || "")));
+  return closures().filter(e => events.some(([rt, a, b]) => EV_ROUTE(e.route) === rt && overlaps(num(e.mp_start), num(e.mp_end), a, b)) && (EV_ROUTE(e.route) !== "I70" || want.test(e.title || "")));
 }
+// A-Basin's other way while Loveland Pass is closed (Nov 29): I-70 through the tunnel to Silverthorne, then US 6 through
+// Dillon and Keystone (CDOT mileposts: Silverthorne 208.7, A-Basin 219.9). A-Basin reads Closed only when COtrip has both
+// ways closed. Through Keystone, the drive is timed stretch by stretch and its delay is against A-Basin's usual drive over
+// the pass, so the extra distance (about 25 minutes) shows as delay, the same as History and the forecasts.
+const ABASIN_ALT = { bands: 8, events: [["I70", 205, 262], ["US6", 208.7, 219.9]] };
+function closedFor(k, dir) {
+  const on = closuresOn(MTS[k].events, dir);
+  if (k !== "abasin" || !on.length) return on;
+  const alt = closuresOn(ABASIN_ALT.events, dir);
+  return alt.length ? [...new Set([...on, ...alt])] : [];
+}
+const viaKeystone = (k, dir) => k === "abasin" && closuresOn(MTS.abasin.events, dir).length > 0 && !closuresOn(ABASIN_ALT.events, dir).length;
+// The Keystone way's stretches: [band key or [route, stretch, direction it's read in]]. The pass route runs I-70 to Keystone,
+// so Keystone to A-Basin (going up) is its eastbound reading.
+const keystoneSegs = dir => [["dillon", "silverthorne>keystone", dir], ["pass", "abasin>keystone", dir === "W" ? "E" : "W"]];
 // One line for a set of closures: "I-70 eastbound closed at 3 points since 5:12 PM (COtrip)."
 function closedLine(list) {
   const ways = [...new Set(list.map(e => String(e.title || "").split(":")[0].trim()).filter(Boolean))];
@@ -385,8 +410,9 @@ function mod(id, title, summary, body, opts = {}) {
 }
 
 // ---- Bars --------------------------------------------------------------------------------------------------
-function barsHTML(vals, { H = 90, base = 90, nowH = -1, sel = -1, logged = () => false, scale = 30, ticks, closed = () => false } = {}) {
-  const cells = vals.map((v, h) => { if (closed(h)) return `<i data-h="${h}" class="hatch" style="height:${H - 26}px;color:${TONE.r}" title="${clock(h)}: closed (COtrip)${v != null ? `, +${Math.round(v)} min on the open stretches` : ""}"></i>`;
+function barsHTML(vals, { H = 90, base = 90, nowH = -1, sel = -1, logged = () => false, scale = 30, ticks, closed = () => false, seen = () => false } = {}) {
+  const cells = vals.map((v, h) => { if (closed(h) && seen(h)) return `<i data-h="${h}" class="hatch" style="height:${H - 26}px;color:${TONE.a}" title="${clock(h)}: COtrip listed it closed, but TomTom saw traffic moving through${v != null ? ` (+${Math.round(v)} min)` : ""}"></i>`;
+    if (closed(h)) return `<i data-h="${h}" class="hatch" style="height:${H - 26}px;color:${TONE.r}" title="${clock(h)}: closed (COtrip)${v != null ? `, +${Math.round(v)} min on the open stretches` : ""}"></i>`;
     if (v == null) return `<i style="height:2px;background:#22364A" title="${clock(h)}: no data"></i>`;
     const t = tone(v / base), lg = logged(h); const ht = Math.max(3, Math.min(H, Math.round(v / scale * (H - 26))));
     return `<i data-h="${h}" class="${lg ? "" : "hatch"}" style="height:${ht}px;background:${TONE[t]};color:${TONE[t]};${h === sel ? "outline:2px solid #EAF1F6;outline-offset:1px;" : ""}" title="${clock(h)}: +${Math.round(v)} min${lg ? " (logged)" : " (forecast)"}"></i>`; }).join("");
@@ -457,14 +483,16 @@ function tripParts(k, dir) {
   const M = MTS[k], out = [], nm = key => ((MAP.alts.find(a => a[6] === key) || [])[4]) || key;
   if (M.eldora) { const [r] = eldoraRead(dir); (r && r.segs || []).forEach(s => out.push([nm(s.key), s.minutes, s.free_min, s.delay_min || 0])); return out; }
   const st = stubOrEmpty(dir); if (st) out.push(["I-25, Coors Field to I-70", st.minutes, st.free_min, st.delay_min || 0, st.stale && [segAt("canyon", dir), segAt("eldora_boulder", dir)].filter(Boolean).sort().pop()]);
-  BAND_KEYS.slice(0, M.bands).forEach(b => { const x = band(b, dir); if (x) out.push([MAP.i70.find(p => p[5] === b)[4].replace(/^I-70, /, "I-70 "), (x.norm_min || 0) + (x.delay_min || 0), x.norm_min, x.delay_min || 0]); });
+  const kv = viaKeystone(k, dir);
+  BAND_KEYS.slice(0, kv ? ABASIN_ALT.bands : M.bands).forEach(b => { const x = band(b, dir); if (x) out.push([MAP.i70.find(p => p[5] === b)[4].replace(/^I-70, /, "I-70 "), (x.norm_min || 0) + (x.delay_min || 0), x.norm_min, x.delay_min || 0]); });
+  if (kv) { keystoneSegs(dir).forEach(([rk, key, d]) => { const s = segOf(rk, key, d) || asEmpty(segAny(rk, key, d)); if (s) out.push([key === "abasin>keystone" ? (dir === "W" ? "US 6, Keystone to A-Basin" : "US 6, A-Basin to Keystone") : nm(key), s.minutes, s.free_min, s.delay_min || 0, s.stale && segAt(rk, d)]); }); return out; }
   if (M.seg) { const s = segOf(M.seg[0], M.seg[1], dir) || asEmpty(segAny(M.seg[0], M.seg[1], dir)); if (s) out.push([nm(M.seg[1]), s.minutes, s.free_min, s.delay_min || 0, s.stale && segAt(M.seg[0], dir)]); }
   return out;
 }
 function destTip(k, dir) {
   const t = tripNow(k, dir), shut = closedFor(k, dir), parts = tripParts(k, dir);
   const slow = parts.filter(p => p[3] >= 1).sort((a, b) => b[3] - a[3]).slice(0, 2);
-  return { name: MTS[k].name, sub: `${dir === "W" ? "From Coors Field" : "Back to Coors Field"} · ${MTS[k].way}`, shut,
+  return { name: MTS[k].name, sub: `${dir === "W" ? "From Coors Field" : "Back to Coors Field"} · ${t.via ? `via ${t.via} (Loveland Pass closed)` : MTS[k].way}`, shut,
     now: t.nodata ? null : { min: t.minutes, free: t.minutes - t.delay, delay: t.delay }, laws: tractionFor(k), surf: roadCond(k) && roadCond(k) !== "Dry" ? [roadCond(k).toLowerCase()] : [],
     slow: slow.map(p => `${p[0]} ${plusMin(p[3])}`), note: destNote(k, dir, parts) };
 }
@@ -766,7 +794,7 @@ function renderCall(iso, hour, v, dir, phone) {
   const stats = `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 0;border-top:1px solid #22364A;border-bottom:1px solid #22364A">
     ${stat("Go to", esc(phone ? M.short.replace("W. Park", "W. Park") : M.name), cr && cr.closed ? "lifts closed" : cr && cr.level ? `crowd ${CROWD_WORD[cr.level].toLowerCase()}` : "crowd: no reading", "#C1B6FF", true)}
     ${stat("Leave", leave, leaveSub, "#9FB2C1")}
-    ${shut.length ? stat("Drive", "Closed", "COtrip", TXT_T("r")) : stat("Drive", hm(t.minutes), `${plusMin(t.delay)} min`, TXT_T(tone(t.pct)))}</div>`;
+    ${shut.length ? stat("Drive", "Closed", "COtrip", TXT_T("r")) : stat("Drive", hm(t.minutes), `${plusMin(t.delay)} min${t.via ? ` via ${t.via}` : ""}`, TXT_T(tone(t.pct)))}</div>`;
   const sw = (d, n) => `<button data-dir="${d}" style="height:38px;${phone ? "" : "padding:0 28px;"}border:0;border-radius:999px;background:${dir === d ? "#EAF1F6" : "transparent"};color:${dir === d ? "#0E1A24" : "#C9D6E0"};font:${dir === d ? 600 : 500} 14px Inter;cursor:pointer">${n}</button>`;
   const switcher = `<div role="group" aria-label="Direction" style="display:${phone ? "grid" : "inline-grid"};grid-template-columns:repeat(2,minmax(0,1fr));background:#0E1A24;border:1px solid #22364A;border-radius:999px;padding:3px">${sw("W", "Going up")}${sw("E", "Heading home")}</div>`;
   const recapP = recap ? `<p style="margin:0;font-size:12px;color:#9FB2C1">${esc(recap)}</p>` : "";
@@ -819,7 +847,7 @@ const fmtSince = iso => { const d = new Date(iso), today = nowParts().iso, p = p
 
 function renderRoads(dir, phone) {
   const ways = [["copper", "I-70", "to Copper"], ["winterpark", "Berthoud Pass", "to Winter Park"], ["abasin", "Loveland Pass", "to A-Basin"], ["eldora", "Nederland", "to Eldora"]]
-    .map(([k, nm, to]) => { const t = tripNow(k, dir), cl = closedFor(k, dir); return { k, nm, to, t, cl, c: cl.length ? "r" : tone(t.pct) }; });
+    .map(([k, nm, to]) => { const t = tripNow(k, dir), cl = closedFor(k, dir); return { k, nm: t.via ? `${t.via} (pass closed)` : nm, to, t, cl, c: cl.length ? "r" : tone(t.pct) }; });
   const allClear = ways.every(w => w.c === "g");
   const mode = UI.mapMode, mt = (m, n) => `<button data-mapmode="${m}" style="height:${phone ? 30 : 32}px;padding:0 ${phone ? 12 : 14}px;border:0;border-radius:999px;background:${mode === m ? "#22364A" : "none"};color:${mode === m ? "#EAF1F6" : "#9FB2C1"};font:${mode === m ? 600 : 500} 12px Inter;cursor:pointer">${n}</button>`;
   const toggle = `<div role="group" aria-label="Map type" style="display:flex;border:1px solid #22364A;border-radius:999px;padding:2px">${mt("line", "Line")}${mt("real", "Map")}</div>`;
@@ -1237,12 +1265,14 @@ function renderHistory(H) {
   if (!day) return picker + `<div class="card"><p class="muted" style="margin:0">Nothing logged for ${dayMed(iso)}. The logger started ${dayMed(D.model.first_day || iso)}.</p></div>`;
   // Everything below follows the picked mountain's own drive: its I-70 legs plus its side road (Eldora: Boulder Canyon).
   const k = UI.histM || dest(), M = MTS[k], base = M.base;
-  const shutAt = (dir, h) => !M.eldora && loggedClosed(day, dir, h, k);
+  const shutAt = (dir, h) => !M.eldora && loggedClosed(day, dir, h, k), seenAt = (dir, h) => !M.eldora && loggedSeen(day, dir, h, k);
   const worstIn = (dir, a, b) => { let w = null; for (let h = a; h < b; h++) { const v = loggedAt(day, dir, h, null, k); if (v != null && !shutAt(dir, h) && (!w || v > w.v)) w = { h, v }; } return w; };
   // Closed runs over the whole day each way ([from, to) hours), and the longest one touching the ski window.
   const shutRuns = dir => { const out = []; for (let h = 0; h < 24; h++) if (shutAt(dir, h)) { const last = out[out.length - 1]; if (last && last[1] === h) last[1] = h + 1; else out.push([h, h + 1]); } return out; };
   const inWin = (runs, a, b) => runs.filter(r => r[0] < b && r[1] > a).sort((x, y) => (y[1] - y[0]) - (x[1] - x[0]))[0] || null;
   const runsUp = shutRuns("W"), runsHome = shutRuns("E");
+  const seenRuns = dir => { const out = []; for (let h = 0; h < 24; h++) if (seenAt(dir, h)) { const last = out[out.length - 1]; if (last && last[1] === h) last[1] = h + 1; else out.push([h, h + 1]); } return out; };
+  const seenUp = seenRuns("W"), seenHome = seenRuns("E");
   const up = worstIn("W", 5, 11), home = worstIn("E", 11, 19), mx = Math.max(up ? up.v : 0, home ? home.v : 0);
   const shutUp = inWin(runsUp, 5, 11), shutHome = inWin(runsHome, 11, 19), span = x => `${clock(x[0])} to ${x[1] >= 24 ? "midnight" : clock(x[1])}`;
   const spans = runs => runs.map(span).join(runs.length > 2 ? ", " : " and ").replace(/, ([^,]*)$/, " and $1");
@@ -1253,7 +1283,7 @@ function renderHistory(H) {
   const liftsDay = k => (H.st.filter(r => r.resort === k && (r.checked_at || "").startsWith(iso)).pop() || {}).lifts || null;
   const snows = MKEYS.map(snowDay).filter(v => v != null), his = MKEYS.map(hiDay).filter(v => v != null);
   const crowdPk = crowdPeakDay(H, k, iso);
-  const sumBody = `<p style="margin:0;color:var(--ink3)">${esc(M.name)}: ${up ? `the worst drive up was +${Math.round(up.v)} min at ${clock(up.h)}` : "no drive-up hours logged"}${home ? `, and the drive home peaked at +${Math.round(home.v)} min at ${clock(home.h)}` : ""}${runsUp.length || runsHome.length ? `. COtrip had the way ${[runsUp.length ? `up closed ${spans(runsUp)}` : "", runsHome.length ? `home closed ${spans(runsHome)}` : ""].filter(Boolean).join(", and the way ")}` : ""}. ${snows.some(v => v >= 1) ? `New snow: up to ${Math.max(...snows)} in.` : "No new snow anywhere."}${his.length ? ` Highs ran ${Math.min(...his)} to ${Math.max(...his)}°F.` : ""}</p>
+  const sumBody = `<p style="margin:0;color:var(--ink3)">${esc(M.name)}: ${up ? `the worst drive up was +${Math.round(up.v)} min at ${clock(up.h)}` : "no drive-up hours logged"}${home ? `, and the drive home peaked at +${Math.round(home.v)} min at ${clock(home.h)}` : ""}${runsUp.length || runsHome.length ? `. COtrip had the way ${[runsUp.length ? `up closed ${spans(runsUp)}${seenUp.length ? ` (TomTom saw traffic moving through ${spans(seenUp)})` : ""}` : "", runsHome.length ? `home closed ${spans(runsHome)}${seenHome.length ? ` (TomTom saw traffic moving through ${spans(seenHome)})` : ""}` : ""].filter(Boolean).join(", and the way ")}` : ""}. ${snows.some(v => v >= 1) ? `New snow: up to ${Math.max(...snows)} in.` : "No new snow anywhere."}${his.length ? ` Highs ran ${Math.min(...his)} to ${Math.max(...his)}°F.` : ""}</p>
     <div class="stats" style="padding-top:10px;border-top:1px solid var(--line)"><div><div class="kick">Up to ${esc(M.short)}</div><div class="big">${hm(base + (up ? up.v : 0))}</div><div class="sub ${shutUp ? "r" : tone((up ? up.v : 0) / base)}">${shutUp ? `closed ${clock(shutUp[0])}` : `+${Math.round(up ? up.v : 0)} at worst`}</div></div>
       <div><div class="kick">Home</div><div class="big">${hm(base + (home ? home.v : 0))}</div><div class="sub ${shutHome ? "r" : tone((home ? home.v : 0) / base)}">${shutHome ? `closed ${clock(shutHome[0])}` : `+${Math.round(home ? home.v : 0)} at worst`}</div></div>
       <div><div class="kick">Crowd</div><div class="big v">${crowdPk ? CROWD_WORD[crowdPk] : "n/a"}</div><div class="sub muted">${crowdPk ? "at its busiest" : iso < "2026-11-28" ? "crowd log starts Nov 28" : "no crowd reading"}</div></div></div>`;
@@ -1272,8 +1302,8 @@ function renderHistory(H) {
       ${sp ? `<div><div class="kick">Closed</div><div class="big" style="color:${TONE.r}">${clock(sp[0])}</div><div class="sub r">to ${sp[1] >= 24 ? "midnight" : clock(sp[1])}, COtrip${spAll.length > 1 ? ` (+${spAll.length - 1} more)` : ""}</div></div>`
         : `<div><div class="kick">Worst</div><div class="big">${wH != null ? clock(wH) : "n/a"}</div><div class="sub ${wH != null ? tone(vals[wH] / base) : ""}">${wH != null ? "+" + Math.round(vals[wH]) + " min" : ""}</div></div>`}
       <div><div class="kick">Day's peak</div><div class="big">${pk ? "+" + Math.round(pk[1]) : "n/a"}</div><div class="sub muted">${pk ? "at " + clock(pk[0]) : ""}</div></div></div>
-    ${barsHTML(vals, { H: 96, base, logged: () => true, closed: shut })}
-    <p class="small muted" style="margin:0">All logged, so all solid. ${esc(HIST_WAY[k])} Best and worst cover the ski window (${dir === "W" ? "5 to 11 AM" : "11 AM to 7 PM"}); day's peak covers all 24 hours.${vals.some((v, h) => shut(h)) ? " Striped red: COtrip had the way closed most of that hour, so it can't be best, worst or the peak." : ""}</p>`;
+    ${barsHTML(vals, { H: 96, base, logged: () => true, closed: shut, seen: h => seenAt(dir, h) })}
+    <p class="small muted" style="margin:0">All logged, so all solid. ${esc(HIST_WAY[k])} Best and worst cover the ski window (${dir === "W" ? "5 to 11 AM" : "11 AM to 7 PM"}); day's peak covers all 24 hours.${vals.some((v, h) => shut(h) && !seenAt(dir, h)) ? " Striped red: COtrip had the way closed most of that hour, so it can't be best, worst or the peak." : ""}${vals.some((v, h) => seenAt(dir, h)) ? " Striped amber: COtrip listed it closed, but TomTom's live data showed traffic moving through the closed stretch (COtrip still rules, so it can't be best, worst or the peak either)." : ""}</p>`;
   const planner = mod("hdrive", `${dayLong(iso)}, ${dir === "W" ? `Coors to ${esc(M.name)}` : `${esc(M.name)} to Coors`}`, bH != null ? `Best ${clock(bH)} · ${sp ? `closed ${span(sp)}` : `worst ${clock(wH)}, +${Math.round(vals[wH])}`}` : sp ? `Closed ${span(sp)}` : "No logged hours in the window", pBody, { label: "Drive by hour", right: phone ? "" : hseg });
   const mBody = `<ul class="plain"${phone ? "" : ' style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px"'}>${MKEYS.map(kk => { const sd = snowDay(kk), l = liftsDay(kk), dp = depthDay(kk), hi = hiDay(kk), w = (() => { let m = null; for (let h = 5; h < 11; h++) { const v = loggedAt(day, "W", h, null, kk); if (v != null && (m == null || v > m)) m = v; } return m; })(), cpk = crowdPeakDay(H, kk, iso);
       return `<li><button data-hm="${kk}" class="row" style="width:100%;border:0;background:${kk === k ? "#13283A" : "none"};border-radius:10px;padding:6px 8px;text-align:left;cursor:pointer"><span style="flex:1;min-width:0"><b>${esc(MTS[kk].name)}</b><span class="small muted" style="display:block">${esc(MTS[kk].route)} · ${l ? esc(l) + " lifts" : "no lift report"} · ${sd != null ? sd + " in new" : "no snow reading"}${dp != null ? ", " + dp + " in base" : ""}${hi != null ? " · high " + hi + "°F" : ""}</span></span><span class="chip" style="border-color:#4A4682;color:#C1B6FF;flex:none">Crowd ${cpk ? CROWD_WORD[cpk].toLowerCase() : "n/a"}</span><span style="text-align:right;flex:none;min-width:56px"><b class="sg" style="color:${w != null ? TXT_T(tone(w / MTS[kk].base)) : "#9FB2C1"}">${w != null ? "+" + Math.round(w) : "n/a"}</b><span style="display:block;font-size:12px;color:${w != null ? TXT_T(tone(w / MTS[kk].base)) : "#9FB2C1"}">worst up</span></span></button></li>`; }).join("")}</ul>
