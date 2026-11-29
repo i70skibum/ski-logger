@@ -134,6 +134,18 @@ svg text { font-family: Inter, sans-serif; }
 .leaflet-container { font-family: Inter, sans-serif; background: #0B1520; }
 .leaflet-tooltip.pinlab { background: #15232F; color: #EAF1F6; border: 1px solid #3A5266; border-radius: 10px; font-weight: 600; box-shadow: none; }
 .leaflet-tooltip.pinlab::before { display: none; }
+/* Map details card: the same on the line map (#mtip) and the real map (.mtipL). */
+#mtip, .leaflet-tooltip.mtipL { max-width: 280px; padding: 10px 12px; border-radius: 12px; background: #0B1520; border: 1px solid #2B5573; color: var(--ink); font: 12px/1.4 Inter, system-ui, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.45); white-space: normal; }
+#mtip { position: fixed; z-index: 60; display: none; pointer-events: none; }
+.leaflet-tooltip.mtipL { width: max-content; } .leaflet-tooltip.mtipL::before { display: none; }
+.mt-h { font-weight: 600; font-size: 13px; } .mt-s { color: var(--ink2); margin-top: 2px; }
+.mt-big { font-family: "Space Grotesk", Inter, sans-serif; font-size: 18px; font-weight: 600; margin-top: 6px; line-height: 1.2; } .mt-big span { font-size: 13px; font-weight: 500; }
+.mt-l { display: flex; gap: 7px; align-items: flex-start; margin-top: 6px; } .mt-d { flex: none; width: 7px; height: 7px; border-radius: 50%; margin-top: 5px; }
+.lmap { -webkit-tap-highlight-color: transparent; }
+.lmap .hl { filter: drop-shadow(0 0 3px rgba(234,241,246,.95)); }
+.lmap [data-mt]:focus-visible circle { stroke: #7FD1FF; }
+.closeicon { width: 20px; height: 20px; border-radius: 50%; background: #E8584A; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.5); position: relative; box-sizing: border-box; }
+.closeicon::after { content: ""; position: absolute; left: 3px; right: 3px; top: 6px; height: 4px; background: #fff; border-radius: 1px; }
 </style>
 </head>
 <body>
@@ -440,34 +452,199 @@ function barsHTML(vals, { H = 90, base = 90, nowH = -1, sel = -1, logged = () =>
   return `<div class="bars" style="height:${H}px;padding-top:20px">${cells}${now}</div>${ax}`;
 }
 
+// ---- Map details: one card for every road, stop and closure sign, the same words on both maps ------------------
+// COtrip is the authority on closures. Each line-map stretch is matched to COtrip by road and milepost, or by place
+// where mileposts don't fit (6th Ave and the Eldora roads, as on the classic page): [road, mp from, mp to, lon/lat box].
+const SEG_EV = {
+  "canyon|coors>i25i70": [["I25", 212, 215]], "sixth|coors>i25": [["I25", 209, 213]],
+  "sixth|i25>us6": [["US6", 0, 0, [-105.17, -104.99, 39.70, 39.77]]], "sixth|us6>golden": [["US6", 0, 0, [-105.26, -105.15, 39.70, 39.77]]],
+  "canyon|x261>golden": [["CO58", 0, 99]], "canyon|golden>floyd": [["US6", 257.1, 271.5]],
+  "berthoud|empire>winterpark": [["US40", 231.5, 258.5]],
+  "pass|x216>abasin": [["US6", 221, 229.9]], "pass|abasin>keystone": [["US6", 216, 221]], "dillon|silverthorne>keystone": [["US6", 208.7, 216]],
+  "eldora_boulder|i25i70>boulder": [["US36", 36, 60]], "eldora_boulder|boulder>nederland": [["CO119", 0, 0, [-105.53, -105.27, 39.95, 40.04]]],
+  "eldora_coal|golden>coal": [["CO93", 0, 0, [-105.26, -105.19, 39.74, 39.92]]], "eldora_coal|coal>nederland": [["CO72", 0, 0, [-105.53, -105.15, 39.80, 39.99]]],
+  "eldora_119|golden>blackhawk": [["US6", 0, 0, [-105.40, -105.19, 39.70, 39.80]], ["CO119", 0, 0, [-105.53, -105.39, 39.74, 39.80]]],
+  "eldora_119|blackhawk>nederland": [["CO119", 0, 0, [-105.53, -105.39, 39.80, 39.95]], ["CO72", 0, 0, [-105.53, -105.39, 39.80, 39.99]]],
+};
+const I70_MP = { i25_golden: [266, 276], golden_us6: [260, 266], us6_floyd: [244, 260], floyd_idaho: [240, 244], idaho_empire: [232, 240], empire_georgetown: [228, 232], georgetown_216: [216, 228], x216_silverthorne: [205, 216], silverthorne_copper: [195, 205] };
+// A closure or law counts for a direction when its title names that direction, both, or neither.
+const evDirOK = (e, dir) => { const t = e.title || ""; return /both directions/i.test(t) || !/westbound|eastbound/i.test(t) || (dir === "W" ? /westbound/i : /eastbound/i).test(t); };
+const i70Dir = (e, dir) => (dir === "W" ? /westbound|both/i : /eastbound|both/i).test(e.title || "");
+const evOn = (e, m) => m.some(([rt, a, b, box]) => EV_ROUTE(e.route) === rt && (box ? e.lat != null && +e.lon >= box[0] && +e.lon <= box[1] && +e.lat >= box[2] && +e.lat <= box[3] : overlaps(num(e.mp_start), num(e.mp_end), a, b)));
+const segShut = (rk, key, dir) => { const m = SEG_EV[rk + "|" + key]; return m ? closures().filter(e => evDirOK(e, dir) && evOn(e, m)) : []; };
+const i70Shut = (key, dir) => closures().filter(e => EV_ROUTE(e.route) === "I70" && i70Dir(e, dir) && overlaps(num(e.mp_start), num(e.mp_end), ...I70_MP[key]));
+const lawsOn = (m, dir) => (D.events || []).filter(e => started(e) && e.class === "chainLaws" && !/commercial/i.test(e.title || "") && evDirOK(e, dir) && evOn(e, m));
+const surfOn = m => [...new Set((D.conditions || []).filter(c => m.some(([rt, a, b, box]) => !box && EV_ROUTE(c.route) === rt && overlaps(num(c.mp_start), num(c.mp_end), a, b)))
+  .flatMap(c => String(c.condition || "").split(/[;,]/).map(s => s.replace(/^\s*\d+[a-z]?(?:-\d+[a-z]?)?\s*-?\s*/i, "").trim().toLowerCase())).filter(s => s && s !== "dry"))].slice(0, 4);
+const mins = m => m == null ? "" : m < 59.5 ? `${Math.max(1, Math.round(m))} min` : hm(m);
+const dirWord = dir => dir === "W" ? "westbound" : "eastbound";
+const NODE_NAME = { "1200,420": "Coors Field", "1200,340": "I-25 and I-70", "1080,340": "Golden freeway, exit 265", "980,420": "US 6, exit 260", "980,340": "Golden",
+  "1130,420": "I-25 and 6th Ave", "980,250": "CO 93 and Coal Creek", "900,300": "Black Hawk", "860,420": "Floyd Hill, exit 244", "760,420": "Idaho Springs", "650,420": "Empire, exit 232",
+  "560,420": "Georgetown", "420,420": "Exit 216, Loveland Pass", "180,420": "Silverthorne, exit 205", "1200,140": "Boulder", "800,140": "Nederland", "60,420": "Copper",
+  "650,290": "Winter Park", "330,340": "A-Basin", "740,140": "Eldora", "260,520": "Keystone" };
+// Junctions off I-70: the TomTom route that reaches them from Coors Field, the node in its stretch names, and how it gets there.
+const NODE_ROUTE = { "980,340": ["sixth", "golden", "6th Ave"], "1130,420": ["sixth", "i25", "I-25"], "900,300": ["eldora_119", "blackhawk", "Golden and Clear Creek Canyon"],
+  "800,140": ["eldora_boulder", "nederland", "US 36 and Boulder Canyon"], "1200,140": ["eldora_boulder", "boulder", "US 36"], "980,250": ["eldora_coal", "coal", "I-70, Golden and CO 93"] };
+const STOP_DEST = { "60,420": "copper", "650,290": "winterpark", "330,340": "abasin", "740,140": "eldora" };
+
+// The info for one card. A stretch: what it takes now, versus an empty road, the other way, and what COtrip says.
+function stretchTip(name, dir, now, other, src, m, shut) {
+  return { name, sub: `${dirWord(dir)[0].toUpperCase() + dirWord(dir).slice(1)} · ${src}`, now, other, shut, laws: m ? lawsOn(m, dir) : [], surf: m ? surfOn(m) : [] };
+}
+function i70Tip(key, name, dir) {
+  const b = band(key, dir), o = band(key, dir === "W" ? "E" : "W"), m = [["I70", ...I70_MP[key]]];
+  const at = (D.i70_stretches || {}).at;
+  return stretchTip(name.replace(/^I-70, /, "I-70 · "), dir, b ? { min: (b.norm_min || 0) + (b.delay_min || 0), free: b.norm_min, delay: b.delay_min || 0 } : null,
+    o ? (o.delay_min || 0) : null, `CDOT sensors${at ? ", " + fmtTime(at) : ""}`, m, i70Shut(key, dir));
+}
+function altTip(rk, key, name, dir) {
+  const r = (D.roads || {})[rk] || {}, s = segOf(rk, key, dir) || (rk.startsWith("eldora") ? segOf(rk, key, "W") : null), o = segOf(rk, key, dir === "W" ? "E" : "W");
+  const at = (r[dir] || r.W || {}).at, shut = segShut(rk, key, dir);
+  const t = stretchTip(name, dir, s ? { min: s.minutes, free: s.free_min, delay: s.delay_min || 0 } : null, o ? (o.delay_min || 0) : null,
+    `TomTom${at ? ", " + fmtTime(at) : ""}`, SEG_EV[rk + "|" + key], shut);
+  if (r.closed && !shut.length) t.shutNote = "TomTom finds no way through. COtrip lists no closure, so check before going.";
+  if (rk.startsWith("eldora") && !segOf(rk, key, dir)) t.note = "Eldora is timed in the ski direction only.";
+  return t;
+}
+// The stretches on a trip, from Coors Field out: [name, now, free, delay].
+function tripParts(k, dir) {
+  const M = MTS[k], out = [], nm = key => ((MAP.alts.find(a => a[6] === key) || [])[4]) || key;
+  if (M.eldora) { const r = ((D.roads || {}).eldora_boulder || {})[dir] || ((D.roads || {}).eldora_boulder || {}).W; (r && r.segs || []).forEach(s => out.push([nm(s.key), s.minutes, s.free_min, s.delay_min || 0])); return out; }
+  const st = stub(dir); if (st) out.push(["I-25, Coors Field to I-70", st.minutes, st.free_min, st.delay_min || 0]);
+  BAND_KEYS.slice(0, M.bands).forEach(b => { const x = band(b, dir); if (x) out.push([MAP.i70.find(p => p[5] === b)[4].replace(/^I-70, /, "I-70 "), (x.norm_min || 0) + (x.delay_min || 0), x.norm_min, x.delay_min || 0]); });
+  if (M.seg) { const s = segOf(M.seg[0], M.seg[1], dir); if (s) out.push([nm(M.seg[1]), s.minutes, s.free_min, s.delay_min || 0]); }
+  return out;
+}
+function destTip(k, dir) {
+  const t = tripNow(k, dir), shut = closedFor(k, dir), parts = tripParts(k, dir), free = parts.reduce((a, p) => a + (p[2] || 0), 0);
+  const slow = parts.filter(p => p[3] >= 1).sort((a, b) => b[3] - a[3]).slice(0, 2);
+  return { name: MTS[k].name, sub: `${dir === "W" ? "From Coors Field" : "Back to Coors Field"} · ${MTS[k].way}`, shut,
+    now: t.nodata ? null : { min: t.minutes, free: free || t.minutes - t.delay, delay: t.delay }, laws: tractionFor(k), surf: roadCond(k) && roadCond(k) !== "Dry" ? [roadCond(k).toLowerCase()] : [],
+    slow: slow.map(p => `${p[0]} ${plusMin(p[3])}`), note: MTS[k].eldora && dir === "E" ? "Eldora is timed in the ski direction only; this is the drive up." : "" };
+}
+// A stop on I-70: the drive from Coors Field to it (going up) or from it to Coors Field (going home).
+function stopTip(x, y, dir) {
+  const id = `${x},${y}`, name = NODE_NAME[id] || "Junction";
+  if (STOP_DEST[id]) return destTip(STOP_DEST[id], dir);
+  if (id === "1200,420") return { name, sub: "Every trip starts and ends here" };
+  const i = id === "1200,340" ? -1 : MAP.i70.findIndex(p => Math.min(p[0], p[2]) === x && (p[0] < p[2] ? p[1] : p[3]) === y);
+  if (i < 0 && id !== "1200,340") {
+    const nr = NODE_ROUTE[id], r = nr && (D.roads || {})[nr[0]]; if (!r) return { name };
+    const wSegs = (r.W || {}).segs || [], upTo = wSegs.findIndex(s => s.key.endsWith(">" + nr[1])); if (upTo < 0) return { name };
+    const keys = new Set(wSegs.slice(0, upTo + 1).map(s => s.key)), useDir = (r[dir] || {}).segs ? dir : "W", segs = ((r[useDir] || {}).segs || []).filter(s => keys.has(s.key));
+    if (segs.length < keys.size) return { name, sub: `${dir === "W" ? "From" : "To"} Coors Field by ${nr[2]}`, now: null };
+    const m = segs.reduce((a, s) => a + s.minutes, 0), f = segs.reduce((a, s) => a + (s.free_min || s.minutes), 0);
+    return { name, sub: `${useDir === "W" ? "From" : "To"} Coors Field by ${nr[2]}`, now: { min: m, free: f, delay: Math.max(0, m - f) }, note: useDir !== dir ? "Timed in the ski direction only; this is the drive up." : "" };
+  }
+  let min = 0, free = 0, have = 0; const st = stub(dir); if (st) { min += st.minutes; free += st.free_min || st.minutes; have++; }
+  MAP.i70.slice(0, i + 1).forEach(p => { const b = band(p[5], dir); if (b) { min += (b.norm_min || 0) + (b.delay_min || 0); free += b.norm_min || 0; have++; } });
+  return { name, sub: dir === "W" ? "From Coors Field by I-70" : "To Coors Field by I-70", now: have ? { min, free, delay: Math.max(0, min - free) } : null };
+}
+function signTip(list, dir) {
+  const ways = [...new Set(list.map(e => String(e.title || "").split(":")[0].trim()))];
+  return { name: `${ways.join(" and ")} closed`, sub: "COtrip", shut: list, signOnly: true };
+}
+// One card, as HTML. The same for the line map and the real map.
+function tipHTML(t) {
+  const out = [`<div class="mt-h">${esc(t.name)}</div>`];
+  if (t.sub) out.push(`<div class="mt-s">${esc(t.sub)}</div>`);
+  const shut = t.shut || [];
+  if (shut.length) {
+    out.push(`<div class="mt-big" style="color:${TONE_T.r}">Closed</div>`);
+    shut.slice(0, 3).forEach(e => out.push(`<div class="mt-l"><span class="mt-d" style="background:${TONE.r}"></span><span>${esc(String(e.title || "").replace(/^[^:]*:\s*/, ""))}${num(e.mp_start) != null ? ` Milepost ${Math.round(num(e.mp_start))}${num(e.mp_end) && Math.round(num(e.mp_end)) !== Math.round(num(e.mp_start)) ? " to " + Math.round(num(e.mp_end)) : ""}.` : ""}${e.began ? ` Since ${esc(fmtTime(e.began))}.` : ""}</span></div>`));
+    if (shut.length > 3) out.push(`<div class="mt-s">+${shut.length - 3} more</div>`);
+  } else if (t.now) {
+    const p = t.now.free ? t.now.delay / t.now.free : 0, c = TONE_T[tone(p)];
+    out.push(`<div class="mt-big">${mins(t.now.min)} <span style="color:${c}">${t.now.delay < 1 ? "normal" : plusMin(t.now.delay) + " min"}</span></div>`);
+    const bits = [];
+    if (t.now.free != null && t.now.delay >= 1) bits.push(`${mins(t.now.free)} on an empty road, ${Math.round(p * 100)}% slower`);
+    if (t.other != null) bits.push(`other way ${t.other < 1 ? "normal" : plusMin(t.other) + " min"}`);
+    if (bits.length) out.push(`<div class="mt-s">${esc(bits.join(" · ").replace(/^./, c => c.toUpperCase()))}</div>`);
+  } else if (!t.signOnly && t.now !== undefined) out.push(`<div class="mt-s">No reading right now</div>`);
+  if (t.slow && t.slow.length && !shut.length) out.push(`<div class="mt-l"><span class="mt-d" style="background:${TONE.a}"></span><span>Slowest: ${esc(t.slow.join(", "))}</span></div>`);
+  if (t.shutNote) out.push(`<div class="mt-l"><span class="mt-d" style="background:${TONE.a}"></span><span>${esc(t.shutNote)}</span></div>`);
+  if (t.laws && t.laws.length) out.push(`<div class="mt-l"><span class="mt-d" style="background:${TONE.a}"></span><span>Traction law${t.laws.length > 1 ? "s" : ""} in effect (COtrip)</span></div>`);
+  if (t.surf && t.surf.length) out.push(`<div class="mt-l"><span class="mt-d" style="background:#7FD1FF"></span><span>Road: ${esc(t.surf.join(", "))} (CDOT)</span></div>`);
+  if (t.note) out.push(`<div class="mt-s">${esc(t.note)}</div>`);
+  return out.join("");
+}
+
+// The floating card. A mouse shows it on hover; a tap pins it until the next tap.
+let MTIPS = [], MT_PIN = null;
+function mtipEl() { let e = $("mtip"); if (!e) { e = document.createElement("div"); e.id = "mtip"; e.setAttribute("role", "tooltip"); document.body.append(e); } return e; }
+function placeTip(e, x, y, above) {
+  const w = e.offsetWidth, h = e.offsetHeight, pad = 8;
+  let l = above ? x - w / 2 : x + 14, tp = above ? y - h - 14 : y + 14;
+  if (l + w > innerWidth - pad) l = above ? innerWidth - pad - w : x - w - 14; if (l < pad) l = pad;
+  if (tp + h > innerHeight - pad) tp = y - h - 14; if (tp < pad) tp = above ? y + 18 : pad;
+  e.style.left = Math.round(l) + "px"; e.style.top = Math.round(tp) + "px";
+}
+function lightTip(i) { document.querySelectorAll(".lmap .hl").forEach(x => x.classList.remove("hl")); if (i != null) document.querySelectorAll(`.lmap [data-mv="${i}"]`).forEach(x => x.classList.add("hl")); }
+function showTip(i, x, y, pin) {
+  const t = MTIPS[i]; if (!t) return hideTip(true); const e = mtipEl();
+  if (e.dataset.i !== String(i)) { e.innerHTML = tipHTML(t); e.dataset.i = i; }
+  e.style.display = "block"; placeTip(e, x, y, pin); lightTip(i); MT_PIN = pin ? i : null;
+}
+function hideTip(force) { if (MT_PIN != null && !force) return; const e = $("mtip"); if (e) { e.style.display = "none"; e.dataset.i = ""; } lightTip(null); MT_PIN = null; }
+document.addEventListener("pointermove", ev => { if (ev.pointerType !== "mouse" || MT_PIN != null) return; const t = ev.target.closest && ev.target.closest(".lmap [data-mt]"); t ? showTip(+t.dataset.mt, ev.clientX, ev.clientY, false) : hideTip(); });
+document.addEventListener("pointerup", ev => {
+  if (ev.pointerType === "mouse") return; const t = ev.target.closest && ev.target.closest(".lmap [data-mt]");
+  if (t && String(MT_PIN) !== t.dataset.mt) showTip(+t.dataset.mt, ev.clientX, ev.clientY, true); else hideTip(true);
+});
+addEventListener("scroll", () => hideTip(true), { passive: true });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") hideTip(true); });
+document.addEventListener("focusin", ev => { const t = ev.target.closest && ev.target.closest(".lmap [data-mt]"); if (!t) return; const r = t.getBoundingClientRect(); showTip(+t.dataset.mt, r.left + r.width / 2, r.top, true); });
+document.addEventListener("focusout", ev => { if (ev.target.closest && ev.target.closest(".lmap [data-mt]")) hideTip(true); });
+
 // ---- The line map ---------------------------------------------------------------------------------------------
 function lineMap(phone, dir) {
   const M = MAP, P = new Set(M.primary);
   const tfD = (x, y) => [x, y - 96], tfP = (x, y) => [10 + (y - 110) * 0.70, 40 + (1215 - x) * 0.50];
   const tf = phone ? tfP : tfD, k = phone ? 0.9 : 1, W = phone ? 340 : 1300, H = phone ? 672 : 480;
-  const segTone = (rk, key) => { if (((D.roads || {})[rk] || {}).closed) return ["r", "closed"]; const s = segOf(rk, key, dir) || (rk.startsWith("eldora") ? segOf(rk, key, "W") : null);
-    if (!s) return ["n", "no reading"]; const p = (s.delay_min || 0) / Math.max(1, s.free_min || 1); return [tone(p), (s.delay_min || 0) < 1 ? "normal" : `+${r1(s.delay_min)} min`]; };
-  const bandTone = key => { const b = band(key, dir); if (!b) return ["n", "no reading"]; return [tone(b.pct), (b.delay_min || 0) < 1 ? "normal" : `+${r1(b.delay_min)} min`]; };
-  const shutI70 = closures().filter(e => EV_ROUTE(e.route) === "I70" && (dir === "W" ? /westbound|both/i : /eastbound|both/i).test(e.title || ""));
-  const out = [`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Line map of every route from Coors Field, ${dir === "W" ? "westbound" : "eastbound"}" style="display:block"><g fill="none" stroke-linecap="round" stroke-linejoin="round">`];
-  const path = (x1, y1, x2, y2, name, t, w) => { const a = tf(x1, y1), b = tf(x2, y2);
-    out.push(`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="${TONE[t[0]]}" stroke-width="${(w * k).toFixed(1)}"><title>${esc(name)}: ${esc(t[1])}</title></path>`); };
-  M.alts.forEach(([x1, y1, x2, y2, name, rk, key]) => path(x1, y1, x2, y2, name, segTone(rk, key), P.has(name) ? 9 : 5));
-  const mpOf = { i25_golden: [266, 276], golden_us6: [260, 266], us6_floyd: [244, 260], floyd_idaho: [240, 244], idaho_empire: [232, 240], empire_georgetown: [228, 232], georgetown_216: [216, 228], x216_silverthorne: [205, 216], silverthorne_copper: [195, 205] };
-  M.i70.forEach(([x1, y1, x2, y2, name, key]) => { const sh = shutI70.some(e => overlaps(num(e.mp_start), num(e.mp_end), ...mpOf[key])); path(x1, y1, x2, y2, name, sh ? ["r", "closed"] : bandTone(key), P.has(name) ? 9 : 5); });
-  out.push(`</g><g fill="#0E1A24" stroke="#EAF1F6">`);
-  M.stops.forEach(([x, y, t]) => { const p = tf(x, y), r = (t === 1 ? 8 : t === 2 ? 6 : 3.6) * k; out.push(`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r.toFixed(1)}" stroke-width="${2 * k}"></circle>`); });
-  out.push(`</g><g>`);
+  // Every road, stop and sign gets a card (tipHTML); a wide invisible stroke on top makes the thin lines easy to hit.
+  const tips = []; MTIPS = tips; hideTip(true); const tipOf = t => (tips.push(t), tips.length - 1);
+  const segTone = (rk, key) => { if (((D.roads || {})[rk] || {}).closed || segShut(rk, key, dir).length) return "r"; const s = segOf(rk, key, dir) || (rk.startsWith("eldora") ? segOf(rk, key, "W") : null);
+    if (!s) return "n"; return tone((s.delay_min || 0) / Math.max(1, s.free_min || 1)); };
+  const bandTone = key => { const b = band(key, dir); return b ? tone(b.pct) : "n"; };
+  const out = [`<svg class="lmap" viewBox="0 0 ${W} ${H}" width="100%" role="group" aria-label="Line map of every route from Coors Field, ${dir === "W" ? "westbound" : "eastbound"}. Hover or tap a road for details." style="display:block"><g fill="none" stroke-linecap="round" stroke-linejoin="round">`];
+  const hits = [], seen = {};
+  const path = (x1, y1, x2, y2, t, w, tipKey, tip) => { const a = tf(x1, y1), b = tf(x2, y2), d = `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+    const i = tipKey in seen ? seen[tipKey] : (seen[tipKey] = tipOf(tip()));
+    out.push(`<path d="${d}" stroke="${TONE[t]}" stroke-width="${(w * k).toFixed(1)}" data-mv="${i}"></path>`);
+    hits.push(`<path d="${d}" stroke="transparent" stroke-width="${(phone ? 20 : 16).toFixed(0)}" data-mt="${i}" style="cursor:pointer;pointer-events:stroke"></path>`); };
+  M.alts.forEach(([x1, y1, x2, y2, name, rk, key]) => path(x1, y1, x2, y2, segTone(rk, key), P.has(name) ? 9 : 5, rk + "|" + key, () => altTip(rk, key, name, dir)));
+  M.i70.forEach(([x1, y1, x2, y2, name, key]) => path(x1, y1, x2, y2, i70Shut(key, dir).length ? "r" : bandTone(key), P.has(name) ? 9 : 5, "i70|" + key, () => i70Tip(key, name, dir)));
+  out.push(`</g><g fill="none" stroke-linecap="round">${hits.join("")}</g><g fill="#0E1A24" stroke="#EAF1F6">`);
+  M.stops.forEach(([x, y, t]) => { const p = tf(x, y), r = (t === 1 ? 8 : t === 2 ? 6 : 3.6) * k, i = tipOf(stopTip(x, y, dir));
+    out.push(`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r.toFixed(1)}" stroke-width="${2 * k}" data-mv="${i}"></circle><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${Math.max(r + 4, 11).toFixed(1)}" fill="transparent" stroke="none" data-mt="${i}" style="cursor:pointer"></circle>`); });
+  out.push(`</g><g style="pointer-events:none">`);
   const fs = { 0: 13, 1: 11.5, 2: 11.5, 3: 11 }, fill = { 0: "#EAF1F6", 1: "#9FB2C1", 2: "#C9D6E0", 3: "#9FB2C1" };
   const txt = (x, y, t, tier, an, rot) => out.push(`<text x="${x.toFixed ? x.toFixed(1) : x}" y="${y.toFixed ? y.toFixed(1) : y}" text-anchor="${an}" font-size="${phone && tier === 3 ? 10.5 : fs[tier]}" fill="${fill[tier]}"${tier === 0 ? ' font-weight="600"' : tier === 3 ? ' font-style="italic"' : ""}${rot ? ` transform="rotate(-90 ${x} ${y})"` : ""}>${esc(t)}</text>`);
   if (phone) M.phoneLabels.forEach(([x, y, t, tier, an, rot]) => txt(x, y, t, tier, an, rot));
   else M.labels.forEach(([x, y, t, tier, dx, dy, an]) => { const q = tfD(x + dx, y + dy); txt(q[0], q[1], t, tier, an, 0); });
   out.push(`</g>`);
+  // Closure signs where COtrip lists a closure: on I-70 at the closure's milepost, on a side road at its stretch.
+  // Signs that would overlap become one sign that lists every closure there.
+  const signs = [];
+  const addSign = (x, y, list) => { const p = tf(x, y), near = signs.find(s => Math.hypot(s.p[0] - p[0], s.p[1] - p[1]) < 18 * k);
+    if (near) list.forEach(e => { if (!near.list.includes(e)) near.list.push(e); }); else signs.push({ p, list: list.slice() }); };
+  closures().filter(e => EV_ROUTE(e.route) === "I70" && i70Dir(e, dir) && overlaps(num(e.mp_start), num(e.mp_end), 195, 276)).forEach(e => {
+    const a = num(e.mp_start), b = num(e.mp_end) == null ? a : num(e.mp_end), mp = Math.max(195, Math.min(276, (Math.max(Math.min(a, b), 195) + Math.min(Math.max(a, b), 276)) / 2));
+    const key = BAND_KEYS.find(kk => mp >= I70_MP[kk][0] && mp <= I70_MP[kk][1]), pc = M.i70.find(q => q[5] === key); if (!pc) return;
+    const [x1, y1, x2, y2] = pc, wE = x1 < x2, wx = wE ? x1 : x2, wy = wE ? y1 : y2, ex = wE ? x2 : x1, ey = wE ? y2 : y1, f = (mp - I70_MP[key][0]) / (I70_MP[key][1] - I70_MP[key][0]);
+    addSign(wx + (ex - wx) * f, wy + (ey - wy) * f, [e]); });
+  const altDone = new Set();
+  M.alts.forEach(([, , , , , rk, key]) => { const id = rk + "|" + key; if (altDone.has(id)) return; altDone.add(id);
+    const list = segShut(rk, key, dir); if (!list.length) return;
+    const pc = M.alts.filter(q => q[5] === rk && q[6] === key).sort((a, b) => Math.hypot(b[2] - b[0], b[3] - b[1]) - Math.hypot(a[2] - a[0], a[3] - a[1]))[0];
+    addSign((pc[0] + pc[2]) / 2, (pc[1] + pc[3]) / 2, list); });
+  signs.forEach(s => { const i = tipOf(signTip(s.list, dir)), r = 9 * k;
+    out.push(`<g data-mt="${i}" data-mv="${i}" tabindex="0" role="button" aria-label="${esc(signTip(s.list, dir).name)}" transform="translate(${s.p[0].toFixed(1)} ${s.p[1].toFixed(1)})" style="cursor:pointer;outline:none"><circle r="${(r + 5).toFixed(1)}" fill="transparent"></circle><circle r="${r.toFixed(1)}" fill="${TONE.r}" stroke="#FFFFFF" stroke-width="${(2 * k).toFixed(1)}"></circle><rect x="${(-5 * k).toFixed(1)}" y="${(-1.6 * k).toFixed(1)}" width="${(10 * k).toFixed(1)}" height="${(3.2 * k).toFixed(1)}" rx="1" fill="#FFFFFF"></rect></g>`); });
   const best = dest();
   (phone ? Object.entries(M.phoneDest).map(([kk, p]) => [kk, p[0], p[1]]) : M.dest.map(([kk, x, y]) => [kk, ...tfD(x, y)])).forEach(([kk, cx, cy]) => {
-    const t = tripNow(kk, dir), shut = closedFor(kk, dir).length > 0, lab = MTS[kk].name, tm = shut ? "Closed" : hm(t.minutes), wbox = 26 + 7.4 * lab.length + 8 * tm.length, on = kk === best;
-    out.push(`<g data-dest="${kk}" style="cursor:pointer"><title>Make ${esc(lab)} your destination</title><rect x="${(cx - wbox / 2).toFixed(1)}" y="${(cy - 14).toFixed(1)}" width="${wbox.toFixed(1)}" height="28" rx="14" fill="#15232F" stroke="${on ? "#7FD1FF" : "#3A5266"}" stroke-width="${on ? 2 : 1}"></rect>` +
-      `<text x="${(cx - wbox / 2 + 12).toFixed(1)}" y="${(cy + 4.5).toFixed(1)}" font-size="13" font-weight="600" fill="#EAF1F6">${esc(lab)} <tspan fill="${shut ? TONE_T.r : TONE_T[tone(t.pct)]}" font-weight="500">${tm}</tspan></text></g>`);
+    const t = tripNow(kk, dir), shut = closedFor(kk, dir).length > 0, lab = MTS[kk].name, tm = shut ? "Closed" : hm(t.minutes), wbox = 26 + 7.4 * lab.length + 8 * tm.length, on = kk === best, i = tipOf(destTip(kk, dir));
+    out.push(`<g data-mt="${i}" data-mv="${i}" tabindex="0" role="button" aria-label="${esc(lab)} ${tm}" style="cursor:pointer;outline:none"><rect x="${(cx - wbox / 2).toFixed(1)}" y="${(cy - 14).toFixed(1)}" width="${wbox.toFixed(1)}" height="28" rx="14" fill="#15232F" stroke="${on ? "#7FD1FF" : "#3A5266"}" stroke-width="${on ? 2 : 1}"></rect>` +
+      `<text x="${(cx - wbox / 2 + 12).toFixed(1)}" y="${(cy + 4.5).toFixed(1)}" font-size="13" font-weight="600" fill="#EAF1F6" style="pointer-events:none">${esc(lab)} <tspan fill="${shut ? TONE_T.r : TONE_T[tone(t.pct)]}" font-weight="500">${tm}</tspan></text></g>`);
   });
   out.push(`</svg>`);
   return out.join("");
@@ -489,13 +666,21 @@ async function drawRealMap() {
   LMAP = L.map("realmap", { scrollWheelZoom: false, dragging: !touchy, tap: false, zoomControl: true, attributionControl: true });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 13, className: "darktiles", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(LMAP);
   if (touchy) { const c = LMAP.getContainer(); c.addEventListener("touchstart", ev => { ev.touches.length > 1 ? LMAP.dragging.enable() : LMAP.dragging.disable(); }, { passive: true }); }
-  const shutI70 = closures().filter(e => EV_ROUTE(e.route) === "I70" && (dir === "W" ? /westbound|both/i : /eastbound|both/i).test(e.title || ""));
-  const mpOf = { i25_golden: [266, 276], golden_us6: [260, 266], us6_floyd: [244, 260], floyd_idaho: [240, 244], idaho_empire: [232, 240], empire_georgetown: [228, 232], georgetown_216: [216, 228], x216_silverthorne: [205, 216], silverthorne_copper: [195, 205] };
-  const line = (pts, t, tip, w) => L.polyline(pts, { color: TONE[t], weight: w, opacity: 0.95 }).bindTooltip(tip, { sticky: true }).addTo(LMAP);
-  Object.entries(G.alts).forEach(([k, pts]) => { const [rk, key] = k.split("|"); const s = segOf(rk, key, dir) || (rk.startsWith("eldora") ? segOf(rk, key, "W") : null), closed = ((D.roads || {})[rk] || {}).closed;
-    const t = closed ? "r" : s ? tone((s.delay_min || 0) / Math.max(1, s.free_min || 1)) : "n"; line(pts, t, `${esc(((D.roads || {})[rk] || {}).name || rk)}: ${closed ? "closed" : s ? ((s.delay_min || 0) < 1 ? "normal" : "+" + r1(s.delay_min) + " min") : "no reading"}`, 4); });
-  Object.entries(G.bands).forEach(([key, lines]) => { const b = band(key, dir), sh = shutI70.some(e => overlaps(num(e.mp_start), num(e.mp_end), ...mpOf[key])), t = sh ? "r" : b ? tone(b.pct) : "n";
-    lines.forEach(pts => line(pts, t, `I-70 ${dir === "W" ? "westbound" : "eastbound"}: ${sh ? "closed" : b ? ((b.delay_min || 0) < 1 ? "normal" : "+" + r1(b.delay_min) + " min") : "no reading"}`, 6)); });
+  const tipOpt = { sticky: true, className: "mtipL", direction: "top", offset: [0, -10] };
+  // The colored line, plus a wide invisible one on top that carries the card, so thin roads are easy to hover or tap.
+  const line = (pts, t, tip, w) => { L.polyline(pts, { color: TONE[t], weight: w, opacity: 0.95, interactive: false }).addTo(LMAP);
+    L.polyline(pts, { color: "#000", opacity: 0, weight: 18 }).bindTooltip(tipHTML(tip), tipOpt).on("click", e => e.target.openTooltip(e.latlng)).addTo(LMAP); };
+  const altName = key => ((MAP.alts.find(a => a[6] === key) || [])[4]) || key;
+  Object.entries(G.alts).forEach(([k, pts]) => { const [rk, key] = k.split("|"); const s = segOf(rk, key, dir) || (rk.startsWith("eldora") ? segOf(rk, key, "W") : null), closed = ((D.roads || {})[rk] || {}).closed || segShut(rk, key, dir).length > 0;
+    const t = closed ? "r" : s ? tone((s.delay_min || 0) / Math.max(1, s.free_min || 1)) : "n"; line(pts, t, altTip(rk, key, altName(key), dir), 4); });
+  Object.entries(G.bands).forEach(([key, lines]) => { const b = band(key, dir), sh = i70Shut(key, dir).length > 0, t = sh ? "r" : b ? tone(b.pct) : "n", nm = (MAP.i70.find(p => p[5] === key) || [])[4] || "I-70";
+    lines.forEach(pts => line(pts, t, i70Tip(key, nm, dir), 6)); });
+  // Closure signs at the spot COtrip gives, for every closure on these roads in this direction.
+  const signAt = {};
+  closures().filter(e => e.lat != null && e.lon != null && ((EV_ROUTE(e.route) === "I70" && i70Dir(e, dir) && overlaps(num(e.mp_start), num(e.mp_end), 195, 276)) ||
+    Object.keys(SEG_EV).some(id => evDirOK(e, dir) && evOn(e, SEG_EV[id])))).forEach(e => { const key = (+e.lat).toFixed(3) + "," + (+e.lon).toFixed(3); (signAt[key] = signAt[key] || []).push(e); });
+  Object.values(signAt).forEach(list => L.marker([+list[0].lat, +list[0].lon], { zIndexOffset: 1000, keyboard: false, icon: L.divIcon({ className: "", html: '<div class="closeicon"></div>', iconSize: [20, 20], iconAnchor: [10, 10] }) })
+    .bindTooltip(tipHTML(signTip(list, dir)), { className: "mtipL", direction: "top", offset: [0, -12] }).on("click", e => e.target.openTooltip()).addTo(LMAP));
   const best = dest();
   Object.entries(G.pins).forEach(([k, p]) => { const nm = k === "coors" ? "Coors Field" : MTS[k].name, t = k === "coors" ? null : tripNow(k, dir);
     L.circleMarker(p, { radius: k === "coors" ? 6 : 7, color: k === best ? "#7FD1FF" : "#EAF1F6", weight: 2, fillColor: "#0E1A24", fillOpacity: 1 }).addTo(LMAP)
@@ -694,7 +879,7 @@ function renderRoads(dir, phone) {
   const condTxt = Object.entries(byCond).map(([c, a]) => `${c} roads toward ${list3(a)}.`).join(" ");
   const first = shut || tr ? `${shut ? `${shut} closure${shut > 1 ? "s" : ""}` : "No closures"}${tr ? `, ${tr} traction law${tr > 1 ? "s" : ""}` : ""} (COtrip).` : "No closures or traction laws (COtrip).";
   const planTxt = plan.length ? ` Planned: ${esc(plan[0].title.replace(/\.$/, ""))} from ${esc(fmtDayTime(plan[0].began))}${plan.length > 1 ? ` (+${plan.length - 1} more nights)` : ""}.` : "";
-  const foot = `<p style="margin:0;font-size:12px;color:#9FB2C1">${first} ${esc(condTxt)}${planTxt} <a href="https://www.cotrip.org/travelAlerts" target="_blank" rel="noopener">All conditions ›</a></p>`;
+  const foot = `<p style="margin:0;font-size:12px;color:#9FB2C1">${phone ? "Tap" : "Hover over"} any road, stop or closure sign for details. ${first} ${esc(condTxt)}${planTxt} <a href="https://www.cotrip.org/travelAlerts" target="_blank" rel="noopener">All conditions ›</a></p>`;
   const title = dir === "W" ? "Ways up" : "Ways home";
   if (phone) {
     const sum = `${allClear ? `<span style="color:#5BE3A1;font-weight:600">All clear</span> · ` : ""}${ways.map(w => `${w.nm.replace(" Pass", "")} ${time(w)}`).join(" · ")}`;
