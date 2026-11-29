@@ -1736,33 +1736,81 @@ def closure_spans():
             for s in spans.values() if s["start"]]
 
 
-def _way_closed(spans, way, d, t):
-    return any(road == rd and d in dirs and a <= t < b and max(lo, w0) <= min(hi, w1)
-               for road, lo, hi, dirs, a, b in spans for rd, w0, w1 in MT_WAYS[way]["roads"])
+def _blocking(spans, way, d, t):
+    """The COtrip closures blocking a way at a time (empty when it's open)."""
+    return [sp for sp in spans for rd, w0, w1 in MT_WAYS[way]["roads"]
+            if sp[0] == rd and d in sp[3] and sp[4] <= t < sp[5] and max(sp[1], w0) <= min(sp[2], w1)]
+
+
+# TomTom flow points on the side roads, with the road and its approximate milepost (US 6: A-Basin 219.9, I-70 junction
+# 229.9; US 40: Winter Park about 232, Berthoud summit about 243, Empire about 260). A COtrip closure is checked against
+# them (Nov 29, Ian): live TomTom readings (confidence over 0.6, no closure flag) inside a closed stretch mean traffic was
+# seen moving through it. I-70 closures have no TomTom points and are not cross-checked.
+FLOW_MP = {("pass", 0): ("US 6", 226), ("pass", 1): ("US 6", 221), ("pass", 2): ("US 6", 215),
+           ("berthoud", 0): ("US 40", 256), ("berthoud", 1): ("US 40", 251), ("berthoud", 2): ("US 40", 240), ("berthoud", 3): ("US 40", 232)}
+FLOW_MP_SLACK = 1.5
+
+
+def flow_readings():
+    """Sorted [(time, [(road, milepost, live)])] from the logged TomTom flow points in FLOW_MP."""
+    import glob
+    snaps = {}
+    for path in sorted(glob.glob(os.path.join(DATA, "route_points", "20*.csv"))):
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                try:
+                    key, conf = (r["route"], int(r["point"])), float(r["confidence"])
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if key not in FLOW_MP:
+                    continue
+                t = datetime.fromisoformat(r["snapshot_time"]).astimezone(DENVER)
+                snaps.setdefault(t, []).append((*FLOW_MP[key], conf > LIVE_CONFIDENCE and r.get("closed") != "True"))
+    return sorted(snaps.items())
+
+
+def _seen_through(flow, span, t):
+    """Did TomTom see live traffic inside a closed stretch at about this time (within 20 minutes)?"""
+    import bisect
+    road, lo, hi = span[0], span[1], span[2]
+    if road == "I-70" or not flow:
+        return False
+    i = bisect.bisect_left(flow, (t,))
+    near = [flow[j] for j in (i - 1, i) if 0 <= j < len(flow) and abs((flow[j][0] - t).total_seconds()) <= SIDE_MATCH_MIN * 60]
+    if not near:
+        return False
+    pts = min(near, key=lambda x: abs((x[0] - t).total_seconds()))[1]
+    return any(rd == road and lo - FLOW_MP_SLACK <= mp <= hi + FLOW_MP_SLACK and live for rd, mp, live in pts)
 
 
 def mountain_delays():
-    """Yield (local time, mountain, direction, delay minutes, closed) for every logged I-70 snapshot: the I-70 legs the
-    mountain's way drives plus its side road (no side reading within 20 minutes counts as an empty road; TomTom times the
-    side roads 5 AM to 10 PM). closed: COtrip had that way closed (for A-Basin, both the pass and the tunnel way)."""
-    side, spans = side_readings(), closure_spans()
+    """Yield (local time, mountain, direction, delay minutes, closed, seen) for every logged I-70 snapshot: the I-70 legs
+    the mountain's way drives plus its side road (no side reading within 20 minutes counts as an empty road; TomTom times
+    the side roads 5 AM to 10 PM). closed: COtrip had that way closed (for A-Basin, both the pass and the tunnel way).
+    seen: closed, but TomTom saw live traffic moving through every closure on a way (that way's time is used)."""
+    side, spans, flow = side_readings(), closure_spans(), flow_readings()
 
     def one(way, legs, d, t):
         W = MT_WAYS[way]
         v = sum(legs[x] for x in W["legs"])
         if W["side"]:
             v += _nearest(side.get((*W["side"], d)), t) or 0.0
-        return v, _way_closed(spans, way, d, t)
+        block = _blocking(spans, way, d, t)
+        return v, bool(block), bool(block) and all(_seen_through(flow, sp, t) for sp in block)
     for t, out in corridor_legs():
         for d in "WE":
             legs = out[d]
             if legs is None:
                 continue
             for k in MT_KEYS:
-                v, shut = one(k, legs, d, t)
+                v, shut, seen = one(k, legs, d, t)
                 if k == "abasin" and shut:
-                    v, shut = one("abasin_tunnel", legs, d, t)
-                yield t, k, d, v, shut
+                    v2, shut2, seen2 = one("abasin_tunnel", legs, d, t)
+                    if not shut2:
+                        v, shut, seen = v2, False, False     # through the tunnel and Keystone
+                    elif not seen:
+                        v, seen = v2, seen2
+                yield t, k, d, v, shut, seen
 
 
 def snow_weekends():
@@ -1896,7 +1944,7 @@ def mountain_model(typical):
                 for k in fallback:
                     part[(k, d)] += sum(legs[x] for x in MT_WAYS[k]["legs"])
     shares = {k: {d: round(part[(k, d)] / tot[d], 3) if tot[d] >= 300 else round(fallback[k], 3) for d in "WE"} for k in fallback}
-    for t, k, d, v, shut in mountain_delays():
+    for t, k, d, v, shut, _ in mountain_delays():
         if k == "copper" or shut or not typical(t.date()):
             continue
         per_slot[(k, f"{t.weekday()}-{t.hour:02d}{'00' if t.minute < 30 else '30'}-{d}")][t.date()].append(v)
@@ -2222,7 +2270,8 @@ def log_cameras(state):
     return f"{len(cams)} cameras"
 
 
-HISTORY_V = 3   # 2: per-mountain drives ("mts") and closures (Nov 29, 2026); 3: A-Basin's US 6 mileposts from CDOT segments
+HISTORY_V = 4   # 2: per-mountain drives ("mts") and closures (Nov 29, 2026); 3: A-Basin's US 6 mileposts from CDOT segments;
+                # 4: "s", closures TomTom saw traffic moving through
 
 
 def log_recent(state):
@@ -2231,13 +2280,13 @@ def log_recent(state):
     history/YYYY-MM.json holds every logged day of a month, for the date picker. Only this month and last month are
     rewritten each run, plus any month that has no file yet (every month when HISTORY_V changes).
     "mts" (Nov 29): each mountain's own drive by hour (see mountain_delays), with "c" the share of readings COtrip had
-    that way closed."""
+    that way closed and "s" the share closed that TomTom saw traffic moving through."""
     from collections import defaultdict
     i70 = defaultdict(lambda: defaultdict(list))      # day -> (dir, hour) -> delays
     rts = defaultdict(lambda: defaultdict(list))      # day -> (route, dir, hour) -> delays
-    mts = defaultdict(lambda: defaultdict(list))      # day -> (mountain, dir, hour) -> (delay, closed)
-    for t, k, d, v, shut in mountain_delays():
-        mts[t.date().isoformat()][(k, d, t.hour)].append((v, shut))
+    mts = defaultdict(lambda: defaultdict(list))      # day -> (mountain, dir, hour) -> (delay, closed, seen)
+    for t, k, d, v, shut, seen in mountain_delays():
+        mts[t.date().isoformat()][(k, d, t.hour)].append((v, shut, seen))
     for t, w, e in corridor_delays():
         day = t.date().isoformat()
         for d, v in (("W", w), ("E", e)):
@@ -2254,10 +2303,13 @@ def log_recent(state):
         for (rk, d, h), v in rts[day].items():
             x["routes"].setdefault(rk, {"W": {}, "E": {}})[d][str(h)] = cell(v)
         for (k, d, h), v in mts[day].items():
-            c = cell([a for a, _ in v])
-            shut = sum(1 for _, b in v if b) / len(v)
+            c = cell([a for a, _, _ in v])
+            shut = sum(1 for _, b, _ in v if b) / len(v)
+            seen = sum(1 for _, _, x in v if x) / len(v)
             if shut:
                 c["c"] = round(shut, 2)
+            if seen:
+                c["s"] = round(seen, 2)   # closed per COtrip, but TomTom saw traffic moving through
             x["mts"].setdefault(k, {"W": {}, "E": {}})[d][str(h)] = c
         return x
     recent = [(NOW - timedelta(days=i)).date().isoformat() for i in (1, 0)]
@@ -3274,7 +3326,7 @@ def build_dashboard(state):
     # Each mountain's own drive at the latest reading, same math as its history (I-70 legs plus side road), and whether
     # COtrip has its way closed.
     mts_now, last_t = {}, None
-    for t, k, d, v, shut in mountain_delays():
+    for t, k, d, v, shut, seen in mountain_delays():
         if t.date() != NOW.date():
             continue
         if t != last_t:
@@ -3282,6 +3334,8 @@ def build_dashboard(state):
         mts_now.setdefault(k, {})[d] = round(v, 1)
         if shut:
             mts_now[k]["c" + d] = True
+        if seen:
+            mts_now[k]["s" + d] = True
     # Snow: latest SNOTEL depth and the change over 24 hours; forecast: the newest 0-24 h NWS window.
     snow = {}
     for r in _read_csv_tail(f"snotel/{month}.csv", 6000):
