@@ -1,0 +1,224 @@
+== apks/com.coppermtn.coppermtnresort.xapk
+-- hosts
+      1 https://x.com/
+      1 https://www.strava.com/oauth/mobile/authorize
+      1 https://www.instagram.com/
+      1 https://www.coppercolorado.com/
+      1 https://twitter.com/
+      1 https://redirect.app.skilynx.com
+      1 https://powdr.devapi.app.skilynx.com
+      1 https://platform.twitter.com/widgets.js
+      1 https://goo.gl/NAOOOI.
+      1 https://goo.gl/NAOOOI
+      1 https://devredirect.app.skilynx.com
+      1 https://devapi.app.skilynx.com
+      1 https://copper.app.skilynx.com
+      1 https://cdn.skilynx.com/user_profile_photos
+      1 https://cdn.skilynx.com/resort_info/
+      1 https://cdn.skilynx.com/campaigns/
+      1 https://app-measurement.com/s/d
+      1 https://app-measurement.com/a
+      1 https://api.onesignal.com/
+      1 https://api.app.skilynx.com
+      1 http://powdr.test
+-- wait/lift/api strings
+	wait_time
+        "pattern":"\\Qio/opentelemetry/api/version.properties\\E"
+ /api/skiCompletedGroups/add.json
+ com.wearlynx.slandroidresortinfo
+ https://redirect.app.skilynx.com
+!/api/resortLiftWaitDatas/add.json
+!/api/users/addwithexternalid.json
+!Lcom/wearlynx/slandroidui/R$menu;
+!Lio/opentelemetry/api/trace/Span;
+"/api/users/updateleaderboardoptin/
+"Lcom/wearlynx/slandroidplatform/R;
+"Lcom/wearlynx/slandroidpowdr/R$id;
+"Lcom/wearlynx/slandroidui/R$color;
+"Lcom/wearlynx/slandroidui/R$dimen;
+"Lcom/wearlynx/slandroidui/R$style;
+"Lcom/wearlynx/slandroidui/SLUtils;
+"Lio/opentelemetry/api/logs/Logger;
+"https://cdn.skilynx.com/campaigns/
+#Lcom/wearlynx/slandroidui/R$layout;
+#Lcom/wearlynx/slandroidui/R$string;
+#Lio/opentelemetry/api/common/Value;
+#Lio/opentelemetry/api/common/Value<
+#Lio/opentelemetry/api/package-info;
+#Lio/opentelemetry/api/trace/SpanId;
+#Lio/opentelemetry/api/trace/Tracer;
+#https://devredirect.app.skilynx.com
+$/api/replayDatas/retrievereplay.json
+$Lcom/wearlynx/slandroidpowdr/R$attr;
+$Lcom/wearlynx/slandroidresortinfo/R;
+$Lio/opentelemetry/api/OpenTelemetry;
+$Lio/opentelemetry/api/logs/Severity;
+$Lio/opentelemetry/api/metrics/Meter;
+$Lio/opentelemetry/api/trace/TraceId;
+$[Lio/opentelemetry/api/common/Value;
+$https://cdn.skilynx.com/resort_info/
+$https://powdr.devapi.app.skilynx.com
+%Lcom/wearlynx/slandroidpowdr/R$color;
+%Lcom/wearlynx/slandroidpowdr/R$dimen;
+%Lcom/wearlynx/slandroidpowdr/R$style;
+%Lcom/wearlynx/slandroidui/R$drawable;
+%Lio/opentelemetry/api/internal/Utils;
+%Lio/opentelemetry/api/trace/SpanKind;
+%[Lio/opentelemetry/api/logs/Severity;
+&Lcom/wearlynx/slandroidplatform/SLLog;
+&Lcom/wearlynx/slandroidplatform/db/Db;
+&Lcom/wearlynx/slandroidpowdr/R$layout;
+&Lcom/wearlynx/slandroidpowdr/R$mipmap;
+&Lcom/wearlynx/slandroidpowdr/R$string;
+&Lcom/wearlynx/slandroidresortcopper/R;
+&Lcom/wearlynx/slandroidui/BuildConfig;
+&Lcom/wearlynx/slandroidui/SLAndroidUI;
+&Lio/opentelemetry/api/baggage/Baggage;
+&Lio/opentelemetry/api/common/KeyValue;
+&[Lio/opentelemetry/api/trace/SpanKind;
+'Lcom/google/android/gms/common/api/Api;
+'Lcom/google/android/gms/common/api/Api<
+'Lcom/google/android/gms/common/api/zaa;
+'Lcom/google/android/gms/common/api/zab;
+'Lcom/google/android/gms/common/api/zac;
+'Lcom/google/android/gms/common/api/zad;
+'Lcom/google/android/gms/common/api/zae;
+'Lcom/google/android/gms/common/api/zza;
+'Lcom/google/android/gms/common/api/zzb;
+'Lcom/google/android/gms/common/api/zzc;
+'Lcom/google/android/gms/common/api/zzd;
+'Lcom/google/android/gms/common/api/zze;
+'Lcom/wearlynx/slandroidpowdr/R$plurals;
+'Lcom/wearlynx/slandroidui/SLAppIntents;
+'Lio/opentelemetry/api/common/ValueLong;
+'Lio/opentelemetry/api/common/ValueType;
+'Lio/opentelemetry/api/trace/StatusCode;
+'Lio/opentelemetry/api/trace/TraceFlags;
+'Lio/opentelemetry/api/trace/TraceState;
+'[Lio/opentelemetry/api/common/KeyValue;
+(Lcom/onesignal/core/internal/application/IApplicationService;Lcom/onesignal/location/internal/controller/impl/GmsLocationController;Lcom/google/android/gms/common/api/GoogleApiClient;Lcom/onesignal/location/internal/controller/impl/IFusedLocationApiWrapper;)V
+(Lcom/wearlynx/slandroidplatform/SLEnums;
+(Lcom/wearlynx/slandroidpowdr/R$drawable;
+(Lio/opentelemetry/api/common/Attributes;
+(Lio/opentelemetry/api/common/ValueArray;
+(Lio/opentelemetry/api/common/ValueBytes;
+(Lio/opentelemetry/api/internal/Contract;
+(Lio/opentelemetry/api/logs/package-info;
+(Lio/opentelemetry/api/metrics/LongGauge;
+(Lio/opentelemetry/api/trace/SpanBuilder;
+(Lio/opentelemetry/api/trace/SpanContext;
+([Lio/opentelemetry/api/common/ValueType;
+([Lio/opentelemetry/api/trace/StatusCode;
+)Lcom/google/android/gms/common/api/Batch;
+)Lcom/google/android/gms/common/api/Scope;
+)Lcom/wearlynx/slandroidplatform/R$string;
+)Lcom/wearlynx/slandroidpowdr/BuildConfig;
+)Lcom/wearlynx/slandroidpowdr/R$styleable;
+)Lcom/wearlynx/slandroidpowdr/adapter/Row;
+)Lcom/wearlynx/slandroidresortinfo/info/a;
+)Lcom/wearlynx/slandroidresortinfo/info/b;
+)Lio/opentelemetry/api/common/ValueDouble;
+)Lio/opentelemetry/api/common/ValueString;
+)Lio/opentelemetry/api/internal/GuardedBy;
+)Lio/opentelemetry/api/logs/DefaultLogger;
+)Lio/opentelemetry/api/logs/LoggerBuilder;
+)Lio/opentelemetry/api/trace/package-info;
+*Lcom/google/android/gms/common/api/Result;
+*Lcom/google/android/gms/common/api/Status;
+*Lcom/google/android/gms/measurement/api/R;
+*Lcom/wearlynx/slandroidplatform/SLAppInfo;
+*Lcom/wearlynx/slandroidplatform/skiinfo/a;
+*Lcom/wearlynx/slandroidresortinfo/R$color;
+*Lcom/wearlynx/slandroidresortinfo/R$style;
+*Lio/opentelemetry/api/GlobalOpenTelemetry;
+*Lio/opentelemetry/api/common/AttributeKey;
+*Lio/opentelemetry/api/common/AttributeKey<
+*Lio/opentelemetry/api/common/KeyValueImpl;
+*Lio/opentelemetry/api/common/KeyValueList;
+*Lio/opentelemetry/api/common/ValueBoolean;
+*Lio/opentelemetry/api/common/package-info;
+*Lio/opentelemetry/api/internal/ConfigUtil;
+*Lio/opentelemetry/api/logs/LoggerProvider;
+*Lio/opentelemetry/api/metrics/DoubleGauge;
+*Lio/opentelemetry/api/metrics/LongCounter;
+*Lio/opentelemetry/api/trace/DefaultTracer;
+*Lio/opentelemetry/api/trace/TracerBuilder;
+*[Lcom/google/android/gms/common/api/Scope;
+++com.wearlynx.slandroidui.view.SkierIconView
++/api/users/updateexternalrefidwithlegacyid/
++Lcom/wearlynx/slandroidplatform/R$drawable;
++Lcom/wearlynx/slandroidplatform/SLAppPrefs;
++Lcom/wearlynx/slandroidresortinfo/R$string;
++Lio/opentelemetry/api/DefaultOpenTelemetry;
++Lio/opentelemetry/api/baggage/BaggageEntry;
++Lio/opentelemetry/api/baggage/package-info;
++Lio/opentelemetry/api/common/AttributeType;
++Lio/opentelemetry/api/internal/StringUtils;
++Lio/opentelemetry/api/logs/DefaultLogger$1;
++Lio/opentelemetry/api/metrics/DefaultMeter;
++Lio/opentelemetry/api/metrics/MeterBuilder;
++Lio/opentelemetry/api/metrics/package-info;
++Lio/opentelemetry/api/trace/PropagatedSpan;
++Lio/opentelemetry/api/trace/SpanContextKey;
++Lio/opentelemetry/api/trace/TracerProvider;
++[Lcom/google/android/gms/common/api/Status;
++https://cdn.skilynx.com/user_profile_photos
+,Lcom/google/android/gms/auth/api/signin/zaa;
+,Lcom/google/android/gms/auth/api/signin/zab;
+,Lcom/google/android/gms/auth/api/signin/zac;
+,Lcom/google/android/gms/auth/api/signin/zad;
+,Lcom/google/android/gms/common/api/Response;
+,Lcom/google/android/gms/common/api/Response<
+,Lcom/wearlynx/slandroidplatform/BuildConfig;
+,Lcom/wearlynx/slandroidplatform/math/ClRect;
+,Lcom/wearlynx/slandroidpowdr/SLAndroidPowdr;
+,Lio/opentelemetry/api/internal/package-info;
+,Lio/opentelemetry/api/logs/LogRecordBuilder;
+,Lio/opentelemetry/api/metrics/BatchCallback;
+,Lio/opentelemetry/api/metrics/DoubleCounter;
+,Lio/opentelemetry/api/metrics/LongHistogram;
+,Lio/opentelemetry/api/metrics/MeterProvider;
+,[Lio/opentelemetry/api/baggage/BaggageEntry;
+,[Lio/opentelemetry/api/common/AttributeType;
+-Lcom/google/android/gms/common/api/GoogleApi;
+-Lcom/google/android/gms/common/api/GoogleApi<
+-Lcom/google/android/gms/common/api/HasApiKey;
+-Lcom/google/android/gms/common/api/HasApiKey<
+-Lcom/wearlynx/slandroidplatform/modelForDB/a;
+-Lcom/wearlynx/slandroidplatform/modelForDB/b;
+-Lcom/wearlynx/slandroidplatform/modelForDB/c;
+-Lcom/wearlynx/slandroidresortinfo/R$drawable;
+-Lcom/wearlynx/slandroidui/view/SkierIconView;
+-Lio/opentelemetry/api/baggage/BaggageBuilder;
+-Lio/opentelemetry/api/baggage/ImmutableEntry;
+-Lio/opentelemetry/api/metrics/DefaultMeter$1;
+..com.wearlynx.slandroidpowdr.view.SnowflakeView
+..com.wearlynx.slandroidui.view.GroupOverlayView
+.Lcom/google/android/gms/common/api/Api$Client;
+.Lcom/google/android/gms/common/api/Releasable;
+.Lcom/google/android/gms/measurement/sdk/api/R;
+.Lcom/wearlynx/slandroidpowdr/adapter/HomeItem;
+.Lcom/wearlynx/slandroidresortinfo/BuildConfig;
+.Lio/opentelemetry/api/internal/ApiUsageLogger;
+.Lio/opentelemetry/api/internal/IncubatingUtil;
+.Lio/opentelemetry/api/internal/PercentEscaper;
+.Lio/opentelemetry/api/metrics/DoubleHistogram;
+.Lio/opentelemetry/api/trace/TraceStateBuilder;
+.[Lcom/google/android/gms/common/api/GoogleApi;
+.[Lcom/google/android/gms/common/api/HasApiKey;
+//api/users/retrieveuserinfofromcompletedobject/
+//com.wearlynx.slandroidui.view.StepIndicatorView
+/Lcom/google/android/gms/common/api/ApiMetadata;
+/Lcom/google/android/gms/common/api/BatchResult;
+/Lcom/wearlynx/slandroidplatform/datamgr/SLGuid;
+/Lcom/wearlynx/slandroidplatform/datamgr/SLUser;
+/Lcom/wearlynx/slandroidplatform/modelForDB/a$a;
+/Lcom/wearlynx/slandroidplatform/modelForDB/a$b;
+/Lcom/wearlynx/slandroidplatform/modelForDB/b$a;
+/Lcom/wearlynx/slandroidplatform/modelForDB/b$b;
+/Lcom/wearlynx/slandroidplatform/modelForDB/c$a;
+/Lcom/wearlynx/slandroidplatform/modelForDB/c$b;
+/Lcom/wearlynx/slandroidresortcopper/R$drawable;
+/Lcom/wearlynx/slandroidui/adapter/SkierAdapter;
+/Lcom/wearlynx/slandroidui/utilviews/SLViewUtil;
+/Lio/opentelemetry/api/baggage/ImmutableBaggage;
