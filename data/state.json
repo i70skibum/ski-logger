@@ -364,20 +364,6 @@
    "title": "I-70 in both directions: Passenger vehicle traction law.",
    "type": "standard"
   },
-  "chainLaws:CDOT-36644512665BOTH": {
-   "began": "2026-11-28T15:00:04-07:00",
-   "class": "chainLaws",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36644512665BOTH",
-   "lat": 39.37821,
-   "lon": -105.79951,
-   "mp_end": 208.9992322286917,
-   "mp_start": 199.0000000224245,
-   "pos_bearing": "N",
-   "route": "US 285",
-   "title": "US 285 in both directions: Commercial motor vehicle chain law.",
-   "type": "standard"
-  },
   "chainLaws:CDOT-36645474666BOTH": {
    "began": "2026-11-28T16:11:28-07:00",
    "class": "chainLaws",
@@ -1099,6 +1085,20 @@
    "route": "US 6",
    "title": "US 6 in both directions: Safety closure.",
    "type": "critical"
+  },
+  "roadReports:CDOT-36644512665BOTH": {
+   "began": "2026-11-28T15:00:04-07:00",
+   "class": "roadReports",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36644512665BOTH",
+   "lat": 39.37821,
+   "lon": -105.79951,
+   "mp_end": 208.9992322286917,
+   "mp_start": 199.0000000224245,
+   "pos_bearing": "N",
+   "route": "US 285",
+   "title": "US 285 in both directions: Roadway reopened to traffic.",
+   "type": "urgent"
   },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
@@ -2808,6 +2808,20 @@
    "title": "CO 93: Icy spots.",
    "type": "standard"
   },
+  "winterDriving:COSEG-522847": {
+   "began": "2026-11-29T01:20:14.717000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-522847",
+   "lat": 39.86639,
+   "lon": -105.24617,
+   "mp_end": 29.37799997854745,
+   "mp_start": 10.963946290100612,
+   "pos_bearing": "E",
+   "route": "CO 72",
+   "title": "CO 72: Snow with icy and snow packed spots.",
+   "type": "standard"
+  },
   "winterDriving:COSEG-522872": {
    "began": "2026-11-28T06:59:01.869000-07:00",
    "class": "winterDriving",
@@ -3581,14 +3595,10 @@
  },
  "forecast_last": "2026-11-29T08:15:58+00:00",
  "goi70_backfill": {
-  "done": 100,
+  "done": 104,
   "failed": [],
   "listed": "2026-11-28T19:16:04-07:00",
   "todo": [
-   "20160414210129",
-   "20160329200134",
-   "20160314020508",
-   "20160308235318",
    "20160305161208",
    "20160229024315",
    "20160217145141",
@@ -3627,8 +3637,8 @@
    "20141029040611"
   ]
  },
- "goi70_last": "2026-11-29T05:30:56+00:00",
- "last_run": "2026-11-29T01:15:58-07:00",
+ "goi70_last": "2026-11-29T08:30:59+00:00",
+ "last_run": "2026-11-29T01:30:59-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-29": {
@@ -4324,7 +4334,7 @@
   "274": "3 - dry",
   "275": "3 - dry",
   "322": "3 - dry",
-  "335": "4 - wet; 6 - snow; 7 - slushy",
+  "335": "4s-9 - wet in areas, icy spots",
   "336": "3 - dry",
   "390": "4s-9 - wet in areas, icy spots",
   "393": "3 - dry",
@@ -4358,38 +4368,38 @@
   "489": "4 - wet; 7 - slushy; 9 - icy spots",
   "49": "6-9-11 snow, icy spots, snow packed spots",
   "490": "6-8-10 snow, icy, snow packed",
-  "491": "8-10 icy, snow packed",
+  "491": "6-9-11 snow, icy spots, snow packed spots",
   "492": "4s-9 - wet in areas, icy spots",
   "501": "1 - high wind; 3 - dry",
   "516": "3 - dry",
   "517": "3 - dry",
   "70": "4s - wet in areas; 9 - icy spots",
   "72": "14 - drifting snow; 2 - poor visibility; 6-8-10 snow, icy, snow packed",
-  "97": "3 - dry",
+  "97": "6-9-11 snow, icy spots, snow packed spots",
   "98": "4s-9 - wet in areas, icy spots"
  },
  "snotel_last": {
   "abasin": "2026-11-29 00:00",
   "aspen": "2026-11-28 23:00",
-  "beavercreek": "2026-11-28 23:00",
-  "breck": "2026-11-28 23:00",
-  "cooper": "2026-11-28 23:00",
-  "copper": "2026-11-28 23:00",
-  "crestedbutte": "2026-11-28 23:00",
-  "echo": "2026-11-28 23:00",
-  "eldora": "2026-11-28 23:00",
+  "beavercreek": "2026-11-29 00:00",
+  "breck": "2026-11-29 00:00",
+  "cooper": "2026-11-29 00:00",
+  "copper": "2026-11-29 00:00",
+  "crestedbutte": "2026-11-29 00:00",
+  "echo": "2026-11-29 00:00",
+  "eldora": "2026-11-29 00:00",
   "granby": "2026-11-28 23:00",
   "keystone": "2026-11-29 00:00",
-  "loveland": "2026-11-28 23:00",
+  "loveland": "2026-11-29 00:00",
   "monarch": "2026-11-28 23:00",
-  "powderhorn": "2026-11-28 23:00",
-  "purgatory": "2026-11-28 23:00",
+  "powderhorn": "2026-11-29 00:00",
+  "purgatory": "2026-11-29 00:00",
   "steamboat": "2026-11-29 00:00",
   "sunlight": "2026-11-28 23:00",
   "telluride": "2026-11-28 23:00",
-  "vail": "2026-11-28 23:00",
-  "winterpark": "2026-11-28 23:00",
-  "wolfcreek": "2026-11-28 23:00"
+  "vail": "2026-11-29 00:00",
+  "winterpark": "2026-11-29 00:00",
+  "wolfcreek": "2026-11-29 00:00"
  },
  "speed_geo": [
   "I70E024",
