@@ -1,0 +1,87 @@
+-- resources mentioning guid
+-- where skilynxAppGuid is set
+src_com.alterramtnco.ikonpass/sources/com/alterramtnco/ikonpass/MainApplication.java:85:        SLAppInfo.getInstance().skilynxAppGuid = "14a04e72-54eb-11e9-835a-9fac828513d2";
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidplatform/SLAppInfo.java:9:    public String skilynxAppGuid = "";
+src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/SLAndroidAlterra.java:248:            SLAppInfo.getInstance().skilynxAppGuid = "14a04e72-54eb-11e9-835a-9fac828513d2";
+#### src_com.alterramtnco.ikonpass/sources/com/alterramtnco/ikonpass/MainApplication.java
+81-    }
+82-
+83-    private final void registerAppIDs() {
+84-        SLAppInfo.getInstance().appName = "Ikon Pass App";
+85:        SLAppInfo.getInstance().skilynxAppGuid = "14a04e72-54eb-11e9-835a-9fac828513d2";
+86-        SLAppInfo.getInstance().URLScheme = "slikonpass";
+87-        SLAppInfo.getInstance().joinURLString = "join_ikonpass";
+88-        SLAppInfo.getInstance().joinDomain = "joinikonpass";
+89-    }
+#### src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidplatform/SLAppInfo.java
+5-
+6-    /* renamed from: a, reason: collision with root package name */
+7-    private static SLAppInfo f847a;
+8-    public String appName = "";
+9:    public String skilynxAppGuid = "";
+10-    public String URLScheme = "";
+11-    public String joinURLString = "join";
+12-    public String joinDomain = "join";
+13-    public String appTimezone = "";
+#### src_com.alterramtnco.ikonpass/sources/com/wearlynx/slandroidikonpass/SLAndroidAlterra.java
+30-import org.json.JSONObject;
+31-
+32-/* loaded from: classes5.dex */
+33-public class SLAndroidAlterra implements SLAndroidPlatform.SLPlatformHandler {
+34:    public static final String ALL_RESORTS_RESORT_GUID = "00000000-0000-0000-0000-000000000000";
+35:    public static final String ALPENTAL_RESORT_GUID = "5cf70031-0f28-487a-8e81-06b3fdc5e732";
+36:    public static final String ALPINE_RESORT_GUID = "5b61975a-5f10-11e5-955f-715a70235d6c";
+37:    public static final String ALTA_RESORT_GUID = "3564b65e-a844-11e5-b8f3-f9a0342210e9";
+38:    public static final String ALYESKA_RESORT_GUID = "f9a7bc95-c582-4d56-b6c2-920a8c3be44f";
+39:    public static final String ARAPAHOE_BASIN_RESORT_GUID = "56f6df89-c688-44d9-a43d-064dfdc5e732";
+40:    public static final String ASPEN_HIGHLANDS_RESORT_GUID = "2134f9ec-6ba4-11e9-bf6f-bee43c80cd85";
+41:    public static final String ASPEN_MOUNTAIN_RESORT_GUID = "0e5ed02c-6ba4-11e9-bf6f-bee43c80cd85";
+42:    public static final String BANFF_SUNSHINE_RESORT_GUID = "5d0c06d6-8d3c-47aa-a5e5-06b3fdc5e732";
+43:    public static final String BIG_BEAR_MOUNTAIN_RESORT_GUID = "1ad8dfd0-5f11-11e5-955f-715a70235d6c";
+44:    public static final String BIG_SKY_RESORT_GUID = "580135f1-a794-4279-a265-ad8cfdc5e732";
+45:    public static final String BLUE_MOUNTAIN_ON_RESORT_GUID = "5d10fee6-948c-400b-844d-06b5fdc5e732";
+46:    public static final String BLUE_MOUNTAIN_PA_RESORT_GUID = "129bcda6-10c6-46bb-b6c2-ffca2cedee19";
+47:    public static final String BOYNE_HIGHLANDS_RESORT_GUID = "5cedbecf-2f10-4ab9-bde2-4308fdc5e732";
+48:    public static final String BOYNE_MOUNTAIN_RESORT_GUID = "5cedbf93-e494-4c25-9f21-430cfdc5e732";
+49:    public static final String BRIGHTON_RESORT_GUID = "56e4be8e-f4bc-47de-9dea-17e9fdc5e732";
+50:    public static final String BUTTERMILK_RESORT_GUID = "2dbc2b04-6ba4-11e9-bf6f-bee43c80cd85";
+51:    public static final String CAMELBACK_RESORT_GUID = "72c23284-4d40-4893-9005-a3f26c3081d9";
+52:    public static final String COPPER_MOUNTAIN_RESORT_GUID = "3d7f3bd2-81a0-11e9-a90b-2157539c138b";
+53:    public static final String CRYSTAL_MOUNTAIN_RESORT_GUID = "56f6e009-2104-46ec-aa59-064bfdc5e732";
+54:    public static final String CYPRESS_MOUNTAIN_RESORT_GUID = "5cfb253f-de5c-4060-a92a-06b1fdc5e732";
+55:    public static final String DEER_VALLEY_RESORT_GUID = "9f484bf6-d0d7-11e5-89c6-bdfec2cec15d";
+56:    public static final String ELDORA_MOUNTAIN_RESORT_GUID = "5cfb25f4-0c08-4571-9007-06b4fdc5e732";
+57:    public static final String JACKSON_HOLE_RESORT_GUID = "786dbe46-a844-11e5-b8f3-f9a0342210e9";
+58:    public static final String JUNE_MOUNTAIN_RESORT_GUID = "5bde3ce0-1e7c-4037-8a20-7df2fdc5e732";
+59:    public static final String KILLINGTON_RESORT_GUID = "5739da08-8184-43b3-8aa2-b321fdc5e732";
+60:    public static final String LAKE_LOUISE_RESORT_GUID = "580136ca-de1c-4878-bfa1-ad8bfdc5e732";
+61:    public static final String LE_MASSIF_RESORT_GUID = "16e33596-e1c5-45a7-87c6-4f93ce73bbe0";
+62:    public static final String LOON_MOUNTAIN_RESORT_GUID = "58013701-3764-4d8a-a45a-07fbfdc5e732";
+63:    public static final String MAMMOTH_RESORT_GUID = "9baf3e88-55ac-11e5-8709-2db91a5660df";
+64:    public static final String MT_BACHELOR_RESORT_GUID = "56f571d4-f7a4-4ec3-b935-0594fdc5e732";
+65:    public static final String MT_NORQUAY_RESORT_GUID = "5ce2d032-7870-410b-8f73-09f5fdc5e732";
+66:    public static final String PALISADES_RESORT_GUID = "9dcf5f56-5f14-11e5-955f-715a70235d6c";
+67:    public static final String PALISADES_TAHOE_RESORT_GUID = "dbeb1429-6938-4c67-a4a5-666a3114247e";
+68:    public static final String PANORAMA_RESORT_GUID = "50a94a5a-b387-4a8d-9e14-832dcfec09ee";
+69:    public static final String PICO_RESORT_GUID = "5d10ff67-e5d4-4716-8973-06b3fdc5e732";
+70:    public static final String RED_RESORT_GUID = "5f29a43b-8430-4957-93e2-5792ac1f1f01";
+71:    public static final String REVELSTOKE_RESORT_GUID = "57a38337-06a0-4ffb-8fb6-2377ac1f1f01";
+72:    public static final String SCHWEITZER_RESORT_GUID = "60639682-41fc-4dce-b810-3e1fac1f1f01";
+73:    public static final String SIERRAATTAHOE_RESORT_GUID = "87d71fe8-2e63-466a-8068-566c2ede0905";
+74:    public static final String SNOWBASIN_RESORT_GUID = "152dcf60-9a69-4537-9979-e7eab50c6ad5";
+75:    public static final String SNOWBIRD_RESORT_GUID = "91d3817c-a844-11e5-b8f3-f9a0342210e9";
+76:    public static final String SNOWMASS_RESORT_GUID = "17bbd138-6ba4-11e9-bf6f-bee43c80cd85";
+77:    public static final String SNOWSHOE_MOUNTAIN_RESORT_GUID = "5cfb2680-8914-48df-a9a5-06b1fdc5e732";
+78:    public static final String SNOW_SUMMIT_RESORT_GUID = "15d496ca-5f14-11e5-955f-715a70235d6c";
+79:    public static final String SNOW_VALLEY_RESORT_GUID = "25bfa1d6-98bd-420f-8d26-00e6e61b62c5";
+80:    public static final String SOLITUDE_RESORT_GUID = "5bde3c7b-d880-4e78-b3c8-7df5fdc5e732";
+81:    public static final String STEAMBOAT_RESORT_GUID = "90152d1e-b978-11e5-a3bd-8cd177ddee12";
+82:    public static final String STRATTON_RESORT_GUID = "5801373c-7ff8-4e09-804e-ad8dfdc5e732";
+83:    public static final String SUGARBUSH_RESORT_GUID = "5d1100da-9b60-429e-a12d-06b5fdc5e732";
+84:    public static final String SUGARLOAF_RESORT_GUID = "5ce2cfb4-5f68-4256-aac2-09f7fdc5e732";
+85:    public static final String SUMMIT_SNOQUALMIE_RESORT_GUID = "5cedc036-51f0-4a99-86c1-4308fdc5e732";
+86:    public static final String SUNDAY_RIVER_RESORT_GUID = "5801377f-9040-4320-844b-af38fdc5e732";
+87:    public static final String SUN_PEAKS_RESORT_GUID = "57ea1f9f-1f95-4fa7-9f68-ca8c7ff405fd";
+88:    public static final String SUN_VALLEY_RESORT_GUID = "49be669b-64d9-4c2d-9700-180bb2168a38";
+89:    public static final String TAOS_RESORT_GUID = "5801368f-e208-4d2d-ba4d-af38fdc5e732";
+-- Application / SLAppInfo init lines with GUIDs

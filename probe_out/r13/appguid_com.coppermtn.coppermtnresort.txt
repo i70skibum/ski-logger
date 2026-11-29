@@ -1,0 +1,46 @@
+-- resources mentioning guid
+    <string name="url_skilynx">https://skilynx.com</string>
+    <public type="drawable" name="logo_about_skilynx" id="0x7f070153" />
+    <public type="id" name="iv_skilynx_logo" id="0x7f080149" />
+    <public type="id" name="skilynx_title" id="0x7f080249" />
+    <public type="string" name="url_skilynx" id="0x7f100280" />
+-- where skilynxAppGuid is set
+src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidplatform/SLAppInfo.java:7:    public String skilynxAppGuid = "";
+src_com.coppermtn.coppermtnresort/sources/com/coppermtn/coppermtnresort/App.java:55:        SLAppInfo.getInstance().skilynxAppGuid = "7e1dece8-530c-11e7-83b6-0077585292e4";
+#### src_com.coppermtn.coppermtnresort/sources/com/wearlynx/slandroidplatform/SLAppInfo.java
+3-/* loaded from: classes4.dex */
+4-public class SLAppInfo {
+5-    private static SLAppInfo a;
+6-    public String appName = "";
+7:    public String skilynxAppGuid = "";
+8-    public String URLScheme = "";
+9-    public String joinURLString = "join";
+10-    public String joinDomain = "join";
+11-    public String appTimezone = "";
+#### src_com.coppermtn.coppermtnresort/sources/com/coppermtn/coppermtnresort/App.java
+51-    }
+52-
+53-    private void registerAppIDs() {
+54-        SLAppInfo.getInstance().appName = "Copper Mtn";
+55:        SLAppInfo.getInstance().skilynxAppGuid = "7e1dece8-530c-11e7-83b6-0077585292e4";
+56-        SLAppInfo.getInstance().URLScheme = "slcopper";
+57-        SLAppInfo.getInstance().joinURLString = "join_copper";
+58-        SLResortServerURL.getInstance().setJoinLeaderboardURLTextString("leaderboard_copper");
+59-        SLAppInfo.getInstance().joinDomain = "copper";
+60-        SLAppInfo.getInstance().appTimezone = "America/Denver";
+61:        SLResortServerURL.getInstance().setResortZipPaths("ecba590a-705d-4832-95e2-b91d1558c04b", "d86e7851-45be-49d1-91b5-090105da964c", "0b27566a-04cb-4252-9a4e-3b7c963990aa");
+62-        SLServerURL.overrideProductionAPIURL("https://copper.app.skilynx.com");
+63-    }
+64-
+65-    void registerResortInfo() {
+--
+258-                }
+259-                FirebaseAnalytics.getInstance(App.this).logEvent(FirebaseAnalytics.Event.SELECT_CONTENT, bundle);
+260-            }
+261-        };
+262:        OneSignal.initWithContext(this, "ba214aa8-6215-4b54-9a35-07c8d11eee53");
+263-        try {
+264-            OneSignal.getLocation().setShared(true);
+265-        } catch (IllegalStateException unused) {
+266-        }
+-- Application / SLAppInfo init lines with GUIDs
