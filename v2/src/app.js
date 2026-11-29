@@ -166,7 +166,11 @@ function renderGoi70Full(sel, phone) {
     return [lbl, { W: (goi70For(d, "W") || {}).r, E: (goi70For(d, "E") || {}).r }, gr[d] || {}, d === iso ? g70Live(iso, hour) : {}]; });
   const kinds = days.map(d => goi70For(d, "E") || goi70For(d, "W")).filter(Boolean);
   const note = kinds.some(x => x.kind === "typical") ? " Days without a posted forecast show its typical pattern." : kinds.some(x => x.kind === "past") ? " Holiday days without a forecast yet show last season's." : "";
-  const legend = `<p style="margin:0;font-size:11px;color:#9FB2C1">Amber: hours it calls slow (solid at its peak). Green line: no delays. Dot: logged peak. ✓ or ✗: right or missed (today's so far, faded).${note}</p>`;
+  const keyTxt = `Amber: hours it calls slow (solid at its peak). Green line: no delays. Dot: logged peak. ✓ or ✗: right or missed (today's so far, faded).${note}`;
+  const key = `<span class="ki kl" tabindex="0" role="button" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid #2C4459;color:#7FD1FF;font-size:11px;flex:none" aria-label="Key">i<span class="tt">${esc(keyTxt)}</span></span>`;
+  // Desktop with Compare open: the planner grows, so this card spends the room on the forecast's words for today on.
+  const open = !phone && UI.compare;
+  const lines = open ? `<div style="display:flex;flex-direction:column;gap:5px;padding-top:8px;border-top:1px solid #22364A;font-size:13px;color:#C9D6E0">${days.filter(d => d >= iso).flatMap(d => ["W", "E"].map(x => { const y = goi70For(d, x); return y ? `<span><b>${d === iso ? "Today" : dayLong(d)} ${x === "W" ? "up" : "home"}:</b> ${esc(y.r.text)}</span>` : ""; })).join("")}${G.update ? `<span><b>Weather:</b> ${esc(G.update)}</span>` : ""}</div>` : "";
   const text = g70Text([...days.flatMap(d => ["W", "E"].map(x => { const y = goi70For(d, x); return y ? `<span><b>${dayLong(d)} ${x === "W" ? "up" : "home"}:</b> ${esc(y.r.text)}</span>` : ""; })),
     ...(G.summary || []).map(t => `<span>${esc(t)}</span>`), G.update ? `<span><b>Weather:</b> ${esc(G.update)}</span>` : "",
     `<span class="small muted">${G.title ? `${esc(G.title)}, posted ${esc(dayMed(String(G.issued || "").slice(0, 10)))}. ` : ""}From <a href="${esc(G.url)}" target="_blank" rel="noopener">GoI70</a> (I-70 Coalition, from CDOT history). Its minutes are over a normal day, ours over an empty road.</span>`].join(""));
@@ -174,7 +178,7 @@ function renderGoi70Full(sel, phone) {
   const nx = days.filter(d => d > iso).map(d => ["E", "W"].map(x => [d, x, goi70For(d, x)]).find(([, , y]) => y && goi70Win(y))).find(Boolean);
   const sum = [tx ? `${dir === "W" ? "Up" : "Home"} today: ${tx.r.none ? (busy ? "said clear" : "clear") : tw ? g70Span(tw) : "see text"}${busy ? `, logged ${plusMin(lv[1])}` : ""}` : "",
     nx ? `${g70Day(nx[0])} ${nx[1] === "W" ? "up" : "home"} ${g70Span(goi70Win(nx[2]))}` : ""].filter(Boolean).join(" · ") || "no GoI70 forecast posted";
-  const body = `${g70Grid(rows)}${legend}${text}`;
+  const body = `${g70Grid(rows)}${lines}<div class="row" style="gap:10px;font-size:12px;align-items:flex-start">${key}<div style="flex:1;min-width:0">${text}</div></div>`;
   if (phone) return pmod("goi70", "GoI70 forecast", esc(sum), body, "GoI70 forecast", 8);
   return `<section class="card" style="display:flex;flex-direction:column;gap:8px;padding:18px 24px" aria-label="GoI70 forecast"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="sg" style="margin:0;font-size:20px;font-weight:600">GoI70 forecast</h2><span style="font-size:12px;color:#9FB2C1">${esc(sum)}</span></div>${body}</section>`;
 }
@@ -666,10 +670,7 @@ function rangeAt(vals, hrs, pick, hour) {
   const lbl = start === end ? (start === hour ? "Now" : clock(start)) : end >= 23 ? `After ${start === hour ? "now" : clock(start).replace("12 PM", "noon")}` : `${start === hour ? "Now" : a}–${clock(end + 1)}`;
   return { start, end, val: target, lbl: lbl.replace(/^(\d+)–(\d+) (AM|PM)$/, "$1–$2 $3") };
 }
-const WINS = [["Early", 5, 8], ["Morning", 8, 11], ["Midday", 11, 14], ["Afternoon", 14, 17], ["Evening", 17, 20]];
-const winOf = h => { const i = WINS.findIndex(([, a, b]) => h >= a && h < b); return i < 0 ? (h < 5 ? 0 : 4) : i; };
 const homeEnd = hour => Math.min(24, Math.max(20, hour + 3));   // last hour (exclusive) the home direction looks ahead to
-const winLbl = (w, full) => `${w[0]}${full ? ` ${w[1] % 12 || 12}–${w[2] % 12 || 12}` : ""}`;
 
 const pinNow = () => { const { iso, hour } = nowParts(); return `${iso} ${hour}`; };
 function renderToday() {
@@ -682,7 +683,9 @@ function renderToday() {
   const call = renderCall(iso, hour, v, dir, phone), news = renderNews(phone), roads = renderRoads(dir, phone), plan = renderPlanner(iso, dir, hour, phone), g70 = renderGoi70Full(iso, phone), mts = renderMountains(R, dir, phone);
   const foot = `<footer style="font-size:12px;color:#9FB2C1;padding:4px 4px 0">Updated ${fmtTime(D.updated)}, next about ${fmtTime(new Date(Date.parse(D.updated) + 15 * 6e4).toISOString())}. Sources: CDOT COtrip, TomTom, USDA SNOTEL, NWS and 4 models, resort lift reports. <a href="#data">About this dashboard</a></footer>`;
   if (phone) return `${call}${news}${roads}${plan}${g70}${mts}${foot}`;
-  return `<div style="display:grid;grid-template-columns:minmax(0,1.29fr) minmax(0,1fr);gap:20px;align-items:stretch">${call}${news}</div>${roads}${plan}${g70}${mts}${foot}`;
+  // Desktop: the planner and GoI70 share a row, same height (the planner alone spans it when there's no GoI70).
+  const planRow = g70 ? `<div class="pair"><div class="col">${plan}</div><div class="col">${g70}</div></div>` : plan;
+  return `<div style="display:grid;grid-template-columns:minmax(0,1.29fr) minmax(0,1fr);gap:20px;align-items:stretch">${call}${news}</div>${roads}${planRow}${mts}${foot}`;
 }
 
 function renderCall(iso, hour, v, dir, phone) {
@@ -786,53 +789,55 @@ function renderRoads(dir, phone) {
   return `<section class="card" style="display:flex;flex-direction:column;gap:14px;padding:24px" aria-label="Roads"><div class="row" style="justify-content:space-between"><h2 class="sg" style="margin:0;font-size:20px;font-weight:600">${title}</h2>${toggle}</div>${map}${list}${foot}</section>`;
 }
 
+// The hours "ahead" in this direction's window (up: until the switch hour; home: until 8 PM, or 3 hours ahead in the
+// evening so a late backup still shows where it clears); a closed hour now is never a candidate.
+const aheadHours = (dir, hour, shut) => [...Array(24).keys()].filter(h => h >= hour && !(shut && h === hour) && (dir === "W" ? h >= 5 && h < Math.max(S.flip, hour + 1) : h >= S.flip && h < homeEnd(hour)));
+// Best hour ahead: going up, the Best-time rule (latest hour before the rush); heading home, the quietest hour ahead.
+function bestAhead(vals, ahead, dir) { if (!ahead.length) return null; return dir === "W" ? bestLeave(Object.fromEntries(ahead.map(h => [h, vals[h]]))) : ahead.reduce((a, h) => vals[h] < vals[a] - 0.5 ? h : a, ahead[0]); }
 function renderPlanner(iso, dir, hour, phone) {
   const k = dest(), M = MTS[k], H = hourly(k, iso, dir, hour), vals = H.vals, base = H.base;
   // Closed this way (COtrip): the hour now reads Closed and can't be the best; the hours ahead assume it reopens.
   const shut = closedFor(k, dir);
-  const w = UI.win != null ? UI.win : winOf(hour), [wn, wa, wb] = WINS[w];
-  const inWin = [...Array(24).keys()].filter(h => h >= Math.max(wa, hour) && h < wb);
-  const sel = UI.selHour != null ? UI.selHour : inWin.length ? (UI.win != null ? inWin.reduce((a, h) => vals[h] < vals[a] - 0.5 ? h : a, inWin[0]) : inWin[0]) : Math.max(hour, wa);
+  // The hour planned for: the bar you tapped, else now (tap it again to go back to now).
+  const sel = UI.selHour != null ? UI.selHour : hour;
   // Best and worst ahead stay inside this direction's window (up: until the switch hour; home: until 8 PM, or 3 hours ahead
   // in the evening so a late backup still shows where it clears). Best follows the Best-time rule.
-  const cur = vals[sel] || 0, ahead = [...Array(24).keys()].filter(h => h >= hour && !(shut.length && h === hour) && (dir === "W" ? h >= 5 && h < Math.max(S.flip, hour + 1) : h >= S.flip && h < homeEnd(hour)));
-  const byH = Object.fromEntries(ahead.map(h => [h, vals[h]])), bh = !ahead.length ? null : dir === "W" ? bestLeave(byH) : ahead.reduce((a, h) => vals[h] < vals[a] - 0.5 ? h : a, ahead[0]);
+  const cur = vals[sel] || 0, ahead = aheadHours(dir, hour, shut.length > 0), bh = bestAhead(vals, ahead, dir);
   const best = bh == null ? null : { start: bh, end: bh, val: vals[bh], lbl: bh === hour ? "Now" : clock(bh) };
   let worst = rangeAt(vals, ahead, "max", hour), flat = !best || !worst || worst.val - Math.min(...ahead.map(h => vals[h])) < 2;
   if (best && worst && best.start === worst.start) { const q = ahead.reduce((a, h) => vals[h] < vals[a] ? h : a, ahead[0]); if (q !== best.start) { best.start = best.end = q; best.val = vals[q]; best.lbl = q === hour ? "Now" : clock(q); } else flat = true; }
   const from = dir === "W" ? "Coors" : M.name;
   const pick = `<button data-pick style="padding:0;border:0;background:none;font:inherit;color:#9FB2C1;cursor:pointer" aria-label="Change destination">${dir === "W" ? "for" : "from"} ${esc(M.name)} <span style="color:#7FD1FF">▾</span></button>`;
-  const chip = (i, full) => { const on = i === w; return `<button class="chip" data-win="${i}" style="height:${phone ? 32 : 36}px;${phone ? "padding:0;justify-content:center;" : "padding:0 14px;"}${on ? "background:#EAF1F6;color:#0E1A24;border-color:#EAF1F6;font-weight:600" : "background:none"};cursor:pointer">${winLbl(WINS[i], full)}</button>`; };
   const cmpOn = !!UI.compare;
-  const stat = (kick, big, sub, c) => `<div><div class="kick">${kick}</div><div class="sg" style="font-size:${phone ? 20 : 28}px;font-weight:600">${big}</div><div style="font-size:12px;color:${c}">${sub}</div></div>`;
+  const stat = (kick, big, sub, c) => `<div><div class="kick">${kick}</div><div class="sg" style="font-size:${phone ? 20 : 26}px;font-weight:600">${big}</div><div style="font-size:12px;color:${c}">${sub}</div></div>`;
   const shutNow = shut.length > 0 && sel === hour;
   const shutBox = shut.length ? `<div style="padding:10px 12px;border-radius:12px;background:#33201F;border:1px solid #7A3B35;font-size:13px;color:#FFD9D3"><b style="color:#FF8A7F">${esc(closedLine(shut))}</b> Striped hours assume it reopens; expect the backup to clear for a while after it does.</div>` : "";
   const stats = [shutNow ? stat(`At ${clock(sel)}`, "Closed", "COtrip", TXT_T("r")) : stat(`At ${clock(sel)}`, hm(base + cur), `${plusMin(cur)} min${H.live[sel] ? " now" : ""}`, TXT_T(tone(cur / base))),
     stat("Best ahead", best ? best.lbl : "n/a", best ? `${plusMin(best.val)} min` : "", TXT_T(tone((best || {}).val / base))),
     stat("Worst ahead", flat ? "None" : worst.lbl, flat ? "every hour about the same" : `${plusMin(worst.val)} min`, flat ? "#9FB2C1" : TXT_T(tone(worst.val / base)))];
-  const Hpx = phone ? 64 : 110, mx = Math.max(20, ...vals);
+  const Hpx = phone ? 64 : 96, mx = Math.max(20, ...vals);
   const bars = vals.map((m, h) => { const p = m / base, c = TONE[tone(p)], fut = !H.logged[h], lv = H.live[h], ring = h === sel ? "outline:2px solid #EAF1F6;outline-offset:" + (phone ? 1 : 2) + "px;" : "";
     return `<div data-ph="${h}" class="${fut ? "hatch" : ""}" title="${clock(h)}: ${plusMin(m)} min${fut ? " (forecast)" : lv ? " (now)" : " (logged)"}" style="flex:1;height:${Math.max(4, Math.round(m / mx * Hpx))}px;border-radius:${phone ? 3 : 4}px ${phone ? 3 : 4}px 0 0;color:${c};background-color:${fut ? "transparent" : c};opacity:${h < 5 && !M.eldora ? 0.55 : 1};${ring}cursor:pointer"></div>`; }).join("");
   const { minute } = nowParts(), nowX = ((hour + minute / 60) / 24 * 100).toFixed(1);
-  const chart = `<div style="position:relative;height:${phone ? 96 : 150}px;display:flex;align-items:flex-end;gap:${phone ? 3 : 4}px;border-bottom:1px solid #3A5266;padding-top:${phone ? 20 : 24}px">${bars}${M.eldora ? "" : goi70Mark(iso, dir, phone ? 24 : 30)}<div style="position:absolute;left:${nowX}%;top:0;bottom:0;width:2px;background:#7FD1FF;pointer-events:none"></div><span style="position:absolute;left:${nowX}%;top:-2px;transform:translateX(-50%);font-size:${phone ? 11 : 12}px;font-weight:600;color:#0E1A24;background:#7FD1FF;border-radius:6px;padding:0 ${phone ? 6 : 8}px;white-space:nowrap">${phone ? "Now" : "Now " + clock(hour + minute / 60).replace(/ (AM|PM)$/, "")}</span></div>
+  const chart = `<div style="position:relative;height:${phone ? 96 : 124}px;display:flex;align-items:flex-end;gap:${phone ? 3 : 4}px;border-bottom:1px solid #3A5266;padding-top:${phone ? 20 : 24}px">${bars}${M.eldora ? "" : goi70Mark(iso, dir, phone ? 24 : 30)}<div style="position:absolute;left:${nowX}%;top:0;bottom:0;width:2px;background:#7FD1FF;pointer-events:none"></div><span style="position:absolute;left:${nowX}%;top:-2px;transform:translateX(-50%);font-size:${phone ? 11 : 12}px;font-weight:600;color:#0E1A24;background:#7FD1FF;border-radius:6px;padding:0 ${phone ? 6 : 8}px;white-space:nowrap">${phone ? "Now" : "Now " + clock(hour + minute / 60).replace(/ (AM|PM)$/, "")}</span></div>
     <div class="row" style="justify-content:space-between;font-size:12px;color:#9FB2C1;margin-top:${phone ? -6 : 6}px">${phone ? "<span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span>" : "<span>12 AM</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>12 AM</span>"}</div>`;
-  // Compare mountains: the same hour to each mountain, and each one's best hour in the window.
-  const cmp = cmpOn ? `<div style="display:grid;grid-template-columns:repeat(${phone ? 2 : 4},minmax(0,1fr));gap:8px">${MKEYS.filter(isOpen).map(kk => { const h2 = hourly(kk, iso, dir, hour), v2 = h2.vals[sel] || 0, w2 = inWin.filter(h => !(h2.shut && h === hour)), b2 = w2.length ? w2.reduce((a, h) => h2.vals[h] < h2.vals[a] - 0.5 ? h : a, w2[0]) : sel, x2 = h2.shut && sel === hour;
-      return `<button data-dest="${kk}" style="display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid ${kk === k ? "#7FD1FF" : "#22364A"};background:${kk === k ? "#13283A" : "none"};color:#EAF1F6;text-align:left;cursor:pointer;font:inherit"><span style="font-weight:600">${esc(MTS[kk].name)}</span><span class="sg" style="font-size:18px;font-weight:600">${x2 ? `<span style="color:${TXT_T("r")}">Closed</span>` : `${hm(h2.base + v2)} <span style="font-size:12px;color:${TXT_T(tone(v2 / h2.base))}">${plusMin(v2)}</span>`}</span><span style="font-size:12px;color:#9FB2C1">best in ${wn.toLowerCase()}: ${clock(b2)}</span></button>`; }).join("")}</div>` : "";
+  // Compare: each open mountain at the planned hour, and its best hour ahead, in one strip. Tap one to make it the destination.
+  const cmp = cmpOn ? `<div style="display:grid;grid-template-columns:repeat(${phone ? 2 : 4},minmax(0,1fr));gap:6px">${MKEYS.filter(isOpen).map(kk => {
+      const h2 = hourly(kk, iso, dir, hour), v2 = h2.vals[sel] || 0, x2 = h2.shut && sel === hour, b2 = bestAhead(h2.vals, aheadHours(dir, hour, h2.shut), dir);
+      const bt = b2 == null ? "" : `best ${b2 === hour ? "now" : clock(b2)}${b2 === hour ? "" : `, ${plusMin(h2.vals[b2])}`}`;
+      return `<button data-dest="${kk}" style="display:flex;flex-direction:column;gap:1px;padding:8px 10px;border-radius:12px;border:1px solid ${kk === k ? "#7FD1FF" : "#22364A"};background:${kk === k ? "#13283A" : "none"};color:#EAF1F6;text-align:left;cursor:pointer;font:inherit"><span style="font-size:12px;font-weight:600">${esc(MTS[kk].short)}</span><span class="sg" style="font-size:16px;font-weight:600">${x2 ? `<span style="color:${TXT_T("r")}">Closed</span>` : `${hm(h2.base + v2)} <span style="font-size:12px;color:${TXT_T(tone(v2 / h2.base))}">${plusMin(v2)}</span>`}</span><span style="font-size:11px;color:#9FB2C1">${x2 ? esc(closedLine(closedFor(kk, dir)).replace(/ \(COtrip\)\.$/, "").replace(/ since .*$/, "")) : bt}</span></button>`; }).join("")}</div>` : "";
   const noteP = `Solid bars are logged (this hour is the latest reading), striped are forecast. The forecast starts from the road right now and fades toward a typical ${dayLong(iso)} over about three hours${baseType(iso) !== "typical" ? `, scaled up for the ${baseType(iso) === "break" ? "school break" : "holiday"}` : ""}. Height is minutes over an empty road; green under 12%, amber 12 to 30%, red over 30%.${M.eldora ? " Eldora has no hourly history yet, so it fades toward a rough Boulder Canyon pattern." : ` Before 5 AM is I-70 sensors only.${goi70Win(goi70For(iso, dir)) ? " The dashed line is GoI70's window." : ""}`}`;
-  const note = phone ? `<p style="margin:0;font-size:12px;color:#9FB2C1">Solid = logged, striped = forecast. Height = minutes over an empty road. <span class="ki kr" tabindex="0" style="color:#7FD1FF" aria-label="About the colors">ⓘ<span class="tt">${esc(noteP)}</span></span></p>` : `<p style="margin:0;font-size:12px;color:#9FB2C1">${noteP}</p>`;
+  const note = `<p style="margin:0;font-size:12px;color:#9FB2C1;display:flex;align-items:center;gap:8px"><span class="ki kl" tabindex="0" role="button" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid #2C4459;color:#7FD1FF;font-size:11px;flex:none" aria-label="About the chart">i<span class="tt">${esc(noteP)}</span></span>${UI.selHour != null ? `Planning ${clock(sel)}. Tap it again to go back to now.` : "Tap any bar to plan that hour."}</p>`;
   const titleTxt = shutNow && UI.selHour == null ? `${dir === "W" ? "Way up" : "Way home"} <span style="color:#FF8A7F">closed</span>` : dir === "W" ? `Leave Coors at <span style="color:#7FD1FF">${clock(sel)}</span>` : `Head home at <span style="color:#7FD1FF">${clock(sel)}</span>`;
   if (phone) {
     const sum = `${shutNow ? "Closed now" : `${hm(base + cur)}, ${plusMin(cur)} min`} · best ${best ? (best.lbl === "Now" ? "now" : best.lbl.replace("–", " to ")) : "n/a"} · ${flat ? "no slow hour ahead" : `worst ${worst.lbl.replace(/^Now/, "now").replace("–", " to ")}, ${plusMin(worst.val)}`}`;
     const body = `<div class="row" style="justify-content:space-between">${pick}<button data-compare style="padding:0;border:0;background:none;font:600 12px Inter;color:#7FD1FF;cursor:pointer">${cmpOn ? "Hide compare" : "Compare"}</button></div>
-      <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px">${WINS.map((_, i) => chip(i, false)).join("")}</div>
       ${shutBox}<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stats.join("")}</div>${chart}${cmp}${note}`;
     return pmod("plan", titleTxt, sum, body, "Departure planner");
   }
-  return `<section class="card" style="display:flex;flex-direction:column;gap:16px;padding:24px" aria-label="Departure planner">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px"><h2 class="sg" style="margin:0;font-size:28px;font-weight:600">${titleTxt} <span style="font-size:16px;font-weight:500">${pick}</span></h2>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">${WINS.map((_, i) => chip(i, true)).join("")}<button class="chip" data-compare style="height:36px;padding:0 14px;color:#7FD1FF;border-color:#2B5573;${cmpOn ? "background:#13283A" : "background:none"};cursor:pointer">Compare mountains</button></div></div>${shutBox}
-    <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end"><div style="display:flex;gap:40px;flex:0 0 auto">${stats.join("")}</div><div style="flex:1 1 520px;min-width:0">${chart}</div></div>${cmp}${note}</section>`;
+  return `<section class="card" style="display:flex;flex-direction:column;gap:14px;padding:24px" aria-label="Departure planner">
+    <div class="row" style="justify-content:space-between;align-items:center;gap:12px"><h2 class="sg" style="margin:0;font-size:24px;font-weight:600">${titleTxt} <span style="font-size:16px;font-weight:500">${pick}</span></h2><button data-compare style="flex:none;height:30px;padding:0 12px;border-radius:999px;border:1px solid ${cmpOn ? "#7FD1FF" : "#2B5573"};background:${cmpOn ? "#13283A" : "none"};color:#7FD1FF;font:600 12px Inter,sans-serif;cursor:pointer;white-space:nowrap">${cmpOn ? "Hide compare" : "Compare"}</button></div>${shutBox}
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stats.join("")}</div>${chart}${cmp}${note}</section>`;
 }
 
 // Crowd by hour for one mountain: estimated from the expected drive up until the crowd log has a season.
@@ -1381,7 +1386,7 @@ document.addEventListener("click", ev => {
   if (d.dest) { setDest(d.dest); $("sheet").classList.remove("on"); }
   else if (d.win != null) { UI.win = +d.win; UI.selHour = null; UI.pinAt = pinNow(); }
   else if ("compare" in d) UI.compare = !UI.compare;
-  else if (d.ph != null) { UI.selHour = +d.ph; UI.pinAt = pinNow(); }
+  else if (d.ph != null) { UI.selHour = UI.selHour === +d.ph || (UI.selHour == null && +d.ph === nowParts().hour) ? null : +d.ph; UI.pinAt = pinNow(); }
   else if ("dismiss" in d) { const snow = {}; MKEYS.forEach(k => { snow[k] = {}; weekDays().slice(0, 3).forEach(iso => { const x = dayScore(k, iso); if (x) snow[k][iso] = x.during; }); });
     PREV.snap = { at: D.updated, seen: new Date().toISOString(), lifts: Object.fromEntries(MKEYS.map(k => [k, statusOf(k).lifts])), snow }; store.set("snap", PREV.snap); }
   else if (d.goweek) { ev.preventDefault(); UI.weekDay = d.goweek; location.hash = "#week"; return; }
