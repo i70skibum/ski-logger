@@ -2527,6 +2527,18 @@ def _wait_minutes(v):
     return float(m.group(1)) + (int(m.group(2)) / 60 if m.group(2) else 0)
 
 
+def _powdr_wait(x):
+    """POWDR lift row -> wait in minutes. The feed's wait_time string is empty so far; POWDR's own site code (probe
+    round 6, Nov 29) reads a waitTime object from the same feed, {waitTimeSecs|waitTimeSec} or {waitTimeMinutes}."""
+    w = x.get("waitTime")
+    if isinstance(w, dict):
+        for k, div in (("waitTimeSecs", 60), ("waitTimeSec", 60), ("waitTimeMinutes", 1)):
+            v = _wait_minutes(w.get(k))
+            if v is not None:
+                return v / div
+    return _wait_minutes(x.get("wait_time"))
+
+
 def log_lift_waits(state):
     if not (LIFT_WAIT_HOURS[0] <= NOW.hour < LIFT_WAIT_HOURS[1]):
         return "outside lift hours"
@@ -2540,7 +2552,7 @@ def log_lift_waits(state):
         lifts, extra = [], ""
         if kind == "powdr":
             for x in data if isinstance(data, list) else []:
-                lifts.append({"name": x.get("name", ""), "status": str(x.get("status", "")).lower(), "wait": x.get("wait_time"),
+                lifts.append({"name": x.get("name", ""), "status": str(x.get("status", "")).lower(), "wait": _powdr_wait(x),
                               "occ": x.get("occupancy"), "cap": x.get("capacity")})
         else:
             for a in data.get("MountainAreas") or []:
