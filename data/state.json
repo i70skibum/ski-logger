@@ -5,7 +5,7 @@
  "cdot_coverage_v": 1,
  "crowd_now": {
   "abasin": {
-   "at": "2026-11-29T16:00:59-07:00",
+   "at": "2026-11-29T16:15:55-07:00",
    "level": 2,
    "lifts": {
     "open": 0,
@@ -13,11 +13,11 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T16:00:59-07:00",
+     "at": "2026-11-29T16:15:55-07:00",
      "cams": 1,
      "counts": 3,
      "days": 2,
-     "latest": 12,
+     "latest": 21,
      "level": 2,
      "mode": "provisional",
      "n": 17,
@@ -48,7 +48,7 @@
    ]
   },
   "copper": {
-   "at": "2026-11-29T16:00:59-07:00",
+   "at": "2026-11-29T16:15:55-07:00",
    "level": 2,
    "lifts": {
     "open": 6,
@@ -56,14 +56,14 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T16:00:59-07:00",
+     "at": "2026-11-29T16:15:55-07:00",
      "cams": 4,
      "counts": 3,
      "days": 2,
-     "latest": 26,
+     "latest": 25,
      "level": 2,
      "mode": "provisional",
-     "n": 26,
+     "n": 25,
      "per_cam": 10.5
     },
     "road": {
@@ -73,9 +73,9 @@
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.01,
+      "down": 0.07,
       "name": "I-70 Frisco to Copper",
-      "up": 0.0
+      "up": 0.01
      },
      "weather": false
     }
@@ -86,7 +86,7 @@
    ]
   },
   "eldora": {
-   "at": "2026-11-29T16:00:59-07:00",
+   "at": "2026-11-29T16:15:55-07:00",
    "level": 1,
    "lifts": {
     "open": 2,
@@ -107,7 +107,7 @@
    ]
   },
   "winterpark": {
-   "at": "2026-11-29T16:00:59-07:00",
+   "at": "2026-11-29T16:15:55-07:00",
    "level": 1,
    "lifts": {
     "open": 1,
@@ -115,15 +115,15 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T16:00:59-07:00",
+     "at": "2026-11-29T16:15:55-07:00",
      "cams": 2,
      "counts": 3,
      "days": 1,
      "latest": 2,
      "level": 1,
      "mode": "provisional",
-     "n": 4,
-     "per_cam": 2.0
+     "n": 2,
+     "per_cam": 1.0
     },
     "road": {
      "at": "2026-11-29T16:00:59-07:00",
@@ -745,6 +745,20 @@
    "title": "I-70 eastbound: Road closed.",
    "type": "critical"
   },
+  "roadClosures:CDOT-36664924495BOTH": {
+   "began": "2026-11-29T16:08:52-07:00",
+   "class": "roadClosures",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36664924495BOTH",
+   "lat": 37.34839,
+   "lon": -108.27092,
+   "mp_end": "",
+   "mp_start": 57.03116926390014,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 in both directions: Road closed.",
+   "type": "critical"
+  },
   "roadClosures:COSEG-589046": {
    "began": "2026-11-22T18:22:59.216000-07:00",
    "class": "roadClosures",
@@ -815,19 +829,19 @@
    "title": "I-70 eastbound: Heavy traffic.",
    "type": "routine"
   },
-  "roadReports:CDOT-36664563239EB": {
-   "began": "2026-11-29T15:42:01-07:00",
+  "roadReports:CDOT-36664924495BOTH": {
+   "began": "2026-11-29T16:08:52-07:00",
    "class": "roadReports",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36664563239EB",
-   "lat": 39.65657,
-   "lon": -105.99527,
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36664924495BOTH",
+   "lat": 37.34839,
+   "lon": -108.27092,
    "mp_end": "",
-   "mp_start": 209.86113675214506,
+   "mp_start": 57.03116926390014,
    "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Right lane closed.",
-   "type": "routine"
+   "route": "US 160",
+   "title": "US 160 in both directions: Road closed.",
+   "type": "critical"
   },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
@@ -2981,7 +2995,7 @@
  },
  "goi70_last": "2026-11-29T20:46:01+00:00",
  "history_v": 5,
- "last_run": "2026-11-29T16:00:59-07:00",
+ "last_run": "2026-11-29T16:15:55-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-29": {
@@ -3722,7 +3736,7 @@
   "98": "3 - dry"
  },
  "snotel_last": {
-  "abasin": "2026-11-29 14:00",
+  "abasin": "2026-11-29 15:00",
   "aspen": "2026-11-29 14:00",
   "beavercreek": "2026-11-29 14:00",
   "breck": "2026-11-29 14:00",
@@ -3732,7 +3746,7 @@
   "echo": "2026-11-29 14:00",
   "eldora": "2026-11-29 14:00",
   "granby": "2026-11-29 14:00",
-  "keystone": "2026-11-29 14:00",
+  "keystone": "2026-11-29 15:00",
   "loveland": "2026-11-29 14:00",
   "monarch": "2026-11-29 14:00",
   "powderhorn": "2026-11-29 14:00",
@@ -4000,7 +4014,7 @@
  ],
  "tomtom_crowd_last": "2026-11-29T23:00:59+00:00",
  "tomtom_flow_last": "2026-11-29T23:00:59+00:00",
- "tomtom_routing_last": "2026-11-29T23:00:59+00:00",
+ "tomtom_routing_last": "2026-11-29T23:15:55+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-11": 180
@@ -4009,7 +4023,7 @@
    "2026-11": 4212
   },
   "routing": {
-   "2026-11": 4781
+   "2026-11": 4786
   }
  },
  "traffic_model_last": "2026-11-29T20:46:01+00:00",
