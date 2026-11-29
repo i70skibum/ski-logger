@@ -322,20 +322,6 @@
    "title": "I-70 eastbound: Commercial motor vehicle chain law.",
    "type": "standard"
   },
-  "chainLaws:CDOT-36641670887WB": {
-   "began": "2026-11-28T11:32:16-07:00",
-   "class": "chainLaws",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36641670887WB",
-   "lat": 39.69173,
-   "lon": -105.81084,
-   "mp_end": 214.99426860245345,
-   "mp_start": 220.99927431583055,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Commercial motor vehicle chain law.",
-   "type": "standard"
-  },
   "chainLaws:CDOT-36641867733EB": {
    "began": "2026-11-28T11:46:57-07:00",
    "class": "chainLaws",
@@ -1141,6 +1127,20 @@
    "route": "US 160",
    "title": "US 160 in both directions: Traffic impacts.",
    "type": "routine"
+  },
+  "roadReports:CDOT-36641670887WB": {
+   "began": "2026-11-28T11:32:16-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36641670887WB",
+   "lat": 39.69173,
+   "lon": -105.81084,
+   "mp_end": 214.99426860245345,
+   "mp_start": 220.99927431583055,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 westbound: Roadway reopened to traffic.",
+   "type": "urgent"
   },
   "roadReports:CDOT-36643168312BOTH": {
    "began": "2026-11-28T13:22:17-07:00",
@@ -3819,14 +3819,10 @@
  },
  "forecast_last": "2026-11-29T01:46:04+00:00",
  "goi70_backfill": {
-  "done": 32,
+  "done": 36,
   "failed": [],
   "listed": "2026-11-28T19:16:04-07:00",
   "todo": [
-   "20240917051056",
-   "20240909173443",
-   "20240907043456",
-   "20240905152702",
    "20240902014955",
    "20240830192554",
    "20240830020357",
@@ -3934,7 +3930,7 @@
   ]
  },
  "goi70_last": "2026-11-29T02:16:04+00:00",
- "last_run": "2026-11-28T21:01:04-07:00",
+ "last_run": "2026-11-28T21:15:58-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-28": {
@@ -4675,7 +4671,7 @@
   "98": "4s-9 - wet in areas, icy spots"
  },
  "snotel_last": {
-  "abasin": "2026-11-28 19:00",
+  "abasin": "2026-11-28 20:00",
   "aspen": "2026-11-28 19:00",
   "beavercreek": "2026-11-28 19:00",
   "breck": "2026-11-28 19:00",
@@ -4685,12 +4681,12 @@
   "echo": "2026-11-28 19:00",
   "eldora": "2026-11-28 19:00",
   "granby": "2026-11-28 19:00",
-  "keystone": "2026-11-28 19:00",
+  "keystone": "2026-11-28 20:00",
   "loveland": "2026-11-28 19:00",
   "monarch": "2026-11-28 19:00",
   "powderhorn": "2026-11-28 19:00",
   "purgatory": "2026-11-28 19:00",
-  "steamboat": "2026-11-28 19:00",
+  "steamboat": "2026-11-28 20:00",
   "sunlight": "2026-11-28 19:00",
   "telluride": "2026-11-28 19:00",
   "vail": "2026-11-28 19:00",
