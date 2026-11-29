@@ -1086,19 +1086,19 @@
    "title": "US 6 in both directions: Safety closure.",
    "type": "critical"
   },
-  "roadReports:CDOT-36654285374EB": {
-   "began": "2026-11-29T02:58:12-07:00",
+  "roadReports:CDOT-36654684370BOTH": {
+   "began": "2026-11-29T03:26:31-07:00",
    "class": "roadReports",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36654285374EB",
-   "lat": 39.78321,
-   "lon": -105.00126,
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36654684370BOTH",
+   "lat": 39.40363,
+   "lon": -105.76537,
    "mp_end": "",
-   "mp_start": 273.29116833488547,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Three right lanes closed.",
-   "type": "urgent"
+   "mp_start": 201.99126137624626,
+   "pos_bearing": "N",
+   "route": "US 285",
+   "title": "US 285 in both directions: Crash.",
+   "type": "routine"
   },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
@@ -3424,20 +3424,6 @@
    "title": "CO 119: Wet in areas with icy spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-590382": {
-   "began": "2026-11-29T00:43:27.505000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590382",
-   "lat": 39.95635,
-   "lon": -105.51779,
-   "mp_end": 41.89200004393933,
-   "mp_start": 25.07837844427398,
-   "pos_bearing": "N",
-   "route": "CO 119",
-   "title": "CO 119: Wet in areas.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-590388": {
    "began": "2026-11-28T20:15:07.312000-07:00",
    "class": "winterDriving",
@@ -3567,14 +3553,10 @@
  },
  "forecast_last": "2026-11-29T08:15:58+00:00",
  "goi70_backfill": {
-  "done": 132,
+  "done": 136,
   "failed": [],
   "listed": "2026-11-28T19:16:04-07:00",
   "todo": [
-   "20150218192236",
-   "20150206043827",
-   "20150127014725",
-   "20150111105213",
    "20141222193541",
    "20141127061048",
    "20141106033836",
@@ -3582,7 +3564,7 @@
   ]
  },
  "goi70_last": "2026-11-29T08:30:59+00:00",
- "last_run": "2026-11-29T03:16:03-07:00",
+ "last_run": "2026-11-29T03:30:58-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-29": {
@@ -4246,7 +4228,7 @@
   "102": "seasonal closure",
   "118": "9 - icy spots",
   "131": "4s-9 - wet in areas, icy spots",
-  "132": "4s - wet in areas",
+  "132": "3 - dry",
   "141": "4s - wet in areas; 9 - icy spots",
   "150": "4s - wet in areas; 9 - icy spots",
   "151": "4s - wet in areas; 9 - icy spots",
@@ -4325,25 +4307,25 @@
  "snotel_last": {
   "abasin": "2026-11-29 02:00",
   "aspen": "2026-11-29 01:00",
-  "beavercreek": "2026-11-29 01:00",
-  "breck": "2026-11-29 01:00",
-  "cooper": "2026-11-29 01:00",
-  "copper": "2026-11-29 01:00",
-  "crestedbutte": "2026-11-29 01:00",
-  "echo": "2026-11-29 01:00",
-  "eldora": "2026-11-29 01:00",
+  "beavercreek": "2026-11-29 02:00",
+  "breck": "2026-11-29 02:00",
+  "cooper": "2026-11-29 02:00",
+  "copper": "2026-11-29 02:00",
+  "crestedbutte": "2026-11-29 02:00",
+  "echo": "2026-11-29 02:00",
+  "eldora": "2026-11-29 02:00",
   "granby": "2026-11-29 01:00",
   "keystone": "2026-11-29 02:00",
-  "loveland": "2026-11-29 01:00",
+  "loveland": "2026-11-29 02:00",
   "monarch": "2026-11-29 01:00",
-  "powderhorn": "2026-11-29 01:00",
-  "purgatory": "2026-11-29 01:00",
+  "powderhorn": "2026-11-29 02:00",
+  "purgatory": "2026-11-29 02:00",
   "steamboat": "2026-11-29 02:00",
   "sunlight": "2026-11-29 01:00",
   "telluride": "2026-11-29 01:00",
-  "vail": "2026-11-29 01:00",
-  "winterpark": "2026-11-29 01:00",
-  "wolfcreek": "2026-11-29 01:00"
+  "vail": "2026-11-29 02:00",
+  "winterpark": "2026-11-29 02:00",
+  "wolfcreek": "2026-11-29 02:00"
  },
  "speed_geo": [
   "I70E024",
