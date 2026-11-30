@@ -5,7 +5,7 @@
  "cdot_coverage_v": 1,
  "crowd_now": {
   "abasin": {
-   "at": "2026-11-30T09:01:05-07:00",
+   "at": "2026-11-30T09:16:00-07:00",
    "level": 2,
    "lifts": {
     "open": 3,
@@ -13,11 +13,11 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-30T09:01:05-07:00",
+     "at": "2026-11-30T09:16:00-07:00",
      "cams": 1,
      "counts": 3,
      "days": 3,
-     "latest": 28,
+     "latest": 10,
      "level": 2,
      "mode": "provisional",
      "n": 13,
@@ -47,7 +47,7 @@
    ]
   },
   "copper": {
-   "at": "2026-11-30T09:01:05-07:00",
+   "at": "2026-11-30T09:16:00-07:00",
    "level": 2,
    "lifts": {
     "open": 5,
@@ -55,15 +55,15 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-30T09:01:05-07:00",
+     "at": "2026-11-30T09:16:00-07:00",
      "cams": 4,
      "counts": 3,
      "days": 3,
-     "latest": 23,
+     "latest": 22,
      "level": 2,
      "mode": "provisional",
-     "n": 17,
-     "per_cam": 8.5
+     "n": 22,
+     "per_cam": 11.0
     },
     "road": {
      "at": "2026-11-30T09:01:05-07:00",
@@ -72,14 +72,14 @@
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.01,
+      "down": 0.04,
       "name": "I-70 Frisco to Copper",
-      "up": 0.04
+      "up": 0.08
      },
      "weather": false
     },
     "waits": {
-     "at": "2026-11-30T09:01:05-07:00",
+     "at": "2026-11-30T09:16:00-07:00",
      "avg": 3.5,
      "detail": "longest 3.5 min at American Eagle; 1 lifts; Copper app",
      "level": 2
@@ -91,7 +91,7 @@
    ]
   },
   "eldora": {
-   "at": "2026-11-30T09:01:05-07:00",
+   "at": "2026-11-30T09:16:00-07:00",
    "level": 1,
    "lifts": {
     "open": 2,
@@ -105,14 +105,20 @@
      "live": true,
      "ratio": 1.0,
      "weather": false
+    },
+    "waits": {
+     "at": "2026-11-30T09:16:00-07:00",
+     "avg": 1.0,
+     "detail": "longest 1 min at Alpenglow Lift; 1 lifts; Ikon Pass app",
+     "level": 1
     }
    },
    "why": [
-    "road"
+    "lift waits"
    ]
   },
   "winterpark": {
-   "at": "2026-11-30T09:01:05-07:00",
+   "at": "2026-11-30T09:16:00-07:00",
    "level": 1,
    "lifts": {
     "open": 6,
@@ -120,11 +126,11 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-30T09:01:05-07:00",
+     "at": "2026-11-30T09:16:00-07:00",
      "cams": 2,
      "counts": 3,
      "days": 2,
-     "latest": 1,
+     "latest": 0,
      "level": 1,
      "mode": "provisional",
      "n": 1,
@@ -150,10 +156,6 @@
   }
  },
  "err_seen": {
-  "crowd|HTTP Error 400": {
-   "n": 1,
-   "t": "2026-11-28T13:02:30+00:00"
-  },
   "events|HTTP Error 502": {
    "n": 0,
    "t": "2026-11-28T21:46:04+00:00"
@@ -165,6 +167,10 @@
   "outlook|timed out": {
    "n": 0,
    "t": "2026-11-30T11:31:03+00:00"
+  },
+  "routes|timed out": {
+   "n": 0,
+   "t": "2026-11-30T16:16:00+00:00"
   }
  },
  "events": {
@@ -818,20 +824,6 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70 westbound: Stalled vehicle.",
-   "type": "routine"
-  },
-  "roadReports:CDOT-36678295183WB": {
-   "began": "2026-11-30T08:47:58-07:00",
-   "class": "roadReports",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36678295183WB",
-   "lat": 39.69639,
-   "lon": -105.7558,
-   "mp_end": "",
-   "mp_start": 224.02061501648822,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Lane(s) reopened to traffic.",
    "type": "routine"
   },
   "roadWork:CDOT-35509814419BOTH": {
@@ -2752,6 +2744,34 @@
    "title": "CO 91: Snow with ice and snow packed.",
    "type": "standard"
   },
+  "winterDriving:COSEG-586963": {
+   "began": "2026-11-30T09:00:15.699000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-586963",
+   "lat": 39.6341,
+   "lon": -105.89647,
+   "mp_end": 229.8959999796789,
+   "mp_start": 219.86348555050597,
+   "pos_bearing": "E",
+   "route": "US 6",
+   "title": "US 6: Icy spots.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-587590": {
+   "began": "2026-11-30T09:00:15.699000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-587590",
+   "lat": 39.89589,
+   "lon": -105.76612,
+   "mp_end": 258.2579999693553,
+   "mp_start": 231.52362708977432,
+   "pos_bearing": "E",
+   "route": "US 40",
+   "title": "US 40: Icy spots.",
+   "type": "standard"
+  },
   "winterDriving:COSEG-589046": {
    "began": "2026-11-22T18:22:59.216000-07:00",
    "class": "winterDriving",
@@ -2832,7 +2852,7 @@
  },
  "goi70_last": "2026-11-30T15:46:02+00:00",
  "history_v": 5,
- "last_run": "2026-11-30T09:01:05-07:00",
+ "last_run": "2026-11-30T09:16:00-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-30": {
@@ -3573,7 +3593,7 @@
   "98": "3 - dry"
  },
  "snotel_last": {
-  "abasin": "2026-11-30 07:00",
+  "abasin": "2026-11-30 08:00",
   "aspen": "2026-11-30 07:00",
   "beavercreek": "2026-11-30 07:00",
   "breck": "2026-11-30 07:00",
@@ -3583,12 +3603,12 @@
   "echo": "2026-11-30 07:00",
   "eldora": "2026-11-30 07:00",
   "granby": "2026-11-30 07:00",
-  "keystone": "2026-11-30 07:00",
+  "keystone": "2026-11-30 08:00",
   "loveland": "2026-11-30 07:00",
   "monarch": "2026-11-30 07:00",
   "powderhorn": "2026-11-30 07:00",
   "purgatory": "2026-11-30 07:00",
-  "steamboat": "2026-11-30 07:00",
+  "steamboat": "2026-11-30 08:00",
   "sunlight": "2026-11-30 07:00",
   "telluride": "2026-11-30 07:00",
   "vail": "2026-11-30 07:00",
@@ -3851,8 +3871,8 @@
  ],
  "tomtom_crowd_last": "2026-11-30T16:01:05+00:00",
  "tomtom_flow_last": "2026-11-30T16:01:05+00:00",
- "tomtom_routing_last": "2026-11-30T16:01:05+00:00",
- "tomtom_tiles_last": "2026-11-30T16:01:05+00:00",
+ "tomtom_routing_last": "2026-11-30T16:16:00+00:00",
+ "tomtom_tiles_last": "2026-11-30T16:16:00+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-11": 220
@@ -3861,10 +3881,10 @@
    "2026-11": 4468
   },
   "routing": {
-   "2026-11": 5121
+   "2026-11": 5126
   },
   "tiles": {
-   "2026-11": 1786
+   "2026-11": 1824
   }
  },
  "traffic_model_last": "2026-11-30T14:15:58+00:00",
