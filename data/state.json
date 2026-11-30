@@ -5,7 +5,7 @@
  "cdot_coverage_v": 1,
  "crowd_now": {
   "abasin": {
-   "at": "2026-11-30T11:01:03-07:00",
+   "at": "2026-11-30T11:16:06-07:00",
    "level": 2,
    "lifts": {
     "open": 3,
@@ -13,11 +13,11 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-30T11:01:03-07:00",
+     "at": "2026-11-30T11:16:06-07:00",
      "cams": 1,
      "counts": 3,
      "days": 3,
-     "latest": 22,
+     "latest": 24,
      "level": 3,
      "mode": "provisional",
      "n": 22,
@@ -42,7 +42,7 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-11-30T11:01:03-07:00",
+     "at": "2026-11-30T11:16:06-07:00",
      "avg": 0.2,
      "detail": "longest 0.2 min at Black Mtn Express; 2 lifts; Ikon Pass app",
      "level": 1
@@ -53,7 +53,7 @@
    ]
   },
   "copper": {
-   "at": "2026-11-30T11:01:03-07:00",
+   "at": "2026-11-30T11:16:06-07:00",
    "level": 1,
    "lifts": {
     "open": 5,
@@ -61,14 +61,14 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-30T11:01:03-07:00",
+     "at": "2026-11-30T11:16:06-07:00",
      "cams": 4,
      "counts": 3,
      "days": 3,
-     "latest": 23,
+     "latest": 13,
      "level": 2,
      "mode": "provisional",
-     "n": 24,
+     "n": 23,
      "per_cam": 11.5
     },
     "road": {
@@ -78,14 +78,14 @@
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.04,
+      "down": 0.01,
       "name": "I-70 Frisco to Copper",
-      "up": 0.14
+      "up": 0.07
      },
      "weather": false
     },
     "waits": {
-     "at": "2026-11-30T11:01:03-07:00",
+     "at": "2026-11-30T11:16:06-07:00",
      "avg": 0.8,
      "detail": "longest 2.1 min at American Eagle; 3 lifts; Copper app",
      "level": 1
@@ -96,7 +96,7 @@
    ]
   },
   "eldora": {
-   "at": "2026-11-30T11:01:03-07:00",
+   "at": "2026-11-30T11:16:06-07:00",
    "level": 1,
    "lifts": {
     "open": 2,
@@ -112,7 +112,7 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-11-30T11:01:03-07:00",
+     "at": "2026-11-30T11:16:06-07:00",
      "avg": 0.2,
      "detail": "longest 0.2 min at Alpenglow Lift; 1 lifts; Ikon Pass app",
      "level": 1
@@ -123,7 +123,7 @@
    ]
   },
   "winterpark": {
-   "at": "2026-11-30T11:01:03-07:00",
+   "at": "2026-11-30T11:16:06-07:00",
    "level": 1,
    "lifts": {
     "open": 6,
@@ -131,15 +131,15 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-30T11:01:03-07:00",
+     "at": "2026-11-30T11:16:06-07:00",
      "cams": 2,
      "counts": 3,
      "days": 2,
-     "latest": 15,
+     "latest": 10,
      "level": 1,
      "mode": "provisional",
-     "n": 2,
-     "per_cam": 1.0
+     "n": 10,
+     "per_cam": 5.0
     },
     "road": {
      "at": "2026-11-30T11:01:03-07:00",
@@ -155,9 +155,9 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-11-30T11:01:03-07:00",
-     "avg": 0.3,
-     "detail": "longest 0.5 min at Arrow; 3 lifts; Ikon Pass app",
+     "at": "2026-11-30T11:16:06-07:00",
+     "avg": 0.2,
+     "detail": "longest 0.4 min at Arrow; 3 lifts; Ikon Pass app",
      "level": 1
     }
    },
@@ -641,34 +641,6 @@
    "pos_bearing": "E",
    "route": "US 160",
    "title": "US 160 in both directions: Traffic impacts.",
-   "type": "routine"
-  },
-  "roadReports:CDOT-36679809671WB": {
-   "began": "2026-11-30T10:41:35-07:00",
-   "class": "roadReports",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36679809671WB",
-   "lat": 39.78017,
-   "lon": -104.95553,
-   "mp_end": "",
-   "mp_start": 275.7592561840284,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Center lane closed.",
-   "type": "routine"
-  },
-  "roadReports:CDOT-36679889755EB": {
-   "began": "2026-11-30T10:46:40-07:00",
-   "class": "roadReports",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36679889755EB",
-   "lat": 38.35447,
-   "lon": -104.83748,
-   "mp_end": "",
-   "mp_start": 302.01038601656376,
-   "pos_bearing": "E",
-   "route": "US 50",
-   "title": "US 50 eastbound: Debris cleared.",
    "type": "routine"
   },
   "roadWork:CDOT-35509814419BOTH": {
@@ -2505,6 +2477,20 @@
    "title": "US 160 eastbound: Road maintenance operations.",
    "type": "routine"
   },
+  "roadWork:CDOT-36680175502EB": {
+   "began": "2026-12-01T08:00:00-07:00",
+   "class": "roadWork",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36680175502EB",
+   "lat": 39.78225,
+   "lon": -104.9979,
+   "mp_end": 281.0236732743343,
+   "mp_start": 273.4795911986615,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 eastbound: Right shoulder closed.",
+   "type": "routine"
+  },
   "winterDriving:COSEG-522873": {
    "began": "2026-11-27T08:20:26.903000-07:00",
    "class": "winterDriving",
@@ -2725,7 +2711,7 @@
  },
  "goi70_last": "2026-11-30T15:46:02+00:00",
  "history_v": 5,
- "last_run": "2026-11-30T11:01:03-07:00",
+ "last_run": "2026-11-30T11:16:06-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-30": {
@@ -3466,7 +3452,7 @@
   "98": "3 - dry"
  },
  "snotel_last": {
-  "abasin": "2026-11-30 09:00",
+  "abasin": "2026-11-30 10:00",
   "aspen": "2026-11-30 09:00",
   "beavercreek": "2026-11-30 09:00",
   "breck": "2026-11-30 09:00",
@@ -3476,7 +3462,7 @@
   "echo": "2026-11-30 09:00",
   "eldora": "2026-11-30 09:00",
   "granby": "2026-11-30 09:00",
-  "keystone": "2026-11-30 09:00",
+  "keystone": "2026-11-30 10:00",
   "loveland": "2026-11-30 09:00",
   "monarch": "2026-11-30 09:00",
   "powderhorn": "2026-11-30 09:00",
@@ -3744,8 +3730,8 @@
  ],
  "tomtom_crowd_last": "2026-11-30T18:01:03+00:00",
  "tomtom_flow_last": "2026-11-30T18:01:03+00:00",
- "tomtom_routing_last": "2026-11-30T18:01:03+00:00",
- "tomtom_tiles_last": "2026-11-30T18:01:03+00:00",
+ "tomtom_routing_last": "2026-11-30T18:16:06+00:00",
+ "tomtom_tiles_last": "2026-11-30T18:16:06+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-11": 236
@@ -3754,10 +3740,10 @@
    "2026-11": 4532
   },
   "routing": {
-   "2026-11": 5189
+   "2026-11": 5194
   },
   "tiles": {
-   "2026-11": 2090
+   "2026-11": 2128
   }
  },
  "traffic_model_last": "2026-11-30T17:30:59+00:00",
