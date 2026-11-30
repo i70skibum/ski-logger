@@ -910,7 +910,7 @@ ROUTE_NODES = {
     "i25direct": ["coors", "i25i70", "x261", "us6", "floyd"],
 }
 TOMTOM_FLOW = "https://api.tomtom.com/traffic/services/4/flowSegmentData/absolute/12/json"
-TOMTOM_CAPS = {"routing": 19000, "flow": 19000}
+TOMTOM_CAPS = {"routing": 19000, "flow": 19000, "tiles": 150000}   # tiles: of 200,000 free (see log_tiles)
 ROUTE_POINTS = {
     # Routing goes start, via, end (heading up; reversed for heading home). The via point keeps
     # it on the road: without it the router would take I-70 through the tunnel instead of
@@ -988,7 +988,7 @@ FLOW_ONLY = {
 # Flow stays 5 AM to 8 PM: 16 points every 30 minutes, 480 a day, about 14,900 a month, plus the crowd points
 # below on the same allowance (about 2,900). After 8 PM closures come from COtrip and from routing (no route).
 FLOW_GAP_MIN = 25
-TOMTOM_HOURS = {"routing": (5, 22), "flow": (5, 20)}
+TOMTOM_HOURS = {"routing": (5, 22), "flow": (5, 20), "tiles": (0, 24)}
 
 
 def route_jobs():
@@ -1361,6 +1361,318 @@ def log_routes(state):
         json.dump(now, f, indent=1)
         f.write("\n")
     return {rk: {d: (v.get(d) or {}).get("delay_min") for d in "WE"} for rk, v in now["routes"].items()}
+
+
+# ---------------------------------------------------------------------------
+# TomTom flow tiles (side-by-side test from Nov 29, 2026): every timed stretch, both directions, around the clock.
+# Routing can't do that inside its free 20,000 calls a month (all eight routes both ways every 15 minutes would
+# be about 47,600), but Traffic Flow vector tiles have their own free 200,000 a month. A tile holds every road
+# in its square with a speed for each direction (relative to TomTom's free flow) and a closure flag. The probe
+# (branch probe-tiles, Nov 29) found zoom 12 covers every side road but 6th Ave's last stretch into Golden,
+# which takes three zoom 13 tiles, and the upper Eldora road, which TomTom has no flow for at any zoom.
+# 38 tiles every 15 minutes is about 113,000 a month. Logged next to routing (data/tile_segments) until the two
+# are shown to agree in real traffic; nothing on the page reads them yet.
+TOMTOM_TILE = "https://api.tomtom.com/traffic/map/4/tile/flow/relative/{z}/{x}/{y}.pbf"
+TILE_PARAMS = "roadTypes=[0,1,2,3,4,5,6]&tags=[road_type,traffic_level,traffic_road_coverage,road_closure]"
+TILES = {12: [(841, 1556), (842, 1556), (843, 1555), (843, 1556), (844, 1552), (844, 1553), (844, 1554), (845, 1554),
+              (846, 1551), (847, 1551), (847, 1552), (847, 1553), (848, 1550), (848, 1551), (848, 1552), (848, 1553),
+              (848, 1554), (849, 1550), (849, 1551), (849, 1552), (849, 1554), (850, 1550), (850, 1551), (850, 1552),
+              (850, 1553), (850, 1554), (851, 1551), (851, 1553), (851, 1554), (852, 1551), (852, 1552), (852, 1553),
+              (852, 1554), (853, 1553), (853, 1554)],
+         13: [(1701, 3108), (1701, 3109), (1702, 3109)]}   # 6th Ave, Indiana St to Golden
+TILE_STEP_M = 100                   # each stretch is read every 100 m along the route's own line
+TILE_MATCH_M = {12: 60, 13: 40}     # a tile road counts within this distance of the point...
+TILE_SLACK_M = {12: 20, 13: 15}     # ...and no farther than this beyond the nearest tile road (switchbacks)
+TILE_SLOW = 0.6                     # under 60% of free flow counts toward slow_km
+
+
+def _pb_varint(b, i):
+    r = s = 0
+    while True:
+        c = b[i]
+        i += 1
+        r |= (c & 0x7F) << s
+        if c < 0x80:
+            return r, i
+        s += 7
+
+
+def _pb_fields(b):
+    i, n = 0, len(b)
+    while i < n:
+        k, i = _pb_varint(b, i)
+        f, w = k >> 3, k & 7
+        if w == 0:
+            v, i = _pb_varint(b, i)
+        elif w == 1:
+            v, i = b[i:i + 8], i + 8
+        elif w == 2:
+            ln, i = _pb_varint(b, i)
+            v, i = b[i:i + ln], i + ln
+        elif w == 5:
+            v, i = b[i:i + 4], i + 4
+        else:
+            raise ValueError(f"protobuf wire type {w}")
+        yield f, w, v
+
+
+def _pb_packed(b):
+    out, i = [], 0
+    while i < len(b):
+        v, i = _pb_varint(b, i)
+        out.append(v)
+    return out
+
+
+def _zz(n):
+    return (n >> 1) ^ -(n & 1)
+
+
+def _mvt_value(b):
+    import struct
+    for f, _, v in _pb_fields(b):
+        if f == 1:
+            return v.decode("utf-8", "replace")
+        if f == 2:
+            return struct.unpack("<f", v)[0]
+        if f == 3:
+            return struct.unpack("<d", v)[0]
+        if f == 4:
+            return v - (1 << 64) if v >= 1 << 63 else v
+        if f == 5:
+            return v
+        if f == 6:
+            return _zz(v)
+        if f == 7:
+            return bool(v)
+    return None
+
+
+def _mvt_lines(geom):
+    lines, cur, x, y, i = [], None, 0, 0, 0
+    while i < len(geom):
+        cid, cnt = geom[i] & 7, geom[i] >> 3
+        i += 1
+        if cid in (1, 2):
+            for _ in range(cnt):
+                x += _zz(geom[i])
+                y += _zz(geom[i + 1])
+                i += 2
+                if cid == 1:
+                    cur = [(x, y)]
+                    lines.append(cur)
+                else:
+                    cur.append((x, y))
+        elif cid == 7:
+            if cur:
+                cur.append(cur[0])
+        else:
+            raise ValueError(f"MVT geometry command {cid}")
+    return [ln for ln in lines if len(ln) > 1]
+
+
+def mvt_decode(b):
+    """A Mapbox Vector Tile (protobuf) to [(extent, [(properties, lines in tile pixels)])], one per layer."""
+    layers = []
+    for f, _, v in _pb_fields(b):
+        if f != 3:
+            continue
+        keys, vals, feats, extent = [], [], [], 4096
+        for lf, _, lv in _pb_fields(v):
+            if lf == 2:
+                feats.append(lv)
+            elif lf == 3:
+                keys.append(lv.decode("utf-8", "replace"))
+            elif lf == 4:
+                vals.append(_mvt_value(lv))
+            elif lf == 5:
+                extent = lv
+        out = []
+        for fb in feats:
+            tags, geom, typ = [], [], 0
+            for ff, fw, fv in _pb_fields(fb):
+                if ff == 2:
+                    tags += _pb_packed(fv) if fw == 2 else [fv]
+                elif ff == 3:
+                    typ = fv
+                elif ff == 4:
+                    geom += _pb_packed(fv) if fw == 2 else [fv]
+            if typ == 2:
+                out.append(({keys[tags[j]]: vals[tags[j + 1]] for j in range(0, len(tags) - 1, 2)}, _mvt_lines(geom)))
+        layers.append((extent, out))
+    return layers
+
+
+def tile_xy(lat, lon, z):
+    """Fractional slippy-map tile coordinates."""
+    import math
+    n = 2 ** z
+    return (lon + 180) / 360 * n, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n
+
+
+class FlowTile:
+    """One decoded flow tile: road pieces in a coarse grid, for nearest-road lookups in tile pixels."""
+    CELL = 256
+
+    def __init__(self, z, x, y, body):
+        self.z, self.x, self.y, self.extent, self.props, self.grid = z, x, y, 4096, [], {}
+        for extent, feats in mvt_decode(body):
+            self.extent = extent
+            for props, lines in feats:
+                fi = len(self.props)
+                self.props.append(props)
+                for ln in lines:
+                    for (x0, y0), (x1, y1) in zip(ln, ln[1:]):
+                        if (x0, y0) == (x1, y1):
+                            continue
+                        p = (x0, y0, x1, y1, fi)
+                        for cx in range(int(min(x0, x1) // self.CELL), int(max(x0, x1) // self.CELL) + 1):
+                            for cy in range(int(min(y0, y1) // self.CELL), int(max(y0, y1) // self.CELL) + 1):
+                                self.grid.setdefault((cx, cy), []).append(p)
+
+    def match(self, lat0, lon0, lat1, lon1):
+        """Properties of the tile road under the piece (lat0, lon0) -> (lat1, lon1) that runs the same way, or None."""
+        import math
+        z, E = self.z, self.extent
+        ax, ay = tile_xy((lat0 + lat1) / 2, (lon0 + lon1) / 2, z)
+        bx0, by0 = tile_xy(lat0, lon0, z)
+        bx1, by1 = tile_xy(lat1, lon1, z)
+        px, py = (ax - self.x) * E, (ay - self.y) * E
+        vx, vy = (bx1 - bx0) * E, (by1 - by0) * E
+        vn = math.hypot(vx, vy) or 1
+        mpp = 40075016.686 * math.cos(math.radians((lat0 + lat1) / 2)) / 2 ** z / E
+        r = TILE_MATCH_M[z] / mpp
+        best, d_any, seen = None, None, set()
+        for cx in range(int((px - r) // self.CELL), int((px + r) // self.CELL) + 1):
+            for cy in range(int((py - r) // self.CELL), int((py + r) // self.CELL) + 1):
+                for p in self.grid.get((cx, cy), ()):
+                    if id(p) in seen:
+                        continue
+                    seen.add(id(p))
+                    x0, y0, x1, y1, fi = p
+                    dx, dy = x1 - x0, y1 - y0
+                    t = max(0.0, min(1.0, ((px - x0) * dx + (py - y0) * dy) / (dx * dx + dy * dy)))
+                    d = math.hypot(px - x0 - t * dx, py - y0 - t * dy)
+                    if d > r:
+                        continue
+                    d_any = d if d_any is None else min(d_any, d)
+                    if (dx * vx + dy * vy) / (math.hypot(dx, dy) * vn) >= 0.7 and (best is None or d < best[0]):
+                        best = (d, fi)
+        if best is None or best[0] > d_any + TILE_SLACK_M[z] / mpp:
+            return None
+        return self.props[best[1]]
+
+
+def _tile_pieces(line):
+    """A [lat, lon] line cut into pieces of about TILE_STEP_M: (lat0, lon0, lat1, lon1, meters)."""
+    import math
+    out = []
+    for (a0, o0), (a1, o1) in zip(line, line[1:]):
+        d = math.hypot((o1 - o0) * 111320 * math.cos(math.radians((a0 + a1) / 2)), (a1 - a0) * 110540)
+        if d < 0.5:
+            continue
+        k = max(1, round(d / TILE_STEP_M))
+        out += [(a0 + (a1 - a0) * j / k, o0 + (o1 - o0) * j / k, a0 + (a1 - a0) * (j + 1) / k, o0 + (o1 - o0) * (j + 1) / k, d / k)
+                for j in range(k)]
+    return out
+
+
+def tile_stretches(routes_now):
+    """Each line-map stretch once per direction, with the line and empty-road minutes of the first route that times it."""
+    out = {}
+    for rk in ROUTE_POINTS:
+        for d in ("W", "E"):
+            v = ((routes_now.get("routes") or {}).get(rk) or {}).get(d) or {}
+            for s in v.get("segs") or []:
+                if isinstance(s, dict) and s.get("line") and len(s["line"]) > 1 and (s["key"], d) not in out:
+                    out[(s["key"], d)] = {"route": rk, "from": s.get("from"), "to": s.get("to"), "km": s.get("km"),
+                                          "free_min": s.get("free_min"), "line": s["line"]}
+    return out
+
+
+def score_stretch(st, tiles):
+    """Read one stretch off the tiles. factor = mean of 1/relative speed over the part the tiles cover, by length."""
+    w_all = w_cov = inv = slow = shut = 0.0
+    for p in _tile_pieces(st["line"]):
+        w_all += p[4]
+        props = None
+        for z in sorted(TILES):
+            fx, fy = tile_xy((p[0] + p[2]) / 2, (p[1] + p[3]) / 2, z)
+            t = tiles.get((z, int(fx), int(fy)))
+            props = t.match(*p[:4]) if t else None
+            if props:
+                break
+        if not props:
+            continue
+        lv = props.get("traffic_level")
+        rel = lv if isinstance(lv, (int, float)) and lv > 0 else 1.0
+        w_cov += p[4]
+        inv += p[4] / max(rel, 0.05)
+        if rel < TILE_SLOW:
+            slow += p[4]
+        if props.get("road_closure"):
+            shut += p[4]
+    if not w_all:
+        return None
+    cov = w_cov / w_all
+    factor = inv / w_cov if w_cov else None
+    fm = st.get("free_min")
+    tile_min = None if factor is None or not fm else fm * ((1 - cov) + cov * factor)
+    return {"covered": round(cov, 3), "factor": None if factor is None else round(factor, 4), "slow_km": round(slow / 1000, 2),
+            "closed_km": round(shut / 1000, 2), "tile_min": None if tile_min is None else round(tile_min, 2),
+            "delay_min": None if tile_min is None else round(tile_min - fm, 2)}
+
+
+def log_tiles(state):
+    key = os.environ.get("TOMTOM_API_KEY", "").strip()
+    if not key:
+        return "no TomTom key yet"
+    want = [(z, x, y) for z, xs in TILES.items() for x, y in xs]
+    if not tomtom_budget(state, "tiles", len(want)):
+        return "not due"
+    tiles, failed = {}, []
+    for z, x, y in want:
+        body = None
+        for attempt in (1, 2, 3):
+            time.sleep(0.2)
+            try:
+                req = urllib.request.Request(TOMTOM_TILE.format(z=z, x=x, y=y) + f"?key={key}&{TILE_PARAMS}",
+                                             headers={"User-Agent": USER_AGENT, "Accept": "application/x-protobuf"})
+                with urllib.request.urlopen(req, timeout=25) as r:
+                    body = r.read()
+                break
+            except Exception as e:
+                err = str(e).replace(key, "KEY")
+                if attempt < 3 and re.search(r"HTTP Error (429|5\d\d)|timed out|reset", err):
+                    time.sleep(2 * attempt)
+                    continue
+                failed.append(f"{z}/{x}/{y} {err[:80]}")
+                break
+        if body is not None:
+            try:
+                tiles[(z, x, y)] = FlowTile(z, x, y, body)
+            except Exception as e:
+                failed.append(f"{z}/{x}/{y} decode {str(e)[:80]}")
+    if failed:
+        log_error("tiles", f"{len(failed)} of {len(want)} tiles failed, e.g. {failed[0]}")
+    if not tiles:
+        return f"all {len(want)} tiles failed"
+    routes_now = _read_json("routes_now.json", {}) or {}
+    rows, now = [], {"at": NOW_ISO, "tiles": f"{len(tiles)}/{len(want)}", "stretches": {}}
+    for (sk, d), st in tile_stretches(routes_now).items():
+        r = score_stretch(st, tiles)
+        if not r:
+            continue
+        rows.append([NOW_ISO, sk, d, st["from"], st["to"], st["route"], st["km"], r["covered"], r["factor"], r["slow_km"],
+                     r["closed_km"], st["free_min"], r["tile_min"], r["delay_min"]])
+        now["stretches"][f"{sk}|{d}"] = {k: r[k] for k in ("covered", "delay_min", "slow_km", "closed_km")}
+    append_rows("tile_segments", ["snapshot_time", "segment", "dir", "from", "to", "line_from_route", "km", "covered",
+                                  "factor", "slow_km", "closed_km", "free_min", "tile_min", "delay_min"], rows)
+    with open(os.path.join(DATA, "tiles_now.json"), "w") as f:
+        json.dump(now, f, indent=1)
+        f.write("\n")
+    cov = sum(r[7] * (r[6] or 0) for r in rows) / (sum(r[6] or 0 for r in rows) or 1)
+    return f"{len(tiles)}/{len(want)} tiles, {len(rows)} stretches, {cov:.0%} of their length covered"
 
 
 # ---------------------------------------------------------------------------
@@ -3558,7 +3870,7 @@ def main():
     state = STATE_REF
     jobs = [("snotel", log_snotel), ("forecast", log_forecast), ("afd", log_afd),
             ("events", log_events), ("cdot", log_cdot), ("resort_status", log_resort_status),
-            ("routes", log_routes), ("plows", log_plows), ("cameras", log_cameras), ("camera_health", log_camera_health), ("outlook", log_outlook), ("traffic_model", log_traffic_model), ("recent", log_recent),
+            ("routes", log_routes), ("tiles", log_tiles), ("plows", log_plows), ("cameras", log_cameras), ("camera_health", log_camera_health), ("outlook", log_outlook), ("traffic_model", log_traffic_model), ("recent", log_recent),
             ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("lift_waits", log_lift_waits), ("crowd_now", log_crowd_now), ("daily_predictions", log_daily_predictions), ("goi70", log_goi70), ("dashboard", build_dashboard)]
     for name, fn in jobs:
         try:
