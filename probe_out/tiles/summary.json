@@ -1,0 +1,4840 @@
+{
+ "probe_at": "2026-11-30T04:08:29+00:00",
+ "routes_now_updated": "2026-11-29T21:01:03-07:00",
+ "params": {
+  "roadTypes": "[0,1,2,3,4,5,6]",
+  "tags": "[road_type,traffic_level,traffic_road_coverage,left_hand_traffic,road_closure,road_category,road_subcategory]"
+ },
+ "match_m": {
+  "12": 60,
+  "13": 40
+ },
+ "zooms": {
+  "12": {
+   "tiles_requested": 35,
+   "tiles_ok": 35,
+   "bytes": 122995,
+   "tiles": {
+    "841,1556": {
+     "status": 200,
+     "bytes": 2280,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 13,
+     "kinds": {
+      "Major road | primary/ | one_side": 4,
+      "Major road | primary/ | full": 4,
+      "Connecting road | tertiary/connecting | full": 2,
+      "Motorway | motorway/ | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "842,1556": {
+     "status": 200,
+     "bytes": 550,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 2,
+     "kinds": {
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "843,1555": {
+     "status": 200,
+     "bytes": 1827,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 3,
+     "kinds": {
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "843,1556": {
+     "status": 200,
+     "bytes": 561,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "844,1552": {
+     "status": 200,
+     "bytes": 699,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "844,1553": {
+     "status": 200,
+     "bytes": 1746,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "844,1554": {
+     "status": 200,
+     "bytes": 641,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "845,1554": {
+     "status": 200,
+     "bytes": 1312,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 5,
+     "kinds": {
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "846,1551": {
+     "status": 200,
+     "bytes": 11,
+     "layers": [
+      "empty"
+     ],
+     "features": 0,
+     "kinds": {}
+    },
+    "847,1551": {
+     "status": 200,
+     "bytes": 1750,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 2,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "847,1552": {
+     "status": 200,
+     "bytes": 1517,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 2,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "847,1553": {
+     "status": 200,
+     "bytes": 2123,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 4,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "848,1550": {
+     "status": 200,
+     "bytes": 959,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "848,1551": {
+     "status": 200,
+     "bytes": 1315,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "848,1552": {
+     "status": 200,
+     "bytes": 862,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 2,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "848,1553": {
+     "status": 200,
+     "bytes": 1362,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 4,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "848,1554": {
+     "status": 200,
+     "bytes": 3230,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 5,
+     "kinds": {
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "849,1550": {
+     "status": 200,
+     "bytes": 1406,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 4,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "849,1551": {
+     "status": 200,
+     "bytes": 540,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "849,1552": {
+     "status": 200,
+     "bytes": 1022,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "849,1554": {
+     "status": 200,
+     "bytes": 2439,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 4,
+     "kinds": {
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "850,1550": {
+     "status": 200,
+     "bytes": 6621,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 26,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 4,
+      "Connecting road | tertiary/connecting | full": 11,
+      "Major road | primary/ | full": 2,
+      "Major local road | tertiary/major_local | full": 3,
+      "Major local road | tertiary/major_local | one_side": 3,
+      "Major road | primary/ | one_side": 1,
+      "Secondary road | secondary/ | full": 1,
+      "Secondary road | secondary/ | one_side": 1
+     }
+    },
+    "850,1551": {
+     "status": 200,
+     "bytes": 1472,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 5,
+     "kinds": {
+      "Major road | primary/ | full": 1,
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "850,1552": {
+     "status": 200,
+     "bytes": 1167,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 2,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "850,1553": {
+     "status": 200,
+     "bytes": 2015,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 5,
+     "kinds": {
+      "Major road | primary/ | full": 1,
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "850,1554": {
+     "status": 200,
+     "bytes": 5162,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 10,
+     "kinds": {
+      "Major road | primary/ | full": 3,
+      "Motorway | motorway/ | full": 1,
+      "International road | trunk/ | full": 1,
+      "Major road | primary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "851,1551": {
+     "status": 200,
+     "bytes": 6276,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 13,
+     "kinds": {
+      "Major road | primary/ | full": 3,
+      "Connecting road | tertiary/connecting | full": 7,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "851,1553": {
+     "status": 200,
+     "bytes": 5235,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 14,
+     "kinds": {
+      "Secondary road | secondary/ | full": 2,
+      "Connecting road | tertiary/connecting | full": 6,
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Secondary road | secondary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "851,1554": {
+     "status": 200,
+     "bytes": 8710,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 36,
+     "kinds": {
+      "Secondary road | secondary/ | full": 5,
+      "Connecting road | tertiary/connecting | full": 11,
+      "Major local road | tertiary/major_local | full": 4,
+      "Major road | primary/ | full": 7,
+      "Major road | primary/ | one_side": 2,
+      "Major local road | tertiary/major_local | one_side": 3,
+      "Motorway | motorway/ | full": 1,
+      "International road | trunk/ | full": 1,
+      "Secondary road | secondary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "852,1551": {
+     "status": 200,
+     "bytes": 6636,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 19,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 7,
+      "Major road | primary/ | full": 6,
+      "Secondary road | secondary/ | full": 2,
+      "Major road | primary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "852,1552": {
+     "status": 200,
+     "bytes": 7502,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 20,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 6,
+      "Secondary road | secondary/ | full": 4,
+      "Major road | primary/ | full": 5,
+      "Major road | primary/ | one_side": 1,
+      "Secondary road | secondary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "852,1553": {
+     "status": 200,
+     "bytes": 8085,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 30,
+     "kinds": {
+      "Secondary road | secondary/ | full": 10,
+      "Major road | primary/ | full": 4,
+      "Connecting road | tertiary/connecting | one_side": 3,
+      "Connecting road | tertiary/connecting | full": 6,
+      "Major local road | tertiary/major_local | full": 2,
+      "Major local road | tertiary/major_local | one_side": 2,
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | one_side": 1,
+      "Secondary road | secondary/ | one_side": 1
+     }
+    },
+    "852,1554": {
+     "status": 200,
+     "bytes": 7643,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 30,
+     "kinds": {
+      "Secondary road | secondary/ | full": 14,
+      "Major local road | tertiary/major_local | one_side": 3,
+      "Connecting road | tertiary/connecting | one_side": 2,
+      "Major road | primary/ | full": 2,
+      "Secondary road | secondary/ | one_side": 4,
+      "Connecting road | tertiary/connecting | full": 2,
+      "International road | trunk/ | full": 1,
+      "Major road | primary/ | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1
+     }
+    },
+    "853,1553": {
+     "status": 200,
+     "bytes": 11907,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 28,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 7,
+      "Major road | primary/ | full": 9,
+      "Secondary road | secondary/ | full": 2,
+      "Major local road | tertiary/major_local | full": 2,
+      "Connecting road | tertiary/connecting | one_side": 3,
+      "Motorway | motorway/ | full": 1,
+      "Motorway | motorway/ | one_side": 1,
+      "Major road | primary/ | one_side": 1,
+      "Secondary road | secondary/ | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "853,1554": {
+     "status": 200,
+     "bytes": 16412,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 70,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 17,
+      "Secondary road | secondary/ | full": 23,
+      "Major road | primary/ | full": 9,
+      "Major road | primary/ | one_side": 4,
+      "Connecting road | tertiary/connecting | one_side": 9,
+      "Secondary road | secondary/ | one_side": 2,
+      "Major local road | tertiary/major_local | one_side": 2,
+      "Motorway | motorway/ | full": 1,
+      "Motorway | motorway/ | one_side": 1,
+      "International road | trunk/ | full": 1,
+      "Major local road | tertiary/major_local | full": 1
+     }
+    }
+   },
+   "level_values": {
+    "0.0": 2,
+    "0.315": 1,
+    "0.323": 1,
+    "0.368": 1,
+    "0.371": 1,
+    "0.373": 1,
+    "0.374": 2,
+    "0.46": 1,
+    "0.486": 1,
+    "0.505": 2,
+    "0.525": 2,
+    "0.526": 1,
+    "0.529": 1,
+    "0.531": 1,
+    "0.532": 1,
+    "0.538": 2,
+    "0.55": 1,
+    "0.555": 2,
+    "0.571": 1,
+    "0.573": 1,
+    "0.58": 1,
+    "0.584": 1,
+    "0.586": 1,
+    "0.6": 2,
+    "0.609": 1,
+    "0.613": 1,
+    "0.614": 2,
+    "0.627": 1,
+    "0.634": 1,
+    "0.641": 2,
+    "0.643": 1,
+    "0.645": 2,
+    "0.65": 1,
+    "0.656": 2,
+    "0.659": 3,
+    "0.663": 1,
+    "0.665": 1,
+    "0.667": 1,
+    "0.668": 1,
+    "0.673": 2,
+    "0.681": 2,
+    "0.682": 3,
+    "0.683": 1,
+    "0.684": 1,
+    "0.686": 1,
+    "0.689": 1,
+    "0.7": 5,
+    "0.703": 1,
+    "0.706": 2,
+    "0.709": 1,
+    "0.71": 1,
+    "0.714": 3,
+    "0.715": 1,
+    "0.717": 2,
+    "0.72": 1,
+    "0.722": 2,
+    "0.723": 1,
+    "0.727": 1,
+    "0.729": 1,
+    "0.73": 1,
+    "0.731": 2,
+    "0.736": 2,
+    "0.74": 2,
+    "0.741": 5,
+    "0.742": 3,
+    "0.748": 4,
+    "0.752": 3,
+    "0.755": 3,
+    "0.756": 3,
+    "0.757": 2,
+    "0.759": 1,
+    "0.762": 1,
+    "0.763": 4,
+    "0.764": 2,
+    "0.765": 3,
+    "0.766": 1,
+    "0.767": 3,
+    "0.768": 1,
+    "0.77": 1,
+    "0.771": 2,
+    "0.773": 9,
+    "0.775": 2,
+    "0.776": 1,
+    "0.78": 2,
+    "0.782": 3,
+    "0.784": 2,
+    "0.787": 1,
+    "0.788": 2,
+    "0.789": 6,
+    "0.79": 5,
+    "0.791": 2,
+    "0.792": 1,
+    "0.793": 1,
+    "0.797": 3,
+    "0.8": 4,
+    "0.806": 1,
+    "0.815": 2,
+    "0.826": 1,
+    "0.827": 1,
+    "0.836": 2,
+    "0.838": 1,
+    "0.864": 2,
+    "0.868": 2,
+    "0.873": 1,
+    "0.875": 2,
+    "0.915": 1,
+    "0.922": 2,
+    "0.924": 4,
+    "0.933": 1,
+    "0.941": 1,
+    "0.947": 2,
+    "0.949": 2,
+    "0.962": 1,
+    "0.97": 2,
+    "0.989": 1,
+    "1.0": 156
+   },
+   "direction_by_road_type": {
+    "Connecting road": {
+     "same": 2581,
+     "opp_only": 3,
+     "full": 427,
+     "one_side": 2154
+    },
+    "Motorway": {
+     "same": 1016,
+     "opp_only": 0,
+     "full": 1016,
+     "one_side": 0
+    },
+    "Secondary road": {
+     "same": 17,
+     "opp_only": 0,
+     "full": 17,
+     "one_side": 0
+    },
+    "Major road": {
+     "same": 3509,
+     "opp_only": 0,
+     "full": 1441,
+     "one_side": 2068
+    },
+    "Major local road": {
+     "same": 19,
+     "opp_only": 1,
+     "full": 2,
+     "one_side": 17
+    },
+    "International road": {
+     "same": 282,
+     "opp_only": 0,
+     "full": 282,
+     "one_side": 0
+    }
+   },
+   "stretches": [
+    {
+     "route": "canyon",
+     "dir": "W",
+     "stretch": "coors>i25i70",
+     "km": 3.5,
+     "samples": 35,
+     "covered_pct": 77,
+     "opp_only_pct": 0,
+     "none_pct": 23,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 16,
+      "Motorway": 11
+     },
+     "both_ways_pct": 26,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.1,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.1,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "canyon",
+     "dir": "W",
+     "stretch": "i25i70>x261",
+     "km": 13.5,
+     "samples": 135,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 133,
+      "Connecting road": 1,
+      "Secondary road": 1
+     },
+     "both_ways_pct": 61,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "canyon",
+     "dir": "W",
+     "stretch": "x261>golden",
+     "km": 7.9,
+     "samples": 77,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 3,
+      "Major road": 73,
+      "Connecting road": 1
+     },
+     "both_ways_pct": 91,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 5.0,
+     "tile_delay_min": -0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "canyon",
+     "dir": "W",
+     "stretch": "golden>floyd",
+     "km": 23.5,
+     "samples": 235,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 234,
+      "Connecting road": 1
+     },
+     "both_ways_pct": 100,
+     "ways_differ": 1,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 20.2,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "canyon",
+     "dir": "E",
+     "stretch": "floyd>golden",
+     "km": 23.5,
+     "samples": 234,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 233,
+      "Connecting road": 1
+     },
+     "both_ways_pct": 100,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 21.2,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "canyon",
+     "dir": "E",
+     "stretch": "golden>x261",
+     "km": 8.0,
+     "samples": 80,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 76,
+      "Connecting road": 3,
+      "Motorway": 1
+     },
+     "both_ways_pct": 70,
+     "ways_differ": 1,
+     "closed_samples": 0,
+     "rel_min": 0.773,
+     "rel_mean": 0.997,
+     "free_min": 4.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "canyon",
+     "dir": "E",
+     "stretch": "x261>i25i70",
+     "km": 13.3,
+     "samples": 133,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 130,
+      "Major road": 1,
+      "Connecting road": 2
+     },
+     "both_ways_pct": 45,
+     "ways_differ": 1,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "canyon",
+     "dir": "E",
+     "stretch": "i25i70>coors",
+     "km": 3.3,
+     "samples": 33,
+     "covered_pct": 73,
+     "opp_only_pct": 0,
+     "none_pct": 27,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 4,
+      "Connecting road": 20
+     },
+     "both_ways_pct": 27,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.3,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.2,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "pass",
+     "dir": "W",
+     "stretch": "x216>abasin",
+     "km": 11.7,
+     "samples": 130,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 130
+     },
+     "both_ways_pct": 100,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 11.2,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "pass",
+     "dir": "W",
+     "stretch": "abasin>keystone",
+     "km": 9.0,
+     "samples": 93,
+     "covered_pct": 89,
+     "opp_only_pct": 0,
+     "none_pct": 11,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 83
+     },
+     "both_ways_pct": 89,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 9.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "pass",
+     "dir": "E",
+     "stretch": "keystone>abasin",
+     "km": 9.0,
+     "samples": 94,
+     "covered_pct": 88,
+     "opp_only_pct": 0,
+     "none_pct": 12,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 83
+     },
+     "both_ways_pct": 88,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 9.4,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "pass",
+     "dir": "E",
+     "stretch": "abasin>x216",
+     "km": 11.7,
+     "samples": 130,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 130
+     },
+     "both_ways_pct": 100,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 11.1,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "berthoud",
+     "dir": "W",
+     "stretch": "empire>winterpark",
+     "km": 38.8,
+     "samples": 385,
+     "covered_pct": 97,
+     "opp_only_pct": 0,
+     "none_pct": 3,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 373
+     },
+     "both_ways_pct": 97,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 31.6,
+     "tile_delay_min": -0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "berthoud",
+     "dir": "E",
+     "stretch": "winterpark>empire",
+     "km": 38.7,
+     "samples": 384,
+     "covered_pct": 97,
+     "opp_only_pct": 0,
+     "none_pct": 3,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 372
+     },
+     "both_ways_pct": 97,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 31.7,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.1,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "dillon",
+     "dir": "W",
+     "stretch": "silverthorne>keystone",
+     "km": 13.3,
+     "samples": 135,
+     "covered_pct": 84,
+     "opp_only_pct": 0,
+     "none_pct": 16,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 113
+     },
+     "both_ways_pct": 84,
+     "ways_differ": 50,
+     "closed_samples": 0,
+     "rel_min": 0.748,
+     "rel_mean": 0.884,
+     "free_min": 15.3,
+     "tile_delay_min": 2.0,
+     "routing_delay_min": 2.1,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "dillon",
+     "dir": "E",
+     "stretch": "keystone>silverthorne",
+     "km": 14.3,
+     "samples": 145,
+     "covered_pct": 81,
+     "opp_only_pct": 0,
+     "none_pct": 19,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 117
+     },
+     "both_ways_pct": 79,
+     "ways_differ": 38,
+     "closed_samples": 0,
+     "rel_min": 0.815,
+     "rel_mean": 0.937,
+     "free_min": 15.9,
+     "tile_delay_min": 1.0,
+     "routing_delay_min": 0.1,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "W",
+     "stretch": "coors>i25i70",
+     "km": 3.5,
+     "samples": 35,
+     "covered_pct": 77,
+     "opp_only_pct": 0,
+     "none_pct": 23,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 18,
+      "Motorway": 9
+     },
+     "both_ways_pct": 54,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 5.4,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 1.9,
+     "routing_age_min": 562,
+     "comparable": false
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "W",
+     "stretch": "i25i70>boulder",
+     "km": 39.5,
+     "samples": 399,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 47,
+      "Connecting road": 32,
+      "Major road": 320
+     },
+     "both_ways_pct": 87,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 0.684,
+     "rel_mean": 0.998,
+     "free_min": 24.8,
+     "tile_delay_min": 0.1,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 562,
+     "comparable": false
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "W",
+     "stretch": "boulder>nederland",
+     "km": 26.7,
+     "samples": 263,
+     "covered_pct": 99,
+     "opp_only_pct": 0,
+     "none_pct": 1,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 255,
+      "Major local road": 6
+     },
+     "both_ways_pct": 99,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 25.3,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.8,
+     "routing_age_min": 562,
+     "comparable": false
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "W",
+     "stretch": "nederland>eldora",
+     "km": 8.0,
+     "samples": 86,
+     "covered_pct": 10,
+     "opp_only_pct": 0,
+     "none_pct": 90,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 9
+     },
+     "both_ways_pct": 10,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 11.4,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 1.3,
+     "routing_age_min": 562,
+     "comparable": false
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "E",
+     "stretch": "eldora>nederland",
+     "km": 8.0,
+     "samples": 86,
+     "covered_pct": 10,
+     "opp_only_pct": 0,
+     "none_pct": 90,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 9
+     },
+     "both_ways_pct": 10,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 11.5,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "E",
+     "stretch": "nederland>boulder",
+     "km": 27.1,
+     "samples": 269,
+     "covered_pct": 99,
+     "opp_only_pct": 0,
+     "none_pct": 1,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 261,
+      "Major local road": 6
+     },
+     "both_ways_pct": 99,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 25.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "E",
+     "stretch": "boulder>i25i70",
+     "km": 39.5,
+     "samples": 396,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 12,
+      "Major road": 342,
+      "Motorway": 42
+     },
+     "both_ways_pct": 87,
+     "ways_differ": 10,
+     "closed_samples": 0,
+     "rel_min": 0.673,
+     "rel_mean": 0.995,
+     "free_min": 23.1,
+     "tile_delay_min": 0.1,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "E",
+     "stretch": "i25i70>coors",
+     "km": 3.6,
+     "samples": 34,
+     "covered_pct": 74,
+     "opp_only_pct": 0,
+     "none_pct": 26,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 4,
+      "Connecting road": 21
+     },
+     "both_ways_pct": 38,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.4,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.1,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "W",
+     "stretch": "coors>i25i70",
+     "km": 3.5,
+     "samples": 35,
+     "covered_pct": 77,
+     "opp_only_pct": 0,
+     "none_pct": 23,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 16,
+      "Motorway": 11
+     },
+     "both_ways_pct": 26,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 6.5,
+     "tile_delay_min": -0.0,
+     "routing_delay_min": 0.9,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "W",
+     "stretch": "i25i70>x261",
+     "km": 13.5,
+     "samples": 135,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 133,
+      "Connecting road": 1,
+      "Secondary road": 1
+     },
+     "both_ways_pct": 61,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "W",
+     "stretch": "x261>golden",
+     "km": 7.9,
+     "samples": 77,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 3,
+      "Major road": 73,
+      "Connecting road": 1
+     },
+     "both_ways_pct": 91,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 4.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "W",
+     "stretch": "golden>coal",
+     "km": 14.9,
+     "samples": 150,
+     "covered_pct": 93,
+     "opp_only_pct": 0,
+     "none_pct": 7,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 11,
+      "Connecting road": 129
+     },
+     "both_ways_pct": 93,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 13.5,
+     "tile_delay_min": -0.0,
+     "routing_delay_min": 0.3,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "W",
+     "stretch": "coal>nederland",
+     "km": 37.1,
+     "samples": 369,
+     "covered_pct": 93,
+     "opp_only_pct": 0,
+     "none_pct": 7,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 342
+     },
+     "both_ways_pct": 93,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 37.2,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "W",
+     "stretch": "nederland>eldora",
+     "km": 8.3,
+     "samples": 91,
+     "covered_pct": 12,
+     "opp_only_pct": 1,
+     "none_pct": 87,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 11
+     },
+     "both_ways_pct": 12,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 13.1,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.9,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "E",
+     "stretch": "eldora>nederland",
+     "km": 8.0,
+     "samples": 86,
+     "covered_pct": 10,
+     "opp_only_pct": 0,
+     "none_pct": 90,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 9
+     },
+     "both_ways_pct": 10,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 11.5,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "E",
+     "stretch": "nederland>coal",
+     "km": 37.3,
+     "samples": 373,
+     "covered_pct": 92,
+     "opp_only_pct": 0,
+     "none_pct": 8,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 344
+     },
+     "both_ways_pct": 92,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 37.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "E",
+     "stretch": "coal>golden",
+     "km": 13.6,
+     "samples": 136,
+     "covered_pct": 93,
+     "opp_only_pct": 0,
+     "none_pct": 7,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 126
+     },
+     "both_ways_pct": 93,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 13.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "E",
+     "stretch": "golden>x261",
+     "km": 8.0,
+     "samples": 80,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 4,
+      "Major road": 75,
+      "Motorway": 1
+     },
+     "both_ways_pct": 69,
+     "ways_differ": 1,
+     "closed_samples": 0,
+     "rel_min": 0.773,
+     "rel_mean": 0.997,
+     "free_min": 4.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "E",
+     "stretch": "x261>i25i70",
+     "km": 13.3,
+     "samples": 133,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 130,
+      "Major road": 1,
+      "Connecting road": 2
+     },
+     "both_ways_pct": 45,
+     "ways_differ": 1,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "E",
+     "stretch": "i25i70>coors",
+     "km": 3.3,
+     "samples": 33,
+     "covered_pct": 73,
+     "opp_only_pct": 0,
+     "none_pct": 27,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 4,
+      "Connecting road": 20
+     },
+     "both_ways_pct": 27,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.4,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_119",
+     "dir": "W",
+     "stretch": "coors>i25i70",
+     "km": 3.5,
+     "samples": 35,
+     "covered_pct": 77,
+     "opp_only_pct": 0,
+     "none_pct": 23,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 16,
+      "Motorway": 11
+     },
+     "both_ways_pct": 26,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 6.1,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 1.3,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_119",
+     "dir": "W",
+     "stretch": "i25i70>x261",
+     "km": 13.5,
+     "samples": 135,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 133,
+      "Connecting road": 1,
+      "Secondary road": 1
+     },
+     "both_ways_pct": 61,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_119",
+     "dir": "W",
+     "stretch": "x261>golden",
+     "km": 7.9,
+     "samples": 77,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 3,
+      "Major road": 73,
+      "Connecting road": 1
+     },
+     "both_ways_pct": 91,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 5.1,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_119",
+     "dir": "W",
+     "stretch": "golden>blackhawk",
+     "km": 33.6,
+     "samples": 334,
+     "covered_pct": 91,
+     "opp_only_pct": 0,
+     "none_pct": 9,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 190,
+      "Connecting road": 111,
+      "Major local road": 2
+     },
+     "both_ways_pct": 91,
+     "ways_differ": 1,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 32.5,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_119",
+     "dir": "W",
+     "stretch": "blackhawk>nederland",
+     "km": 33.3,
+     "samples": 323,
+     "covered_pct": 90,
+     "opp_only_pct": 0,
+     "none_pct": 10,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 291
+     },
+     "both_ways_pct": 90,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 35.7,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_119",
+     "dir": "W",
+     "stretch": "nederland>eldora",
+     "km": 8.3,
+     "samples": 91,
+     "covered_pct": 12,
+     "opp_only_pct": 1,
+     "none_pct": 87,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 11
+     },
+     "both_ways_pct": 12,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 12.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 1.2,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_119",
+     "dir": "E",
+     "stretch": "eldora>nederland",
+     "km": 8.0,
+     "samples": 86,
+     "covered_pct": 10,
+     "opp_only_pct": 0,
+     "none_pct": 90,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 9
+     },
+     "both_ways_pct": 10,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 11.5,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_119",
+     "dir": "E",
+     "stretch": "nederland>blackhawk",
+     "km": 33.6,
+     "samples": 327,
+     "covered_pct": 90,
+     "opp_only_pct": 0,
+     "none_pct": 10,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 293
+     },
+     "both_ways_pct": 90,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 34.1,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_119",
+     "dir": "E",
+     "stretch": "blackhawk>golden",
+     "km": 33.6,
+     "samples": 334,
+     "covered_pct": 91,
+     "opp_only_pct": 0,
+     "none_pct": 8,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major local road": 4,
+      "Connecting road": 111,
+      "Major road": 190
+     },
+     "both_ways_pct": 91,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 35.1,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_119",
+     "dir": "E",
+     "stretch": "golden>x261",
+     "km": 8.0,
+     "samples": 80,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 76,
+      "Connecting road": 3,
+      "Motorway": 1
+     },
+     "both_ways_pct": 70,
+     "ways_differ": 1,
+     "closed_samples": 0,
+     "rel_min": 0.773,
+     "rel_mean": 0.997,
+     "free_min": 4.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_119",
+     "dir": "E",
+     "stretch": "x261>i25i70",
+     "km": 13.3,
+     "samples": 133,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 130,
+      "Major road": 1,
+      "Connecting road": 2
+     },
+     "both_ways_pct": 45,
+     "ways_differ": 1,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_119",
+     "dir": "E",
+     "stretch": "i25i70>coors",
+     "km": 3.3,
+     "samples": 33,
+     "covered_pct": 73,
+     "opp_only_pct": 0,
+     "none_pct": 27,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 4,
+      "Connecting road": 20
+     },
+     "both_ways_pct": 27,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.4,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "sixth",
+     "dir": "W",
+     "stretch": "coors>i25",
+     "km": 6.3,
+     "samples": 66,
+     "covered_pct": 92,
+     "opp_only_pct": 0,
+     "none_pct": 8,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 19,
+      "Motorway": 35,
+      "Secondary road": 1,
+      "Major road": 1,
+      "International road": 5
+     },
+     "both_ways_pct": 68,
+     "ways_differ": 1,
+     "closed_samples": 0,
+     "rel_min": 0.7,
+     "rel_mean": 0.995,
+     "free_min": 8.5,
+     "tile_delay_min": 0.1,
+     "routing_delay_min": 0.4,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "sixth",
+     "dir": "W",
+     "stretch": "i25>us6",
+     "km": 15.7,
+     "samples": 158,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "International road": 137,
+      "Secondary road": 4,
+      "Major road": 17
+     },
+     "both_ways_pct": 91,
+     "ways_differ": 5,
+     "closed_samples": 0,
+     "rel_min": 0.682,
+     "rel_mean": 0.998,
+     "free_min": 10.0,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "sixth",
+     "dir": "W",
+     "stretch": "us6>golden",
+     "km": 7.9,
+     "samples": 89,
+     "covered_pct": 39,
+     "opp_only_pct": 0,
+     "none_pct": 61,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 28,
+      "Connecting road": 7
+     },
+     "both_ways_pct": 34,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 10.4,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "sixth",
+     "dir": "E",
+     "stretch": "golden>us6",
+     "km": 7.2,
+     "samples": 73,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 73
+     },
+     "both_ways_pct": 100,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 5.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "sixth",
+     "dir": "E",
+     "stretch": "us6>i25",
+     "km": 15.8,
+     "samples": 161,
+     "covered_pct": 99,
+     "opp_only_pct": 0,
+     "none_pct": 1,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 19,
+      "International road": 131,
+      "Secondary road": 9,
+      "Connecting road": 1
+     },
+     "both_ways_pct": 91,
+     "ways_differ": 6,
+     "closed_samples": 0,
+     "rel_min": 0.614,
+     "rel_mean": 0.991,
+     "free_min": 11.3,
+     "tile_delay_min": 0.1,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "sixth",
+     "dir": "E",
+     "stretch": "i25>coors",
+     "km": 6.5,
+     "samples": 67,
+     "covered_pct": 93,
+     "opp_only_pct": 1,
+     "none_pct": 6,
+     "no_tile_pct": 0,
+     "road_types": {
+      "International road": 9,
+      "Connecting road": 18,
+      "Motorway": 33,
+      "Major road": 1,
+      "Major local road": 1
+     },
+     "both_ways_pct": 43,
+     "ways_differ": 1,
+     "closed_samples": 0,
+     "rel_min": 0.764,
+     "rel_mean": 0.989,
+     "free_min": 8.4,
+     "tile_delay_min": 0.1,
+     "routing_delay_min": 0.4,
+     "routing_age_min": 7,
+     "comparable": true
+    }
+   ]
+  },
+  "13": {
+   "tiles_requested": 88,
+   "tiles_ok": 88,
+   "bytes": 176910,
+   "tiles": {
+    "1682,3112": {
+     "status": 200,
+     "bytes": 1824,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 9,
+     "kinds": {
+      "Major road | primary/ | one_side": 4,
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Connecting road | tertiary/connecting | full": 1,
+      "Local road | street/local | full": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1683,3112": {
+     "status": 200,
+     "bytes": 1044,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 12,
+     "kinds": {
+      "Major road | primary/ | one_side": 4,
+      "Major road | primary/ | full": 4,
+      "Connecting road | tertiary/connecting | full": 2,
+      "Motorway | motorway/ | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1683,3113": {
+     "status": 200,
+     "bytes": 1158,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 11,
+     "kinds": {
+      "Major road | primary/ | full": 4,
+      "Major road | primary/ | one_side": 3,
+      "Connecting road | tertiary/connecting | full": 2,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Local road | street/local | full": 1
+     }
+    },
+    "1684,3112": {
+     "status": 200,
+     "bytes": 394,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 2,
+     "kinds": {
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1684,3113": {
+     "status": 200,
+     "bytes": 411,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 2,
+     "kinds": {
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1685,3112": {
+     "status": 200,
+     "bytes": 517,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 2,
+     "kinds": {
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1685,3113": {
+     "status": 200,
+     "bytes": 172,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | full": 1
+     }
+    },
+    "1686,3110": {
+     "status": 200,
+     "bytes": 1280,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 3,
+     "kinds": {
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1686,3111": {
+     "status": 200,
+     "bytes": 1403,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1686,3112": {
+     "status": 200,
+     "bytes": 550,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1688,3106": {
+     "status": 200,
+     "bytes": 382,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1688,3107": {
+     "status": 200,
+     "bytes": 1514,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1688,3108": {
+     "status": 200,
+     "bytes": 475,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1689,3104": {
+     "status": 200,
+     "bytes": 486,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1689,3105": {
+     "status": 200,
+     "bytes": 530,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1689,3106": {
+     "status": 200,
+     "bytes": 1060,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1689,3107": {
+     "status": 200,
+     "bytes": 691,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1689,3108": {
+     "status": 200,
+     "bytes": 453,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1690,3108": {
+     "status": 200,
+     "bytes": 442,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 2,
+     "kinds": {
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1691,3108": {
+     "status": 200,
+     "bytes": 1025,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 3,
+     "kinds": {
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1693,3103": {
+     "status": 200,
+     "bytes": 11,
+     "layers": [
+      "empty"
+     ],
+     "features": 0,
+     "kinds": {}
+    },
+    "1694,3102": {
+     "status": 200,
+     "bytes": 1016,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 3,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1694,3103": {
+     "status": 200,
+     "bytes": 11,
+     "layers": [
+      "empty"
+     ],
+     "features": 0,
+     "kinds": {}
+    },
+    "1694,3106": {
+     "status": 200,
+     "bytes": 551,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1695,3102": {
+     "status": 200,
+     "bytes": 1432,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 3,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1695,3103": {
+     "status": 200,
+     "bytes": 1185,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1695,3104": {
+     "status": 200,
+     "bytes": 939,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1695,3105": {
+     "status": 200,
+     "bytes": 1092,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 2,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "1695,3106": {
+     "status": 200,
+     "bytes": 1074,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 2,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "1695,3107": {
+     "status": 200,
+     "bytes": 1936,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 5,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1696,3101": {
+     "status": 200,
+     "bytes": 620,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1696,3102": {
+     "status": 200,
+     "bytes": 389,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1696,3103": {
+     "status": 200,
+     "bytes": 826,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1696,3104": {
+     "status": 200,
+     "bytes": 691,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 2,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1696,3105": {
+     "status": 200,
+     "bytes": 1198,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 3,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1696,3107": {
+     "status": 200,
+     "bytes": 496,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1696,3108": {
+     "status": 200,
+     "bytes": 2309,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 5,
+     "kinds": {
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1696,3109": {
+     "status": 200,
+     "bytes": 1018,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 3,
+     "kinds": {
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1697,3101": {
+     "status": 200,
+     "bytes": 805,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1697,3103": {
+     "status": 200,
+     "bytes": 1089,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1697,3108": {
+     "status": 200,
+     "bytes": 1200,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 4,
+     "kinds": {
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1697,3109": {
+     "status": 200,
+     "bytes": 2084,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 5,
+     "kinds": {
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1,
+      "Local road | street/local | full": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1698,3101": {
+     "status": 200,
+     "bytes": 793,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1698,3103": {
+     "status": 200,
+     "bytes": 593,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1698,3104": {
+     "status": 200,
+     "bytes": 1294,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 2,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1698,3108": {
+     "status": 200,
+     "bytes": 371,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1698,3109": {
+     "status": 200,
+     "bytes": 1742,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 4,
+     "kinds": {
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1699,3100": {
+     "status": 200,
+     "bytes": 1231,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 4,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Local road | street/local | full": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1699,3101": {
+     "status": 200,
+     "bytes": 1737,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 4,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Local road | street/local | full": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1699,3104": {
+     "status": 200,
+     "bytes": 929,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1699,3108": {
+     "status": 200,
+     "bytes": 645,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Major road | primary/ | one_side": 1
+     }
+    },
+    "1699,3109": {
+     "status": 200,
+     "bytes": 1161,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 4,
+     "kinds": {
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1700,3100": {
+     "status": 200,
+     "bytes": 4852,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 22,
+     "kinds": {
+      "Local road | street/local | one_side": 4,
+      "Major road | primary/ | full": 2,
+      "Local road | street/local | full": 2,
+      "Connecting road | tertiary/connecting | full": 7,
+      "Major local road | tertiary/major_local | full": 2,
+      "Major local road | tertiary/major_local | one_side": 2,
+      "Major road | primary/ | one_side": 1,
+      "Secondary road | secondary/ | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1700,3101": {
+     "status": 200,
+     "bytes": 3608,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 19,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 5,
+      "Major road | primary/ | full": 2,
+      "Local road | street/local | full": 2,
+      "Major local road | tertiary/major_local | full": 3,
+      "Major local road | tertiary/major_local | one_side": 3,
+      "Local road | street/local | one_side": 2,
+      "Connecting road | tertiary/connecting | one_side": 2
+     }
+    },
+    "1700,3104": {
+     "status": 200,
+     "bytes": 460,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1700,3105": {
+     "status": 200,
+     "bytes": 406,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 1,
+     "kinds": {
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1700,3108": {
+     "status": 200,
+     "bytes": 1742,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 3,
+     "kinds": {
+      "Major road | primary/ | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1700,3109": {
+     "status": 200,
+     "bytes": 2631,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 5,
+     "kinds": {
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1,
+      "Local road | street/local | full": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1701,3101": {
+     "status": 200,
+     "bytes": 2503,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 8,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 3,
+      "Connecting road | tertiary/connecting | one_side": 2,
+      "Major road | primary/ | full": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1701,3102": {
+     "status": 200,
+     "bytes": 1379,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 6,
+     "kinds": {
+      "Major road | primary/ | full": 1,
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1701,3105": {
+     "status": 200,
+     "bytes": 1154,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 4,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Local road | street/local | full": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1701,3106": {
+     "status": 200,
+     "bytes": 928,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 4,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1701,3107": {
+     "status": 200,
+     "bytes": 1146,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 4,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "1701,3108": {
+     "status": 200,
+     "bytes": 4240,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 9,
+     "kinds": {
+      "Major road | primary/ | full": 2,
+      "Major road | primary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | full": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1701,3109": {
+     "status": 200,
+     "bytes": 2995,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 8,
+     "kinds": {
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Local road | street/local | full": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1702,3102": {
+     "status": 200,
+     "bytes": 2323,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 7,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 2,
+      "Major road | primary/ | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | full": 1
+     }
+    },
+    "1702,3108": {
+     "status": 200,
+     "bytes": 2214,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 9,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 3,
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | full": 1
+     }
+    },
+    "1702,3109": {
+     "status": 200,
+     "bytes": 5487,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 23,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 5,
+      "Major local road | tertiary/major_local | full": 2,
+      "Local road | street/local | full": 3,
+      "Major road | primary/ | full": 6,
+      "Local road | street/local | one_side": 2,
+      "Motorway | motorway/ | full": 1,
+      "International road | trunk/ | full": 1,
+      "Major road | primary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "1703,3102": {
+     "status": 200,
+     "bytes": 3295,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 7,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 3,
+      "Major road | primary/ | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "1703,3103": {
+     "status": 200,
+     "bytes": 4248,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 14,
+     "kinds": {
+      "Major road | primary/ | full": 3,
+      "Connecting road | tertiary/connecting | full": 6,
+      "Local road | street/local | full": 2,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "1703,3107": {
+     "status": 200,
+     "bytes": 2368,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 10,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 4,
+      "Motorway | motorway/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Secondary road | secondary/ | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1703,3108": {
+     "status": 200,
+     "bytes": 3144,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 14,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 3,
+      "Major road | primary/ | full": 3,
+      "Major road | primary/ | one_side": 2,
+      "Motorway | motorway/ | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | full": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1703,3109": {
+     "status": 200,
+     "bytes": 4647,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 37,
+     "kinds": {
+      "Local road | street/local | full": 6,
+      "Local road | street/local | one_side": 6,
+      "Connecting road | tertiary/connecting | full": 7,
+      "Major local road | tertiary/major_local | full": 4,
+      "Major road | primary/ | full": 5,
+      "Major road | primary/ | one_side": 2,
+      "Major local road | tertiary/major_local | one_side": 3,
+      "Motorway | motorway/ | full": 1,
+      "International road | trunk/ | full": 1,
+      "Secondary road | secondary/ | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1
+     }
+    },
+    "1704,3103": {
+     "status": 200,
+     "bytes": 4396,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 19,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 6,
+      "Local road | street/local | full": 2,
+      "Local road | street/local | one_side": 3,
+      "Major road | primary/ | full": 3,
+      "Secondary road | secondary/ | full": 2,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "1704,3104": {
+     "status": 200,
+     "bytes": 3471,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 13,
+     "kinds": {
+      "Local road | street/local | one_side": 2,
+      "Connecting road | tertiary/connecting | full": 4,
+      "Secondary road | secondary/ | full": 2,
+      "Major road | primary/ | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | full": 1
+     }
+    },
+    "1704,3107": {
+     "status": 200,
+     "bytes": 3787,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 18,
+     "kinds": {
+      "Secondary road | secondary/ | full": 6,
+      "Connecting road | tertiary/connecting | full": 3,
+      "Major local road | tertiary/major_local | full": 2,
+      "Major local road | tertiary/major_local | one_side": 2,
+      "Motorway | motorway/ | full": 1,
+      "Secondary road | secondary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Local road | street/local | full": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1704,3109": {
+     "status": 200,
+     "bytes": 3460,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 23,
+     "kinds": {
+      "Secondary road | secondary/ | full": 8,
+      "Local road | street/local | full": 2,
+      "Local road | street/local | one_side": 3,
+      "Major local road | tertiary/major_local | one_side": 2,
+      "Secondary road | secondary/ | one_side": 2,
+      "Connecting road | tertiary/connecting | full": 2,
+      "International road | trunk/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1
+     }
+    },
+    "1705,3104": {
+     "status": 200,
+     "bytes": 2612,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 9,
+     "kinds": {
+      "Local road | street/local | one_side": 3,
+      "Connecting road | tertiary/connecting | full": 2,
+      "Major road | primary/ | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "1705,3105": {
+     "status": 200,
+     "bytes": 3519,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 12,
+     "kinds": {
+      "Secondary road | secondary/ | full": 3,
+      "Connecting road | tertiary/connecting | full": 2,
+      "Major road | primary/ | full": 1,
+      "Secondary road | secondary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | full": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1705,3106": {
+     "status": 200,
+     "bytes": 2400,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 10,
+     "kinds": {
+      "Major road | primary/ | full": 2,
+      "Major road | primary/ | one_side": 1,
+      "Secondary road | secondary/ | full": 1,
+      "Secondary road | secondary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1705,3107": {
+     "status": 200,
+     "bytes": 4221,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 21,
+     "kinds": {
+      "Secondary road | secondary/ | full": 6,
+      "Major road | primary/ | full": 3,
+      "Connecting road | tertiary/connecting | one_side": 3,
+      "Connecting road | tertiary/connecting | full": 3,
+      "Motorway | motorway/ | full": 1,
+      "Secondary road | secondary/ | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | full": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1705,3109": {
+     "status": 200,
+     "bytes": 3669,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 18,
+     "kinds": {
+      "Secondary road | secondary/ | full": 7,
+      "Local road | street/local | one_side": 2,
+      "International road | trunk/ | full": 1,
+      "Major road | primary/ | full": 1,
+      "Major road | primary/ | one_side": 1,
+      "Secondary road | secondary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | full": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | full": 1
+     }
+    },
+    "1706,3106": {
+     "status": 200,
+     "bytes": 5083,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 12,
+     "kinds": {
+      "Major road | primary/ | full": 3,
+      "Connecting road | tertiary/connecting | full": 3,
+      "Motorway | motorway/ | full": 1,
+      "Motorway | motorway/ | one_side": 1,
+      "Major road | primary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1706,3107": {
+     "status": 200,
+     "bytes": 4768,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 15,
+     "kinds": {
+      "Major road | primary/ | full": 3,
+      "Connecting road | tertiary/connecting | full": 5,
+      "Major local road | tertiary/major_local | full": 2,
+      "Motorway | motorway/ | full": 1,
+      "Motorway | motorway/ | one_side": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1706,3108": {
+     "status": 200,
+     "bytes": 11905,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 49,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 9,
+      "Local road | street/local | one_side": 10,
+      "Local road | street/local | full": 8,
+      "Major road | primary/ | full": 5,
+      "Secondary road | secondary/ | full": 5,
+      "Connecting road | tertiary/connecting | one_side": 4,
+      "Major local road | tertiary/major_local | one_side": 2,
+      "Major road | primary/ | one_side": 2,
+      "Motorway | motorway/ | full": 1,
+      "Motorway | motorway/ | one_side": 1,
+      "Secondary road | secondary/ | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1
+     }
+    },
+    "1706,3109": {
+     "status": 200,
+     "bytes": 8426,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 45,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 11,
+      "Secondary road | secondary/ | full": 12,
+      "Local road | street/local | one_side": 5,
+      "Local road | street/local | full": 5,
+      "Major road | primary/ | full": 4,
+      "Major road | primary/ | one_side": 2,
+      "Motorway | motorway/ | full": 1,
+      "International road | trunk/ | full": 1,
+      "Secondary road | secondary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | full": 1,
+      "Major local road | tertiary/major_local | one_side": 1
+     }
+    },
+    "1707,3106": {
+     "status": 200,
+     "bytes": 5150,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 12,
+     "kinds": {
+      "Connecting road | tertiary/connecting | full": 3,
+      "Major road | primary/ | full": 2,
+      "Motorway | motorway/ | full": 1,
+      "Motorway | motorway/ | one_side": 1,
+      "Major road | primary/ | one_side": 1,
+      "Secondary road | secondary/ | one_side": 1,
+      "Connecting road | tertiary/connecting | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | one_side": 1
+     }
+    },
+    "1707,3107": {
+     "status": 200,
+     "bytes": 5994,
+     "layers": [
+      "Traffic flow"
+     ],
+     "features": 22,
+     "kinds": {
+      "Major road | primary/ | full": 3,
+      "Secondary road | secondary/ | full": 2,
+      "Connecting road | tertiary/connecting | full": 6,
+      "Major local road | tertiary/major_local | full": 2,
+      "Connecting road | tertiary/connecting | one_side": 3,
+      "Motorway | motorway/ | full": 1,
+      "Motorway | motorway/ | one_side": 1,
+      "Secondary road | secondary/ | one_side": 1,
+      "Major local road | tertiary/major_local | one_side": 1,
+      "Local road | street/local | full": 1,
+      "Local road | street/local | one_side": 1
+     }
+    }
+   },
+   "level_values": {
+    "0.0": 5,
+    "0.071": 1,
+    "0.315": 1,
+    "0.323": 1,
+    "0.334": 1,
+    "0.368": 1,
+    "0.371": 1,
+    "0.373": 1,
+    "0.374": 1,
+    "0.417": 1,
+    "0.419": 2,
+    "0.421": 1,
+    "0.429": 1,
+    "0.46": 2,
+    "0.464": 2,
+    "0.475": 1,
+    "0.486": 1,
+    "0.521": 1,
+    "0.526": 2,
+    "0.53": 2,
+    "0.531": 3,
+    "0.532": 1,
+    "0.535": 2,
+    "0.538": 2,
+    "0.55": 4,
+    "0.555": 2,
+    "0.569": 1,
+    "0.571": 1,
+    "0.573": 4,
+    "0.584": 1,
+    "0.6": 3,
+    "0.606": 4,
+    "0.609": 1,
+    "0.613": 1,
+    "0.614": 2,
+    "0.62": 2,
+    "0.627": 1,
+    "0.643": 2,
+    "0.644": 1,
+    "0.645": 1,
+    "0.65": 3,
+    "0.651": 1,
+    "0.656": 3,
+    "0.659": 2,
+    "0.665": 1,
+    "0.668": 3,
+    "0.673": 1,
+    "0.676": 1,
+    "0.678": 1,
+    "0.681": 5,
+    "0.682": 5,
+    "0.683": 1,
+    "0.684": 1,
+    "0.689": 1,
+    "0.692": 1,
+    "0.7": 3,
+    "0.703": 1,
+    "0.706": 2,
+    "0.709": 2,
+    "0.714": 3,
+    "0.717": 4,
+    "0.719": 1,
+    "0.72": 1,
+    "0.721": 2,
+    "0.722": 2,
+    "0.723": 2,
+    "0.729": 2,
+    "0.73": 1,
+    "0.731": 1,
+    "0.735": 1,
+    "0.736": 3,
+    "0.74": 1,
+    "0.741": 3,
+    "0.744": 2,
+    "0.745": 1,
+    "0.747": 1,
+    "0.748": 11,
+    "0.752": 6,
+    "0.754": 1,
+    "0.755": 2,
+    "0.756": 3,
+    "0.757": 2,
+    "0.759": 2,
+    "0.762": 1,
+    "0.763": 3,
+    "0.764": 3,
+    "0.765": 6,
+    "0.766": 2,
+    "0.768": 1,
+    "0.77": 3,
+    "0.771": 1,
+    "0.772": 1,
+    "0.773": 6,
+    "0.775": 2,
+    "0.776": 3,
+    "0.78": 3,
+    "0.782": 1,
+    "0.783": 1,
+    "0.784": 3,
+    "0.787": 1,
+    "0.788": 1,
+    "0.789": 4,
+    "0.79": 1,
+    "0.791": 1,
+    "0.792": 1,
+    "0.794": 1,
+    "0.797": 1,
+    "0.798": 1,
+    "0.8": 6,
+    "0.806": 1,
+    "0.815": 5,
+    "0.826": 2,
+    "0.836": 4,
+    "0.838": 2,
+    "0.864": 3,
+    "0.868": 2,
+    "0.873": 1,
+    "0.875": 3,
+    "0.922": 2,
+    "0.924": 2,
+    "0.932": 1,
+    "0.935": 1,
+    "0.947": 1,
+    "0.956": 2,
+    "0.962": 2,
+    "0.97": 1,
+    "0.986": 4,
+    "0.989": 2,
+    "1.0": 376
+   },
+   "direction_by_road_type": {
+    "Connecting road": {
+     "same": 2567,
+     "opp_only": 1,
+     "full": 418,
+     "one_side": 2149
+    },
+    "Motorway": {
+     "same": 1015,
+     "opp_only": 0,
+     "full": 1015,
+     "one_side": 0
+    },
+    "Major road": {
+     "same": 3515,
+     "opp_only": 0,
+     "full": 1449,
+     "one_side": 2066
+    },
+    "Secondary road": {
+     "same": 17,
+     "opp_only": 0,
+     "full": 17,
+     "one_side": 0
+    },
+    "Major local road": {
+     "same": 14,
+     "opp_only": 0,
+     "full": 2,
+     "one_side": 12
+    },
+    "Local road": {
+     "same": 223,
+     "opp_only": 0,
+     "full": 0,
+     "one_side": 223
+    },
+    "International road": {
+     "same": 284,
+     "opp_only": 0,
+     "full": 284,
+     "one_side": 0
+    }
+   },
+   "stretches": [
+    {
+     "route": "canyon",
+     "dir": "W",
+     "stretch": "coors>i25i70",
+     "km": 3.5,
+     "samples": 35,
+     "covered_pct": 77,
+     "opp_only_pct": 0,
+     "none_pct": 23,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 17,
+      "Motorway": 10
+     },
+     "both_ways_pct": 20,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.1,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.1,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "canyon",
+     "dir": "W",
+     "stretch": "i25i70>x261",
+     "km": 13.5,
+     "samples": 135,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 134,
+      "Connecting road": 1
+     },
+     "both_ways_pct": 35,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "canyon",
+     "dir": "W",
+     "stretch": "x261>golden",
+     "km": 7.9,
+     "samples": 77,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 3,
+      "Major road": 74
+     },
+     "both_ways_pct": 73,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 5.0,
+     "tile_delay_min": -0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "canyon",
+     "dir": "W",
+     "stretch": "golden>floyd",
+     "km": 23.5,
+     "samples": 235,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 234,
+      "Connecting road": 1
+     },
+     "both_ways_pct": 100,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 20.2,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "canyon",
+     "dir": "E",
+     "stretch": "floyd>golden",
+     "km": 23.5,
+     "samples": 234,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 234
+     },
+     "both_ways_pct": 100,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 21.2,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "canyon",
+     "dir": "E",
+     "stretch": "golden>x261",
+     "km": 8.0,
+     "samples": 80,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 77,
+      "Connecting road": 2,
+      "Motorway": 1
+     },
+     "both_ways_pct": 45,
+     "ways_differ": 1,
+     "closed_samples": 0,
+     "rel_min": 0.771,
+     "rel_mean": 0.997,
+     "free_min": 4.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "canyon",
+     "dir": "E",
+     "stretch": "x261>i25i70",
+     "km": 13.3,
+     "samples": 133,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 129,
+      "Secondary road": 2,
+      "Major road": 1,
+      "Connecting road": 1
+     },
+     "both_ways_pct": 33,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "canyon",
+     "dir": "E",
+     "stretch": "i25i70>coors",
+     "km": 3.3,
+     "samples": 33,
+     "covered_pct": 73,
+     "opp_only_pct": 0,
+     "none_pct": 27,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 4,
+      "Connecting road": 20
+     },
+     "both_ways_pct": 21,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.3,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.2,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "pass",
+     "dir": "W",
+     "stretch": "x216>abasin",
+     "km": 11.7,
+     "samples": 130,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 130
+     },
+     "both_ways_pct": 100,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 11.2,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "pass",
+     "dir": "W",
+     "stretch": "abasin>keystone",
+     "km": 9.0,
+     "samples": 93,
+     "covered_pct": 89,
+     "opp_only_pct": 0,
+     "none_pct": 11,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 83
+     },
+     "both_ways_pct": 89,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 9.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "pass",
+     "dir": "E",
+     "stretch": "keystone>abasin",
+     "km": 9.0,
+     "samples": 94,
+     "covered_pct": 88,
+     "opp_only_pct": 0,
+     "none_pct": 12,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 83
+     },
+     "both_ways_pct": 88,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 9.4,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "pass",
+     "dir": "E",
+     "stretch": "abasin>x216",
+     "km": 11.7,
+     "samples": 130,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 130
+     },
+     "both_ways_pct": 100,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 11.1,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "berthoud",
+     "dir": "W",
+     "stretch": "empire>winterpark",
+     "km": 38.8,
+     "samples": 385,
+     "covered_pct": 97,
+     "opp_only_pct": 0,
+     "none_pct": 3,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 373
+     },
+     "both_ways_pct": 97,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 31.6,
+     "tile_delay_min": -0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "berthoud",
+     "dir": "E",
+     "stretch": "winterpark>empire",
+     "km": 38.7,
+     "samples": 384,
+     "covered_pct": 97,
+     "opp_only_pct": 0,
+     "none_pct": 3,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 372
+     },
+     "both_ways_pct": 97,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 31.7,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.1,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "dillon",
+     "dir": "W",
+     "stretch": "silverthorne>keystone",
+     "km": 13.3,
+     "samples": 135,
+     "covered_pct": 84,
+     "opp_only_pct": 0,
+     "none_pct": 16,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 113
+     },
+     "both_ways_pct": 82,
+     "ways_differ": 50,
+     "closed_samples": 0,
+     "rel_min": 0.748,
+     "rel_mean": 0.884,
+     "free_min": 15.3,
+     "tile_delay_min": 2.0,
+     "routing_delay_min": 2.1,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "dillon",
+     "dir": "E",
+     "stretch": "keystone>silverthorne",
+     "km": 14.3,
+     "samples": 145,
+     "covered_pct": 80,
+     "opp_only_pct": 0,
+     "none_pct": 20,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 116
+     },
+     "both_ways_pct": 77,
+     "ways_differ": 37,
+     "closed_samples": 0,
+     "rel_min": 0.815,
+     "rel_mean": 0.938,
+     "free_min": 15.9,
+     "tile_delay_min": 1.0,
+     "routing_delay_min": 0.1,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "W",
+     "stretch": "coors>i25i70",
+     "km": 3.5,
+     "samples": 35,
+     "covered_pct": 77,
+     "opp_only_pct": 0,
+     "none_pct": 23,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 18,
+      "Motorway": 9
+     },
+     "both_ways_pct": 14,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 5.4,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 1.9,
+     "routing_age_min": 562,
+     "comparable": false
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "W",
+     "stretch": "i25i70>boulder",
+     "km": 39.5,
+     "samples": 399,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 48,
+      "Major road": 319,
+      "Connecting road": 32
+     },
+     "both_ways_pct": 69,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 0.684,
+     "rel_mean": 0.998,
+     "free_min": 24.8,
+     "tile_delay_min": 0.1,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 562,
+     "comparable": false
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "W",
+     "stretch": "boulder>nederland",
+     "km": 26.7,
+     "samples": 263,
+     "covered_pct": 99,
+     "opp_only_pct": 0,
+     "none_pct": 1,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 255,
+      "Major local road": 6
+     },
+     "both_ways_pct": 99,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 25.3,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.8,
+     "routing_age_min": 562,
+     "comparable": false
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "W",
+     "stretch": "nederland>eldora",
+     "km": 8.0,
+     "samples": 86,
+     "covered_pct": 38,
+     "opp_only_pct": 0,
+     "none_pct": 62,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 9,
+      "Local road": 24
+     },
+     "both_ways_pct": 38,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 11.4,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 1.3,
+     "routing_age_min": 562,
+     "comparable": false
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "E",
+     "stretch": "eldora>nederland",
+     "km": 8.0,
+     "samples": 86,
+     "covered_pct": 38,
+     "opp_only_pct": 0,
+     "none_pct": 62,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Local road": 24,
+      "Connecting road": 9
+     },
+     "both_ways_pct": 38,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 11.5,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "E",
+     "stretch": "nederland>boulder",
+     "km": 27.1,
+     "samples": 269,
+     "covered_pct": 99,
+     "opp_only_pct": 0,
+     "none_pct": 1,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 261,
+      "Major local road": 6
+     },
+     "both_ways_pct": 99,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 25.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "E",
+     "stretch": "boulder>i25i70",
+     "km": 39.5,
+     "samples": 396,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 12,
+      "Major road": 341,
+      "Motorway": 43
+     },
+     "both_ways_pct": 71,
+     "ways_differ": 9,
+     "closed_samples": 0,
+     "rel_min": 0.673,
+     "rel_mean": 0.995,
+     "free_min": 23.1,
+     "tile_delay_min": 0.1,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_boulder",
+     "dir": "E",
+     "stretch": "i25i70>coors",
+     "km": 3.6,
+     "samples": 34,
+     "covered_pct": 74,
+     "opp_only_pct": 0,
+     "none_pct": 26,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 4,
+      "Connecting road": 21
+     },
+     "both_ways_pct": 32,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.4,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.1,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "W",
+     "stretch": "coors>i25i70",
+     "km": 3.5,
+     "samples": 35,
+     "covered_pct": 77,
+     "opp_only_pct": 0,
+     "none_pct": 23,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 17,
+      "Motorway": 10
+     },
+     "both_ways_pct": 20,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 6.5,
+     "tile_delay_min": -0.0,
+     "routing_delay_min": 0.9,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "W",
+     "stretch": "i25i70>x261",
+     "km": 13.5,
+     "samples": 135,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 134,
+      "Connecting road": 1
+     },
+     "both_ways_pct": 35,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "W",
+     "stretch": "x261>golden",
+     "km": 7.9,
+     "samples": 77,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 3,
+      "Major road": 74
+     },
+     "both_ways_pct": 73,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 4.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "W",
+     "stretch": "golden>coal",
+     "km": 14.9,
+     "samples": 150,
+     "covered_pct": 93,
+     "opp_only_pct": 0,
+     "none_pct": 7,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 11,
+      "Connecting road": 129
+     },
+     "both_ways_pct": 92,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 13.5,
+     "tile_delay_min": -0.0,
+     "routing_delay_min": 0.3,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "W",
+     "stretch": "coal>nederland",
+     "km": 37.1,
+     "samples": 369,
+     "covered_pct": 95,
+     "opp_only_pct": 0,
+     "none_pct": 5,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 341,
+      "Local road": 9
+     },
+     "both_ways_pct": 95,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 37.2,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "W",
+     "stretch": "nederland>eldora",
+     "km": 8.3,
+     "samples": 91,
+     "covered_pct": 38,
+     "opp_only_pct": 0,
+     "none_pct": 62,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 11,
+      "Local road": 24
+     },
+     "both_ways_pct": 38,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 13.1,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.9,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "E",
+     "stretch": "eldora>nederland",
+     "km": 8.0,
+     "samples": 86,
+     "covered_pct": 38,
+     "opp_only_pct": 0,
+     "none_pct": 62,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Local road": 24,
+      "Connecting road": 9
+     },
+     "both_ways_pct": 38,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 11.5,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "E",
+     "stretch": "nederland>coal",
+     "km": 37.3,
+     "samples": 373,
+     "covered_pct": 94,
+     "opp_only_pct": 0,
+     "none_pct": 6,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 343,
+      "Local road": 9
+     },
+     "both_ways_pct": 94,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 37.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "E",
+     "stretch": "coal>golden",
+     "km": 13.6,
+     "samples": 136,
+     "covered_pct": 93,
+     "opp_only_pct": 0,
+     "none_pct": 7,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 126
+     },
+     "both_ways_pct": 93,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 13.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "E",
+     "stretch": "golden>x261",
+     "km": 8.0,
+     "samples": 80,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 3,
+      "Major road": 76,
+      "Motorway": 1
+     },
+     "both_ways_pct": 44,
+     "ways_differ": 1,
+     "closed_samples": 0,
+     "rel_min": 0.771,
+     "rel_mean": 0.997,
+     "free_min": 4.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "E",
+     "stretch": "x261>i25i70",
+     "km": 13.3,
+     "samples": 133,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 129,
+      "Secondary road": 2,
+      "Major road": 1,
+      "Connecting road": 1
+     },
+     "both_ways_pct": 33,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_coal",
+     "dir": "E",
+     "stretch": "i25i70>coors",
+     "km": 3.3,
+     "samples": 33,
+     "covered_pct": 73,
+     "opp_only_pct": 0,
+     "none_pct": 27,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 4,
+      "Connecting road": 20
+     },
+     "both_ways_pct": 21,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.4,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_119",
+     "dir": "W",
+     "stretch": "coors>i25i70",
+     "km": 3.5,
+     "samples": 35,
+     "covered_pct": 77,
+     "opp_only_pct": 0,
+     "none_pct": 23,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 17,
+      "Motorway": 10
+     },
+     "both_ways_pct": 20,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 6.1,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 1.3,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_119",
+     "dir": "W",
+     "stretch": "i25i70>x261",
+     "km": 13.5,
+     "samples": 135,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 134,
+      "Connecting road": 1
+     },
+     "both_ways_pct": 35,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_119",
+     "dir": "W",
+     "stretch": "x261>golden",
+     "km": 7.9,
+     "samples": 77,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 3,
+      "Major road": 74
+     },
+     "both_ways_pct": 73,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 5.1,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_119",
+     "dir": "W",
+     "stretch": "golden>blackhawk",
+     "km": 33.6,
+     "samples": 334,
+     "covered_pct": 90,
+     "opp_only_pct": 0,
+     "none_pct": 10,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 190,
+      "Connecting road": 111,
+      "Local road": 1
+     },
+     "both_ways_pct": 90,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 32.5,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_119",
+     "dir": "W",
+     "stretch": "blackhawk>nederland",
+     "km": 33.3,
+     "samples": 323,
+     "covered_pct": 90,
+     "opp_only_pct": 0,
+     "none_pct": 10,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 290
+     },
+     "both_ways_pct": 90,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 35.7,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_119",
+     "dir": "W",
+     "stretch": "nederland>eldora",
+     "km": 8.3,
+     "samples": 91,
+     "covered_pct": 38,
+     "opp_only_pct": 0,
+     "none_pct": 62,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 11,
+      "Local road": 24
+     },
+     "both_ways_pct": 38,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 12.8,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 1.2,
+     "routing_age_min": 578,
+     "comparable": false
+    },
+    {
+     "route": "eldora_119",
+     "dir": "E",
+     "stretch": "eldora>nederland",
+     "km": 8.0,
+     "samples": 86,
+     "covered_pct": 38,
+     "opp_only_pct": 0,
+     "none_pct": 62,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Local road": 24,
+      "Connecting road": 9
+     },
+     "both_ways_pct": 38,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 11.5,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_119",
+     "dir": "E",
+     "stretch": "nederland>blackhawk",
+     "km": 33.6,
+     "samples": 327,
+     "covered_pct": 89,
+     "opp_only_pct": 0,
+     "none_pct": 11,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 292
+     },
+     "both_ways_pct": 89,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 34.1,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_119",
+     "dir": "E",
+     "stretch": "blackhawk>golden",
+     "km": 33.6,
+     "samples": 334,
+     "covered_pct": 91,
+     "opp_only_pct": 0,
+     "none_pct": 9,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Local road": 1,
+      "Connecting road": 110,
+      "Major local road": 1,
+      "Major road": 191
+     },
+     "both_ways_pct": 90,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 35.1,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_119",
+     "dir": "E",
+     "stretch": "golden>x261",
+     "km": 8.0,
+     "samples": 80,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 77,
+      "Connecting road": 2,
+      "Motorway": 1
+     },
+     "both_ways_pct": 45,
+     "ways_differ": 1,
+     "closed_samples": 0,
+     "rel_min": 0.771,
+     "rel_mean": 0.997,
+     "free_min": 4.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_119",
+     "dir": "E",
+     "stretch": "x261>i25i70",
+     "km": 13.3,
+     "samples": 133,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 129,
+      "Secondary road": 2,
+      "Major road": 1,
+      "Connecting road": 1
+     },
+     "both_ways_pct": 33,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "eldora_119",
+     "dir": "E",
+     "stretch": "i25i70>coors",
+     "km": 3.3,
+     "samples": 33,
+     "covered_pct": 73,
+     "opp_only_pct": 0,
+     "none_pct": 27,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Motorway": 4,
+      "Connecting road": 20
+     },
+     "both_ways_pct": 21,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 7.4,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "sixth",
+     "dir": "W",
+     "stretch": "coors>i25",
+     "km": 6.3,
+     "samples": 66,
+     "covered_pct": 95,
+     "opp_only_pct": 0,
+     "none_pct": 5,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Connecting road": 19,
+      "Local road": 2,
+      "Motorway": 35,
+      "Secondary road": 1,
+      "Major road": 1,
+      "International road": 5
+     },
+     "both_ways_pct": 48,
+     "ways_differ": 3,
+     "closed_samples": 0,
+     "rel_min": 0.53,
+     "rel_mean": 0.98,
+     "free_min": 8.5,
+     "tile_delay_min": 0.3,
+     "routing_delay_min": 0.4,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "sixth",
+     "dir": "W",
+     "stretch": "i25>us6",
+     "km": 15.7,
+     "samples": 158,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "International road": 137,
+      "Secondary road": 2,
+      "Connecting road": 1,
+      "Major road": 18
+     },
+     "both_ways_pct": 75,
+     "ways_differ": 2,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 10.0,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "sixth",
+     "dir": "W",
+     "stretch": "us6>golden",
+     "km": 7.9,
+     "samples": 89,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 28,
+      "Connecting road": 5,
+      "Local road": 56
+     },
+     "both_ways_pct": 67,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 10.4,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "sixth",
+     "dir": "E",
+     "stretch": "golden>us6",
+     "km": 7.2,
+     "samples": 73,
+     "covered_pct": 100,
+     "opp_only_pct": 0,
+     "none_pct": 0,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 73
+     },
+     "both_ways_pct": 75,
+     "ways_differ": 0,
+     "closed_samples": 0,
+     "rel_min": 1.0,
+     "rel_mean": 1.0,
+     "free_min": 5.6,
+     "tile_delay_min": 0.0,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "sixth",
+     "dir": "E",
+     "stretch": "us6>i25",
+     "km": 15.8,
+     "samples": 161,
+     "covered_pct": 99,
+     "opp_only_pct": 0,
+     "none_pct": 1,
+     "no_tile_pct": 0,
+     "road_types": {
+      "Major road": 19,
+      "International road": 133,
+      "Secondary road": 8
+     },
+     "both_ways_pct": 73,
+     "ways_differ": 1,
+     "closed_samples": 0,
+     "rel_min": 0.614,
+     "rel_mean": 0.992,
+     "free_min": 11.3,
+     "tile_delay_min": 0.1,
+     "routing_delay_min": 0.0,
+     "routing_age_min": 7,
+     "comparable": true
+    },
+    {
+     "route": "sixth",
+     "dir": "E",
+     "stretch": "i25>coors",
+     "km": 6.5,
+     "samples": 67,
+     "covered_pct": 94,
+     "opp_only_pct": 1,
+     "none_pct": 4,
+     "no_tile_pct": 0,
+     "road_types": {
+      "International road": 9,
+      "Connecting road": 18,
+      "Motorway": 33,
+      "Major road": 1,
+      "Major local road": 1,
+      "Local road": 1
+     },
+     "both_ways_pct": 27,
+     "ways_differ": 2,
+     "closed_samples": 0,
+     "rel_min": 0.764,
+     "rel_mean": 0.989,
+     "free_min": 8.4,
+     "tile_delay_min": 0.1,
+     "routing_delay_min": 0.4,
+     "routing_age_min": 7,
+     "comparable": true
+    }
+   ]
+  }
+ }
+}
