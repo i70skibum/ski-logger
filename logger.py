@@ -1688,27 +1688,34 @@ def log_tiles(state):
 # files (data/commute/YYYY-MM.csv, data/commute_now.json), and nothing in the ski stretches, nodes, model or
 # dashboard.json reads it or changes for it. It is read off the flow tiles log_tiles has already downloaded (both
 # ends sit in tiles it fetches), so it costs no TomTom requests per run.
-# The route is TomTom's fastest on an empty road, which on Nov 30 was exactly the way Ian drives both ways
-# (probe-commute, probe_out/commute1). If commute_route.json is missing or COMMUTE_V goes up, it is asked for
-# again (2 routing requests) with the waypoints below, which are vertices of TomTom's own route lines on the
-# right side of each divided road, so the router can't wander to Northwest Pkwy or 28th St.
-COMMUTE_V = 1
+# To work, the route is TomTom's fastest on an empty road, which on Nov 30 was exactly the way Ian drives
+# (probe-commute, probe_out/commute1). Home, TomTom took Park Ave and a street, but Ian drives Park Ave, a street,
+# a street and a street to home street (v2, from 11:30 AM Nov 30; rows before that time took a street), so that way
+# has waypoints on those streets (probe_out/commute2b). They sit mid-block, clear of the alleys, checked against
+# the flow tile's road lines (a street one-way SE, home street one-way NE, a street two-way). No waypoints on US 36 or
+# Foothills: TomTom takes them anyway, and one there snapped to the westbound side and looped (commute2).
+# If commute_route.json is missing or COMMUTE_V goes up, the route is asked for again (2 routing requests);
+# a route longer than COMMUTE_MAX_KM went somewhere else and is not saved.
+COMMUTE_V = 2
+COMMUTE_MAX_KM = 47
 COMMUTE = {
     "home": {"name": "Home", "at": (39.7, -105.0)},             # TomTom's entry point
     "work": {"name": "Work", "at": (40.0, -105.2)},
     "dirs": {
-        "to_work": {"from": "home", "to": "work", "via": [(39.92010, -105.10206), (40.00785, -105.23909)],   # US 36, Foothills
+        "to_work": {"from": "home", "to": "work", "via": [],
                     # Where each section starts, in driving order: the ramp onto I-25 off Park Ave, exit 217A onto
                     # US 36, the Foothills Parkway exit.
                     "sections": [("streets", "Denver streets to I-25", None),
                                  ("i25", "I-25, Park Ave to US 36", (39.76683, -104.99484)),
                                  ("us36", "US 36, I-25 to Foothills", (39.82143, -104.98252)),
                                  ("boulder", "Foothills Pkwy and Valmont", (39.98317, -105.22715))]},
-        "to_home": {"from": "work", "to": "home", "via": [(40.01057, -105.24054), (39.89453, -105.07716)],   # Foothills, US 36
+        "to_home": {"from": "work", "to": "home",
+                    # a street (Market to Larimer, home street to a street), a street (a street to a street), a street (a street to home street)
+                    "via": [(39.7, -105.0), (39.7, -105.0), (39.7, -105.0), (39.7, -105.0)],
                     "sections": [("boulder", "Valmont and Foothills Pkwy", None),
                                  ("us36", "US 36, Foothills to I-25", (39.98888, -105.23177)),
                                  ("i25", "I-25, US 36 to Park Ave", (39.82748, -104.98693)),
-                                 ("streets", "Park Ave, a street, a street and home street", (39.77584, -104.98962))]},
+                                 ("streets", "Denver streets home", (39.77584, -104.98962))]},
     },
 }
 COMMUTE_CDOT = {"to_work": "I25N", "to_home": "I25S"}   # CDOT's I-25 sensors, read next to the tiles on the I-25 section
@@ -1784,13 +1791,17 @@ def commute_route(state, key):
     if not tomtom_budget(state, "routing", 2, gap_min=0):
         return cur
     out = {"v": COMMUTE_V, "made": NOW_ISO, "home": COMMUTE["home"]["name"], "work": COMMUTE["work"]["name"],
-           "source": "TomTom routing, fastest on an empty road, with waypoints on US 36 and Foothills Pkwy", "dirs": {}}
+           "source": "TomTom routing, fastest on an empty road; home with waypoints on a street, a street and a street", "dirs": {}}
     for dk, C in COMMUTE["dirs"].items():
         stops = [COMMUTE[C["from"]]["at"], *C["via"], COMMUTE[C["to"]]["at"]]
         locs = ":".join(f"{lat},{lon}" for lat, lon in stops)
         j = tomtom_get(TOMTOM_ROUTE.format(locs) + f"?key={key}&traffic=false&computeTravelTimeFor=all&routeType=fastest"
                        "&travelMode=car&sectionType=speedLimit&instructionsType=text&language=en-US", key, f"commute:route:{dk}")
         if not j or not j.get("routes"):
+            return cur
+        km = (j["routes"][0].get("summary") or {}).get("lengthInMeters", 0) / 1000
+        if km > COMMUTE_MAX_KM:
+            log_error(f"commute:route:{dk}", f"TomTom's route is {km:.1f} km, over {COMMUTE_MAX_KM}: a waypoint sent it another way")
             return cur
         out["dirs"][dk] = commute_build(dk, j["routes"][0])
     with open(path, "w") as f:
