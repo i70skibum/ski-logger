@@ -1672,7 +1672,211 @@ def log_tiles(state):
         json.dump(now, f, indent=1)
         f.write("\n")
     cov = sum(r[7] * (r[6] or 0) for r in rows) / (sum(r[6] or 0 for r in rows) or 1)
-    return f"{len(tiles)}/{len(want)} tiles, {len(rows)} stretches, {cov:.0%} of their length covered"
+    msg = f"{len(tiles)}/{len(want)} tiles, {len(rows)} stretches, {cov:.0%} of their length covered"
+    # Ian's work commute, read off the same tiles after the ski stretches are saved (see log_commute).
+    try:
+        msg += f"; commute {log_commute(state, tiles, key)}"
+    except Exception as e:
+        log_error("commute", f"{e} | {traceback.format_exc(limit=2)}")
+    return msg
+
+
+# ---------------------------------------------------------------------------
+# Ian's work commute (Nov 30, 2026): his door at home in Denver to work, the office
+# Circle in Boulder, by Park Ave, I-25, US 36, Foothills Parkway and Valmont, both ways, around the clock. It is
+# kept apart from the ski data on purpose: its own route (data/commute_route.json, asked of TomTom once), its own
+# files (data/commute/YYYY-MM.csv, data/commute_now.json), and nothing in the ski stretches, nodes, model or
+# dashboard.json reads it or changes for it. It is read off the flow tiles log_tiles has already downloaded (both
+# ends sit in tiles it fetches), so it costs no TomTom requests per run.
+# The route is TomTom's fastest on an empty road, which on Nov 30 was exactly the way Ian drives both ways
+# (probe-commute, probe_out/commute1). If commute_route.json is missing or COMMUTE_V goes up, it is asked for
+# again (2 routing requests) with the waypoints below, which are vertices of TomTom's own route lines on the
+# right side of each divided road, so the router can't wander to Northwest Pkwy or 28th St.
+COMMUTE_V = 1
+COMMUTE = {
+    "home": {"name": "Home", "at": (39.7, -105.0)},             # TomTom's entry point
+    "work": {"name": "Work", "at": (40.0, -105.2)},
+    "dirs": {
+        "to_work": {"from": "home", "to": "work", "via": [(39.92010, -105.10206), (40.00785, -105.23909)],   # US 36, Foothills
+                    # Where each section starts, in driving order: the ramp onto I-25 off Park Ave, exit 217A onto
+                    # US 36, the Foothills Parkway exit.
+                    "sections": [("streets", "Denver streets to I-25", None),
+                                 ("i25", "I-25, Park Ave to US 36", (39.76683, -104.99484)),
+                                 ("us36", "US 36, I-25 to Foothills", (39.82143, -104.98252)),
+                                 ("boulder", "Foothills Pkwy and Valmont", (39.98317, -105.22715))]},
+        "to_home": {"from": "work", "to": "home", "via": [(40.01057, -105.24054), (39.89453, -105.07716)],   # Foothills, US 36
+                    "sections": [("boulder", "Valmont and Foothills Pkwy", None),
+                                 ("us36", "US 36, Foothills to I-25", (39.98888, -105.23177)),
+                                 ("i25", "I-25, US 36 to Park Ave", (39.82748, -104.98693)),
+                                 ("streets", "Park Ave, a street, a street and home street", (39.77584, -104.98962))]},
+    },
+}
+COMMUTE_CDOT = {"to_work": "I25N", "to_home": "I25S"}   # CDOT's I-25 sensors, read next to the tiles on the I-25 section
+COMMUTE_CDOT_M = 150                                    # a CDOT segment counts when both its ends are this close to it
+
+
+def _pts_dist_m(lat, lon, line):
+    """Meters from a point to a [[lat, lon], ...] line."""
+    import math
+    kx, ky = 111320 * math.cos(math.radians(lat)), 110540
+    xy = [((p[1] - lon) * kx, (p[0] - lat) * ky) for p in line]
+    best = None
+    for (x0, y0), (x1, y1) in zip(xy, xy[1:] or xy):
+        dx, dy = x1 - x0, y1 - y0
+        t = 0 if dx == dy == 0 else max(0, min(1, -(x0 * dx + y0 * dy) / (dx * dx + dy * dy)))
+        d = math.hypot(x0 + t * dx, y0 + t * dy)
+        best = d if best is None else min(best, d)
+    return best
+
+
+def commute_build(dk, route):
+    """One direction of the commute from a TomTom route: the whole line and its sections, each with its length, its
+    line and its empty-road minutes. The empty-road total is shared out by the speed limits TomTom sends, as in
+    split_route, so a city street gets more of it per mile than the freeway."""
+    import math
+    C = COMMUTE["dirs"][dk]
+    geo = [p for leg in route.get("legs", []) for p in leg.get("points", [])]
+    pts = [(p["latitude"], p["longitude"]) for p in geo]
+    if len(pts) < 2:
+        raise ValueError(f"{dk}: no route line")
+    cum = [0.0]
+    for (a, b), (c, e) in zip(pts, pts[1:]):
+        cum.append(cum[-1] + math.hypot((c - a) * 110540, (e - b) * 111320 * math.cos(math.radians(a))))
+    summ = route["summary"]
+    scale = (summ.get("lengthInMeters") or cum[-1]) / (cum[-1] or 1)
+    cuts, last = [0], 0
+    for key, name, at in C["sections"][1:]:
+        kx = 111320 * math.cos(math.radians(at[0]))
+        i, dist = min(((i, math.hypot((p[0] - at[0]) * 110540, (p[1] - at[1]) * kx)) for i, p in enumerate(pts) if i > last),
+                      key=lambda x: x[1])
+        if dist > 400:
+            raise ValueError(f"{dk}: the route misses the start of {key} by {dist:.0f} m")
+        cuts.append(i)
+        last = i
+    cuts.append(len(pts) - 1)
+    limit = [None] * len(pts)
+    for x in route.get("sections", []):
+        if x.get("sectionType") == "SPEED_LIMIT" and x.get("maxSpeedLimitInKmh"):
+            for i in range(max(0, x.get("startPointIndex", 0)), min(len(pts) - 1, x.get("endPointIndex", 0))):
+                limit[i] = x["maxSpeedLimitInKmh"]
+    wcum = [0.0]
+    for i in range(len(pts) - 1):
+        wcum.append(wcum[-1] + (cum[i + 1] - cum[i]) / (limit[i] or 60))
+    none = summ.get("noTrafficTravelTimeInSeconds") or summ.get("travelTimeInSeconds") or 0
+    secs = []
+    for (key, name, _), i0, i1 in zip(C["sections"], cuts, cuts[1:]):
+        secs.append({"key": key, "name": name, "km": round((cum[i1] - cum[i0]) * scale / 1000, 2),
+                     "free_min": round(none * (wcum[i1] - wcum[i0]) / (wcum[-1] or 1) / 60, 2),
+                     "line": simplify_line(pts[i0:i1 + 1], 400)})
+    roads = [{"km": round((ins.get("routeOffsetInMeters") or 0) / 1000, 1), "do": ins.get("message")}
+             for ins in (route.get("guidance") or {}).get("instructions", []) if ins.get("message")]
+    return {"km": round((summ.get("lengthInMeters") or 0) / 1000, 2), "free_min": round(none / 60, 2),
+            "sections": secs, "turns": roads}
+
+
+def commute_route(state, key):
+    """The commute's fixed route, both ways: data/commute_route.json, asked of TomTom only when it is missing or
+    COMMUTE_V went up (2 routing requests, counted against the routing allowance)."""
+    path = os.path.join(DATA, "commute_route.json")
+    cur = _read_json("commute_route.json", None)
+    if cur and cur.get("v") == COMMUTE_V:
+        return cur
+    if not tomtom_budget(state, "routing", 2, gap_min=0):
+        return cur
+    out = {"v": COMMUTE_V, "made": NOW_ISO, "home": COMMUTE["home"]["name"], "work": COMMUTE["work"]["name"],
+           "source": "TomTom routing, fastest on an empty road, with waypoints on US 36 and Foothills Pkwy", "dirs": {}}
+    for dk, C in COMMUTE["dirs"].items():
+        stops = [COMMUTE[C["from"]]["at"], *C["via"], COMMUTE[C["to"]]["at"]]
+        locs = ":".join(f"{lat},{lon}" for lat, lon in stops)
+        j = tomtom_get(TOMTOM_ROUTE.format(locs) + f"?key={key}&traffic=false&computeTravelTimeFor=all&routeType=fastest"
+                       "&travelMode=car&sectionType=speedLimit&instructionsType=text&language=en-US", key, f"commute:route:{dk}")
+        if not j or not j.get("routes"):
+            return cur
+        out["dirs"][dk] = commute_build(dk, j["routes"][0])
+    with open(path, "w") as f:
+        json.dump(out, f, indent=1)
+        f.write("\n")
+    return out
+
+
+def _cdot_commute(dk, line):
+    """CDOT's own I-25 reading over the commute's I-25 section: (km matched, minutes at CDOT's speeds), minutes None
+    when a matched segment has no trusted speed. Uses the speed feed log_cdot already fetched this run."""
+    import math
+    km = mins = 0.0
+    ok = True
+    for f in CDOT_RAW.get("speed") or []:
+        p = f.get("properties") or f
+        if str(p.get("route_name", "")) != COMMUTE_CDOT[dk]:
+            continue
+        coords = (f.get("geometry") or {}).get("coordinates") or []
+        while coords and isinstance(coords[0], list) and coords[0] and isinstance(coords[0][0], list):
+            coords = [pt for ln in coords for pt in ln]
+        if len(coords) < 2:
+            continue
+        (lon0, lat0), (lon1, lat1) = coords[0][:2], coords[-1][:2]
+        if (_pts_dist_m(lat0, lon0, line) or 1e9) > COMMUTE_CDOT_M or (_pts_dist_m(lat1, lon1, line) or 1e9) > COMMUTE_CDOT_M:
+            continue
+        seg = sum(math.hypot((b[0] - a[0]) * 111320 * math.cos(math.radians(a[1])), (b[1] - a[1]) * 110540)
+                  for a, b in zip(coords, coords[1:])) / 1000
+        km += seg
+        speed, conf = p.get("speed"), p.get("confidence_level") or 0
+        if speed and conf >= MIN_CONFIDENCE:
+            mins += seg / (speed * 1.609344) * 60
+        else:
+            ok = False
+    return (round(km, 2) if km else None), (round(mins, 2) if km and ok else None)
+
+
+def log_commute(state, tiles, key):
+    """Each direction of the commute read off this run's tiles, by section and in total, into data/commute/ and
+    data/commute_now.json. Same math as the ski stretches (score_stretch): the part the tiles don't cover counts
+    at empty-road time."""
+    route = commute_route(state, key)
+    if not route or not route.get("dirs"):
+        return "no route yet"
+    rows, now = [], {"at": NOW_ISO, "home": route.get("home"), "work": route.get("work"), "route_made": route.get("made"),
+                     "dirs": {}}
+    for dk, R in route["dirs"].items():
+        tot = {"km": 0.0, "cov_km": 0.0, "slow_km": 0.0, "closed_km": 0.0, "free_min": 0.0, "minutes": 0.0}
+        secs, complete = [], True
+        for s in R["sections"]:
+            r = score_stretch({"line": s["line"], "free_min": s["free_min"]}, tiles)
+            if not r or r["tile_min"] is None:
+                # Nothing on the tiles for this section (or a tile failed): count it at empty road and say so.
+                r = {"covered": 0.0, "factor": None, "slow_km": 0.0, "closed_km": 0.0, "tile_min": s["free_min"], "delay_min": 0.0}
+                complete = False
+            cdot_km = cdot_min = None
+            if s["key"] == "i25":
+                try:
+                    cdot_km, cdot_min = _cdot_commute(dk, s["line"])
+                except Exception as e:
+                    log_error("commute:cdot", e)
+            rows.append([NOW_ISO, dk, s["key"], s["km"], r["covered"], r["factor"], r["slow_km"], r["closed_km"],
+                         s["free_min"], r["tile_min"], r["delay_min"], cdot_km, cdot_min])
+            secs.append({"key": s["key"], "name": s["name"], "km": s["km"], "free_min": s["free_min"],
+                         "minutes": r["tile_min"], "delay_min": r["delay_min"], "covered": r["covered"],
+                         "slow_km": r["slow_km"], "closed_km": r["closed_km"], "cdot_km": cdot_km, "cdot_min": cdot_min})
+            tot["km"] += s["km"]
+            tot["cov_km"] += s["km"] * r["covered"]
+            tot["slow_km"] += r["slow_km"]
+            tot["closed_km"] += r["closed_km"]
+            tot["free_min"] += s["free_min"]
+            tot["minutes"] += r["tile_min"]
+        cov = tot["cov_km"] / (tot["km"] or 1)
+        rows.append([NOW_ISO, dk, "total", round(tot["km"], 2), round(cov, 3), "", round(tot["slow_km"], 2),
+                     round(tot["closed_km"], 2), round(tot["free_min"], 2), round(tot["minutes"], 2),
+                     round(tot["minutes"] - tot["free_min"], 2), "", ""])
+        now["dirs"][dk] = {"minutes": round(tot["minutes"], 1), "free_min": round(tot["free_min"], 1),
+                           "delay_min": round(tot["minutes"] - tot["free_min"], 1), "covered": round(cov, 3),
+                           "slow_km": round(tot["slow_km"], 2), "closed_km": round(tot["closed_km"], 2),
+                           "complete": complete, "sections": secs}
+    append_rows("commute", ["snapshot_time", "dir", "section", "km", "covered", "factor", "slow_km", "closed_km",
+                            "free_min", "tile_min", "delay_min", "cdot_km", "cdot_min"], rows)
+    with open(os.path.join(DATA, "commute_now.json"), "w") as f:
+        json.dump(now, f, indent=1)
+        f.write("\n")
+    return ", ".join(f"{dk} {v['minutes']} min (+{v['delay_min']})" for dk, v in now["dirs"].items())
 
 
 # ---------------------------------------------------------------------------
