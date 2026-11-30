@@ -956,10 +956,10 @@ function evNow(key, k, n) {
 }
 function evidence(k, cr) {
   const order = ["waits", "cameras", "parking", "last_mile", "lifts"];
-  if (cr && cr.closed) return `<div class="kick">Crowd: what it's based on</div><p style="margin:0;font-size:12px;color:#9FB2C1">Lifts are closed, so there's no crowd reading. Lift waits, cameras and the road into the lots are read again from ${clock(liftOpen(k, nowParts().iso) - 1.5)}.</p>`;
+  if (cr && cr.closed) return `<div class="row" style="justify-content:space-between;gap:8px"><span class="kick">Crowd: what it's based on</span><a href="#crowds" data-crgo="${k}" style="font-size:12px;font-weight:600;white-space:nowrap">Lifts, waits and cams ›</a></div><p style="margin:0;font-size:12px;color:#9FB2C1">Lifts are closed, so there's no crowd reading. Lift waits, cameras and the road into the lots are read again from ${clock(liftOpen(k, nowParts().iso) - 1.5)}.</p>`;
   if (cr && cr.now) { const rows = ((D.sources || {}).crowd_sources || []).filter(c => c.status !== "skipped" && EV_NAME(c.key, k)).sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key))
       .map(c => `<li style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #22364A;font-size:12px"><span style="color:#9FB2C1;white-space:nowrap">${esc(EV_NAME(c.key, k))}</span><span style="text-align:right">${esc(evNow(c.key, k, cr.now))}</span></li>`).join("");
-    return `<div class="kick">Crowd: what it's based on</div><ul style="margin:0;padding:0;list-style:none">${rows}</ul><div style="font-size:11px;color:#9FB2C1;margin-top:4px">Lift waits and cameras count three times, parking twice, the last mile once. Slowdown the pass shows in the other direction is taken off as weather.</div>`; }
+    return `<div class="row" style="justify-content:space-between;gap:8px"><span class="kick">Crowd: what it's based on</span><a href="#crowds" data-crgo="${k}" style="font-size:12px;font-weight:600;white-space:nowrap">Lifts, waits and cams ›</a></div><ul style="margin:0;padding:0;list-style:none">${rows}</ul><div style="font-size:11px;color:#9FB2C1;margin-top:4px">Lift waits and cameras count three times, parking twice, the last mile once. Slowdown the pass shows in the other direction is taken off as weather.</div>`; }
   const rows = ((D.sources || {}).crowd_sources || []).filter(c => c.status !== "skipped" && EV_NAME(c.key, k)).sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key)).map(c => { const cam = c.key === "cameras" ? camOf(k) : null;
     const pk = c.key === "parking" ? parkOf(k) : null;
     const txt = c.key === "cameras" ? (cam ? `${cam.n} ${cam.n === 1 ? "person" : "people"} in view${cam.cams > 1 ? ` across ${cam.cams} cameras` : ""}, ${fmtTime(cam.at)}` : (CAMS_FOR_CROWD.includes(k) ? "counts from 7 AM to 5 PM" : "no usable camera yet"))
@@ -968,7 +968,7 @@ function evidence(k, cr) {
       : c.key === "lifts" ? (statusOf(k).lifts ? `${statusOf(k).lifts} open` : "no report")
       : c.key === "waits" ? (WAIT_FEEDS.includes(k) ? "no reading in the last hour" : "no wait feed found yet") : "not collected yet";
     return `<li style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #22364A;font-size:12px"><span style="color:#9FB2C1">${esc(EV_NAME(c.key, k))}</span><span style="text-align:right">${esc(txt)}</span></li>`; }).join("");
-  return `<div class="kick">Crowd: what it's based on</div><ul style="margin:0;padding:0;list-style:none">${rows}</ul>`;
+  return `<div class="row" style="justify-content:space-between;gap:8px"><span class="kick">Crowd: what it's based on</span><a href="#crowds" data-crgo="${k}" style="font-size:12px;font-weight:600;white-space:nowrap">Lifts, waits and cams ›</a></div><ul style="margin:0;padding:0;list-style:none">${rows}</ul>`;
 }
 // Road cameras for a mountain: the logger picks them by road and milepost on that mountain's own approach and checks every
 // view each run (dashboard.json "cam_picks"). A view COtrip marks unavailable, or whose picture is hours old, is skipped.
@@ -1207,7 +1207,7 @@ function weekCrowd(iso, b, phone) {
     <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#9FB2C1"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:14px;height:2px;background:#C1B6FF"></span>Forecast</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:14px;height:10px;border-radius:2px;background:rgba(234,241,246,.14)"></span>${esc(typTxt)}</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:0;height:10px;border-left:2px dashed #FFC566"></span>Drive peak</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:2px;height:6px;background:#EAF1F6;align-self:flex-start;margin-top:2px"></span>Lift hours</span></div>`;
   const body = `${tabs}${stats}${chart}<p style="margin:0;font-weight:600">${esc(say)}</p><p style="margin:0;font-size:12px;color:#9FB2C1">Estimated from traffic into each base area; typical comes from past traffic until the crowd log has a full season.</p>`;
   const chip = `<span class="chip" style="border-color:#4A4682;color:#C1B6FF">Estimate</span>`;
-  if (phone) return pmod("wcrowd", `Crowd ${dayLong(iso)}`, `${esc(M.short)}: peak ${peakTxt}, lift waits n/a`, `<div class="row" style="justify-content:space-between;align-items:baseline;gap:8px">${chip}</div>${body}`, `${dayLong(iso)} crowd forecast`);
+  if (phone) return pmod("wcrowd", `Crowd ${dayLong(iso)}`, `${esc(M.short)}: peak ${peakTxt}`, `<div class="row" style="justify-content:space-between;align-items:baseline;gap:8px">${chip}</div>${body}`, `${dayLong(iso)} crowd forecast`);
   return `<section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px 24px" aria-label="${dayLong(iso)} crowd forecast"><div class="row" style="justify-content:space-between;align-items:baseline;gap:8px"><h2 class="sg" style="margin:0;font-size:22px;font-weight:600">Crowd ${dayLong(iso)}</h2>${chip}</div>${body}</section>`;
 }
 function weekWhy(iso, S2, best, phone, mk) {
@@ -1249,10 +1249,12 @@ async function csvMonth(dir, m) { const k = dir + m; if (!CSV[k]) CSV[k] = fetch
 async function loadHistory(iso) { const m = iso.slice(0, 7); const [h, st, sn, cr] = await Promise.all([histMonth(m), csvMonth("resort_status", m), csvMonth("snotel", m), csvMonth("crowd", m)]); return { day: (h.days || {})[iso] || null, st, sn, cr }; }
 // The day's busiest combined crowd reading for a mountain while the lifts ran (the crowd log's "combined" rows, Nov 28 on).
 function crowdPeakDay(H, k, iso) {
-  const rows = (H.cr || []).filter(r => r.resort === k && r.source === "combined" && (r.snapshot_time || "").startsWith(iso)).filter(r => { const t = new Date(r.snapshot_time), h = t.getHours() + t.getMinutes() / 60; return h >= 8.5 && h < 16; });
+  const rows = (H.cr || []).filter(r => r.resort === k && r.source === "combined" && (r.snapshot_time || "").startsWith(iso)).filter(r => { const h = +r.snapshot_time.slice(11, 13) + +r.snapshot_time.slice(14, 16) / 60; return h >= 8.5 && h < 16; });
   const lv = rows.map(r => num(r.level)).filter(v => v != null && v >= 1);
   return lv.length ? Math.max(...lv) : null;
 }
+// Lifts that went on hold that day (the crowd log's "lift:" rows, Nov 30 on).
+const holdsDay = (H, k, iso) => [...new Set((H.cr || []).filter(r => r.resort === k && r.value === "hold" && (r.source || "").startsWith("lift:") && (r.snapshot_time || "").startsWith(iso)).map(r => r.source.slice(5)))];
 function renderHistory(H) {
   const iso = UI.histDay, day = H && H.day, today = nowParts().iso;
   const phone = isPhone(), dn = dayMed(iso).replace(",", ""), tagChips = dayTags(iso).filter(t => !/blackout/i.test(t)).map(t => `<span class="chip">${esc(t.replace(/:\s*/, " ").replace(/\s*\(.*\)$/, "").replace(/^School break Colorado$/, "Colorado school break"))}</span>`);
@@ -1284,11 +1286,11 @@ function renderHistory(H) {
   const depthDay = k => { const rows = H.sn.filter(r => r.resort === k && (r.obs_time_mst || "").startsWith(iso)).map(r => num(r.depth_in)).filter(v => v != null); return rows.length ? rows[rows.length - 1] : null; };
   const liftsDay = k => (H.st.filter(r => r.resort === k && (r.checked_at || "").startsWith(iso)).pop() || {}).lifts || null;
   const snows = MKEYS.map(snowDay).filter(v => v != null), his = MKEYS.map(hiDay).filter(v => v != null);
-  const crowdPk = crowdPeakDay(H, k, iso);
+  const crowdPk = crowdPeakDay(H, k, iso), heldDay = holdsDay(H, k, iso);
   const sumBody = `<p style="margin:0;color:var(--ink3)">${esc(M.name)}: ${up ? `the worst drive up was +${Math.round(up.v)} min at ${clock(up.h)}` : "no drive-up hours logged"}${home ? `, and the drive home peaked at +${Math.round(home.v)} min at ${clock(home.h)}` : ""}${runsUp.length || runsHome.length ? `. COtrip had the way ${[runsUp.length ? `up closed ${spans(runsUp)}${seenUp.length ? ` (TomTom saw traffic moving through ${spans(seenUp)})` : ""}` : "", runsHome.length ? `home closed ${spans(runsHome)}${seenHome.length ? ` (TomTom saw traffic moving through ${spans(seenHome)})` : ""}` : ""].filter(Boolean).join(", and the way ")}` : ""}. ${snows.some(v => v >= 1) ? `New snow: up to ${Math.max(...snows)} in.` : "No new snow anywhere."}${his.length ? ` Highs ran ${Math.min(...his)} to ${Math.max(...his)}°F.` : ""}</p>
     <div class="stats" style="padding-top:10px;border-top:1px solid var(--line)"><div><div class="kick">Up to ${esc(M.short)}</div><div class="big">${hm(base + (up ? up.v : 0))}</div><div class="sub ${shutUp ? "r" : tone((up ? up.v : 0) / base)}">${shutUp ? `closed ${clock(shutUp[0])}` : `+${Math.round(up ? up.v : 0)} at worst`}</div></div>
       <div><div class="kick">Home</div><div class="big">${hm(base + (home ? home.v : 0))}</div><div class="sub ${shutHome ? "r" : tone((home ? home.v : 0) / base)}">${shutHome ? `closed ${clock(shutHome[0])}` : `+${Math.round(home ? home.v : 0)} at worst`}</div></div>
-      <div><div class="kick">Crowd</div><div class="big v">${crowdPk ? CROWD_WORD[crowdPk] : "n/a"}</div><div class="sub muted">${crowdPk ? "at its busiest" : iso < "2026-11-28" ? "crowd log starts Nov 28" : "no crowd reading"}</div></div></div>`;
+      <div><div class="kick">Crowd</div><div class="big v">${crowdPk ? CROWD_WORD[crowdPk] : "n/a"}</div><div class="sub muted">${crowdPk ? "at its busiest" : iso < "2026-11-28" ? "crowd log starts Nov 28" : "no crowd reading"}${heldDay.length ? ` · ${heldDay.length} lift${heldDay.length > 1 ? "s" : ""} held` : ""}</div></div></div>`;
   const summary = mod("hsum", `<h1 class="call" style="font-size:26px">${esc(head)}</h1>`, "", sumBody, { call: true, cls: "call", label: "Day summary", kick: `<span class="kick">${esc((dayTags(iso)[0] || dayLong(iso)).replace(/:.*$/, ""))} · logged</span>` });
   // Planner, logged
   const dir = UI.histDir;
@@ -1347,6 +1349,248 @@ function renderModelDid(iso, k = "copper") {
 }
 
 // ---- Data -------------------------------------------------------------------------------------------------------
+// ---- Crowds (Nov 30, from the approved mockup): lift lines, each lift's state and holds, people on the cameras -------
+// data/crowds.json is rebuilt by the logger every run. It is fetched when the tab opens and with each refresh while it's open.
+let CR = null, CR_AT = 0, CR_BUSY = false;
+async function loadCrowds() {
+  if (CR_BUSY) return; CR_BUSY = true;
+  try { const r = await fetch(BASE + "crowds.json", { cache: "no-store" }); if (!r.ok) throw new Error(r.status === 404 ? "crowds.json appears after the logger's next run" : "HTTP " + r.status); CR = await r.json(); }
+  catch (e) { if (!CR || CR.error) CR = { error: e.message }; }
+  CR_AT = Date.now(); CR_BUSY = false;
+  if (UI.tab === "crowds") render();
+}
+const LV_BG = ["#1A2A38", "#3B3770", "#5A4FAE", "#8C7FE0", "#C1B6FF"];
+const lvCell = (l, h = 22) => `<i style="display:block;height:${h}px;border-radius:4px;${l ? `background:${LV_BG[l]}` : "border:1px dashed #2C4459"}" title="${l ? CROWD_WORD[l] : "No reading"}"></i>`;
+const hmH = t => +t.slice(0, 2) + +t.slice(3, 5) / 60;
+const hmClock = t => clock(hmH(t));
+const CR_HOURS = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+const crData = k => ((CR && CR.mountains) || {})[k] || {};
+const crNow = k => (D.crowd_now || {})[k] || crData(k).now || null;
+// Lifts: the merged list when the logger has written one, else the counts from the crowd reading or the lift report.
+function crLifts(k) {
+  const L = crData(k).lifts || [];
+  if (L.length) { const open = L.filter(l => l.state === "open").length, hold = L.filter(l => l.state === "hold").length; return { open: open + hold, hold, total: L.length, list: L }; }
+  const n = crNow(k), m = String(statusOf(k).lifts || "").match(/(\d+)\s+of\s+(\d+)/);
+  return n && n.lifts ? { open: n.lifts.open, hold: 0, total: n.lifts.total, list: [] } : m ? { open: +m[1], hold: 0, total: +m[2], list: [] } : null;
+}
+function crLongest(k) {
+  const L = (crData(k).lifts || []).filter(l => l.wait != null);
+  if (L.length) { const t = L.reduce((a, b) => b.wait > a.wait ? b : a); return { min: t.wait, lift: liftName(t.name) }; }
+  const w = ((crNow(k) || {}).signals || {}).waits, m = w && String(w.detail || "").match(/longest ([\d.]+) min at ([^;]+)/);
+  return m ? { min: +m[1], lift: m[2] } : null;
+}
+const waitTxt = v => v == null ? "none posted" : `${v < 10 ? r1(v) : Math.round(v)} min`;
+// Hourly series for a day: people on the cameras, or the average lift wait where a mountain has no camera.
+const crDay = (k, iso) => (crData(k).days || {})[iso] || null;
+const crUsual = (k, iso) => (crData(k).usual || {})[String(pyDow(iso))] || null;
+function crCompareOpts(k, iso) {
+  const days = Object.keys(crData(k).days || {}).filter(d => d < iso).sort(), out = [];
+  if (days.length) out.push(["prev", days[days.length - 1], `vs ${dshort(days[days.length - 1])}`]);
+  const wk = addDays(iso, -7); if (days.includes(wk) && wk !== days[days.length - 1]) out.push(["week", wk, `vs last ${dayLong(iso).slice(0, 3)}`]);
+  if (crUsual(k, iso)) out.push(["usual", null, `vs usual ${dayLong(iso)}`]);
+  return out;
+}
+// The longest stretch of a day at its busiest level: "Slammed 11 AM to 2 PM".
+function crPeakRun(day) {
+  if (!day) return null;
+  const hs = CR_HOURS.filter(h => day[h] && day[h].level), top = Math.max(0, ...hs.map(h => day[h].level));
+  if (!top) return null;
+  let best = null, cur = null;
+  hs.forEach(h => { if (day[h].level === top) { cur = cur && cur[1] === h - 1 ? [cur[0], h] : [h, h]; if (!best || cur[1] - cur[0] > best[1] - best[0]) best = cur; } else cur = null; });
+  return { level: top, from: best[0], to: best[1] + 1 };
+}
+const runTxt = (p, sofar) => !p ? "" : p.level === 1 ? (sofar ? "Light so far" : "Light all day") : `${CROWD_WORD[p.level]} ${p.to - p.from > 1 ? `from ${clock(p.from)} to ${clock(p.to)}` : `at ${clock(p.from)}`}`;
+const dshort = d => `${dayLong(d).slice(0, 3)} ${+d.slice(8, 10)}`;
+const liftName = n => String(n || "").replace(/\s+Lift$/i, "");
+// Tiny bars: an hourly series as a sparkline.
+function sparkHours(pairs, fn = Math.max, from = 7, to = 16, H = 26) {
+  const by = {}; pairs.forEach(([t, v]) => { const h = +t.slice(0, 2); (by[h] = by[h] || []).push(v); });
+  const vals = []; for (let h = from; h <= to; h++) vals.push(by[h] ? (fn === "mean" ? by[h].reduce((a, b) => a + b, 0) / by[h].length : Math.max(...by[h])) : null);
+  const mx = Math.max(1, ...vals.filter(v => v != null));
+  return `<span style="display:inline-flex;align-items:flex-end;gap:2px;height:${H}px;vertical-align:middle" aria-hidden="true">${vals.map(v => `<i style="display:block;width:6px;border-radius:1px;height:${v == null ? 1 : Math.max(2, Math.round(v / mx * H))}px;background:${v == null ? "#22364A" : "#8C7FE0"}"></i>`).join("")}</span>`;
+}
+const stChip = (l, short) => {
+  const hold = (l.holds || []).filter(h => !h[1]).pop();
+  if (l.state === "hold") { const wind = l.wind || (hold && hold[2] === "wind");
+    return `<span class="chip" style="${wind ? "border-color:#7A6A35;color:#FFC566" : "border-color:#7A3A35;color:#FF8A7F"}">${wind ? "Wind hold" : "On hold"}${hold && !short ? ` since ${hmClock(hold[0])}` : ""}</span>`; }
+  if (l.state === "open") return `<span class="chip" style="border-color:#2E5C46;color:#5BE3A1">Open</span>${l.wind ? ` <span class="chip" style="border-color:#7A6A35;color:#FFC566">Windy</span>` : ""}`;
+  if (l.state === "scheduled") return `<span class="chip">Scheduled</span>`;
+  return `<span class="chip" style="color:#9FB2C1">Closed</span>`;
+};
+const holdsTxt = l => (l.holds || []).length ? l.holds.map(h => `${h[2] === "wind" ? "Wind hold" : "Hold"} ${hmClock(h[0])}${h[1] ? ` to ${hmClock(h[1])}` : ", still on"}`).join("; ") : "None";
+function crHeadline(iso) {
+  const ks = MKEYS, lv = ks.map(k => [k, crowdOf(k)]);
+  if (lv.every(([, c]) => c && c.closed)) return { h: "The lifts are closed", s: "Here's how today went. Readings start again at 7 AM." };
+  const live = lv.filter(([, c]) => c && !c.closed && c.level), groups = {};
+  live.forEach(([k, c]) => (groups[c.level] = groups[c.level] || []).push(MTS[k].name));
+  const lvls = Object.keys(groups).map(Number).sort((a, b) => b - a), join = a => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0];
+  let h = "No crowd reading yet";
+  if (lvls.length === 1 && live.length === ks.length) h = `All four mountains are ${CROWD_WORD[lvls[0]]}`;
+  else if (lvls.length) h = lvls.map((l, i) => `${join(groups[l])} ${groups[l].length > 1 ? "are" : "is"} ${i ? CROWD_WORD[l].toLowerCase() : CROWD_WORD[l]}`).join("; ");
+  const lw = ks.map(k => [k, crLongest(k)]).filter(([, w]) => w).sort((a, b) => b[1].min - a[1].min)[0];
+  const k = dest(), today = crDay(k, iso), prev = crCompareOpts(k, iso).find(o => o[0] === "prev"), pr = prev ? crPeakRun(crDay(k, prev[1])) : null, tr = crPeakRun(today);
+  const s = [lw ? `Longest lift line: ${waitTxt(lw[1].min)} at ${lw[1].lift} (${MTS[lw[0]].name}).` : "No lift posting a wait right now.",
+    tr ? (tr.level === 1 ? `${MTS[k].name} has been Light all day so far.` : `${MTS[k].name} has peaked ${runTxt(tr)} today.`) : "", pr ? `${dayLong(prev[1])} it was ${runTxt(pr)}.` : ""].filter(Boolean).join(" ");
+  return { h, s };
+}
+function crCompare(phone) {
+  return `<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:${phone ? 8 : 16}px">${MKEYS.map(k => {
+    const on = k === dest(), cr = crowdOf(k), n = crNow(k) || {}, s = n.signals || {}, L = crLifts(k), w = crLongest(k), cam = s.cameras, pk = s.parking;
+    const word = cr && cr.closed ? "Lifts closed" : crowdWord(cr), last = cr && cr.closed && n.level ? `last: ${CROWD_WORD[n.level].toLowerCase()} at ${fmtTime(n.at)}` : "";
+    const row = (a, b) => `<span style="color:#9FB2C1">${a}</span><span style="text-align:right">${b}</span>`;
+    return `<button data-crm="${k}" aria-pressed="${on}" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:${on ? "#1A2240" : "#15232F"};border:1px solid ${on ? "#8C7FE0" : "#22364A"};border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0">
+      <span style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px"><span class="sg" style="font-size:17px;font-weight:600">${esc(MTS[k].name)}</span>${meterBig(cr && !cr.closed && cr.level, 8, 12)}</span>
+      <span class="sg" style="font-size:${cr && cr.closed ? 20 : 26}px;font-weight:600;color:#C1B6FF">${word}</span>${last ? `<span style="font-size:12px;color:#9FB2C1;margin-top:-6px">${last}</span>` : ""}
+      <span style="display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px;width:100%">${row("Lifts open", L ? `${L.open} of ${L.total}${L.hold ? ` <span style="color:#FFC566">(${L.hold} held)</span>` : ""}` : "n/a")}${row("Longest wait", w ? waitTxt(w.min) : "none posted")}${row(pk ? "On camera · lot" : "On cameras", cam ? `${cam.n}${pk ? ` · ${esc(PARK_WORD[String(pk.word).toLowerCase()] || pk.word)}` : " people"}` : CAMS_FOR_CROWD.includes(k) ? "no count now" : "no cams")}</span></button>`; }).join("")}</div>`;
+}
+function crWhy(k) {
+  const n = crNow(k), cr = crowdOf(k), M = MTS[k];
+  if (!n || !n.signals) return `<p style="margin:0;color:#9FB2C1">No crowd reading yet today. Readings run from 7 AM to 4:30 PM.</p>`;
+  const s = n.signals, W = (CR && CR.weights) || { waits: 3, cameras: 3, parking: 2, road: 1 };
+  const wt = s.waits, wm = wt && String(wt.detail || "").match(/longest ([\d.]+) min at ([^;]+); (\d+) lifts?/);
+  const cam = s.cameras, pk = s.parking, rd = s.road, l = n.lifts, bumped = (n.why || []).some(w => / lifts$/.test(w));
+  const rows = [
+    ["Lift waits", `weight ${W.waits}`, wt ? `Avg ${r1(wt.avg)} min on the ${wm ? wm[3] : ""} lift${wm && +wm[3] === 1 ? "" : "s"} posting a wait.${wm ? ` Longest ${waitTxt(+wm[1])} at ${esc(wm[2])}.` : ""}` : "No lift posted a wait in the last half hour, so it sits out.", wt && wt.level],
+    ["Cameras", `weight ${W.cameras}`, cam ? `${cam.n} ${cam.n === 1 ? "person" : "people"} on ${cam.cams} cam${cam.cams === 1 ? "" : "s"}${cam.counts > 1 ? " (middle of the last 3 counts)" : ""}. ${cam.mode === "normal" ? `The usual count while the lifts run is ${cam.normal}.` : "Provisional scale until 3 days of counts."}` : CAMS_FOR_CROWD.includes(k) ? "No count in the last half hour, so it sits out." : `No webcam at ${esc(M.name)} shows people, so it sits out.`, cam && cam.level],
+    ["Parking", `weight ${W.parking}`, pk ? `Lots ${esc((PARK_WORD[String(pk.word).toLowerCase()] || pk.word).toLowerCase())} at ${fmtTime(pk.at)}.` : k === "abasin" ? "No lot reading in the last hour." : `No lot feed for ${esc(M.name)}, so it sits out. A-Basin's lot page feeds this for A-Basin.`, pk && pk.level],
+    ["Road in", `weight ${W.road}`, !rd ? "No reading yet." : !rd.live ? "No live TomTom data, so it sits out." : rd.weather ? `${esc(rd.ref.name)} is slow both ways, so the slowdown counts as weather.` : rd.ratio > 1.02 ? `Last mile +${pctUp(rd.ratio)}%${rd.ref ? `, +${pctUp(rd.corrected)}% after weather` : ""}.` : "Last mile moving freely. Weather-corrected, so snow alone won't read as a crowd.", rd && rd.level],
+    ["Lifts open", "adjusts", l ? `${l.open} of ${l.total} spinning. ${bumped ? "Few lifts make the same crowd feel busier, so the call goes up a step." : "Fewer lifts make the same crowd feel busier; the call leans up when it's close."}` : "No lift report.", null, bumped ? "one step up" : "no change"]];
+  const head = cr && cr.closed ? `<p style="margin:0;font-size:12px;color:#9FB2C1">Last reading ${fmtTime(n.at)}: ${n.level ? CROWD_WORD[n.level] : "none"}.</p>` : "";
+  return `${head}<div style="display:flex;flex-direction:column">${rows.map(([a, b, c, lv, tag]) => `<div style="display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid #22364A"><div><div style="font-weight:600">${a}</div><div style="font-size:12px;color:#9FB2C1">${b}</div></div><div style="color:${lv || tag ? "#C9D6E0" : "#9FB2C1"}">${c}</div>${lv ? meterBig(lv, 8, 12) : `<span style="font-size:12px;color:#9FB2C1;white-space:nowrap">${tag || "n/a"}</span>`}</div>`).join("")}</div>
+    <p style="margin:0;font-size:12px;color:#9FB2C1">Lift waits and cameras count three times, parking twice, the road once.</p>`;
+}
+function crHour(k, iso, hour, phone) {
+  const C = crData(k), cams = (C.cams || []).length > 0, opts = crCompareOpts(k, iso);
+  const met = cams && UI.crMet !== "wait" ? "cams" : "wait", sel = opts.find(o => o[0] === UI.crCmp) || opts[0];
+  const today = crDay(k, iso) || {}, other = sel ? (sel[0] === "usual" ? crUsual(k, iso) : crDay(k, sel[1])) || {} : {};
+  const val = (d, h) => d[h] && d[h][met] != null ? d[h][met] : null;
+  const tv = CR_HOURS.map(h => h <= hour ? val(today, h) : null), ov = CR_HOURS.map(h => val(other, h));
+  const mx = Math.max(met === "cams" ? 10 : 4, ...tv.filter(v => v != null), ...ov.filter(v => v != null)), H = phone ? 110 : 130;
+  const bar = (v, c) => `<i style="display:block;width:42%;height:${v == null ? 0 : Math.max(2, Math.round(v / mx * H))}px;background:${c};border-radius:2px 2px 0 0"></i>`;
+  const lab = phone ? 40 : 56, cols = `${lab}px repeat(${CR_HOURS.length},minmax(0,1fr))`;
+  const seg = (items, cur, attr) => `<div role="group" style="display:inline-flex;border:1px solid #22364A;border-radius:999px;padding:2px;flex-wrap:wrap">${items.map(([v, n]) => `<button data-${attr}="${v}" aria-pressed="${v === cur}" style="height:32px;padding:0 12px;border:0;border-radius:999px;background:${v === cur ? "#EAF1F6" : "none"};color:${v === cur ? "#0E1A24" : "#9FB2C1"};font:600 12px Inter,sans-serif;cursor:pointer">${n}</button>`).join("")}</div>`;
+  const ctrls = `<div style="display:flex;flex-wrap:wrap;gap:8px">${opts.length > 1 ? seg(opts.map(o => [o[0], o[2]]), sel[0], "crcmp") : ""}${cams ? seg([["cams", "People on cams"], ["wait", "Lift waits"]], met, "crmet") : ""}</div>`;
+  const nowH = CR_HOURS.indexOf(hour);
+  const chart = `<div style="display:grid;grid-template-columns:${cols};gap:${phone ? 3 : 6}px;align-items:end;height:${H + 8}px;border-bottom:1px solid #3A5266"><span style="align-self:start;font-size:11px;color:#9FB2C1">${met === "cams" ? "people" : "min"}</span>${CR_HOURS.map((h, i) => `<div style="display:flex;gap:2px;align-items:flex-end;justify-content:center;height:100%;${i === nowH ? "box-shadow:inset 0 -2px 0 #7FD1FF" : ""}">${bar(ov[i], "#3A4D63")}${bar(tv[i], "#8C7FE0")}</div>`).join("")}</div>
+    <div style="display:grid;grid-template-columns:${cols};gap:${phone ? 3 : 6}px;font-size:${phone ? 10 : 12}px;color:#9FB2C1;text-align:center;margin-top:-6px"><span></span>${CR_HOURS.map(h => `<span${h === hour ? ' style="color:#7FD1FF;font-weight:600"' : ""}>${clockS(h)}</span>`).join("")}</div>
+    <div style="display:grid;grid-template-columns:${cols};gap:${phone ? 3 : 6}px;align-items:center;font-size:${phone ? 10 : 12}px;color:#9FB2C1"><span>Today</span>${CR_HOURS.map(h => lvCell(h <= hour && today[h] ? today[h].level : null, phone ? 16 : 20)).join("")}${sel ? `<span>${sel[0] === "usual" ? "Usual" : esc(dayLong(sel[1]).slice(0, 3))}</span>${CR_HOURS.map(h => lvCell(other[h] ? other[h].level : null, phone ? 16 : 20)).join("")}` : ""}</div>`;
+  const li = Math.max(-1, ...CR_HOURS.map((h, i) => tv[i] != null ? i : -1)), unit = met === "cams" ? "" : " min";
+  const fmt = v => v == null ? "n/a" : met === "cams" ? v : r1(v);
+  const key = `<div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#9FB2C1"><span><i style="display:inline-block;width:10px;height:10px;background:#8C7FE0;border-radius:2px;vertical-align:-1px"></i> Today${li >= 0 ? `, ${fmt(tv[li])}${unit} at ${clock(CR_HOURS[li])}` : ""}</span>${sel ? `<span><i style="display:inline-block;width:10px;height:10px;background:#3A4D63;border-radius:2px;vertical-align:-1px"></i> ${sel[0] === "usual" ? `Usual ${dayLong(iso)}` : esc(dayLong(sel[1]))}${li >= 0 ? `, ${fmt(ov[li])}${unit} at ${clock(CR_HOURS[li])}` : ""}</span>` : ""}<span>Strip: ${[1, 2, 3, 4].map(l => `${CROWD_WORD[l]} <i style="display:inline-block;width:10px;height:10px;background:${LV_BG[l]};border-radius:2px;vertical-align:-1px"></i>`).join(" ")}</span></div>`;
+  const note = !crUsual(k, iso) ? `<p style="margin:0;font-size:12px;color:#9FB2C1">Usual ${dayLong(iso)} shows once two ${dayLong(iso)}s are logged.</p>` : "";
+  return { ctrls, body: `${chart}${key}${note}`, sum: (() => { const tr = crPeakRun(today), pr = sel && sel[0] !== "usual" ? crPeakRun(crDay(k, sel[1])) : null; return `${tr ? `Today: ${runTxt(tr, true)}` : "No reading today yet"}${pr ? `. ${dayLong(sel[1])}: ${runTxt(pr)}` : ""}`; })() };
+}
+function crLiftsBlock(k, phone) {
+  const C = crData(k), L = C.lifts || [], gust = snowOf(k).gust;
+  if (!L.length) { const l = crLifts(k); return `<p style="margin:0;color:#9FB2C1">${l ? `${l.open} of ${l.total} lifts open. ` : ""}The lift-by-lift list appears after the logger's next run (it reads every 15 minutes from 7 AM to 5 PM).</p>`; }
+  const ran = L.filter(l => l.state === "open" || l.state === "hold" || (l.waits || []).length);
+  const closed = L.filter(l => !ran.includes(l)), holds = L.filter(l => (l.holds || []).length);
+  const app = C.app ? `the ${esc(C.app)}` : "the resort's app", spark = l => (l.waits || []).length ? `${sparkHours(l.waits, Math.max, 8, 16)} <span style="font-size:12px;color:#9FB2C1;margin-left:6px">peak ${waitTxt(l.peak[0])} at ${hmClock(l.peak[1])}</span>` : `<span style="font-size:12px;color:#9FB2C1">${l.state === "open" ? "No wait posted today" : ""}</span>`;
+  const bucket = l => l.text && !/^\.\.\.|not available/i.test(l.text) ? esc(l.text.replace(/\s*wait$/i, "")) : "...";
+  let list;
+  if (!ran.length) list = `<p style="margin:0;color:#9FB2C1">No lifts running right now.</p>`;
+  else if (phone) list = `<div style="display:flex;flex-direction:column">${ran.map(l => `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid #22364A"><span style="font-weight:600">${esc(liftName(l.name))}</span><span class="sg" style="font-size:${l.wait != null ? 17 : 13}px;font-weight:${l.wait != null ? 600 : 400};color:${l.wait != null ? "#EAF1F6" : "#9FB2C1"}">${l.state === "open" ? waitTxt(l.wait) : "—"}</span><span style="font-size:12px;color:#9FB2C1">${stChip(l, true)}${l.wait != null ? ` app says ${bucket(l)}` : ""}${l.sched ? ` · restart ${esc(l.sched)}` : ""}</span><span style="font-size:12px;color:#9FB2C1">${l.peak ? `peak ${waitTxt(l.peak[0])}` : ""}</span></div>`).join("")}</div>`;
+  else list = `<div style="overflow-x:auto"><table class="mt2" style="width:100%;border-collapse:collapse;min-width:760px"><thead><tr><th>Lift</th><th>Status</th><th>Wait now</th><th>App says</th><th>Today, 8 AM to 4 PM</th><th>Holds today</th></tr></thead><tbody>${ran.map(l => `<tr><td style="font-weight:600">${esc(liftName(l.name))}${l.msg ? `<div style="font-size:12px;font-weight:400;color:#9FB2C1">${esc(l.msg)}${l.sched ? `, restart ${esc(l.sched)}` : ""}</div>` : ""}</td><td style="white-space:nowrap">${stChip(l)}</td><td class="sg" style="font-size:${l.wait != null ? 18 : 14}px;font-weight:${l.wait != null ? 600 : 400};color:${l.wait != null ? "#EAF1F6" : "#9FB2C1"};white-space:nowrap">${l.state === "open" ? waitTxt(l.wait) : "—"}</td><td style="color:#C9D6E0">${l.state === "open" ? bucket(l) : ""}</td><td style="white-space:nowrap">${spark(l)}</td><td style="color:${(l.holds || []).length ? "#FFC566" : "#9FB2C1"};font-size:13px">${holdsTxt(l)}</td></tr>`).join("")}</tbody></table></div>`;
+  const held = holds.length ? holds.map(l => `${esc(liftName(l.name))}: ${holdsTxt(l)}`).join(". ") + "." : "No holds so far today.";
+  const windBox = `<div style="border:1px solid #7A6A35;border-radius:14px;padding:${phone ? "12px 14px" : "14px 16px"};background:#1E1F1C;display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:8px;color:#FFC566;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"></path></svg>Wind and holds</div><div style="color:#C9D6E0;font-size:13px">${held}${holds.length ? "" : " A held lift jumps to the top in amber with how long it's been held, and every hold is logged."}</div>${gust != null ? `<div style="font-size:12px;color:#9FB2C1">Gusts to ${Math.round(gust)} mph in the next 24 hours (forecast)</div>` : ""}</div>`;
+  const closedBox = closed.length ? `<details style="border:1px solid #22364A;border-radius:14px;padding:${phone ? "12px 14px" : "14px 16px"}"><summary style="cursor:pointer;font-weight:600">${closed.length} closed</summary><p style="margin:10px 0 0;color:#9FB2C1;font-size:13px;line-height:1.7">${closed.map(l => esc(liftName(l.name)) + (l.state === "scheduled" ? " (scheduled)" : "")).join(" · ")}</p></details>` : "";
+  const states = `<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:#9FB2C1;align-items:center">States: <span class="chip" style="border-color:#2E5C46;color:#5BE3A1">Open</span><span class="chip" style="border-color:#7A6A35;color:#FFC566">Wind hold</span><span class="chip" style="border-color:#7A3A35;color:#FF8A7F">On hold</span><span class="chip" style="color:#9FB2C1">Closed</span></div>`;
+  const intro = `<p style="margin:0;color:#9FB2C1;font-size:13px">From the resort's lift report and ${app}, every 15 minutes${C.lifts_at ? `, last at ${fmtTime(C.lifts_at)}` : ""}. Lifts join this list when they open and drop to Closed when they stop, so it grows with the season on its own.</p>`;
+  return phone ? `${list}${windBox}${closedBox}<p style="margin:0;font-size:12px;color:#9FB2C1">Resort lift report and ${app}, every 15 minutes.</p>`
+    : `${intro}${list}<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start">${windBox}${closedBox || "<span></span>"}</div>${states}`;
+}
+function crCams(k, iso, phone) {
+  const C = crData(k), cams = C.cams || [], M = MTS[k];
+  if (!cams.length) return { sum: "No people-counting camera", body: `<p style="margin:0;color:#9FB2C1">${esc(M.name)} has no webcam that shows people${M.eldora ? " (its YouTube channel has no live streams)" : ""}, so its crowd comes from lift waits and the road in.</p>` };
+  const n = ((crNow(k) || {}).signals || {}).cameras, total = n ? n.n : cams.reduce((a, c) => a + (c.now || 0), 0);
+  const tile = c => {
+    const fl = c.frame_day === iso ? "11 AM frame" : c.frame_day ? `${dshort(c.frame_day)}, 11 AM` : "";
+    const img = c.frame ? `<a href="${BASE + c.frame}" target="_blank" rel="noopener" aria-label="Open the boxed frame from ${esc(c.name)}"><img loading="lazy" src="${BASE + c.frame}" alt="${esc(c.name)} camera with the people counted boxed" style="width:100%;height:100%;object-fit:cover;display:block;${c.empty ? "opacity:.55" : ""}"></a>` : `<span style="display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;color:#9FB2C1">Frame saved at 11 AM</span>`;
+    const badge = `<span class="sg" style="position:absolute;left:${phone ? 6 : 8}px;top:${phone ? 6 : 8}px;padding:${phone ? "1px 8px" : "2px 10px"};border-radius:999px;background:rgba(14,26,36,.85);font-weight:600;font-size:${phone ? 13 : 14}px;${c.empty || c.now == null ? "color:#9FB2C1" : ""}">${c.empty ? (phone ? "0" : "0 all day") : c.now == null ? "–" : c.now + (phone ? "" : " now")}</span>`;
+    const sub = c.empty ? (phone ? "no people in view" : "No people in view all day, so it doesn't move the count.") : phone ? (c.peak ? `peak ${c.peak[1]} at ${hmClock(c.peak[0]).replace(":00", "")}` : "no count yet") : [fl && c.frame_count != null ? `${fl}: ${c.frame_count} counted` : "", c.peak ? `peak ${c.peak[1]} at ${hmClock(c.peak[0])}` : ""].filter(Boolean).join(" · ");
+    return `<figure style="margin:0;display:flex;flex-direction:column;gap:${phone ? 6 : 8}px;min-width:0"><div style="position:relative;border-radius:${phone ? 12 : 14}px;overflow:hidden;aspect-ratio:16/9;background:#13283A">${img}${badge}</div><figcaption style="display:flex;flex-direction:column;gap:${phone ? 0 : 4}px;font-size:${phone ? 12 : 14}px"><span style="font-weight:600">${esc(c.name.replace(/, Center Village$/, ""))}</span><span style="font-size:12px;color:#9FB2C1">${sub}</span>${phone || c.empty ? "" : sparkHours(c.today, "mean")}</figcaption></figure>`; };
+  const cols = phone ? 2 : cams.length >= 4 ? 4 : 3;
+  const yd = crCompareOpts(k, iso).find(o => o[0] === "prev"), yv = yd ? (crDay(k, yd[1]) || {})[nowParts().hour] : null;
+  const right = `${n && n.mode === "normal" ? `usual while the lifts run: <b style="color:#EAF1F6">${n.normal}</b>` : n ? "provisional scale until 3 days of counts" : ""}${yv && yv.cams != null ? `${n ? " · " : ""}${esc(dayLong(yd[1]))} at this hour: <b style="color:#EAF1F6">${yv.cams}</b>` : ""}`;
+  return { total, sum: `${total} ${total === 1 ? "person" : "people"} on ${cams.length} cam${cams.length === 1 ? "" : "s"}`, right,
+    body: `${phone ? "" : `<p style="margin:0;color:#9FB2C1;font-size:13px">A people detector counts every camera each 15 minutes. Boxes show what it counted in the day's 11 AM frame; tap one to see it full size.</p>`}<div style="display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:${phone ? 10 : 16}px">${cams.map(tile).join("")}</div>${phone && right ? `<div style="font-size:12px;color:#9FB2C1">${right.replace(/<\/?b[^>]*>/g, "")}. Boxes show what the counter saw at 11 AM.</div>` : ""}` };
+}
+function crSeason(phone) {
+  const all = MKEYS.map(k => [k, (crData(k).season || []).slice(phone ? -30 : -45)]), mx = Math.max(1, ...all.flatMap(([, s]) => s.map(x => x[1]))), H = 36;
+  const first = all.map(([, s]) => s.length ? s[0][0] : null).filter(Boolean).sort()[0];
+  const rows = all.map(([k, s]) => { const last = s[s.length - 1], gain = s.length ? last[1] - s[0][1] : 0;
+    return `<div style="display:grid;grid-template-columns:${phone ? 76 : 96}px minmax(0,1fr) ${phone ? 70 : 120}px;gap:12px;align-items:end"><span style="font-weight:600">${esc(phone ? MTS[k].short : MTS[k].name)}</span><span style="display:flex;align-items:flex-end;gap:${phone ? 1 : 3}px;height:${H}px">${s.map(([d, o, t]) => `<i title="${dshort(d)}: ${o} of ${t}" style="display:block;flex:1;max-width:14px;border-radius:2px 2px 0 0;height:${o ? Math.max(3, Math.round(o / mx * H)) : 1}px;background:${o ? "#8C7FE0" : "#2C3554"}"></i>`).join("")}</span><span style="font-size:13px;color:#C9D6E0;text-align:right">${(() => { const Lv = crLifts(k); return Lv ? `${Lv.open} of ${Lv.total}${phone ? "" : " now"}` : last ? `${last[1]} of ${last[2]}` : "n/a"; })()}${!phone && gain ? ` <span style="color:#5BE3A1">+${gain}</span>` : ""}</span></div>`; }).join("");
+  return { sum: (() => { const c = all.find(([k]) => k === dest()); const s = c && c[1]; return s && s.length ? `${MTS[c[0]].name}: ${s[0][1]} to ${s[s.length - 1][1]} lifts since ${dayMed(s[0][0]).split(", ")[1]}` : "Lifts open by day"; })(),
+    body: `<div style="display:flex;flex-direction:column;gap:10px">${rows}</div><p style="margin:0;font-size:12px;color:#9FB2C1">Each bar is a day${first ? ` since ${esc(dayMed(first).replace(",", ""))}` : ""}, from the resorts' lift reports; taller is more lifts. The number is open right now${phone ? "" : ", and the gain since the first day"}.</p>` };
+}
+function crPatterns(k, iso, phone) {
+  const C = crData(k), days = Object.keys(C.days || {}).sort(), u = crUsual(k, iso), hs = phone ? [8, 9, 10, 11, 12, 13, 14, 15] : CR_HOURS.concat([]);
+  const cols = `${phone ? 46 : 64}px repeat(${hs.length},minmax(0,1fr))`;
+  const row = (lbl, day) => `<span>${lbl}</span>${hs.map(h => lvCell(day && day[h] ? day[h].level : null, phone ? 16 : 22)).join("")}`;
+  const grid = `<div style="display:grid;grid-template-columns:${cols};gap:${phone ? 3 : 4}px;align-items:center;font-size:${phone ? 11 : 12}px;color:#9FB2C1"><span></span>${hs.map(h => `<span style="text-align:center">${clockS(h)}</span>`).join("")}${days.map(d => row(dshort(d), C.days[d])).join("")}${u ? row(`Usual ${dayLong(iso).slice(0, 3)}`, u) : ""}</div>`;
+  const best = days.map(d => [d, crPeakRun(C.days[d])]).filter(x => x[1]).sort((a, b) => b[1].level - a[1].level || (b[1].to - b[1].from) - (a[1].to - a[1].from))[0];
+  const calm = days.filter(d => d < iso).map(d => [d, crPeakRun(C.days[d])]).filter(x => x[1]).sort((a, b) => a[1].level - b[1].level)[0];
+  const line = best ? `Busiest: ${dayLong(best[0])}, ${dayMed(best[0]).split(", ")[1]}, ${runTxt(best[1])}.${days.length >= 5 && calm && calm[0] !== best[0] ? ` Calmest: ${dayLong(calm[0])}, no worse than ${CROWD_WORD[calm[1].level]}.` : ""}` : "No crowd readings yet.";
+  return { sum: `${days.length} day${days.length === 1 ? "" : "s"} logged${best ? ` · busiest ${dshort(best[0])}` : ""}`,
+    body: `${grid}<p style="margin:0;font-size:13px;color:#C9D6E0">${esc(line)} ${days.length < 14 ? "Best day and best hour sharpen as weekends pile up." : ""}</p><p style="margin:0;font-size:12px;color:#9FB2C1">Each cell is the busiest reading that hour. Dashed: no reading.</p>` };
+}
+const CR_SRC = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 24px;font-size:13px;color:#9FB2C1">
+  <span><span style="color:#EAF1F6">Lift waits:</span> the Copper app (Copper) and the Ikon Pass app (the other three), every 15 min, 7 AM to 5 PM</span>
+  <span><span style="color:#EAF1F6">Lift states and holds:</span> each resort's lift report and the same apps; a change is logged as it happens</span>
+  <span><span style="color:#EAF1F6">Cameras:</span> resort webcams, people counted every 15 min, one boxed frame saved at 11 AM</span>
+  <span><span style="color:#EAF1F6">Road in:</span> TomTom speed on the last mile, with the weather's share taken off</span>
+  <span><span style="color:#EAF1F6">Parking:</span> A-Basin's lot page, every 30 min</span>
+  <span><span style="color:#EAF1F6">Wind:</span> the forecast's gusts for the next 24 hours</span></div>
+  <p style="margin:0;font-size:12px;color:#9FB2C1">Raw readings are in <a href="${REPO_URL}/tree/main/data/crowd">data/crowd</a> and <a href="${BASE}crowds.json">crowds.json</a>. More on the <a href="#data">Data tab</a>.</p>`;
+
+function renderCrowds() {
+  if (!CR || (Date.now() - CR_AT > 5 * 6e4 && !CR_BUSY)) loadCrowds();
+  if (!CR) return `<div class="skel">Loading crowds…</div>`;
+  const { iso, hour } = nowParts(), phone = isPhone(), k = dest(), M = MTS[k], cr = crowdOf(k), n = crNow(k) || {}, L = crLifts(k), w = crLongest(k);
+  const err = CR.error ? `<div class="err">Couldn't load the crowd details: ${esc(CR.error)}. The levels below come from the main data file.</div>` : "";
+  const hd = crHeadline(iso), hr = crHour(k, iso, hour, phone), cams = crCams(k, iso, phone), season = crSeason(phone), pat = crPatterns(k, iso, phone);
+  const holdsN = (crData(k).lifts || []).filter(l => (l.holds || []).length).length, yd = crCompareOpts(k, iso).find(o => o[0] === "prev");
+  const se = crData(k).season || [], ys = yd ? se.find(x => x[0] === yd[1]) : null, ts = se.find(x => x[0] === iso), dl = ys && ts ? ts[1] - ys[1] : 0;
+  const tr = crPeakRun(crDay(k, iso)), word = cr && cr.closed ? "Lifts closed" : crowdWord(cr);
+  const chips = [L ? `<span class="chip">${L.open} of ${L.total} lifts open</span>` : "", dl ? `<span class="chip">${Math.abs(dl)} ${dl > 0 ? "more" : "fewer"} than ${esc(dayLong(yd[1]))}</span>` : "",
+    (crData(k).lifts || []).length ? (holdsN ? `<span class="chip" style="border-color:#7A6A35;color:#FFC566">${holdsN} lift${holdsN > 1 ? "s" : ""} held today</span>` : `<span class="chip" style="border-color:#2E5C46;color:#5BE3A1">No holds today</span>`) : "",
+    tr ? `<span class="chip">${tr.level > 1 ? `Busiest so far: ${clock(tr.from)}` : "Light all day so far"}</span>` : "", snowOf(k).gust >= 30 ? `<span class="chip" style="border-color:#7A6A35;color:#FFC566">Gusts ${Math.round(snowOf(k).gust)} mph</span>` : ""].filter(Boolean).join("");
+  const why = crWhy(k), lifts = crLiftsBlock(k, phone);
+  if (phone) {
+    const closedMod = ["cr-hour", "cr-why", "cr-oth", "cr-season", "cr-pat", "cr-src"];
+    if (!store.get("crInit", false)) { closedMod.forEach(id => UI.closed.add(id)); store.set("closed", [...UI.closed]); store.set("crInit", true); }
+    const pills = `<div class="mpills vio" role="group" aria-label="Mountain">${MKEYS.map(kk => `<button data-crm="${kk}" class="${kk === k ? "on" : ""}" aria-pressed="${kk === k}">${esc(MTS[kk].short)}</button>`).join("")}</div>`;
+    const stat = (big, unit, sub) => `<div><div class="sg" style="font-size:20px;font-weight:600">${big}${unit ? `<span style="font-size:13px"> ${unit}</span>` : ""}</div><div style="font-size:12px;color:#9FB2C1">${sub}</div></div>`;
+    const cn = (n.signals || {}).cameras;
+    const hero = `<section class="card" style="background:#1A2240;border-color:#3B3A66;padding:16px" aria-label="${esc(M.name)} crowd"><div class="kick" style="color:#C1B6FF">${esc(M.name)} ${cr && cr.closed ? "today" : "right now"}</div>
+      <div style="display:flex;align-items:center;gap:12px">${meterBig(cr && !cr.closed && cr.level)}<h1 class="sg" style="margin:0;font-size:28px;line-height:1.1;font-weight:700">${word}</h1></div>
+      <p style="margin:0;color:#C9D6E0;font-size:13px">${esc([w ? `Longest wait ${waitTxt(w.min)} at ${w.lift}.` : "No lift posting a wait right now.", tr ? `Today: ${runTxt(tr, true)}.` : "", yd && crPeakRun(crDay(k, yd[1])) ? `${dayLong(yd[1])}: ${runTxt(crPeakRun(crDay(k, yd[1])))}.` : ""].filter(Boolean).join(" "))}</p>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stat(w ? (w.min < 10 ? r1(w.min) : Math.round(w.min)) : "–", w ? "min" : "", w ? "longest wait" : "no wait posted")}${stat(cn ? cn.n : "–", "", cn ? (cn.mode === "normal" ? `on cams, usual ${cn.normal}` : "on cams") : (crData(k).cams || []).length ? "cams: no count now" : "no cams")}${stat(L ? L.open : "–", L ? `of ${L.total}` : "", L && L.hold ? `lifts open, ${L.hold} held` : "lifts open")}</div></section>`;
+    const others = `<div style="display:flex;flex-direction:column">${MKEYS.filter(kk => kk !== k).map(kk => { const c2 = crowdOf(kk), w2 = crLongest(kk), L2 = crLifts(kk);
+      return `<button data-crm="${kk}" style="${HEADBTN};padding:10px 0;border-top:1px solid #22364A"><span style="flex:1;min-width:0"><b>${esc(MTS[kk].name)}</b><span style="display:block;font-size:12px;color:#9FB2C1">${L2 ? `${L2.open} of ${L2.total} lifts` : "no lift report"} · longest wait ${w2 ? waitTxt(w2.min) : "none posted"}</span></span>${meterBig(c2 && !c2.closed && c2.level, 8, 12)}<span style="width:74px;text-align:right;color:#C1B6FF;font-size:13px">${c2 && c2.closed ? "Closed" : crowdWord(c2)}</span></button>`; }).join("")}</div>`;
+    const oSum = (() => { const ws = MKEYS.filter(kk => kk !== k).map(kk => crowdOf(kk)); const same = ws.every(c => c && !c.closed && cr && c.level === cr.level); return same ? `Also ${word.toLowerCase()}` : MKEYS.filter(kk => kk !== k).map(kk => `${MTS[kk].short} ${crowdWord(crowdOf(kk)).toLowerCase()}`).join(", "); })();
+    return `${err}${pills}${hero}
+      ${pmod("cr-lifts", "Lifts", `${L ? `${L.open} of ${L.total} open` : "Lift report"}${holdsN ? ` · ${holdsN} held today` : " · no holds"}`, lifts, "Lifts")}
+      ${pmod("cr-cams", "Cameras", cams.sum, cams.body, "Cameras")}
+      ${pmod("cr-hour", "Today by hour", esc(hr.sum), `${hr.ctrls}${hr.body}`, "Today by hour")}
+      ${pmod("cr-why", `Why it's ${cr && cr.closed ? (n.level ? CROWD_WORD[n.level] : "closed") : word}`, "Lift waits and cameras lead; parking and the road count less", why, "Why")}
+      ${pmod("cr-oth", "Other mountains", esc(oSum), others, "Other mountains")}
+      ${pmod("cr-season", "The season so far", esc(season.sum), season.body, "Season")}
+      ${pmod("cr-pat", "Patterns", esc(pat.sum), pat.body, "Patterns")}
+      ${pmod("cr-src", "Where this comes from", "Resort apps, lift reports, webcams, TomTom, A-Basin's lot page", CR_SRC, "Sources")}`;
+  }
+  const card = (kick, title, body, right = "") => `<section class="card" style="padding:20px 24px"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div><div class="kick">${kick}</div><h3 class="sg" style="margin:4px 0 0;font-size:20px;font-weight:600">${title}</h3></div>${right}</div>${body}</section>`;
+  return `${err}<section style="display:flex;flex-direction:column;gap:6px"><div class="kick" style="color:#C1B6FF">Crowds ${MKEYS.every(kk => (crowdOf(kk) || {}).closed) ? "today" : "right now"}</div><h1 class="sg" style="margin:0;font-size:32px;line-height:1.1;font-weight:700">${esc(hd.h)}</h1><p style="margin:0;color:#9FB2C1;max-width:820px">${esc(hd.s)}</p></section>
+    ${crCompare(false)}
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px"><h2 class="sg" style="margin:0 8px 0 0;font-size:24px;font-weight:600">${esc(M.name)}</h2>${chips}</div>
+    <div class="pair"><div class="col">${card("How the call is made", `Why it's ${cr && cr.closed ? (n.level ? CROWD_WORD[n.level] : "closed") : word}`, why)}</div>
+      <div class="col">${card("Today by hour", (crData(k).cams || []).length && UI.crMet !== "wait" ? `People on ${esc(M.name)}'s cameras` : `Lift waits at ${esc(M.name)}`, hr.body, hr.ctrls)}</div></div>
+    ${card("Lift lines", `${esc(M.name)}'s lifts`, lifts, L ? `<span style="font-size:13px;color:#9FB2C1">${L.open} open${L.hold ? ` · <span style="color:#FFC566">${L.hold} on hold</span>` : ""} · ${L.total - L.open} closed</span>` : "")}
+    ${card("Webcam people count", (crData(k).cams || []).length ? `${cams.total} ${cams.total === 1 ? "person" : "people"} on ${esc(M.name)}'s cameras` : "No people-counting camera", cams.body, cams.right ? `<div style="font-size:13px;color:#9FB2C1">${cams.right}</div>` : "")}
+    <div class="pair"><div class="col">${card("The season so far", "Lifts open by day", season.body)}</div><div class="col">${card("Patterns", `${esc(M.name)}'s crowd by hour, last ${Object.keys(crData(k).days || {}).length} days`, pat.body)}</div></div>
+    <details class="card" style="padding:16px 24px"><summary style="cursor:pointer;font-weight:600">Where this comes from</summary><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">${CR_SRC}</div></details>`;
+}
+
 function renderData() {
   const m = D.model, conf = Math.round((m.confidence || 0) * 100), cov = m.coverage || {}, src = D.sources || {};
   const prev = PREV.data, days = m.days_logged || 0, errs = src.errors_48h || {}, errN = Object.values(errs).reduce((a, b) => a + b, 0);
@@ -1430,10 +1674,10 @@ function renderData() {
         return `<span class="muted">${esc(pb.pass.replace(" Base and Session", ""))}</span><span>${ours ? "No blackouts at Copper, Winter Park, A-Basin or Eldora" : `Blackouts ${esc(ds || "none left this season")}`}${mine ? "" : " · not your pass"}</span>`; }).join("")}
       <span class="muted">Seen so far</span><span>${Object.entries(m.conditions_seen || {}).filter(([, v]) => v.length).map(([k, v]) => `${v.length} ${k === "disrupted" ? "storm or closure" : k} weekend${v.length > 1 ? "s" : ""}`).join(", ") || "Nothing special yet"}</span></div>`;
   const FDESC = { "dashboard.json": ["Everything the page shows, one file · Every run", 1], travel: ["CDOT travel times · 15 min"], routes: [`TomTom trip times, every route · 15 min, ${ttHours()}`], routes_derived: ["I-25 direct, built from CDOT's I-70 sensors and the I-25 stretch other routes time · 15 min", 1], "cdot_coverage.json": ["What CDOT's free feeds cover beyond I-70 · Once, Nov 29", 1], speed: ["Speeds by stretch · 15 min"], forecast: ["NWS forecasts as issued · Hourly"],
-    snotel: ["Snow depth and temps · Hourly"], outlook: ["Five-model snow outlook · Every 3 hours"], history: ["Delay by hour, every day · Daily"], "traffic_model.json": ["Model, coverage and grades · Daily"], crowd: ["Crowd readings by source · 30 min", 1],
+    snotel: ["Snow depth and temps · Hourly"], outlook: ["Five-model snow outlook · Every 3 hours"], history: ["Delay by hour, every day · Daily"], "traffic_model.json": ["Model, coverage and grades · Daily"], crowd: ["Crowd readings by source, lift waits and each lift's state changes · 15 min", 1], "crowds.json": ["Crowds tab: lifts, waits, holds, cameras and crowd by hour · Every run", 1],
     "daily_predictions.json": ["Each day's forecast and its grade · Daily", 1], errors: ["Every failed fetch · As they happen"], events: ["COtrip closures and traction laws · 15 min"], road_conditions: ["CDOT road surface reports · When they change"], resort_status: ["Lifts and trails · Twice a day"],
     "cameras.json": ["COtrip camera list · Daily"], "calendar.json": ["Holidays, breaks and blackouts"], "resort_status.json": ["Latest lifts and trails"], "routes_now.json": ["Latest trip times with route shapes · 15 min"], "outlook.json": ["Latest five-model outlook"], "recent.json": ["Last 14 days, by hour"], "state.json": ["Logger state between runs"], "goi70.json": ["GoI70 forecasts as issued, past seasons from the Wayback Machine, and grades · Every 3 hours", 1] };
-  const ORDER = ["dashboard.json", "travel", "routes", "speed", "forecast", "snotel", "outlook", "history", "traffic_model.json", "crowd", "daily_predictions.json", "goi70.json", "errors"];
+  const ORDER = ["dashboard.json", "travel", "routes", "speed", "forecast", "snotel", "outlook", "history", "traffic_model.json", "crowd", "crowds.json", "daily_predictions.json", "goi70.json", "errors"];
   const fkey = pth => FDESC[pth] ? pth : pth.split("/")[0];
   const flist = [{ path: "dashboard.json", bytes: null }].concat((D.files || []).filter(f => /\.[a-z]+$/.test(f.path) && f.path !== "dashboard.json"))
     .filter(f => ORDER.includes(fkey(f.path))).sort((a, b) => ORDER.indexOf(fkey(a.path)) - ORDER.indexOf(fkey(b.path)) || a.path.localeCompare(b.path));
@@ -1491,11 +1735,11 @@ const openSheet = (html, full) => { $("sheetpane").innerHTML = html; $("sheet").
 let histData = null;
 function render() {
   const tab = (location.hash || "#today").slice(1);
-  UI.tab = ["today", "week", "history", "data"].includes(tab) ? tab : "today";
+  UI.tab = ["today", "week", "history", "crowds", "data"].includes(tab) ? tab : "today";
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + UI.tab));
   const { hour } = nowParts();
   const fresh = (Date.now() - Date.parse(D.updated)) / 6e4 < 40, { iso: tIso } = nowParts();
-  $("sub").innerHTML = UI.tab === "today" ? `<span style="width:7px;height:7px;border-radius:50%;background:${fresh ? "#3DD68C" : "#F5B841"}" title="${fresh ? "Live" : "Data is more than 40 minutes old"}"></span>${dayMed(tIso).replace(",", "")} · ${fmtTime(D.updated)} · ${seasonWord(tIso)}` : UI.tab === "week" ? `${dayMed(tIso).replace(",", "")} · forecast from ${fmtTime((D.outlook || {}).updated)}` : UI.tab === "history" ? "History · logged data" : "Data · model, sources and files";
+  $("sub").innerHTML = UI.tab === "today" ? `<span style="width:7px;height:7px;border-radius:50%;background:${fresh ? "#3DD68C" : "#F5B841"}" title="${fresh ? "Live" : "Data is more than 40 minutes old"}"></span>${dayMed(tIso).replace(",", "")} · ${fmtTime(D.updated)} · ${seasonWord(tIso)}` : UI.tab === "week" ? `${dayMed(tIso).replace(",", "")} · forecast from ${fmtTime((D.outlook || {}).updated)}` : UI.tab === "history" ? "History · logged data" : UI.tab === "crowds" ? `Crowds · ${CR && CR.updated ? "updated " + fmtTime(CR.updated) : "lift lines, lifts and cameras"}` : "Data · model, sources and files";
   $("bell").style.display = UI.tab === "today" ? "" : "none"; $("belldot").style.display = powderPick() ? "" : "none";
   if (UI.tab === "week" && !UI.weekDay) { const wd = weekDays(); UI.weekDay = wd[0]; }
   const wIso = UI.weekDay || nowParts().iso, lift = liftFor(wIso);
@@ -1507,6 +1751,7 @@ function render() {
     else if (UI.tab === "week") html = renderWeek();
     else if (UI.tab === "history") { if (!UI.histDay) UI.histDay = addDays(nowParts().iso, -1); html = renderHistory(histData && histData.iso === UI.histDay ? histData : null);
       if (!histData || histData.iso !== UI.histDay) loadHistory(UI.histDay).then(h => { histData = { iso: UI.histDay, ...h }; if (UI.tab === "history") render(); }); }
+    else if (UI.tab === "crowds") html = renderCrowds();
     else html = renderData();
   } catch (e) { console.error(e); html = `<div class="err">Something broke drawing this tab: ${esc(e.message)}. The data loaded fine; this is a page bug.</div>`; }
   $("main").innerHTML = `<div style="display:flex;flex-direction:column;gap:${isPhone() ? 14 : 20}px">${html}</div>`;
@@ -1515,7 +1760,7 @@ function render() {
 // Rows that act as buttons (role="button" on a li or div) answer Enter and Space like buttons do.
 document.addEventListener("keydown", ev => { const t = ev.target; if ((ev.key === "Enter" || ev.key === " ") && t && t.getAttribute && t.getAttribute("role") === "button" && t.tagName !== "BUTTON") { ev.preventDefault(); t.click(); } });
 document.addEventListener("click", ev => {
-  const t = ev.target.closest("[data-hgo],[data-wcell],[data-pick],[data-dest],[data-win],[data-compare],[data-dismiss],[data-goweek],[data-settings],[data-ph],[data-mapmode],[data-tog],[data-dir],[data-m],[data-day],[data-wdir],[data-cm],[data-hday],[data-hdir],[data-hm],[data-close],[data-alert],[data-pass],[data-flip],[data-season],.bars i[data-h]");
+  const t = ev.target.closest("[data-hgo],[data-wcell],[data-pick],[data-dest],[data-win],[data-compare],[data-dismiss],[data-goweek],[data-settings],[data-ph],[data-mapmode],[data-tog],[data-dir],[data-m],[data-day],[data-wdir],[data-cm],[data-crm],[data-crcmp],[data-crmet],[data-crgo],[data-hday],[data-hdir],[data-hm],[data-close],[data-alert],[data-pass],[data-flip],[data-season],.bars i[data-h]");
   if (!t) return;
   const d = t.dataset;
   if (d.tog) { if (!isPhone()) return; const sec = $("m-" + d.tog); const c = !sec.classList.contains("closed"); sec.classList.toggle("closed", c); t.setAttribute("aria-expanded", !c); c ? UI.closed.add(d.tog) : UI.closed.delete(d.tog); store.set("closed", [...UI.closed]); return; }
@@ -1536,6 +1781,10 @@ document.addEventListener("click", ev => {
   else if (d.day) { UI.weekDay = d.day; UI.crowdM = null; }
   else if (d.wdir) UI.weekDir = d.wdir;
   else if (d.cm) { setDest(d.cm); UI.crowdM = null; }
+  else if (d.crm) { setDest(d.crm); UI.crCmp = null; }
+  else if (d.crcmp) UI.crCmp = d.crcmp;
+  else if (d.crmet) UI.crMet = d.crmet;
+  else if (d.crgo) { ev.preventDefault(); setDest(d.crgo); location.hash = "#crowds"; return; }
   else if (d.hday) { UI.histDay = addDays(UI.histDay, +d.hday); }
   else if (d.hdir) UI.histDir = d.hdir;
   else if (d.hm) setDest(d.hm);
@@ -1569,6 +1818,7 @@ async function load(first) {
     if (D && fresh.updated === D.updated) return;
     D = fresh; MAP = MAPDATA;
     render();
+    if (UI.tab === "crowds") loadCrowds();
     if (first) {
       // Remember what you saw, for "since you last looked" (only once you've been away 30 minutes).
       const prev = store.get("snap", null);
