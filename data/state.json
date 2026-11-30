@@ -5,7 +5,7 @@
  "cdot_coverage_v": 1,
  "crowd_now": {
   "abasin": {
-   "at": "2026-11-30T08:00:59-07:00",
+   "at": "2026-11-30T08:16:03-07:00",
    "level": 1,
    "lifts": {
     "open": 0,
@@ -13,11 +13,11 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-30T08:00:59-07:00",
+     "at": "2026-11-30T08:16:03-07:00",
      "cams": 1,
      "counts": 3,
      "days": 2,
-     "latest": 5,
+     "latest": 6,
      "level": 1,
      "mode": "provisional",
      "n": 5,
@@ -47,7 +47,7 @@
    ]
   },
   "copper": {
-   "at": "2026-11-30T08:00:59-07:00",
+   "at": "2026-11-30T08:16:03-07:00",
    "level": 1,
    "lifts": {
     "open": 5,
@@ -55,15 +55,15 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-30T08:00:59-07:00",
+     "at": "2026-11-30T08:16:03-07:00",
      "cams": 4,
      "counts": 3,
      "days": 2,
-     "latest": 5,
+     "latest": 10,
      "level": 1,
      "mode": "provisional",
-     "n": 4,
-     "per_cam": 2.0
+     "n": 5,
+     "per_cam": 2.5
     },
     "road": {
      "at": "2026-11-30T08:00:59-07:00",
@@ -72,9 +72,9 @@
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.01,
+      "down": 0.05,
       "name": "I-70 Frisco to Copper",
-      "up": 0.09
+      "up": 0.11
      },
      "weather": false
     }
@@ -84,7 +84,7 @@
    ]
   },
   "eldora": {
-   "at": "2026-11-30T08:00:59-07:00",
+   "at": "2026-11-30T08:16:03-07:00",
    "level": 1,
    "lifts": {
     "open": 2,
@@ -105,7 +105,7 @@
    ]
   },
   "winterpark": {
-   "at": "2026-11-30T08:00:59-07:00",
+   "at": "2026-11-30T08:16:03-07:00",
    "level": 1,
    "lifts": {
     "open": 1,
@@ -113,11 +113,11 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-30T08:00:59-07:00",
+     "at": "2026-11-30T08:16:03-07:00",
      "cams": 2,
      "counts": 3,
      "days": 1,
-     "latest": 1,
+     "latest": 2,
      "level": 1,
      "mode": "provisional",
      "n": 2,
@@ -2549,6 +2549,90 @@
    "title": "I-70 eastbound: Road maintenance operations.",
    "type": "routine"
   },
+  "roadWork:CDOT-36677699437BOTH": {
+   "began": "2026-12-04T08:00:00-07:00",
+   "class": "roadWork",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36677699437BOTH",
+   "lat": 37.23363,
+   "lon": -107.86668,
+   "mp_end": 92.01325628664806,
+   "mp_start": 86.00042707324741,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 in both directions: Right lane closed.",
+   "type": "routine"
+  },
+  "roadWork:CDOT-36677699455BOTH": {
+   "began": "2026-12-05T08:00:00-07:00",
+   "class": "roadWork",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36677699455BOTH",
+   "lat": 37.23363,
+   "lon": -107.86668,
+   "mp_end": 92.01325628664806,
+   "mp_start": 86.00042707324741,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 in both directions: Right lane closed.",
+   "type": "routine"
+  },
+  "roadWork:CDOT-36677699473BOTH": {
+   "began": "2026-11-30T08:00:00-07:00",
+   "class": "roadWork",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36677699473BOTH",
+   "lat": 37.23363,
+   "lon": -107.86668,
+   "mp_end": 92.01325628664806,
+   "mp_start": 86.00042707324741,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 in both directions: Right lane closed.",
+   "type": "routine"
+  },
+  "roadWork:CDOT-36677699491BOTH": {
+   "began": "2026-12-01T08:00:00-07:00",
+   "class": "roadWork",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36677699491BOTH",
+   "lat": 37.23363,
+   "lon": -107.86668,
+   "mp_end": 92.01325628664806,
+   "mp_start": 86.00042707324741,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 in both directions: Right lane closed.",
+   "type": "routine"
+  },
+  "roadWork:CDOT-36677699521BOTH": {
+   "began": "2026-12-02T08:00:00-07:00",
+   "class": "roadWork",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36677699521BOTH",
+   "lat": 37.23363,
+   "lon": -107.86668,
+   "mp_end": 92.01325628664806,
+   "mp_start": 86.00042707324741,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 in both directions: Right lane closed.",
+   "type": "routine"
+  },
+  "roadWork:CDOT-36677699556BOTH": {
+   "began": "2026-12-03T08:00:00-07:00",
+   "class": "roadWork",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36677699556BOTH",
+   "lat": 37.23363,
+   "lon": -107.86668,
+   "mp_end": 92.01325628664806,
+   "mp_start": 86.00042707324741,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 in both directions: Right lane closed.",
+   "type": "routine"
+  },
   "winterDriving:COSEG-522873": {
    "began": "2026-11-27T08:20:26.903000-07:00",
    "class": "winterDriving",
@@ -2727,7 +2811,7 @@
  },
  "goi70_last": "2026-11-30T12:31:02+00:00",
  "history_v": 5,
- "last_run": "2026-11-30T08:00:59-07:00",
+ "last_run": "2026-11-30T08:16:03-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-30": {
@@ -3453,11 +3537,11 @@
   "483": "3 - dry",
   "484": "3 - dry",
   "485": "3 - dry",
-  "486": "4s-9 - wet in areas, icy spots",
+  "486": "9 - icy spots",
   "489": "3 - dry",
   "49": "1 - high wind; 14 - drifting snow; 9 - icy spots",
   "490": "4s - wet in areas; 9 - icy spots",
-  "491": "4s-9 - wet in areas, icy spots",
+  "491": "9 - icy spots",
   "492": "3 - dry",
   "501": "3 - dry",
   "516": "3 - dry",
@@ -3468,7 +3552,7 @@
   "98": "3 - dry"
  },
  "snotel_last": {
-  "abasin": "2026-11-30 06:00",
+  "abasin": "2026-11-30 07:00",
   "aspen": "2026-11-30 06:00",
   "beavercreek": "2026-11-30 06:00",
   "breck": "2026-11-30 06:00",
@@ -3478,7 +3562,7 @@
   "echo": "2026-11-30 06:00",
   "eldora": "2026-11-30 06:00",
   "granby": "2026-11-30 06:00",
-  "keystone": "2026-11-30 06:00",
+  "keystone": "2026-11-30 07:00",
   "loveland": "2026-11-30 06:00",
   "monarch": "2026-11-30 06:00",
   "powderhorn": "2026-11-30 06:00",
@@ -3746,8 +3830,8 @@
  ],
  "tomtom_crowd_last": "2026-11-30T15:00:59+00:00",
  "tomtom_flow_last": "2026-11-30T15:00:59+00:00",
- "tomtom_routing_last": "2026-11-30T15:00:59+00:00",
- "tomtom_tiles_last": "2026-11-30T15:00:59+00:00",
+ "tomtom_routing_last": "2026-11-30T15:16:03+00:00",
+ "tomtom_tiles_last": "2026-11-30T15:16:03+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-11": 212
@@ -3756,10 +3840,10 @@
    "2026-11": 4436
   },
   "routing": {
-   "2026-11": 5087
+   "2026-11": 5092
   },
   "tiles": {
-   "2026-11": 1634
+   "2026-11": 1672
   }
  },
  "traffic_model_last": "2026-11-30T14:15:58+00:00",
