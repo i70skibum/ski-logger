@@ -400,11 +400,13 @@ function dayScore(k, iso) {
 const crowdEst = iso => { const p = dayProfile(iso).upPeak; return Math.min(4, 1 + (p >= 8) + (p >= 18) + (p >= 28)); };
 
 // ---- Collapsible modules ------------------------------------------------------------------------------------
+// Text of an HTML snippet, so the phone header can skip a right-hand label that only repeats the summary.
+const plain = h => String(h || "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 function mod(id, title, summary, body, opts = {}) {
   const closed = UI.closed.has(id);
   const head = opts.call
     ? `<button class="mhead" data-tog="${id}" aria-expanded="${!closed}"><span class="ttl" style="display:flex;flex-direction:column;gap:10px">${opts.kick}${title}</span><span class="pip k"></span></button>`
-    : isPhone() ? `<button class="mhead" data-tog="${id}" aria-expanded="${!closed}"><span class="ttl"><span class="sg" style="display:block;font-size:20px;font-weight:600">${title}</span>${summary ? `<span class="sum">${summary}</span>` : ""}</span>${opts.right || ""}<span class="pip"></span></button>`
+    : isPhone() ? `<button class="mhead" data-tog="${id}" aria-expanded="${!closed}"><span class="ttl"><span class="sg" style="display:block;font-size:20px;font-weight:600">${title}</span>${summary ? `<span class="sum">${summary}</span>` : ""}</span>${opts.right && plain(opts.right) !== plain(summary) ? opts.right : ""}<span class="pip"></span></button>`
     : `<div class="mhead" style="align-items:center"><span class="ttl"><span class="sg" style="display:block;font-size:20px;font-weight:600">${title}</span></span>${opts.right || ""}</div>`;
   return `<section class="card${opts.cls ? " " + opts.cls : ""}${closed ? " closed" : ""}" id="m-${id}" aria-label="${esc(opts.label || id)}">${head}<div class="mbody">${body}</div></section>`;
 }
@@ -1389,16 +1391,23 @@ function renderData() {
     <div class="row small muted" style="gap:14px;flex-wrap:wrap"><span class="row" style="gap:6px"><span style="width:14px;height:3px;background:#7FD1FF"></span>Logged</span><span class="row" style="gap:6px"><span style="width:14px;border-top:2px dashed #7FD1FF"></span>Projected</span><span class="row" style="gap:6px"><span style="width:12px;height:10px;background:rgba(245,184,65,.25)"></span>Holidays and breaks (don't count)</span></div>`;
   // Coverage grid
   const cell = (n, col = "#7FD1FF") => `<span title="${n} of 6 days" style="position:relative;display:flex;align-items:center;justify-content:center;height:28px;border-radius:8px;background:#1A2A38;overflow:hidden"><span style="position:absolute;left:0;top:0;bottom:0;width:${Math.round(Math.min(n, 6) / 6 * 100)}%;background:${col};opacity:.35"></span><span style="position:relative;font-size:12px;font-weight:600;color:${n ? "#EAF1F6" : "#5A7184"}">${n}/6</span></span>`;
-  const rcount = w => Object.values(m.routes || {}).map(r => ((r.coverage || {})[w] || {}).n || 0);
-  const altN = dow => dow === 5 ? Math.min(...rcount("sat_am")) : dow === 6 ? Math.min(...rcount("sun_am")) : 0;
+  // Alternates: a day counts only when every side road covered it (the logger's routes[].days, Nov 29, 2026).
+  const rvals = Object.values(m.routes || {}), rmin = f => rvals.length ? Math.min(...rvals.map(f)) : 0;
+  const rcount = w => rvals.map(r => ((r.coverage || {})[w] || {}).n || 0);
+  const altN = dow => rvals.length && rvals.every(r => r.days) ? rmin(r => r.days.dow[dow] || 0) : dow === 5 ? Math.min(...rcount("sat_am")) : dow === 6 ? Math.min(...rcount("sun_am")) : 0;
+  const altSpecial = t => rvals.length && rvals.every(r => r.days) ? rmin(r => r.days.special[t] || 0) : t === "powder" ? 0 : special(t);
   const special = t => ((m.day_types || {})[t] || {}).days ? m.day_types[t].days.length : 0;
-  const crowdDays = 0, phone = isPhone(), ccols = phone ? 1 : 4;
+  // Crowd: days the crowd log covered the lift day, per mountain (the logger's crowd_coverage); the phone's one column is the fewest of the four.
+  const CC = m.crowd_coverage || {}, phone = isPhone(), ccols = phone ? 1 : 4;
+  const crowdN = (k, dow, t) => { const c = CC[k]; return !c ? 0 : t ? ((c.special || {})[t] || 0) : ((c.dow || [])[dow] || 0); };
+  const crowdCells = (dow, t) => phone ? [Math.min(...MKEYS.map(k => crowdN(k, dow, t)))] : MKEYS.map(k => crowdN(k, dow, t));
   const gtc = `grid-template-columns:${phone ? "96px" : "130px"} repeat(${2 + ccols},minmax(0,1fr))`;
-  const rows = [["Mon", 0], ["Tue", 1], ["Wed", 2], ["Thu", 3], ["Fri", 4], ["Sat", 5], ["Sun", 6]].map(([n, d]) => [n, (cov[d + "-amW"] || {}).n || 0, altN(d)])
-    .concat([null, ["Holiday", special("holiday"), special("holiday")], ["School break", special("break"), special("break")], ["Storm or closure", special("disrupted"), special("disrupted")], ["Powder day", ((m.conditions_seen || {}).powder || []).length, 0]]);
+  const rows = [["Mon", 0], ["Tue", 1], ["Wed", 2], ["Thu", 3], ["Fri", 4], ["Sat", 5], ["Sun", 6]].map(([n, d]) => [n, (cov[d + "-amW"] || {}).n || 0, altN(d), crowdCells(d)])
+    .concat([null, ...[["Holiday", "holiday"], ["School break", "break"], ["Storm or closure", "disrupted"]].map(([n, t]) => [n, special(t), altSpecial(t), crowdCells(null, t)]),
+      ["Powder day", ((m.conditions_seen || {}).powder || []).length, altSpecial("powder"), crowdCells(null, "powder")]]);
   const grp = `<div style="display:grid;${gtc};gap:4px;font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink2)"><span></span><span style="grid-column:span 2;text-align:center;border-bottom:1px solid var(--line);padding-bottom:3px">TRAFFIC</span><span style="grid-column:span ${ccols};text-align:center;border-bottom:1px solid var(--line);padding-bottom:3px;color:var(--violett)">CROWD</span></div>`;
   const grid = grp + `<div style="display:grid;${gtc};gap:4px;font-size:12px;font-weight:600;color:var(--ink2)"><span></span><span style="text-align:center">I-70</span><span style="text-align:center">Alternates</span>${phone ? '<span style="text-align:center">Crowd</span>' : MKEYS.map(k => `<span style="text-align:center;color:var(--violett)">${esc(MTS[k].short)}</span>`).join("")}</div>` +
-    rows.map(r => r ? `<div style="display:grid;${gtc};gap:4px;align-items:center"><span style="font-size:13px">${r[0]}</span>${cell(r[1])}${cell(r[2])}${[...Array(ccols)].map(() => cell(crowdDays, "#8C7FE0")).join("")}</div>` : `<div style="height:1px;background:var(--line);margin:4px 0"></div>`).join("");
+    rows.map(r => r ? `<div style="display:grid;${gtc};gap:4px;align-items:center"><span style="font-size:13px">${r[0]}</span>${cell(r[1])}${cell(r[2])}${r[3].map(n => cell(n, "#8C7FE0")).join("")}</div>` : `<div style="height:1px;background:var(--line);margin:4px 0"></div>`).join("");
   // Sources
   const age = iso => iso ? (Date.now() - Date.parse(iso)) / 6e4 : null;
   const tt = src.tomtom_use || {}, month = nowParts().iso.slice(0, 7);
@@ -1434,7 +1443,7 @@ function renderData() {
   const L = mod("since", "Since you last looked", prev ? `Since ${fmtDayTime(prev.at)}` : `${days} days logged`, since, { label: "Since you last looked", right: prev ? `<span style="font-size:12px;color:#9FB2C1">Since ${esc(fmtDayTime(prev.at))}</span>` : "" }) +
     mod("smart", "How smart is it", `Traffic ${conf}% · Routes ${rconf}% · Crowd ${crowdOn ? 1 : 0}%`, smart, { label: "How smart is it" });
   const R2 = mod("prog", "Training progress", `${conf}% today${eta ? " · 100% around " + dayMed(eta).replace(/^\w+, /, "") : ""}`, prog + `<p class="small muted" style="margin:0">Only typical days count toward the weekly pattern, so holidays and breaks pause it.</p>`, { label: "Training progress", right: `<span style="font-size:12px;color:#9FB2C1">Traffic, I-70</span>` });
-  const COV = mod("cov", "Coverage", "Days logged of 6 needed", `<div style="display:flex;flex-direction:column;gap:4px">${grid}</div><p class="small muted" style="margin:0">Weekdays count only typical days. A special day seen fewer than 6 times is capped at 25% confidence.${((m.conditions_seen || {}).powder || []).length ? "" : " Not seen yet: a powder day."}</p>`, { label: "Coverage", right: `<span style="font-size:12px;color:#9FB2C1">Days logged of 6 needed</span>` });
+  const COV = mod("cov", "Coverage", "Days logged of 6 needed", `<div style="display:flex;flex-direction:column;gap:4px">${grid}</div><p class="small muted" style="margin:0">Weekdays count only typical days. Alternates count a day once every side road was timed through it; ${phone ? "crowd" : "each crowd column"} once ${phone ? "all four mountains were" : "the mountain was"} logged through the lift day. A special day seen fewer than 6 times is capped at 25% confidence.${((m.conditions_seen || {}).powder || []).length ? "" : " Not seen yet: a powder day."}</p>`, { label: "Coverage", right: `<span style="font-size:12px;color:#9FB2C1">Days logged of 6 needed</span>` });
   const SRC = mod("src", "Sources", `Last run ${fmtTime(src.last_run)}`, `<ul class="plain">${srcRows}</ul><a href="${BASE}errors/${month}.csv" class="small" style="font-weight:600">Error log ›</a>`, { label: "Sources", right: `<span style="font-size:12px;color:#9FB2C1">Last run ${fmtTime(src.last_run)}</span>` });
   const CAL = mod("cal", "Calendar and conditions", up.length ? `Next: ${up[0][2]}, ${dayMed(up[0][0])}` : "", cal, { label: "Calendar and conditions" });
   const FILES = mod("files", "Files", `${(D.files || []).length + 1} files · download any or all`, files, { label: "Files", right: `<a href="${REPO_URL}/archive/refs/heads/main.zip" style="font-size:12px;font-weight:600">Download all (.zip)</a>` });
