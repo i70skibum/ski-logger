@@ -7405,7 +7405,7 @@
     "minutes": 31.3,
     "free_min": 31.6,
     "detour": false,
-    "at": "2026-11-30T09:31:03-07:00",
+    "at": "2026-11-30T09:46:02-07:00",
     "line": [
      [
       39.76107,
@@ -8569,10 +8569,10 @@
    },
    "E": {
     "delay_min": 0.0,
-    "minutes": 31.5,
+    "minutes": 31.6,
     "free_min": 31.7,
     "detour": false,
-    "at": "2026-11-30T09:31:03-07:00",
+    "at": "2026-11-30T09:46:02-07:00",
     "line": [
      [
       39.88623,
@@ -9321,7 +9321,7 @@
       "to": "empire",
       "key": "empire>winterpark",
       "km": 38.7,
-      "minutes": 31.5,
+      "minutes": 31.6,
       "free_min": 31.7,
       "delay_min": 0.0,
       "jam_min": 0.0,
@@ -13912,7 +13912,7 @@
     "minutes": 70.3,
     "free_min": 66.9,
     "detour": false,
-    "at": "2026-11-30T09:31:03-07:00",
+    "at": "2026-11-30T09:46:02-07:00",
     "line": [
      [
       39.75702,
@@ -15281,8 +15281,8 @@
       "to": "boulder",
       "key": "i25i70>boulder",
       "km": 39.2,
-      "minutes": 25.1,
-      "free_min": 25.1,
+      "minutes": 25.0,
+      "free_min": 25.0,
       "delay_min": 0.0,
       "jam_min": 0.0,
       "line": [
@@ -15521,9 +15521,9 @@
       "to": "nederland",
       "key": "boulder>nederland",
       "km": 26.9,
-      "minutes": 25.9,
+      "minutes": 26.0,
       "free_min": 25.4,
-      "delay_min": 0.5,
+      "delay_min": 0.6,
       "jam_min": 0.0,
       "line": [
        [
@@ -27078,11 +27078,11 @@
   "sixth": {
    "name": "6th Ave (US 6) from Coors Field to Golden",
    "E": {
-    "delay_min": 1.7,
-    "minutes": 27.0,
+    "delay_min": 1.6,
+    "minutes": 26.9,
     "free_min": 25.3,
     "detour": false,
-    "at": "2026-11-30T09:31:03-07:00",
+    "at": "2026-11-30T09:46:02-07:00",
     "line": [
      [
       39.74245,
@@ -27379,8 +27379,8 @@
       "to": "us6",
       "key": "us6>golden",
       "km": 7.2,
-      "minutes": 5.9,
-      "free_min": 5.9,
+      "minutes": 6.0,
+      "free_min": 6.0,
       "delay_min": 0.0,
       "jam_min": 0.0,
       "line": [
@@ -27503,9 +27503,9 @@
       "to": "i25",
       "key": "i25>us6",
       "km": 15.8,
-      "minutes": 12.0,
+      "minutes": 12.1,
       "free_min": 11.9,
-      "delay_min": 0.1,
+      "delay_min": 0.2,
       "jam_min": 0.0,
       "line": [
        [
@@ -27587,9 +27587,9 @@
       "to": "coors",
       "key": "coors>i25",
       "km": 6.5,
-      "minutes": 9.1,
-      "free_min": 7.5,
-      "delay_min": 1.6,
+      "minutes": 8.9,
+      "free_min": 7.4,
+      "delay_min": 1.5,
       "jam_min": 0.0,
       "line": [
        [
@@ -27725,10 +27725,10 @@
    "points_at": "2026-11-30T09:31:03-07:00",
    "W": {
     "delay_min": 1.5,
-    "minutes": 31.0,
+    "minutes": 31.1,
     "free_min": 29.6,
     "detour": false,
-    "at": "2026-11-30T09:31:03-07:00",
+    "at": "2026-11-30T09:46:02-07:00",
     "line": [
      [
       39.75702,
@@ -28085,8 +28085,8 @@
       "to": "i25",
       "key": "coors>i25",
       "km": 4.6,
-      "minutes": 9.6,
-      "free_min": 8.1,
+      "minutes": 9.7,
+      "free_min": 8.2,
       "delay_min": 1.5,
       "jam_min": 0.0,
       "line": [
@@ -28490,7 +28490,7 @@
     "free_min": 32.2,
     "delay_min": 2.2,
     "detour": false,
-    "at": "2026-11-30T09:31:03-07:00",
+    "at": "2026-11-30T09:46:02-07:00",
     "derived": "tomtom:eldora_boulder + tomtom:canyon + cdot:golden_us6 + cdot:us6_floyd",
     "segs": [
      {
@@ -28533,20 +28533,20 @@
    "points": [],
    "points_at": "2026-11-30T09:31:03-07:00",
    "E": {
-    "minutes": 37.6,
+    "minutes": 36.6,
     "free_min": 34.8,
-    "delay_min": 2.8,
+    "delay_min": 1.8,
     "detour": false,
-    "at": "2026-11-30T09:31:03-07:00",
+    "at": "2026-11-30T09:46:02-07:00",
     "derived": "tomtom:canyon + cdot:golden_us6 + cdot:us6_floyd",
     "segs": [
      {
       "from": "floyd",
       "to": "us6",
       "key": "us6>floyd",
-      "minutes": 17.3,
+      "minutes": 16.3,
       "free_min": 16.3,
-      "delay_min": 1.0
+      "delay_min": 0
      },
      {
       "from": "us6",
@@ -29933,12 +29933,12 @@
    "points_at": "2026-11-30T09:31:03-07:00"
   }
  },
- "updated": "2026-11-30T09:31:03-07:00",
+ "updated": "2026-11-30T09:46:02-07:00",
  "tomtom_use": {
-  "crowd": 220,
+  "crowd": 224,
   "flow": 4484,
-  "routing": 5138,
-  "tiles": 1824
+  "routing": 5143,
+  "tiles": 1862
  },
  "tomtom_caps": {
   "routing": 19000,
