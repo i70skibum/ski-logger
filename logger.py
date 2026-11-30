@@ -3759,7 +3759,7 @@ def log_lift_waits(state):
             top = max(mins, key=lambda w: w[1])
             b, p, s_ = WAIT_LEVELS
             rows.append([NOW_ISO, rk, "app_waits", round(avg, 1), "min avg", 1 if avg < b else 2 if avg < p else 3 if avg < s_ else 4,
-                         f"longest {top[1]:g} min at {top[0]}; {len(mins)} lifts; {a['app']}"])
+                         f"longest {top[1]:.1f} min at {top[0]}; {len(mins)} lifts; {a['app']}"])
         done.append(f"{rk} app: {len(shown)} waits")
     append_rows("crowd", ["snapshot_time", "resort", "source", "value", "unit", "level", "detail"], rows)
     return "; ".join(done)
