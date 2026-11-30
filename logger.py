@@ -4802,7 +4802,7 @@ def build_crowds_page(state):
         cn = crowd_now.get(rk) or {}
         if cn.get("lifts"):
             o, t = cn["lifts"]["open"], cn["lifts"]["total"]
-            if tod not in se or o > se[tod][0] or (LN.get("at") or "")[:10] == tod:
+            if tod not in se:          # the lift report's count when it has today (same source as the other days)
                 se[tod] = [o, t]
         out["mountains"][rk] = {"now": cn, "lifts": lifts, "lifts_at": LN.get("at"), "app": LN.get("app"), "cams": cam_list,
                                 "days": days, "usual": usual, "season": sorted([d, *v] for d, v in se.items() if d >= f"{today.year if today.month >= 9 else today.year - 1}-10-01")}
