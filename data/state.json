@@ -5,88 +5,86 @@
  "cdot_coverage_v": 1,
  "crowd_now": {
   "abasin": {
-   "at": "2026-11-29T16:15:55-07:00",
-   "level": 2,
+   "at": "2026-11-30T07:01:04-07:00",
+   "level": 1,
    "lifts": {
     "open": 0,
     "total": 7
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T16:15:55-07:00",
+     "at": "2026-11-30T07:01:04-07:00",
      "cams": 1,
-     "counts": 3,
+     "counts": 1,
      "days": 2,
-     "latest": 21,
-     "level": 2,
+     "latest": 1,
+     "level": 1,
      "mode": "provisional",
-     "n": 17,
-     "per_cam": 17.0
+     "n": 1,
+     "per_cam": 1.0
     },
     "parking": {
-     "at": "2026-11-29T16:00:59-07:00",
+     "at": "2026-11-30T07:01:04-07:00",
      "level": 1,
      "word": "Empty"
     },
     "road": {
-     "at": "2026-11-29T16:00:59-07:00",
-     "corrected": 1.32,
-     "level": 3,
-     "live": true,
-     "ratio": 1.37,
-     "ref": {
-      "down": 0.18,
-      "name": "Loveland Pass",
-      "up": 0.05
-     },
-     "weather": false
-    }
-   },
-   "why": [
-    "cameras",
-    "0 of 7 lifts"
-   ]
-  },
-  "copper": {
-   "at": "2026-11-29T16:15:55-07:00",
-   "level": 2,
-   "lifts": {
-    "open": 6,
-    "total": 23
-   },
-   "signals": {
-    "cameras": {
-     "at": "2026-11-29T16:15:55-07:00",
-     "cams": 4,
-     "counts": 3,
-     "days": 2,
-     "latest": 25,
-     "level": 2,
-     "mode": "provisional",
-     "n": 25,
-     "per_cam": 10.5
-    },
-    "road": {
-     "at": "2026-11-29T16:00:59-07:00",
+     "at": "2026-11-30T07:01:04-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.07,
-      "name": "I-70 Frisco to Copper",
-      "up": 0.01
+      "down": 0.0,
+      "name": "Loveland Pass",
+      "up": 0.0
      },
      "weather": false
     }
    },
    "why": [
-    "cameras",
-    "6 of 23 lifts"
+    "cameras"
+   ]
+  },
+  "copper": {
+   "at": "2026-11-30T07:01:04-07:00",
+   "level": 1,
+   "lifts": {
+    "open": 5,
+    "total": 23
+   },
+   "signals": {
+    "cameras": {
+     "at": "2026-11-30T07:01:04-07:00",
+     "cams": 4,
+     "counts": 1,
+     "days": 2,
+     "latest": 4,
+     "level": 1,
+     "mode": "provisional",
+     "n": 4,
+     "per_cam": 1.5
+    },
+    "road": {
+     "at": "2026-11-30T07:01:04-07:00",
+     "corrected": 1.0,
+     "level": 1,
+     "live": true,
+     "ratio": 1.0,
+     "ref": {
+      "down": 0.08,
+      "name": "I-70 Frisco to Copper",
+      "up": 0.07
+     },
+     "weather": false
+    }
+   },
+   "why": [
+    "cameras"
    ]
   },
   "eldora": {
-   "at": "2026-11-29T16:15:55-07:00",
+   "at": "2026-11-30T07:01:04-07:00",
    "level": 1,
    "lifts": {
     "open": 2,
@@ -94,7 +92,7 @@
    },
    "signals": {
     "road": {
-     "at": "2026-11-29T16:00:59-07:00",
+     "at": "2026-11-30T07:01:04-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
@@ -107,34 +105,34 @@
    ]
   },
   "winterpark": {
-   "at": "2026-11-29T16:15:55-07:00",
+   "at": "2026-11-30T07:01:04-07:00",
    "level": 1,
    "lifts": {
-    "open": 1,
+    "open": 0,
     "total": 22
    },
    "signals": {
     "cameras": {
-     "at": "2026-11-29T16:15:55-07:00",
+     "at": "2026-11-30T07:01:04-07:00",
      "cams": 2,
-     "counts": 3,
+     "counts": 1,
      "days": 1,
-     "latest": 2,
+     "latest": 3,
      "level": 1,
      "mode": "provisional",
-     "n": 2,
-     "per_cam": 1.0
+     "n": 3,
+     "per_cam": 1.5
     },
     "road": {
-     "at": "2026-11-29T16:00:59-07:00",
+     "at": "2026-11-30T07:01:04-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.07,
+      "down": 0.0,
       "name": "Berthoud Pass",
-      "up": 0.04
+      "up": 0.0
      },
      "weather": false
     }
@@ -2729,7 +2727,7 @@
  },
  "goi70_last": "2026-11-30T12:31:02+00:00",
  "history_v": 5,
- "last_run": "2026-11-30T06:45:59-07:00",
+ "last_run": "2026-11-30T07:01:04-07:00",
  "nws_daily": {
   "abasin": {
    "2026-11-30": {
@@ -3386,7 +3384,7 @@
   "wolfcreek": "https://api.weather.gov/gridpoints/PUB/15,36"
  },
  "outlook_last": "2026-11-30T11:45:57+00:00",
- "parking_last": "2026-11-30T06:31:09-07:00",
+ "parking_last": "2026-11-30T07:01:04-07:00",
  "road_conditions": {
   "100": "4s - wet in areas; 9 - icy spots",
   "101": "4s - wet in areas; 9 - icy spots",
@@ -3485,9 +3483,9 @@
   "monarch": "2026-11-30 05:00",
   "powderhorn": "2026-11-30 05:00",
   "purgatory": "2026-11-30 05:00",
-  "steamboat": "2026-11-30 05:00",
+  "steamboat": "2026-11-30 06:00",
   "sunlight": "2026-11-30 05:00",
-  "telluride": "2026-11-30 04:00",
+  "telluride": "2026-11-30 05:00",
   "vail": "2026-11-30 05:00",
   "winterpark": "2026-11-30 05:00",
   "wolfcreek": "2026-11-30 05:00"
@@ -3746,34 +3744,32 @@
   "I70W083",
   "I70W088"
  ],
- "tomtom_crowd_last": "2026-11-30T13:31:09+00:00",
- "tomtom_flow_last": "2026-11-30T13:31:09+00:00",
- "tomtom_routing_last": "2026-11-30T13:45:59+00:00",
- "tomtom_tiles_last": "2026-11-30T13:45:59+00:00",
+ "tomtom_crowd_last": "2026-11-30T14:01:04+00:00",
+ "tomtom_flow_last": "2026-11-30T14:01:04+00:00",
+ "tomtom_routing_last": "2026-11-30T14:01:04+00:00",
+ "tomtom_tiles_last": "2026-11-30T14:01:04+00:00",
  "tomtom_use": {
   "crowd": {
-   "2026-11": 200
+   "2026-11": 204
   },
   "flow": {
-   "2026-11": 4388
+   "2026-11": 4404
   },
   "routing": {
-   "2026-11": 5041
+   "2026-11": 5053
   },
   "tiles": {
-   "2026-11": 1444
+   "2026-11": 1482
   }
  },
  "traffic_model_last": "2026-11-30T11:15:58+00:00",
  "traffic_model_v": 4,
  "yt_cams": {
   "winterpark": {
-   "at": "2026-11-29T14:01:02+00:00",
+   "at": "2026-11-30T14:01:04+00:00",
    "ids": [
     "jGS0j-viJmM",
-    "HfX4H3MSwXs",
-    "vyWAzJAWv4w",
-    "Dt_WhmxV0yE"
+    "vyWAzJAWv4w"
    ]
   }
  }
