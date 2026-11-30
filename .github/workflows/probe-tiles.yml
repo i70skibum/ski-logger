@@ -1,6 +1,6 @@
 name: probe-tiles
-# One-off: TomTom Traffic Flow vector tiles over every side-road stretch (probe/tiles1.py), about 121 tile
-# requests from the 200K-a-month tile allowance. Runs on a push to probe-tiles; results land in probe_out/tiles.
+# One-off probes of TomTom Traffic Flow vector tiles (probe/tiles1.py: every side-road stretch, about 123 tile
+# requests; probe/tiles2.py: the Eldora road with every road type, 11). Runs on a push to probe-tiles.
 on:
   push:
     branches: [probe-tiles]
@@ -19,10 +19,10 @@ jobs:
           python-version: "3.12"
       # The latest routing readings, to compare against (the logger saves them on main every 15 minutes).
       - run: git fetch -q --depth 1 origin main && git show FETCH_HEAD:data/routes_now.json > /tmp/routes_now.json
-      - run: python3 -I probe/tiles1.py /tmp/routes_now.json probe_out/tiles
+      - run: python3 -I probe/tiles2.py /tmp/routes_now.json probe_out/tiles2
         continue-on-error: true
       - run: |
           git config user.name probe && git config user.email probe@users.noreply.github.com
-          cp /tmp/routes_now.json probe_out/tiles/routes_now_at_probe.json 2>/dev/null || true
-          git add probe_out && git commit -qm "probe tiles1 output [skip ci]" || exit 0
+          cp /tmp/routes_now.json probe_out/tiles2/routes_now_at_probe.json 2>/dev/null || true
+          git add probe_out && git commit -qm "probe tiles2 output [skip ci]" || exit 0
           for i in 1 2 3; do git pull -q --rebase && git push -q origin HEAD:probe-tiles && break; sleep 5; done
