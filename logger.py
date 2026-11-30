@@ -3387,10 +3387,11 @@ WAIT_LEVELS = (3, 7, 12)        # mean minutes across open lifts for Busy, Packe
 # App lift waits (Nov 29, Ian asked to find and record lift waits for all four). The resorts' public feeds carry no waits
 # (checked with lifts running Nov 29). The waits live in the SkiLynx-built apps, which read crowd-sourced waits from
 # SkiLynx's resort view (probe rounds 11 to 17): the Copper app's own view, and the Ikon Pass app's view, which lists
-# every Ikon resort. Plain GETs, no keys or logins. Per lift: "wait_time" is a category (0 closed, 1 no wait, 2 short,
-# 3 long, 4 scheduled, 5 on hold) and "wait_time_string" the shown text ("..." or "Wait time not available" when there's
-# none). Lift names come from the Ikon Pass app's bundled maps (data/skilynx_lifts.json). Copper uses the Copper app
-# (its view shows waits; the Ikon app's view has Copper's waits switched off), the others the Ikon Pass app.
+# every Ikon resort. Plain GETs, no keys or logins. Per lift: "wait_time" is the wait in seconds (Nov 30: every "0-2 min
+# wait" read 10 to 118, every "2-5 min wait" 122 to 178) and "wait_time_string" the bucket the app shows ("..." or "Wait
+# time not available" when there's none). Lift names come from the Ikon Pass app's bundled maps (data/skilynx_lifts.json).
+# Copper uses the Copper app, the others the Ikon Pass app (it lists waits for A-Basin and Eldora too, though its own
+# screens hide them).
 SKILYNX_VIEWS = {
     "copper_app": "https://copper.app.skilynx.com/api/resorts/view/7e1dece8-530c-11e7-83b6-0077585292e4.json",
     "ikon": "https://ikonpass.app.skilynx.com/api/resorts/view/14a04e72-54eb-11e9-835a-9fac828513d2.json",
@@ -3402,15 +3403,17 @@ SKILYNX_RESORTS = {   # mountain -> (view, resort GUID in that view)
     "eldora": ("ikon", "5cfb25f4-0c08-4571-9007-06b4fdc5e732"),
 }
 SKILYNX_APP = {"copper_app": "Copper app", "ikon": "Ikon Pass app"}
-WAIT_CODES = {0: "closed", 1: "no wait", 2: "short wait", 3: "long wait", 4: "scheduled", 5: "on hold"}
-
-
-def _app_wait_minutes(text, code):
-    """The app's wait text -> minutes: '5-10 min' -> 7.5, '20+ min' -> 20, '< 2 min' -> 1, 'No wait' -> 0,
-    '...' or 'Wait time not available' -> None. A 'no wait' code with no text counts as 0."""
+def _app_wait_minutes(text, secs=None):
+    """A lift's wait in minutes: the exact seconds when the app shows a wait, else the shown text ('5-10 min' -> 7.5,
+    '20+ min' -> 20, '< 2 min' -> 1, 'No wait' -> 0). '...' or 'Wait time not available' -> None."""
     t = str(text or "").strip().lower()
     if not t or t.startswith("...") or "not available" in t or t in ("--", "n/a", "closed"):
-        return 0.0 if code == 1 and not t else None
+        return None
+    try:
+        if secs is not None and float(secs) > 0:
+            return float(secs) / 60
+    except (TypeError, ValueError):
+        pass
     if "no wait" in t:
         return 0.0
     m = re.search(r"(\d+(?:\.\d+)?)\s*(?:-|to|–)\s*(\d+(?:\.\d+)?)", t)
@@ -3449,10 +3452,10 @@ def app_lift_waits():
         for l in info.get("lift_info") or []:
             if l.get("resort_guid") != guid:
                 continue
-            code = l.get("wait_time")
+            secs = l.get("wait_time")
             lifts.append({"name": names.get(l.get("obj_guid")) or f"lift {str(l.get('obj_guid'))[:8]}", "status": l.get("status"),
-                          "code": code, "text": str(l.get("wait_time_string") or "").strip(),
-                          "min": _app_wait_minutes(l.get("wait_time_string"), code)})
+                          "secs": secs, "text": str(l.get("wait_time_string") or "").strip(),
+                          "min": _app_wait_minutes(l.get("wait_time_string"), secs)})
         out[rk] = {"app": SKILYNX_APP[key], "lifts": lifts, "show": show}
     return out
 
@@ -3529,20 +3532,20 @@ def log_lift_waits(state):
             rows.append([NOW_ISO, rk, "lift_waits", round(avg, 1), "min avg", 1 if avg < b else 2 if avg < p else 3 if avg < s else 4,
                          f"longest {top[1]:g} min at {top[0]}; {len(waits)} lifts"])
         done.append(f"{rk} {len(public)}/{len(lifts)} open, {len(waits)} waits")
-    # The apps' crowd-sourced waits: every lift with a wait shown ("app_wait:<lift>", minutes when the text gives them,
-    # the text and category in the detail), a per-mountain "app_feed" row so a quiet feed still shows it was read, and
+    # The apps' crowd-sourced waits: every lift with a wait shown ("app_wait:<lift>", minutes from the exact seconds,
+    # the shown bucket and the seconds in the detail), a per-mountain "app_feed" row so a quiet feed still shows it was read, and
     # "app_waits" (mean minutes, level) which the crowd level uses when the resort feed has no waits.
     for rk, a in app_lift_waits().items():
         shown = {}
         for l in a["lifts"]:
-            if l["min"] is None and l["code"] not in (2, 3):
+            if l["min"] is None:
                 continue
             prev = shown.get(l["name"])          # lifts drawn in two pieces share a name; keep the longer wait
             if prev is None or (l["min"] or 0) > (prev["min"] or 0):
                 shown[l["name"]] = l
         for n, l in sorted(shown.items()):
             rows.append([NOW_ISO, rk, f"app_wait:{n}", "" if l["min"] is None else round(l["min"], 1), "min", "",
-                         f"{l['text'] or '(no text)'}; {WAIT_CODES.get(l['code'], l['code'])}; {a['app']}"])
+                         f"{l['text'] or '(no text)'}; {l['secs']} s; {a['app']}"])
         mins = [(n, l["min"]) for n, l in shown.items() if l["min"] is not None]
         rows.append([NOW_ISO, rk, "app_feed", len(shown), "lifts with a wait", "",
                      f"{len(a['lifts'])} lifts listed, {len(shown)} with a wait, {len(mins)} in minutes; {a['app']}"
