@@ -4134,6 +4134,419 @@ def build_dashboard(state):
     return f"{os.path.getsize(os.path.join(DATA, 'dashboard.json')) // 1024} KB"
 
 
+# ---------------------------------------------------------------------------
+# Commute page data (Nov 30, 2026): what /ski-logger/commute/ reads. Built from the commute log alone
+# (data/commute/), the school breaks in data/calendar.json, holidays worked out by rule, and home games from free
+# schedule feeds. Nothing for the ski side reads any of it, and it reads nothing the ski side writes but the calendar.
+#
+# Trip times are the trip if you left at that moment: each section is read at the time you would reach it (its
+# reading nearest that time, within a slot), so leaving at 7:45 counts US 36 as it was at about 7:55. A usual day is
+# the median of typical workdays (Monday to Friday, not a holiday or school break), by weekday once there is one,
+# else all weekdays pooled; smoothed over neighboring slots. No hand-set offsets: minutes are TomTom's (the speed
+# limits with no stops) plus the measured delay.
+COMMUTE_SLOT_MIN = 15
+COMMUTE_WINDOWS = {"to_work": (20, 41), "to_home": (56, 79)}     # slots: 5:00 to 10:15 AM, 2:00 to 7:45 PM
+COMMUTE_KEY_WINDOWS = {"to_work": (24, 40), "to_home": (60, 76)}  # 6 to 10 AM, 3 to 7 PM: a day counts when 80% is logged
+COMMUTE_RUSH_MIN = 2.0          # a peak under 2 minutes of delay is no rush
+COMMUTE_RUSH_SHARE = 0.5        # the rush is the stretch around the peak at half its delay or more
+COMMUTE_NOWCAST_HOURS = 2.0     # today's gap from usual fades by exp(-hours ahead / 2), as on the ski side
+COMMUTE_CONF_TARGET = 6         # typical days per weekday for full confidence, as on the ski side
+COMMUTE_EVENTS_EVERY = timedelta(hours=12)
+COMMUTE_EVENT_MIN_DAYS = 3      # an event kind's effect is shown once this many logged workdays had one
+COMMUTE_SCHOOLS = ("Denver Public Schools", "Jeffco", "CU Boulder and Boulder Valley")   # breaks that count: along the route
+
+
+def commute_holidays(y):
+    """Workday holidays by rule for year y: {date: name}. Major ones only; Columbus Day, Veterans Day and Juneteenth
+    are tagged but left typical, since most offices stay open."""
+    from datetime import date
+
+    def observed(d):
+        return d - timedelta(days=1) if d.weekday() == 5 else d + timedelta(days=1) if d.weekday() == 6 else d
+    tg = nth_weekday(y, 11, 3, 4)
+    major = {observed(date(y, 1, 1)): "New Year's Day", nth_weekday(y, 1, 0, 3): "MLK Day",
+             nth_weekday(y, 2, 0, 3): "Presidents Day", nth_weekday(y, 5, 0, -1): "Memorial Day",
+             observed(date(y, 7, 4)): "Independence Day", nth_weekday(y, 9, 0, 1): "Labor Day",
+             tg: "Thanksgiving", tg + timedelta(days=1): "Day after Thanksgiving",
+             date(y, 12, 24): "Christmas Eve", observed(date(y, 12, 25)): "Christmas", date(y, 12, 31): "New Year's Eve"}
+    minor = {nth_weekday(y, 10, 0, 2): "Columbus / Indigenous Peoples' Day", observed(date(y, 11, 11)): "Veterans Day",
+             observed(date(y, 6, 19)): "Juneteenth"}
+    return major, minor
+
+
+def commute_day(d, events_by_day):
+    """Day type for the commute: weekend, holiday, break or typical, with its tags and events."""
+    iso = d.isoformat()
+    major, minor = commute_holidays(d.year)
+    tags = []
+    kind = "weekend" if d.weekday() >= 5 else "typical"
+    if d in major:
+        tags.append(major[d])
+        kind = "holiday" if kind != "weekend" else kind
+    if d in minor:
+        tags.append(minor[d])
+    who = [s["who"] for s in calendar().get("school_breaks", []) if s.get("who") in COMMUTE_SCHOOLS and in_ranges(iso, s["dates"])]
+    if who:
+        tags.append("School break: " + ", ".join(who))
+        if kind == "typical":
+            kind = "break"
+    note = (calendar().get("commute_flags") or {}).get(iso)
+    if note:
+        tags.append(note)
+        if kind == "typical":
+            kind = "disrupted"
+    return {"type": kind, "tags": tags, "events": events_by_day.get(iso, [])}
+
+
+# Home games near the route, from free feeds with no key (probe-commute events1, Nov 30): the Rockies (MLB Stats API;
+# Coors Field is on the route), the Avalanche (NHL web
+# API) and Nuggets (ESPN) at Ball Arena, the Broncos at Empower Field (ESPN), CU Boulder football at Folsom Field
+# and men's basketball at the CU Events Center (ESPN). The NBA's own schedule file answers 403 to the runner.
+COMMUTE_ESPN = [("nuggets", "Nuggets", "basketball/nba/teams/den", "DEN", "Ball Arena"),
+                ("broncos", "Broncos", "football/nfl/teams/den", "DEN", "Empower Field"),
+                ("cu_football", "CU football", "football/college-football/teams/38", "COLO", "Folsom Field"),
+                ("cu_mbb", "CU basketball", "basketball/mens-college-basketball/teams/38", "COLO", "CU Events Center")]
+COMMUTE_EVENT_PLACE = {"rockies": "Coors Field", "avalanche": "Ball Arena", "nuggets": "Ball Arena",
+                       "broncos": "Empower Field", "cu_football": "Folsom Field", "cu_mbb": "CU Events Center"}
+
+
+def _ev(kind, team, start_utc, time_ok, opp, venue):
+    t = datetime.fromisoformat(start_utc.replace("Z", "+00:00")).astimezone(DENVER)
+    return {"kind": kind, "team": team, "vs": opp, "venue": venue, "date": t.date().isoformat(),
+            "start": t.isoformat() if time_ok else None}
+
+
+def log_commute_events(state):
+    """Home games for the commute forecast, refreshed every 12 hours into data/commute_events.json. Past games stay
+    (they are how each kind's effect gets measured); a feed that fails keeps what it had."""
+    last = state.get("commute_events_last")
+    if last and NOW_UTC - datetime.fromisoformat(last) < COMMUTE_EVENTS_EVERY:
+        return "not due"
+    path = os.path.join(DATA, "commute_events.json")
+    cur = _read_json("commute_events.json", {}) or {}
+    by_kind = {}
+    for e in cur.get("events", []):
+        by_kind.setdefault(e["kind"], {})[(e["date"], e.get("vs"))] = e
+    ok, failed = [], []
+    hdr = {"Accept": "application/json"}
+    y0, y1 = NOW.date().isoformat(), (NOW + timedelta(days=200)).date().isoformat()
+    try:
+        j = fetch_json(f"https://statsapi.mlb.com/api/v1/schedule?sportId=1&teamId=115&startDate={y0}&endDate={y1}", hdr)
+        for dd in j.get("dates", []):
+            for g in dd.get("games", []):
+                if (g.get("venue") or {}).get("id") != 19 or (g.get("gameType") not in ("R", "F", "D", "L", "W")):
+                    continue   # Coors Field, regular season and playoffs
+                tbd = (g.get("status") or {}).get("startTimeTBD")
+                e = _ev("rockies", "Rockies", g["gameDate"], not tbd, g["teams"]["away"]["team"].get("name"), "Coors Field")
+                by_kind.setdefault("rockies", {})[(e["date"], e["vs"])] = e
+        ok.append("rockies")
+    except Exception as e:
+        failed.append(f"rockies: {short_err(e)}")
+    try:
+        y = NOW.year if NOW.month >= 7 else NOW.year - 1
+        j = fetch_json(f"https://api-web.nhle.com/v1/club-schedule-season/COL/{y}{y + 1}", hdr)
+        for g in j.get("games", []):
+            if (g.get("homeTeam") or {}).get("abbrev") != "COL" or g.get("gameType") not in (2, 3):
+                continue
+            opp = ((g.get("awayTeam") or {}).get("placeName") or {}).get("default") or (g.get("awayTeam") or {}).get("abbrev")
+            e = _ev("avalanche", "Avalanche", g["startTimeUTC"], g.get("gameScheduleState") == "OK", opp, "Ball Arena")
+            by_kind.setdefault("avalanche", {})[(e["date"], e["vs"])] = e
+        ok.append("avalanche")
+    except Exception as e:
+        failed.append(f"avalanche: {short_err(e)}")
+    for kind, team, path_part, abbr, venue in COMMUTE_ESPN:
+        try:
+            j = fetch_json(f"https://site.api.espn.com/apis/site/v2/sports/{path_part}/schedule", hdr)
+            for ev in j.get("events", []):
+                c = (ev.get("competitions") or [{}])[0]
+                home = [x for x in c.get("competitors", []) if x.get("homeAway") == "home"]
+                away = [x for x in c.get("competitors", []) if x.get("homeAway") == "away"]
+                if c.get("neutralSite") or not home or (home[0].get("team") or {}).get("abbreviation") != abbr:
+                    continue
+                e = _ev(kind, team, ev["date"], bool(ev.get("timeValid", c.get("timeValid"))),
+                        (away[0].get("team") or {}).get("shortDisplayName") if away else None, venue)
+                by_kind.setdefault(kind, {})[(e["date"], e["vs"])] = e
+            ok.append(kind)
+        except Exception as e:
+            failed.append(f"{kind}: {short_err(e)}")
+    if failed:
+        log_error("commute:events", "; ".join(failed)[:380])
+    keep_from = (NOW - timedelta(days=400)).date().isoformat()
+    events = sorted((e for k in by_kind.values() for e in k.values() if e["date"] >= keep_from),
+                    key=lambda e: (e["date"], e.get("start") or "", e["kind"]))
+    out = {"updated": NOW_ISO, "feeds_ok": ok, "feeds_failed": [f.split(":")[0] for f in failed], "events": events}
+    with open(path, "w") as f:
+        json.dump(out, f, indent=1)
+        f.write("\n")
+    state["commute_events_last"] = NOW_ISO
+    return f"{len(events)} games from {len(ok)} feeds" + (f", {len(failed)} failed" if failed else "")
+
+
+def _commute_rows():
+    """The commute log of this month and last, as {(dir, slot datetime): {"t": time, "s": {section: delay},
+    "free": {section: free}, "cov": covered}}, one reading per 15-minute slot (the latest)."""
+    from datetime import date
+    months = {NOW.strftime("%Y-%m"), (NOW.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")}
+    runs = {}
+    for m in sorted(months):
+        path = os.path.join(DATA, "commute", f"{m}.csv")
+        if not os.path.exists(path):
+            continue
+        with open(path, newline="") as f:
+            for r in csv.DictReader(f):
+                if r["section"] == "total":
+                    continue
+                try:
+                    t = datetime.fromisoformat(r["snapshot_time"]).astimezone(DENVER)
+                    dl, fr = float(r["delay_min"]), float(r["free_min"])
+                except (TypeError, ValueError):
+                    continue
+                q = int((t.hour * 60 + t.minute + COMMUTE_SLOT_MIN / 2) // COMMUTE_SLOT_MIN)
+                slot = datetime(t.year, t.month, t.day, tzinfo=DENVER) + timedelta(minutes=q * COMMUTE_SLOT_MIN)
+                k = (r["dir"], slot)
+                cur = runs.get(k)
+                if cur is None or t > cur["t"]:
+                    cur = runs[k] = {"t": t, "s": {}, "free": {}, "cdot": None}
+                elif t < cur["t"]:
+                    continue
+                cur["s"][r["section"]] = dl
+                cur["free"][r["section"]] = fr
+                if r["section"] == "i25" and r.get("cdot_min"):
+                    try:
+                        cur["cdot"] = [float(r["cdot_km"]), float(r["cdot_min"])]
+                    except ValueError:
+                        pass
+    return runs
+
+
+def _commute_trip(runs, dk, order, slot, latest):
+    """Delay of the trip leaving at this slot, each section read when you'd reach it; None with no reading then."""
+    r0 = runs.get((dk, slot))
+    if not r0 or any(k not in r0["s"] for k in order):
+        return None
+    step = timedelta(minutes=COMMUTE_SLOT_MIN)
+    at, total = 0.0, 0.0
+    for k in order:
+        reach = slot + timedelta(minutes=at)
+        q = slot + step * round((reach - slot).total_seconds() / 60 / COMMUTE_SLOT_MIN)
+        r = runs.get((dk, q))
+        if (r is None or k not in r["s"]) and latest is not None and q > latest:
+            r = runs.get((dk, latest))            # not logged yet: the latest reading stands in
+        if r is None or k not in r["s"]:
+            r = r0
+        d = r["s"][k]
+        total += d
+        at += r0["free"].get(k, 0) + d
+    return round(total, 2)
+
+
+def _smooth(arr):
+    out = []
+    for i, v in enumerate(arr):
+        if v is None:
+            out.append(None)
+            continue
+        w = [(v, 2)] + [(arr[j], 1) for j in (i - 1, i + 1) if 0 <= j < len(arr) and arr[j] is not None]
+        out.append(round(sum(a * b for a, b in w) / sum(b for _, b in w), 2))
+    return out
+
+
+def _median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    return None if not n else xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
+def commute_plan(series, dk):
+    """Best time to leave from a day's delays (96 slots). To work: the latest slot before the rush (Ian's rule: beat
+    the rush, never leave after it). Home: the first slot after it, or the last before it. Worst: the peak."""
+    a, b = COMMUTE_WINDOWS[dk]
+    pts = [(i, series[i]) for i in range(a, b) if i < len(series) and series[i] is not None]
+    if not pts:
+        return None
+    pk, pv = max(pts, key=lambda x: x[1])
+    out = {"worst": [pk, round(pv, 1)], "rush": None, "before": None, "after": None}
+    if pv < COMMUTE_RUSH_MIN:
+        return out
+    thr = max(COMMUTE_RUSH_MIN, COMMUTE_RUSH_SHARE * pv)
+    s0 = s1 = pk
+    while s0 - 1 >= a and series[s0 - 1] is not None and series[s0 - 1] >= thr:
+        s0 -= 1
+    while s1 + 1 < b and series[s1 + 1] is not None and series[s1 + 1] >= thr:
+        s1 += 1
+    out["rush"] = [s0, s1]
+    if s0 - 1 >= a:
+        out["before"] = [s0 - 1, round(series[s0 - 1], 1) if series[s0 - 1] is not None else None]
+    if s1 + 1 < b:
+        out["after"] = [s1 + 1, round(series[s1 + 1], 1) if series[s1 + 1] is not None else None]
+    return out
+
+
+def build_commute_page(state):
+    """data/commute_dashboard.json (the page) and data/commute_days/YYYY-MM.json (History, one file a month)."""
+    import math
+    from datetime import date
+    route = _read_json("commute_route.json", None)
+    now = _read_json("commute_now.json", None)
+    if not route or not now:
+        return "no commute data yet"
+    events = (_read_json("commute_events.json", {}) or {}).get("events", [])
+    ev_day = {}
+    for e in events:
+        ev_day.setdefault(e["date"], []).append(e)
+    runs = _commute_rows()
+    order = {dk: [s["key"] for s in D["sections"]] for dk, D in route["dirs"].items()}
+    latest = {dk: max((s for (d, s) in runs if d == dk), default=None) for dk in order}
+    today = NOW.date()
+    step = timedelta(minutes=COMMUTE_SLOT_MIN)
+    days = {}
+    for (dk, slot) in runs:
+        days.setdefault(slot.date(), set()).add(dk)
+    per_day = {}
+    for d in sorted(days):
+        base = datetime(d.year, d.month, d.day, tzinfo=DENVER)
+        info = commute_day(d, ev_day)
+        out = {"type": info["type"], "tags": info["tags"], "events": info["events"], "dirs": {}}
+        for dk in order:
+            trip, snap = [None] * 96, [None] * 96
+            sec = {k: [None] * 96 for k in order[dk]}
+            for i in range(96):
+                slot = base + step * i
+                r = runs.get((dk, slot))
+                if not r:
+                    continue
+                snap[i] = round(sum(r["s"].values()), 2)
+                for k in order[dk]:
+                    if k in r["s"]:
+                        sec[k][i] = r["s"][k]
+                trip[i] = _commute_trip(runs, dk, order[dk], slot, latest[dk])
+            a, b = COMMUTE_KEY_WINDOWS[dk]
+            out["dirs"][dk] = {"trip": trip, "snap": snap, "sec": sec,
+                               "covered": round(sum(1 for i in range(a, b) if trip[i] is not None) / (b - a), 2)}
+        per_day[d] = out
+    # Usual days: typical workdays before today, by weekday and pooled.
+    usual = {}
+    counts = {}
+    for dk in order:
+        by = {w: [] for w in range(5)}
+        for d, o in per_day.items():
+            if d >= today or o["type"] != "typical" or d.weekday() >= 5:
+                continue
+            by[d.weekday()].append(o["dirs"][dk])
+        a, b = COMMUTE_KEY_WINDOWS[dk]
+        counts[dk] = {str(w): sum(1 for x in by[w] if x["covered"] >= 0.8) for w in range(5)}
+        prof = {}
+        for w in range(5):
+            if by[w]:
+                prof[str(w)] = _smooth([_median([x["trip"][i] for x in by[w] if x["trip"][i] is not None]) if any(x["trip"][i] is not None for x in by[w]) else None for i in range(96)])
+        pooled = [x for w in range(5) for x in by[w]]
+        prof["all"] = _smooth([_median([x["trip"][i] for x in pooled if x["trip"][i] is not None]) if any(x["trip"][i] is not None for x in pooled) else None for i in range(96)]) if pooled else None
+        usual[dk] = prof
+
+    def profile(dk, w):
+        p = usual[dk]
+        return (p.get(str(w)), f"usual {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'][w]}") if p.get(str(w)) else \
+               (p.get("all"), "usual weekday") if p.get("all") else (None, None)
+    # Today: logged trips, then the hours ahead from the usual day plus today's gap, fading.
+    tinfo = per_day.get(today) or {"type": commute_day(today, ev_day)["type"], "tags": commute_day(today, ev_day)["tags"],
+                                   "events": ev_day.get(today.isoformat(), []), "dirs": {}}
+    tout = {"date": today.isoformat(), "type": tinfo["type"], "tags": tinfo["tags"], "events": tinfo["events"], "dirs": {}}
+    for dk in order:
+        dd = tinfo["dirs"].get(dk) or {"trip": [None] * 96, "snap": [None] * 96, "sec": {k: [None] * 96 for k in order[dk]}}
+        prof, basis = profile(dk, today.weekday()) if today.weekday() < 5 else (None, None)
+        nslot = None
+        if latest[dk] is not None and latest[dk].date() == today:
+            nslot = int((latest[dk] - datetime(today.year, today.month, today.day, tzinfo=DENVER)).total_seconds() // 60 // COMMUTE_SLOT_MIN)
+        ahead = [None] * 96
+        if prof and nslot is not None and dd["trip"][nslot] is not None and prof[nslot] is not None:
+            gap = dd["trip"][nslot] - prof[nslot]
+            for i in range(nslot + 1, 96):
+                if prof[i] is not None:
+                    ahead[i] = round(max(0.0, prof[i] + gap * math.exp(-((i - nslot) * COMMUTE_SLOT_MIN / 60) / COMMUTE_NOWCAST_HOURS)), 2)
+        combined = [dd["trip"][i] if (nslot is not None and i <= nslot) else ahead[i] for i in range(96)]
+        tout["dirs"][dk] = {"trip": dd["trip"], "snap": dd["snap"], "sec": dd["sec"], "ahead": ahead, "now_slot": nslot,
+                            "basis": basis, "usual": prof, "plan": commute_plan(combined, dk),
+                            "usual_plan": commute_plan(prof, dk) if prof else None}
+    # Week ahead: the next five workdays.
+    week, d = [], today
+    while len(week) < 5:
+        d += timedelta(days=1)
+        if d.weekday() >= 5:
+            continue
+        info = commute_day(d, ev_day)
+        w = {"date": d.isoformat(), "type": info["type"], "tags": info["tags"], "events": info["events"], "dirs": {}}
+        for dk in order:
+            prof, basis = profile(dk, d.weekday())
+            w["dirs"][dk] = {"basis": basis, "days": counts[dk][str(d.weekday())] if basis and "weekday" not in basis else
+                             sum(counts[dk].values()) if basis else 0,
+                             "plan": commute_plan(prof, dk) if prof else None}
+        week.append(w)
+    # Coming up: holidays, school breaks and the next Rockies home opener, about four months out.
+    coming, horizon = [], today + timedelta(days=125)
+    for y in (today.year, today.year + 1):
+        major, _ = commute_holidays(y)
+        for hd, name in major.items():
+            if today < hd <= horizon and hd.weekday() < 5:
+                coming.append({"from": hd.isoformat(), "to": hd.isoformat(), "what": name, "kind": "holiday"})
+    for s in calendar().get("school_breaks", []):
+        if s.get("who") not in COMMUTE_SCHOOLS:
+            continue
+        for a, b in s["dates"]:
+            if b >= today.isoformat() and a <= horizon.isoformat():
+                coming.append({"from": a, "to": b, "what": f"{s['who']} break", "kind": "break"})
+    rk = [e for e in events if e["kind"] == "rockies" and e["date"] > today.isoformat()]
+    if rk and not any(e["kind"] == "rockies" and today.isoformat() >= e["date"] >= (today - timedelta(days=120)).isoformat() for e in events):
+        coming.append({"from": rk[0]["date"], "to": rk[0]["date"], "what": f"Rockies home opener vs. {rk[0]['vs']}", "kind": "event"})
+    coming.sort(key=lambda c: (c["from"], c["kind"]))
+    # Event effects, once measured: the drive home in the two hours before the start, against the usual day.
+    effects = {}
+    for kind in COMMUTE_EVENT_PLACE:
+        diffs = []
+        for e in events:
+            ed = date.fromisoformat(e["date"])
+            o = per_day.get(ed)
+            if e["kind"] != kind or not e.get("start") or not o or ed >= today or ed.weekday() >= 5 or o["type"] != "typical":
+                continue
+            st = datetime.fromisoformat(e["start"])
+            s1 = (st.hour * 60 + st.minute) // COMMUTE_SLOT_MIN
+            prof, _ = profile("to_home", ed.weekday())
+            vals = [o["dirs"]["to_home"]["trip"][i] - prof[i] for i in range(max(0, s1 - 8), s1 + 1)
+                    if prof and o["dirs"]["to_home"]["trip"][i] is not None and prof[i] is not None]
+            if vals:
+                diffs.append(max(vals))
+        effects[kind] = {"days": len(diffs), "extra_min": round(_median(diffs), 1) if len(diffs) >= COMMUTE_EVENT_MIN_DAYS else None}
+    # Per-day files for History.
+    os.makedirs(os.path.join(DATA, "commute_days"), exist_ok=True)
+    for m in sorted({d.strftime("%Y-%m") for d in per_day}):
+        blob = {d.isoformat(): o for d, o in per_day.items() if d.strftime("%Y-%m") == m}
+        with open(os.path.join(DATA, "commute_days", f"{m}.json"), "w") as f:
+            json.dump({"v": 1, "days": blob}, f, separators=(",", ":"))   # no timestamp: a finished month never changes
+    summary = []
+    for d in sorted(per_day, reverse=True)[:45]:
+        o = per_day[d]
+        summary.append({"date": d.isoformat(), "type": o["type"], "tags": o["tags"],
+                        "events": [{"team": e["team"], "start": e.get("start")} for e in o["events"]],
+                        "dirs": {dk: {"plan": commute_plan(o["dirs"][dk]["trip"], dk), "covered": o["dirs"][dk]["covered"]} for dk in order}})
+    dash = {"v": 1, "updated": NOW_ISO,
+            "now": now,
+            "route": {"home": route.get("home"), "work": route.get("work"),
+                      "dirs": {dk: {"km": D["km"], "free_min": D["free_min"],
+                                    "sections": [{k: s[k] for k in ("key", "name", "km", "free_min", "line")} for s in D["sections"]]}
+                               for dk, D in route["dirs"].items()}},
+            "today": tout, "week": week, "coming": coming, "days": summary,
+            "usual": usual, "confidence": {"counts": counts, "target": COMMUTE_CONF_TARGET},
+            "events": {"effects": effects, "min_days": COMMUTE_EVENT_MIN_DAYS,
+                       "feeds": {k: (_read_json("commute_events.json", {}) or {}).get(k) for k in ("updated", "feeds_ok", "feeds_failed")},
+                       "upcoming": [e for e in events if today.isoformat() <= e["date"] <= (today + timedelta(days=14)).isoformat()]},
+            "logging_since": min(per_day).isoformat() if per_day else None,
+            "files": ["commute/", "commute_now.json", "commute_route.json", "commute_days/", "commute_events.json", "commute_dashboard.json"]}
+    with open(os.path.join(DATA, "commute_dashboard.json"), "w") as f:
+        json.dump(dash, f, separators=(",", ":"))
+    t = tout["dirs"]
+    return ", ".join(f"{dk} now {t[dk]['trip'][t[dk]['now_slot']] if t[dk]['now_slot'] is not None else None} ({t[dk]['basis'] or 'no usual yet'})" for dk in order) + \
+        f"; {len(per_day)} days, {sum(len(v) for v in ev_day.values())} games"
+
+
 def main():
     state = load_state()
     STATE_REF.clear()
@@ -4142,7 +4555,8 @@ def main():
     jobs = [("snotel", log_snotel), ("forecast", log_forecast), ("afd", log_afd),
             ("events", log_events), ("cdot", log_cdot), ("resort_status", log_resort_status),
             ("routes", log_routes), ("tiles", log_tiles), ("plows", log_plows), ("cameras", log_cameras), ("camera_health", log_camera_health), ("outlook", log_outlook), ("traffic_model", log_traffic_model), ("recent", log_recent),
-            ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("lift_waits", log_lift_waits), ("crowd_now", log_crowd_now), ("daily_predictions", log_daily_predictions), ("goi70", log_goi70), ("dashboard", build_dashboard)]
+            ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("lift_waits", log_lift_waits), ("crowd_now", log_crowd_now), ("daily_predictions", log_daily_predictions), ("goi70", log_goi70), ("dashboard", build_dashboard),
+            ("commute_events", log_commute_events), ("commute_page", build_commute_page)]
     for name, fn in jobs:
         try:
             print(f"{name}: {fn(state)}")
