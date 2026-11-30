@@ -1747,11 +1747,14 @@ def calendar():
 
 
 def in_ranges(iso, ranges, weekends=False):
-    """Is the date in any [first, last] range? With weekends, a range also covers the weekend on each side."""
+    """Is the date in any [first, last] range? With weekends, a range also covers the weekend right next to it:
+    the one before when it starts on a Monday, the one after when it ends on a Friday. (Until Nov 29, 2026 it added
+    two days on each side whatever the weekday, so Jeffco's break ending Tuesday Jan 5 also swallowed Jan 6 and 7.)"""
     for a, b in ranges:
         if weekends:
-            a = (datetime.fromisoformat(a) - timedelta(days=2)).date().isoformat()
-            b = (datetime.fromisoformat(b) + timedelta(days=2)).date().isoformat()
+            a0, b0 = datetime.fromisoformat(a), datetime.fromisoformat(b)
+            a = (a0 - timedelta(days=2 if a0.weekday() == 0 else 0)).date().isoformat()
+            b = (b0 + timedelta(days=2 if b0.weekday() == 4 else 0)).date().isoformat()
         if a <= iso <= b:
             return True
     return False
@@ -2224,8 +2227,11 @@ def route_delays():
                     yield (datetime.fromisoformat(r["snapshot_time"]).astimezone(DENVER), r["route"], r["dir"], float(r["delay_min"]))
 
 
-def route_model(today, typical):
-    """Profiles, coverage and actuals for the passes and alternates, same rules as I-70."""
+def route_model(today, typical, info=None, powder=()):
+    """Profiles, coverage and actuals for the passes and alternates, same rules as I-70.
+    "days" (Nov 29, 2026) feeds the Data tab's coverage grid with the same rules as its I-70 column: per weekday, typical
+    days with the morning-up window (5 to 10 AM) covered; per special type, days of that type with the morning-up or
+    afternoon-home window covered; powder, the powder weekends (Saturdays) with either day covered."""
     from collections import defaultdict
     per_slot = defaultdict(lambda: defaultdict(list))
     snaps = defaultdict(int)
@@ -2248,8 +2254,20 @@ def route_model(today, typical):
             got = [d.isoformat() for d in days if d.weekday() == dow and typical(d)
                    and sum(1 for h in range(h0, h1) if snaps.get((rk, dr, d, h), 0) >= (2 if ROUTE_POINTS[rk].get("every") == 30 else 3)) >= 0.8 * (h1 - h0)]
             cov[w] = {"n": len(got), "last": got[-1] if got else None}
+        need = 2 if R.get("every") == 30 else 3
+
+        def win_ok(d, h0, h1, dr):
+            return sum(1 for h in range(h0, h1) if snaps.get((rk, dr, d, h), 0) >= need) >= 0.8 * (h1 - h0)
+
+        def day_ok(d):
+            return win_ok(d, 5, 10, "W") or win_ok(d, 13, 19, "E")
+        dow_n = [sum(1 for d in days if d.weekday() == dow and typical(d) and win_ok(d, 5, 10, "W")) for dow in range(7)]
+        special = {t: sum(1 for d in days if info and info(d)["type"] == t and day_ok(d)) for t in ("holiday", "break", "disrupted")}
+        dset = set(days)
+        special["powder"] = sum(1 for s in powder for x in [datetime.fromisoformat(s).date()]
+                                if any(y in dset and day_ok(y) for y in (x, x + timedelta(days=1))))
         out[rk] = {"name": R["name"], "first_day": days[0].isoformat() if days else None,
-                   "coverage": cov, "generic": GENERIC_ROUTES.get(rk, {})}
+                   "coverage": cov, "days": {"dow": dow_n, "special": special}, "generic": GENERIC_ROUTES.get(rk, {})}
     return out, slots, actual
 
 
@@ -2263,7 +2281,7 @@ def route_window(slots, rk, dow, h0, h1, d):
     return out
 
 
-MODEL_V = 3   # 2: per-mountain profiles for Winter Park and A-Basin (Nov 29, 2026); 3: Keystone way with its extra distance
+MODEL_V = 4   # 4: coverage grid counts for side roads on every weekday and for crowds (Nov 29, 2026); 2: per-mountain profiles for Winter Park and A-Basin (Nov 29, 2026); 3: Keystone way with its extra distance
 
 
 def mountain_model(typical):
@@ -2311,6 +2329,40 @@ def mountain_model(typical):
                     g[d][dow] = {h: round(v, 1) for h, v in sorted(hs.items())}
         gen[k] = g
     return slots, gen, shares
+
+
+# Crowd coverage for the Data tab's grid (Nov 29, 2026): a day counts for a mountain when the crowd log's combined
+# level was written through the lift day, at least 2 readings in 80% of the hours 8 AM to 4 PM (it is written every
+# 15 minutes, 7 AM to 4:30 PM). Weekdays count typical days only, like the traffic columns.
+CROWD_COVER_HOURS = (8, 16)
+
+
+def crowd_coverage(typical, info, powder=()):
+    import glob
+    from collections import defaultdict
+    per = defaultdict(lambda: defaultdict(int))          # (resort, date) -> hour -> combined rows
+    for path in sorted(glob.glob(os.path.join(DATA, "crowd", "20*.csv"))):
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                if r.get("source") != "combined":
+                    continue
+                t = datetime.fromisoformat(r["snapshot_time"]).astimezone(DENVER)
+                per[(r["resort"], t.date())][t.hour] += 1
+    h0, h1 = CROWD_COVER_HOURS
+    got = defaultdict(list)
+    for (rk, d), hrs in per.items():
+        if sum(1 for h in range(h0, h1) if hrs.get(h, 0) >= 2) >= 0.8 * (h1 - h0):
+            got[rk].append(d)
+    out = {}
+    for rk in sorted({k[0] for k in per}):
+        days = sorted(got[rk])
+        dset = set(days)
+        out[rk] = {"first_day": min(d for (r, d) in per if r == rk).isoformat(), "last": days[-1].isoformat() if days else None,
+                   "dow": [sum(1 for d in days if d.weekday() == dow and typical(d)) for dow in range(7)],
+                   "special": dict({t: sum(1 for d in days if info(d)["type"] == t) for t in ("holiday", "break", "disrupted")},
+                                   powder=sum(1 for s in powder for x in [datetime.fromisoformat(s).date()]
+                                              if x in dset or x + timedelta(days=1) in dset))}
+    return out
 
 
 def log_traffic_model(state):
@@ -2389,7 +2441,7 @@ def log_traffic_model(state):
     except (FileNotFoundError, json.JSONDecodeError):
         preds = {}
     today = NOW.date()
-    rinfo, rslots, ractual = route_model(today, typical)
+    rinfo, rslots, ractual = route_model(today, typical, info, seen["powder"])
     if today.weekday() == 4:
         sat = (today + timedelta(days=1)).isoformat()
         if sat not in preds:
@@ -2476,6 +2528,7 @@ def log_traffic_model(state):
              "pass_blackouts": calendar().get("pass_blackouts", []), "generic": GENERIC, "graded": graded,
              "routes": rinfo, "route_slots": rslots, "route_windows": ROUTE_WINDOWS}
     model["mt_slots"], model["mt_generic"], model["mt_share"] = mountain_model(typical)
+    model["crowd_coverage"] = crowd_coverage(typical, info, seen["powder"])
     with open(os.path.join(DATA, "traffic_model.json"), "w") as f:
         json.dump(model, f, separators=(",", ":"))
     state["traffic_model_last"] = NOW_UTC.isoformat()
@@ -3813,9 +3866,9 @@ def build_dashboard(state):
     conf = round(sum(min(1, (c.get("n") or 0) / 6) for c in cov.values()) / len(cov), 3) if cov else 0
     model = {k: m.get(k) for k in ("updated", "first_day", "days_logged", "daily", "coverage", "key_windows", "conditions_seen",
                                    "holidays", "days", "day_types", "pass_blackouts", "graded", "slots", "generic",
-                                   "mt_slots", "mt_generic", "mt_share")}
+                                   "mt_slots", "mt_generic", "mt_share", "crowd_coverage")}
     model["confidence"] = conf
-    model["routes"] = {rk: {"first_day": r.get("first_day"), "coverage": r.get("coverage"), "generic": r.get("generic")} for rk, r in (m.get("routes") or {}).items()}
+    model["routes"] = {rk: {"first_day": r.get("first_day"), "coverage": r.get("coverage"), "days": r.get("days"), "generic": r.get("generic")} for rk, r in (m.get("routes") or {}).items()}
     daily = _read_json("daily_predictions.json", {}) or {}
     # Sources: when each last ran, and errors in the last 48 hours.
     cut = (NOW - timedelta(hours=48)).isoformat()
