@@ -3414,8 +3414,8 @@ CROWD_SOURCES = [
      "note": "Weight 1. Slowdown the pass shows in the other direction is taken off as weather; only live TomTom data counts"},
     {"key": "cameras", "name": "People counted in base-area webcams, against each mountain's own normal", "status": "trial",
      "note": "Weight 3, the lead signal. Counted in small tiles since Nov 28; provisional fixed scale until 3 days of counts"},
-    {"key": "lifts", "name": "Share of lifts open", "status": "trial",
-     "note": "Raises the level when under 40% of lifts are open and other signals show people"},
+    {"key": "lifts", "name": "Lifts open, and each lift's state (open, on hold, closed) with holds and wind messages", "status": "trial",
+     "note": "Raises the level when under 40% of lifts are open and other signals show people. Each lift's state comes from the resort feed and the app every 15 minutes; a change is logged as it happens (Nov 30)"},
     {"key": "waits", "name": "Lift wait times from the resort feeds and the Copper and Ikon Pass apps", "status": "trial",
      "note": "Weight 3. The resorts' public feeds carry no waits, so the crowd-sourced waits come from the SkiLynx-built Copper app (Copper) and Ikon Pass app (Winter Park, A-Basin, Eldora), 7 AM to 5 PM. Ian approved Nov 28 and asked for all four Nov 29"},
     {"key": "parking", "name": "Parking lot status and reservations left", "status": "trial",
@@ -3670,7 +3670,8 @@ def app_lift_waits():
             secs = l.get("wait_time")
             lifts.append({"name": names.get(l.get("obj_guid")) or f"lift {str(l.get('obj_guid'))[:8]}", "status": l.get("status"),
                           "secs": secs, "text": str(l.get("wait_time_string") or "").strip(),
-                          "min": _app_wait_minutes(l.get("wait_time_string"), secs)})
+                          "min": _app_wait_minutes(l.get("wait_time_string"), secs),
+                          "msg": str(l.get("message") or "").strip(), "sched": str(l.get("scheduled") or "").strip()})
         out[rk] = {"app": SKILYNX_APP[key], "lifts": lifts, "show": show}
     return out
 
@@ -3696,10 +3697,85 @@ def _powdr_wait(x):
     return _wait_minutes(x.get("wait_time"))
 
 
+# Each lift's state (Nov 30, Ian: track lifts as they come online and go offline, and wind holds). The app's "status"
+# codes, read off the Ikon Pass app's view next to the messages it shows (Nov 29): 1 open, 4 open (with "Open to
+# Mid-Station Only"), 3 on hold (with "Delayed" and a restart time), 2 scheduled (the app's own label for the code after
+# hold), 0 and 5 closed (5 is every lift at a resort after its lifts stop). "Windy Conditions" comes as a message on
+# lifts that keep running. The resort's own feed decides open or closed when it lists the lift; the app adds holds,
+# waits and messages. A row goes to the crowd log ("lift:<name>") only when a lift's state changes, plus every lift
+# at the first run of the day, so the log holds each lift's day without a row per lift per run.
+APP_OPEN, APP_HOLD, APP_SCHED = {1, 4}, {3}, {2}
+
+
+def _lift_key(name):
+    n = str(name or "").lower().replace("mtn", "mountain").replace("hi-", "high ")
+    n = re.sub(r"\b(lift|express|the|chair|chairlift)\b", " ", n)
+    return re.sub(r"[^a-z0-9]", "", n)
+
+
+def _match_lift(app_name, feed_keys):
+    """The resort-feed lift an app lift is: same name once lift/express/the are dropped, else one name starting or
+    ending with the other (the app's "Slingshot" and "Glide" are the feed's "Slingshot/Glide")."""
+    k = _lift_key(app_name)
+    if not k:
+        return None
+    if k in feed_keys:
+        return k
+    if len(k) >= 4:
+        hits = [f for f in feed_keys if len(f) >= 4 and (f.startswith(k) or f.endswith(k) or k.startswith(f))]
+        if len(hits) == 1:
+            return hits[0]
+    return None
+
+
+def lift_states(feed, app):
+    """Merge the resort feed's lifts ([{"name", "status"}]) with the app's ([{"name", "status", "min", "text", "msg",
+    "sched"}]) into one list: {"name", "state" (open|hold|scheduled|closed), "wind", "msg", "wait", "text", "app",
+    "feed", "app_names"}. Lifts only the app lists are kept when it shows them open or held."""
+    out, keyed = [], {}
+    for l in feed or []:
+        k = _lift_key(l["name"])
+        if k in keyed:
+            continue
+        keyed[k] = {"name": l["name"].strip(), "feed": l["status"], "app": None, "msg": "", "sched": "", "wait": None, "text": "", "app_names": []}
+        out.append(keyed[k])
+    for a in app or []:
+        k = _match_lift(a["name"], keyed)
+        x = keyed.get(k) if k else None
+        if x is None:
+            if a.get("status") not in APP_OPEN | APP_HOLD:
+                continue
+            x = keyed[_lift_key(a["name"]) or a["name"]] = {"name": a["name"], "feed": None, "app": None, "msg": "", "sched": "", "wait": None, "text": "", "app_names": []}
+            out.append(x)
+        x["app_names"].append(a["name"])
+        if x["app"] is None or a.get("status") in APP_HOLD or (a.get("status") in APP_OPEN and x["app"] not in APP_HOLD):
+            x["app"] = a.get("status")
+        if a.get("msg"):
+            x["msg"] = a["msg"]
+        if a.get("sched"):
+            x["sched"] = a["sched"]
+        if a.get("min") is not None and (x["wait"] is None or a["min"] > x["wait"]):
+            x["wait"], x["text"] = a["min"], a.get("text", "")
+    for x in out:
+        f, c, msg = str(x["feed"] or "").lower(), x["app"], x["msg"].lower()
+        held = c in APP_HOLD or re.search(r"hold|delay", f) or re.search(r"hold|delay", msg)
+        if held:
+            st = "hold"
+        elif f:
+            st = "open" if f.startswith("open") and "school" not in f else "scheduled" if "sched" in f or c in APP_SCHED else "closed"
+        else:
+            st = "open" if c in APP_OPEN else "scheduled" if c in APP_SCHED else "closed"
+        x["state"] = st
+        x["wind"] = bool(re.search(r"wind", f + " " + msg))
+        if st != "open":
+            x["wait"], x["text"] = None, ""
+    return out
+
+
 def log_lift_waits(state):
     if not (LIFT_WAIT_HOURS[0] <= NOW.hour < LIFT_WAIT_HOURS[1]):
         return "outside lift hours"
-    rows, done = [], []
+    rows, done, feeds = [], [], {}
     for rk, (kind, url) in LIFT_FEEDS.items():
         try:
             data = fetch_json(url, {"Accept": "application/json"})
@@ -3728,6 +3804,7 @@ def log_lift_waits(state):
             if (live_lots or alerts) and NOW.minute < 15:
                 rows.append([NOW_ISO, rk, "parking_feed", len(live_lots), "lots", "",
                              json.dumps({"lots": live_lots, "alerts": alerts}, separators=(",", ":"))[:1500]])
+        feeds[rk] = lifts
         public = [l for l in lifts if l["status"].startswith("open") and "school" not in l["status"]]
         waits = [(l["name"], _wait_minutes(l["wait"])) for l in public]
         waits = [(n, m) for n, m in waits if m is not None]
@@ -3750,7 +3827,29 @@ def log_lift_waits(state):
     # The apps' crowd-sourced waits: every lift with a wait shown ("app_wait:<lift>", minutes from the exact seconds,
     # the shown bucket and the seconds in the detail), a per-mountain "app_feed" row so a quiet feed still shows it was read, and
     # "app_waits" (mean minutes, level) which the crowd level uses when the resort feed has no waits.
-    for rk, a in app_lift_waits().items():
+    apps = app_lift_waits()
+    # Each lift's state now (for the Crowds tab) and a log row when it changes.
+    today = NOW.date().isoformat()
+    prev_all = state.setdefault("lift_state", {})
+    lifts_now = state.setdefault("lifts_now", {})
+    for rk in SKILYNX_RESORTS:
+        if rk not in feeds and rk not in apps:
+            continue
+        merged = lift_states(feeds.get(rk), (apps.get(rk) or {}).get("lifts"))
+        prev = prev_all.get(rk) or {}
+        first = prev.get("_day") != today
+        cur = {"_day": today}
+        for x in merged:
+            sig = x["state"] + ("+wind" if x["wind"] else "")
+            cur[x["name"]] = sig
+            if first or prev.get(x["name"]) != sig:
+                rows.append([NOW_ISO, rk, f"lift:{x['name']}", x["state"], "state", "",
+                             f"feed {x['feed'] or '-'}; app {'-' if x['app'] is None else x['app']}"
+                             f"{'; ' + x['msg'] if x['msg'] else ''}{'; restart ' + x['sched'] if x['sched'] else ''}"])
+        prev_all[rk] = cur
+        lifts_now[rk] = {"at": NOW_ISO, "app": (apps.get(rk) or {}).get("app"), "feed": rk in feeds,
+                         "lifts": [{k: x[k] for k in ("name", "state", "wind", "msg", "sched", "wait", "text", "app_names")} for x in merged]}
+    for rk, a in apps.items():
         shown = {}
         for l in a["lifts"]:
             if l["min"] is None:
@@ -4547,6 +4646,171 @@ def build_commute_page(state):
         f"; {len(per_day)} days, {sum(len(v) for v in ev_day.values())} games"
 
 
+# ---------------------------------------------------------------------------
+# crowds.json (Nov 30, Ian approved the Crowds tab): everything the Crowds tab shows, rebuilt every run
+# ---------------------------------------------------------------------------
+CROWD_PAGE_DAYS = 8          # days of hourly crowd for "today vs yesterday" and the pattern grid
+CROWD_USUAL_MIN = 2          # same weekdays logged before "usual Monday" shows
+CROWD_PAGE_HOURS = range(7, 17)
+CAM_LABELS = {"yt_vyWAzJAWv4w": "Ski run cam (YouTube)", "yt_jGS0j-viJmM": "Run under the Gondola (YouTube)"}
+
+
+def build_crowds_page(state):
+    """data/crowds.json: per mountain the crowd call and its signals, every lift's state and waits today, holds,
+    each camera's counts today with its latest boxed frame, the crowd by hour for the last 8 days, the usual by
+    weekday once there are 2 of that weekday, and lifts open by day this season."""
+    import statistics
+    today = NOW.date()
+    months = sorted({(NOW.replace(day=1) - timedelta(days=1)).strftime("%Y-%m"), NOW.strftime("%Y-%m")})
+    rows = []
+    for mo in months:
+        rows += _read_csv_tail(f"crowd/{mo}.csv", 400000)
+    if not rows:
+        return "no crowd data yet"
+    first_day = (today - timedelta(days=CROWD_PAGE_DAYS - 1)).isoformat()
+    usual_from = (today - timedelta(days=56)).isoformat()
+    tstr, hm = (lambda r: r["snapshot_time"]), (lambda r: r["snapshot_time"][11:16])
+    lifts_now = state.get("lifts_now") or {}
+    crowd_now = state.get("crowd_now") or {}
+    frames_dir = os.path.join(DATA, "crowd", "frames")
+    frames = sorted(os.listdir(frames_dir)) if os.path.isdir(frames_dir) else []
+    # Lifts open by day: the Worker's twice-daily report, topped up by the live count.
+    season = {}
+    for mo in months:
+        for r in _read_csv_tail(f"resort_status/{mo}.csv", 20000):
+            m = re.match(r"\s*(\d+)\s+of\s+(\d+)", r.get("lifts") or "")
+            if m:
+                d, o, t = r["checked_at"][:10], int(m.group(1)), int(m.group(2))
+                cur = season.setdefault(r["resort"], {}).get(d)
+                if not cur or o > cur[0]:
+                    season[r["resort"]][d] = [o, t]
+    out = {"updated": NOW_ISO, "day": today.isoformat(), "weights": CROWD_WEIGHTS, "wait_levels": WAIT_LEVELS,
+           "cam_provisional": CAM_PROVISIONAL, "sources": CROWD_SOURCES, "mountains": {}}
+    for rk in ("copper", "winterpark", "abasin", "eldora"):
+        mine = [r for r in rows if r["resort"] == rk]
+        # Hourly: camera total (mean of the hour's runs), busiest combined level, mean lift wait.
+        hourly = {}
+        def slot(r):
+            d, h = r["snapshot_time"][:10], int(r["snapshot_time"][11:13])
+            return hourly.setdefault(d, {}).setdefault(h, {"cams": [], "level": [], "wait": []}) if h in CROWD_PAGE_HOURS else None
+        for t, tot, _, _ in _cam_runs(mine, rk):
+            s = slot({"snapshot_time": t})
+            if s is not None:
+                s["cams"].append(tot)
+        waits_src = {}
+        for r in mine:
+            src = r["source"]
+            if src == "combined" and r["level"]:
+                s = slot(r)
+                if s is not None:
+                    s["level"].append(int(r["level"]))
+            elif src in ("lift_waits", "app_waits") and r["value"]:
+                waits_src.setdefault(r["snapshot_time"], {})[src] = float(r["value"])
+        for t, v in waits_src.items():
+            s = slot({"snapshot_time": t})
+            if s is not None:
+                s["wait"].append(v.get("lift_waits", v.get("app_waits")))
+        def squash(h):
+            return {"cams": round(sum(h["cams"]) / len(h["cams"])) if h["cams"] else None, "level": max(h["level"]) if h["level"] else None,
+                    "wait": round(sum(h["wait"]) / len(h["wait"]), 1) if h["wait"] else None}
+        days = {d: {str(h): squash(v) for h, v in sorted(hs.items())} for d, hs in sorted(hourly.items()) if d >= first_day}
+        usual = {}
+        for d, hs in hourly.items():
+            if usual_from <= d < today.isoformat():
+                dw = datetime.fromisoformat(d).weekday()
+                for h, v in hs.items():
+                    q = squash(v)
+                    u = usual.setdefault(str(dw), {}).setdefault(str(h), {"cams": [], "level": [], "days": set()})
+                    if q["cams"] is not None:
+                        u["cams"].append(q["cams"])
+                    if q["level"] is not None:
+                        u["level"].append(q["level"])
+                    u["days"].add(d)
+        usual = {dw: {h: {"cams": round(statistics.median(u["cams"])) if u["cams"] else None,
+                          "level": round(statistics.median(u["level"])) if u["level"] else None, "n": len(u["days"])}
+                      for h, u in hs.items() if len(u["days"]) >= CROWD_USUAL_MIN}
+                 for dw, hs in usual.items()}
+        usual = {dw: hs for dw, hs in usual.items() if hs}
+        # Cameras: today's counts, the latest boxed frame and what was counted in it.
+        tod = today.isoformat()
+        cams = {}
+        for r in mine:
+            if not r["source"].startswith("camera:") or not (r.get("detail") or "").startswith(CAM_COUNTER + " "):
+                continue
+            key, d = r["source"][7:], r["snapshot_time"][:10]
+            c = cams.setdefault(key, {"key": key, "name": CAM_LABELS.get(key) or (r["detail"].split(" ", 2) + [""])[2] or key,
+                                      "today": [], "recent_max": 0, "frame_counts": {}})
+            n = int(float(r["value"] or 0))
+            c["last"] = max(c.get("last", ""), d)
+            if d == tod:
+                c["today"].append([hm(r), n])
+            elif d >= (today - timedelta(days=3)).isoformat():
+                c["recent_max"] = max(c["recent_max"], n)
+            if r["snapshot_time"][11:13] == "11" and int(r["snapshot_time"][14:16]) < 15:
+                c["frame_counts"][d] = n
+        cam_list = []
+        for key, c in cams.items():
+            if (key.startswith("yt_") and key[3:] in YT_SKIP) or c["last"] < (today - timedelta(days=2)).isoformat():
+                continue      # cams dropped from the count, or not read for days
+            fr = [f for f in frames if f.startswith(f"{rk}-{key}-") and f.endswith(".jpg")]
+            fdate = fr[-1][len(f"{rk}-{key}-"):-4] if fr else None
+            vals = [n for _, n in c["today"]]
+            mins = lambda t: int(t[:2]) * 60 + int(t[3:5])
+            latest = c["today"][-1] if c["today"] and NOW.hour * 60 + NOW.minute - mins(c["today"][-1][0]) <= 45 else None
+            peak = max(c["today"], key=lambda x: x[1]) if c["today"] else None
+            cam_list.append({"key": key, "name": c["name"], "now": latest[1] if latest else None, "at": latest[0] if latest else None,
+                             "today": c["today"], "peak": peak, "frame": f"crowd/frames/{fr[-1]}" if fr else None, "frame_day": fdate,
+                             "frame_count": c["frame_counts"].get(fdate) if fdate else None,
+                             "empty": len(vals) >= 12 and max(vals) <= 1 and c["recent_max"] <= 2})
+        cam_list.sort(key=lambda c: (c["empty"], -(c["peak"][1] if c["peak"] else 0)))
+        # Lifts: state now, waits today, and the day's changes (holds and openings).
+        LN = lifts_now.get(rk) or {}
+        name_of = {a: x["name"] for x in LN.get("lifts") or [] for a in x.get("app_names") or []}
+        waits_today, changes = {}, {}
+        for r in mine:
+            if r["snapshot_time"][:10] != tod:
+                continue
+            if r["source"].startswith(("app_wait:", "lift_wait:")) and r["value"]:
+                n = name_of.get(r["source"].split(":", 1)[1], r["source"].split(":", 1)[1])
+                ser = waits_today.setdefault(n, {})
+                ser[hm(r)] = max(ser.get(hm(r), 0), float(r["value"]))
+            elif r["source"].startswith("lift:"):
+                changes.setdefault(r["source"][5:], []).append([hm(r), r["value"], r["detail"]])
+        lifts = []
+        for x in LN.get("lifts") or []:
+            ch = changes.get(x["name"], [])
+            holds, opened, start = [], None, None
+            for i, (t, st, det) in enumerate(ch):
+                if st == "hold" and start is None:
+                    start = [t, "wind" if "wind" in det.lower() else "other"]
+                elif st != "hold" and start is not None:
+                    holds.append([start[0], t, start[1]])
+                    start = None
+                if st == "open" and i > 0 and ch[i - 1][1] != "open":
+                    opened = t
+            if start is not None:
+                holds.append([start[0], None, start[1] if not x.get("wind") else "wind"])
+            ser = sorted(waits_today.get(x["name"], {}).items())
+            pk = max(ser, key=lambda s: s[1]) if ser else None
+            lifts.append({"name": x["name"], "state": x["state"], "wind": x.get("wind"), "msg": x.get("msg") or "", "sched": x.get("sched") or "",
+                          "wait": None if x.get("wait") is None else round(x["wait"], 1), "text": x.get("text") or "",
+                          "waits": [[t, round(v, 1)] for t, v in ser], "peak": [round(pk[1], 1), pk[0]] if pk else None,
+                          "holds": holds, "opened": opened})
+        rank = {"hold": 0, "open": 1, "scheduled": 2, "closed": 3}
+        lifts.sort(key=lambda l: (rank.get(l["state"], 4), -(l["wait"] if l["wait"] is not None else -1), l["name"]))
+        se = season.get(rk) or {}
+        cn = crowd_now.get(rk) or {}
+        if cn.get("lifts"):
+            o, t = cn["lifts"]["open"], cn["lifts"]["total"]
+            if tod not in se or o > se[tod][0] or (LN.get("at") or "")[:10] == tod:
+                se[tod] = [o, t]
+        out["mountains"][rk] = {"now": cn, "lifts": lifts, "lifts_at": LN.get("at"), "app": LN.get("app"), "cams": cam_list,
+                                "days": days, "usual": usual, "season": sorted([d, *v] for d, v in se.items() if d >= f"{today.year if today.month >= 9 else today.year - 1}-10-01")}
+    with open(os.path.join(DATA, "crowds.json"), "w") as f:
+        json.dump(out, f, separators=(",", ":"))
+    return ", ".join(f"{k} {len(v['lifts'])} lifts {len(v['cams'])} cams {len(v['days'])} days" for k, v in out["mountains"].items())
+
+
 def main():
     state = load_state()
     STATE_REF.clear()
@@ -4555,7 +4819,7 @@ def main():
     jobs = [("snotel", log_snotel), ("forecast", log_forecast), ("afd", log_afd),
             ("events", log_events), ("cdot", log_cdot), ("resort_status", log_resort_status),
             ("routes", log_routes), ("tiles", log_tiles), ("plows", log_plows), ("cameras", log_cameras), ("camera_health", log_camera_health), ("outlook", log_outlook), ("traffic_model", log_traffic_model), ("recent", log_recent),
-            ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("lift_waits", log_lift_waits), ("crowd_now", log_crowd_now), ("daily_predictions", log_daily_predictions), ("goi70", log_goi70), ("dashboard", build_dashboard),
+            ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("lift_waits", log_lift_waits), ("crowd_now", log_crowd_now), ("daily_predictions", log_daily_predictions), ("goi70", log_goi70), ("dashboard", build_dashboard), ("crowds_page", build_crowds_page),
             ("commute_events", log_commute_events), ("commute_page", build_commute_page)]
     for name, fn in jobs:
         try:
