@@ -6,32 +6,32 @@
  "commute_events_last": "2026-12-01T01:16:00-07:00",
  "crowd_now": {
   "abasin": {
-   "at": "2026-12-01T08:46:01-07:00",
+   "at": "2026-12-01T09:01:02-07:00",
    "level": 1,
    "lifts": {
-    "open": 0,
+    "open": 3,
     "total": 7
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-01T08:46:01-07:00",
+     "at": "2026-12-01T09:01:02-07:00",
      "cams": 1,
      "counts": 3,
      "days": 4,
-     "latest": 13,
+     "latest": 27,
      "level": 1,
      "mode": "normal",
-     "n": 8,
+     "n": 13,
      "normal": 23,
-     "pct": 0.09
+     "pct": 0.16
     },
     "parking": {
-     "at": "2026-12-01T08:31:05-07:00",
+     "at": "2026-12-01T09:01:02-07:00",
      "level": 1,
      "word": "Empty"
     },
     "road": {
-     "at": "2026-12-01T08:31:05-07:00",
+     "at": "2026-12-01T09:01:02-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
@@ -49,7 +49,7 @@
    ]
   },
   "copper": {
-   "at": "2026-12-01T08:46:01-07:00",
+   "at": "2026-12-01T09:01:02-07:00",
    "level": 1,
    "lifts": {
     "open": 5,
@@ -57,37 +57,43 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-01T08:46:01-07:00",
+     "at": "2026-12-01T09:01:02-07:00",
      "cams": 4,
      "counts": 3,
      "days": 4,
-     "latest": 25,
+     "latest": 38,
      "level": 1,
      "mode": "normal",
-     "n": 13,
+     "n": 25,
      "normal": 29,
-     "pct": 0.07
+     "pct": 0.4
     },
     "road": {
-     "at": "2026-12-01T08:31:05-07:00",
+     "at": "2026-12-01T09:01:02-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.12,
+      "down": 0.02,
       "name": "I-70 Frisco to Copper",
       "up": 0.05
      },
      "weather": false
+    },
+    "waits": {
+     "at": "2026-12-01T09:01:02-07:00",
+     "avg": 2.6,
+     "detail": "longest 2.6 min at American Eagle; 1 lifts; Copper app",
+     "level": 1
     }
    },
    "why": [
-    "cameras"
+    "lift waits"
    ]
   },
   "eldora": {
-   "at": "2026-12-01T08:46:01-07:00",
+   "at": "2026-12-01T09:01:02-07:00",
    "level": 1,
    "lifts": {
     "open": 2,
@@ -95,7 +101,7 @@
    },
    "signals": {
     "road": {
-     "at": "2026-12-01T08:31:05-07:00",
+     "at": "2026-12-01T09:01:02-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
@@ -108,15 +114,15 @@
    ]
   },
   "winterpark": {
-   "at": "2026-12-01T08:46:01-07:00",
+   "at": "2026-12-01T09:01:02-07:00",
    "level": 1,
    "lifts": {
-    "open": 1,
+    "open": 6,
     "total": 22
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-01T08:46:01-07:00",
+     "at": "2026-12-01T09:01:02-07:00",
      "cams": 2,
      "counts": 3,
      "days": 3,
@@ -128,7 +134,7 @@
      "pct": 0.05
     },
     "road": {
-     "at": "2026-12-01T08:31:05-07:00",
+     "at": "2026-12-01T09:01:02-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
@@ -635,20 +641,6 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70 westbound: Right shoulder closed.",
-   "type": "routine"
-  },
-  "roadReports:CDOT-36697001608EB": {
-   "began": "2026-12-01T08:17:19-07:00",
-   "class": "roadReports",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36697001608EB",
-   "lat": 39.78314,
-   "lon": -105.00642,
-   "mp_end": "",
-   "mp_start": 273.01500002758985,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Left lane closed.",
    "type": "routine"
   },
   "roadReports:CDOT-36697145183WB": {
@@ -2470,20 +2462,6 @@
    "route": "CO 82",
    "title": "CO 82: Seasonal Closure.",
    "type": "standard"
-  },
-  "winterDriving:COSEG-590480": {
-   "began": "2026-12-01T03:32:32.166000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590480",
-   "lat": 39.44844,
-   "lon": -105.62608,
-   "mp_end": 228.95438196973706,
-   "mp_start": 213.08022691196732,
-   "pos_bearing": "N",
-   "route": "US 285",
-   "title": "US 285: High wind.",
-   "type": "standard"
   }
  },
  "forecast_last": "2026-12-01T13:46:02+00:00",
@@ -2495,14 +2473,14 @@
  },
  "goi70_last": "2026-12-01T13:46:02+00:00",
  "history_v": 5,
- "last_run": "2026-12-01T08:46:01-07:00",
+ "last_run": "2026-12-01T09:01:02-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
-   "Black Mountain Express Lift": "scheduled",
+   "Black Mountain Express Lift": "open",
    "Lazy J Tow": "closed",
-   "Lenawee Express Lift": "scheduled",
-   "Molly Hogan Lift": "scheduled",
+   "Lenawee Express Lift": "open",
+   "Molly Hogan Lift": "open",
    "Pallavicini Lift": "closed",
    "Zuma Lift": "closed",
    "_day": "2026-12-01"
@@ -2547,15 +2525,15 @@
    "_day": "2026-12-01"
   },
   "winterpark": {
-   "Arrow": "closed",
+   "Arrow": "open",
    "Cabriolet": "open",
    "Challenger": "closed",
-   "Discovery": "closed",
+   "Discovery": "open",
    "Eagle Wind": "closed",
-   "Endeavour": "closed",
+   "Endeavour": "open",
    "Explorer Express": "closed",
    "Galloping Goose": "closed",
-   "Gemini Express": "closed",
+   "Gemini Express": "open",
    "Gondola": "closed",
    "Hi-Lonesome Express": "closed",
    "Iron Horse": "closed",
@@ -2564,7 +2542,7 @@
    "Olympia Express": "closed",
    "Panoramic Express": "closed",
    "Pony Express": "closed",
-   "Prospector Express": "closed",
+   "Prospector Express": "open",
    "Sunnyside Express": "closed",
    "Super Gauge Express": "closed",
    "Wild Spur Express": "closed",
@@ -2575,7 +2553,7 @@
  "lifts_now": {
   "abasin": {
    "app": "Ikon Pass app",
-   "at": "2026-12-01T08:46:01-07:00",
+   "at": "2026-12-01T09:01:02-07:00",
    "feed": true,
    "lifts": [
     {
@@ -2585,7 +2563,7 @@
      "msg": "",
      "name": "Black Mountain Express Lift",
      "sched": "",
-     "state": "scheduled",
+     "state": "open",
      "text": "",
      "wait": null,
      "wind": false
@@ -2597,7 +2575,7 @@
      "msg": "",
      "name": "Lenawee Express Lift",
      "sched": "",
-     "state": "scheduled",
+     "state": "open",
      "text": "",
      "wait": null,
      "wind": false
@@ -2621,7 +2599,7 @@
      "msg": "",
      "name": "Molly Hogan Lift",
      "sched": "",
-     "state": "scheduled",
+     "state": "open",
      "text": "",
      "wait": null,
      "wind": false
@@ -2664,7 +2642,7 @@
   },
   "copper": {
    "app": "Copper app",
-   "at": "2026-12-01T08:46:01-07:00",
+   "at": "2026-12-01T09:01:02-07:00",
    "feed": true,
    "lifts": [
     {
@@ -2818,8 +2796,8 @@
      "name": "American Eagle",
      "sched": "",
      "state": "open",
-     "text": "",
-     "wait": null,
+     "text": "2-5 min wait",
+     "wait": 2.6333333333333333,
      "wind": false
     },
     {
@@ -2945,7 +2923,7 @@
   },
   "eldora": {
    "app": "Ikon Pass app",
-   "at": "2026-12-01T08:46:01-07:00",
+   "at": "2026-12-01T09:01:02-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3067,7 +3045,7 @@
   },
   "winterpark": {
    "app": "Ikon Pass app",
-   "at": "2026-12-01T08:46:01-07:00",
+   "at": "2026-12-01T09:01:02-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3196,7 +3174,7 @@
      "msg": "",
      "name": "Arrow",
      "sched": "",
-     "state": "closed",
+     "state": "open",
      "text": "",
      "wait": null,
      "wind": false
@@ -3218,7 +3196,7 @@
      "msg": "",
      "name": "Discovery",
      "sched": "",
-     "state": "closed",
+     "state": "open",
      "text": "",
      "wait": null,
      "wind": false
@@ -3230,7 +3208,7 @@
      "msg": "",
      "name": "Endeavour",
      "sched": "",
-     "state": "closed",
+     "state": "open",
      "text": "",
      "wait": null,
      "wind": false
@@ -3254,7 +3232,7 @@
      "msg": "",
      "name": "Gemini Express",
      "sched": "",
-     "state": "closed",
+     "state": "open",
      "text": "",
      "wait": null,
      "wind": false
@@ -3324,7 +3302,7 @@
      "msg": "",
      "name": "Prospector Express",
      "sched": "",
-     "state": "closed",
+     "state": "open",
      "text": "",
      "wait": null,
      "wind": false
@@ -3988,7 +3966,7 @@
   "wolfcreek": "https://api.weather.gov/gridpoints/PUB/15,36"
  },
  "outlook_last": "2026-12-01T13:16:01+00:00",
- "parking_last": "2026-12-01T08:31:05-07:00",
+ "parking_last": "2026-12-01T09:01:02-07:00",
  "road_conditions": {
   "100": "3 - dry",
   "101": "3 - dry",
@@ -4039,7 +4017,7 @@
   "408": "3 - dry",
   "410": "3 - dry",
   "411": "3 - dry",
-  "412": "1 - high wind; 3 - dry",
+  "412": "3 - dry",
   "413": "3 - dry",
   "414": "3 - dry",
   "429": "3 - dry",
@@ -4089,7 +4067,7 @@
   "purgatory": "2026-12-01 07:00",
   "steamboat": "2026-12-01 07:00",
   "sunlight": "2026-12-01 07:00",
-  "telluride": "2026-12-01 06:00",
+  "telluride": "2026-12-01 07:00",
   "vail": "2026-12-01 07:00",
   "winterpark": "2026-12-01 07:00",
   "wolfcreek": "2026-12-01 07:00"
@@ -4348,22 +4326,22 @@
   "I70W083",
   "I70W088"
  ],
- "tomtom_crowd_last": "2026-12-01T15:31:05+00:00",
- "tomtom_flow_last": "2026-12-01T15:31:05+00:00",
- "tomtom_routing_last": "2026-12-01T15:46:01+00:00",
- "tomtom_tiles_last": "2026-12-01T15:46:01+00:00",
+ "tomtom_crowd_last": "2026-12-01T16:01:02+00:00",
+ "tomtom_flow_last": "2026-12-01T16:01:02+00:00",
+ "tomtom_routing_last": "2026-12-01T16:01:02+00:00",
+ "tomtom_tiles_last": "2026-12-01T16:01:02+00:00",
  "tomtom_use": {
   "crowd": {
-   "2026-12": 24
+   "2026-12": 28
   },
   "flow": {
-   "2026-12": 128
+   "2026-12": 144
   },
   "routing": {
-   "2026-12": 136
+   "2026-12": 148
   },
   "tiles": {
-   "2026-12": 1368
+   "2026-12": 1406
   }
  },
  "traffic_model_last": "2026-12-01T15:31:05+00:00",
