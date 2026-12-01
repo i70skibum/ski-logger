@@ -4306,6 +4306,8 @@ COMMUTE_NOWCAST_HOURS = 2.0     # today's gap from usual fades by exp(-hours ahe
 COMMUTE_CONF_TARGET = 6         # typical days per weekday for full confidence, as on the ski side
 COMMUTE_EVENTS_EVERY = timedelta(hours=12)
 COMMUTE_EVENT_MIN_DAYS = 3      # an event kind's effect is shown once this many logged workdays had one
+COMMUTE_GRADE_KEEP = 60         # graded days kept in data/commute_predictions.json (Dec 1, Ian: a model-accuracy gauge)
+COMMUTE_GRADE_AVG = 10          # the headline average is over this many graded days
 COMMUTE_SCHOOLS = ("Denver Public Schools", "Jeffco", "CU Boulder and Boulder Valley")   # breaks that count: along the route
 
 
@@ -4535,6 +4537,72 @@ def commute_plan(series, dk):
     return out
 
 
+def commute_grade(pred, trip, dk):
+    """One saved forecast against the logged day: how far off the worst moment was (minutes of delay and minutes of
+    clock), whether the logged worst fell inside the forecast rush (or both said no rush), and the average gap per
+    slot over the window. None until the day is 80% logged in its key window."""
+    a, b = COMMUTE_KEY_WINDOWS[dk]
+    if sum(1 for i in range(a, b) if trip[i] is not None) < 0.8 * (b - a):
+        return None
+    act = commute_plan(trip, dk)
+    pp = pred["plan"]
+    if not act or not pp:
+        return None
+    w0, w1 = COMMUTE_WINDOWS[dk]
+    gaps = [abs(pred["series"][i - w0] - trip[i]) for i in range(w0, w1)
+            if i - w0 < len(pred["series"]) and pred["series"][i - w0] is not None and trip[i] is not None]
+    if pp["rush"] is None:
+        hit = act["rush"] is None
+    else:
+        hit = pp["rush"][0] - 1 <= act["worst"][0] <= pp["rush"][1] + 1     # within 15 minutes of the forecast rush
+    return {"pred_worst": pp["worst"], "pred_rush": pp["rush"], "worst": act["worst"], "rush": act["rush"],
+            "worst_off_min": round(abs(pp["worst"][1] - act["worst"][1]), 1),
+            "time_off_min": abs(pp["worst"][0] - act["worst"][0]) * COMMUTE_SLOT_MIN,
+            "mean_off_min": round(sum(gaps) / len(gaps), 1) if gaps else None, "hit": hit}
+
+
+def commute_predictions(today, nslot_now, usual_plan_for, per_day):
+    """Saved forecasts (data/commute_predictions.json): each workday's usual-day forecast, saved once on the last
+    run before that direction's window opens (5 AM to work, 2 PM home), so it is never graded against a plan made
+    after the fact. Earlier days are graded once logged. Returns the page's accuracy block."""
+    P = _read_json("commute_predictions.json", None) or {"v": 1, "days": {}}
+    key = today.isoformat()
+    for dk, (w0, w1) in COMMUTE_WINDOWS.items():
+        have = P["days"].get(key, {}).get(dk)
+        if have or nslot_now is None or nslot_now >= w0 or today.weekday() >= 5:
+            continue
+        prof, basis = usual_plan_for(dk, today.weekday())
+        if not prof:
+            continue
+        P["days"].setdefault(key, {})[dk] = {"made": NOW_ISO, "basis": basis, "plan": commute_plan(prof, dk),
+                                             "series": [None if v is None else round(v, 2) for v in prof[w0:w1]]}
+    for d, dd in P["days"].items():
+        o = per_day.get(datetime.fromisoformat(d).date())
+        for dk, pr in dd.items():
+            if pr.get("grade") or not o or dk not in o["dirs"]:
+                continue
+            if d == key and (nslot_now is None or nslot_now < COMMUTE_KEY_WINDOWS[dk][1]):
+                continue                              # today's window isn't over yet
+            g = commute_grade(pr, o["dirs"][dk]["trip"], dk)
+            if g:
+                pr["grade"] = g
+    P["days"] = dict(sorted(P["days"].items())[-COMMUTE_GRADE_KEEP:])
+    with open(os.path.join(DATA, "commute_predictions.json"), "w") as f:
+        json.dump(P, f, separators=(",", ":"))
+    out = {}
+    for dk in COMMUTE_WINDOWS:
+        g = [(d, x[dk]["grade"]) for d, x in sorted(P["days"].items(), reverse=True) if dk in x and x[dk].get("grade")]
+        last = g[:COMMUTE_GRADE_AVG]
+        means = [x["mean_off_min"] for _, x in last if x["mean_off_min"] is not None]
+        out[dk] = {"graded": len(g), "avg_of": len(last),
+                   "mean_off_min": round(sum(means) / len(means), 1) if means else None,
+                   "hits": sum(1 for _, x in last if x["hit"]),
+                   "days": [{"date": d, **x} for d, x in g[:COMMUTE_GRADE_AVG]],
+                   "pending": sorted(d for d, x in P["days"].items() if dk in x and not x[dk].get("grade"))[-3:]}
+    return {"by_dir": out, "avg_over": COMMUTE_GRADE_AVG,
+            "first_saved": min(P["days"]) if P["days"] else None}
+
+
 def build_commute_page(state):
     """data/commute_dashboard.json (the page) and data/commute_days/YYYY-MM.json (History, one file a month)."""
     import math
@@ -4620,6 +4688,13 @@ def build_commute_page(state):
         tout["dirs"][dk] = {"trip": dd["trip"], "snap": dd["snap"], "sec": dd["sec"], "ahead": ahead, "now_slot": nslot,
                             "basis": basis, "usual": prof, "plan": commute_plan(combined, dk),
                             "usual_plan": commute_plan(prof, dk) if prof else None}
+    # Saved forecasts, graded once their day is logged (the accuracy gauge).
+    nslot_now = int((NOW - datetime(today.year, today.month, today.day, tzinfo=DENVER)).total_seconds() // 60 // COMMUTE_SLOT_MIN)
+    try:
+        accuracy = commute_predictions(today, nslot_now, profile, per_day)
+    except Exception as e:
+        log_error("commute:grade", str(e))
+        accuracy = None
     # Week ahead: the next five workdays.
     week, d = [], today
     while len(week) < 5:
@@ -4687,12 +4762,12 @@ def build_commute_page(state):
                                     "sections": [{k: s[k] for k in ("key", "name", "km", "free_min", "line")} for s in D["sections"]]}
                                for dk, D in route["dirs"].items()}},
             "today": tout, "week": week, "coming": coming, "days": summary,
-            "usual": usual, "confidence": {"counts": counts, "target": COMMUTE_CONF_TARGET},
+            "usual": usual, "confidence": {"counts": counts, "target": COMMUTE_CONF_TARGET}, "accuracy": accuracy,
             "events": {"effects": effects, "min_days": COMMUTE_EVENT_MIN_DAYS,
                        "feeds": {k: (_read_json("commute_events.json", {}) or {}).get(k) for k in ("updated", "feeds_ok", "feeds_failed")},
                        "upcoming": [e for e in events if today.isoformat() <= e["date"] <= (today + timedelta(days=14)).isoformat()]},
             "logging_since": min(per_day).isoformat() if per_day else None,
-            "files": ["commute/", "commute_now.json", "commute_route.json", "commute_days/", "commute_events.json", "commute_dashboard.json"]}
+            "files": ["commute/", "commute_now.json", "commute_route.json", "commute_days/", "commute_events.json", "commute_predictions.json", "commute_dashboard.json"]}
     with open(os.path.join(DATA, "commute_dashboard.json"), "w") as f:
         json.dump(dash, f, separators=(",", ":"))
     t = tout["dirs"]
