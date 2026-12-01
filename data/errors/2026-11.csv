@@ -445,3 +445,11 @@ RuntimeError: fetch failed"
     data = fetch_json(url)
            ^^^^^^^^^^^^^^"
 2026-11-30T09:16:00-07:00,routes:sixth:W,api.tomtom.com: The read operation timed out
+2026-11-30T17:30:59-07:00,outlook,"api.open-meteo.com: HTTP Error 503: Service Unavailable | Traceback (most recent call last):
+  File ""/home/runner/work/ski-logger/ski-logger/logger.py"", line 4826, in main
+    print(f""{name}: {fn(state)}"")
+                     ^^^^^^^^^
+  File ""/home/runner/work/ski-logger/ski-logger/logger.py"", line 825, in log_outlook
+    data = fetch_json(url)
+           ^^^^^^^^^^^^^^^
+RuntimeError: fetch fail"
