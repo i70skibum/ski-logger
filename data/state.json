@@ -2434,20 +2434,6 @@
    "title": "US 160: High wind.",
    "type": "standard"
   },
-  "winterDriving:COSEG-522892": {
-   "began": "2026-11-30T20:19:22.443000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522892",
-   "lat": 38.80821,
-   "lon": -104.80621,
-   "mp_end": 380.4639997698357,
-   "mp_start": 303.8447337676417,
-   "pos_bearing": "E",
-   "route": "US 24",
-   "title": "US 24: High wind.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-522937": {
    "began": "2026-11-23T05:40:17.436000-07:00",
    "class": "winterDriving",
@@ -2532,34 +2518,6 @@
    "title": "CO 82: Icy spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-590479": {
-   "began": "2026-11-29T11:01:14.496000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590479",
-   "lat": 39.37815,
-   "lon": -105.79958,
-   "mp_end": 213.08022691196732,
-   "mp_start": 198.9953926446148,
-   "pos_bearing": "N",
-   "route": "US 285",
-   "title": "US 285: Icy and snow packed spots.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-590480": {
-   "began": "2026-11-29T11:01:14.496000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590480",
-   "lat": 39.44844,
-   "lon": -105.62608,
-   "mp_end": 228.95438196973706,
-   "mp_start": 213.08022691196732,
-   "pos_bearing": "N",
-   "route": "US 285",
-   "title": "US 285: Icy and snow packed spots.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-590619": {
    "began": "2026-11-30T20:19:22.443000-07:00",
    "class": "winterDriving",
@@ -2584,7 +2542,7 @@
  },
  "goi70_last": "2026-12-01T04:16:02+00:00",
  "history_v": 5,
- "last_run": "2026-12-01T00:01:01-07:00",
+ "last_run": "2026-12-01T00:15:57-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4127,8 +4085,8 @@
   "407": "3 - dry",
   "408": "3 - dry",
   "410": "3 - dry",
-  "411": "9 - icy spots",
-  "412": "9 - icy spots",
+  "411": "3 - dry",
+  "412": "3 - dry",
   "413": "3 - dry",
   "414": "3 - dry",
   "429": "3 - dry",
@@ -4161,7 +4119,7 @@
   "98": "3 - dry"
  },
  "snotel_last": {
-  "abasin": "2026-11-30 22:00",
+  "abasin": "2026-11-30 23:00",
   "aspen": "2026-11-30 22:00",
   "beavercreek": "2026-11-30 22:00",
   "breck": "2026-11-30 22:00",
@@ -4171,12 +4129,12 @@
   "echo": "2026-11-30 22:00",
   "eldora": "2026-11-30 22:00",
   "granby": "2026-11-30 22:00",
-  "keystone": "2026-11-30 22:00",
+  "keystone": "2026-11-30 23:00",
   "loveland": "2026-11-30 22:00",
   "monarch": "2026-11-30 22:00",
   "powderhorn": "2026-11-30 22:00",
   "purgatory": "2026-11-30 22:00",
-  "steamboat": "2026-11-30 22:00",
+  "steamboat": "2026-11-30 23:00",
   "sunlight": "2026-11-30 22:00",
   "telluride": "2026-11-30 22:00",
   "vail": "2026-11-30 22:00",
@@ -4440,7 +4398,7 @@
  "tomtom_crowd_last": "2026-12-01T00:30:59+00:00",
  "tomtom_flow_last": "2026-12-01T02:31:01+00:00",
  "tomtom_routing_last": "2026-12-01T04:46:00+00:00",
- "tomtom_tiles_last": "2026-12-01T07:01:01+00:00",
+ "tomtom_tiles_last": "2026-12-01T07:15:57+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-11": 288
@@ -4452,7 +4410,7 @@
    "2026-11": 5551
   },
   "tiles": {
-   "2026-12": 38
+   "2026-12": 76
   }
  },
  "traffic_model_last": "2026-12-01T06:00:56+00:00",
