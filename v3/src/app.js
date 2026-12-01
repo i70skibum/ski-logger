@@ -1606,7 +1606,8 @@ function renderCrowds() {
   const why = crWhy(k), lifts = crLiftsBlock(k, phone);
   if (phone) {
     const closedMod = ["cr-hour", "cr-why", "cr-oth", "cr-season", "cr-pat", "cr-src"];
-    if (!store.get("crInit", false)) { closedMod.forEach(id => UI.closed.add(id)); store.set("closed", [...UI.closed]); store.set("crInit", true); }
+    // Every module starts expanded (Ian's rule). 2.0 collapsed these once per device; undo that once here.
+    if (!store.get("crOpenV3", false)) { closedMod.forEach(id => UI.closed.delete(id)); store.set("closed", [...UI.closed]); store.set("crOpenV3", true); }
     const pills = `<div class="mpills vio" role="group" aria-label="Mountain">${MKEYS.map(kk => `<button data-crm="${kk}" class="${kk === k ? "on" : ""}" aria-pressed="${kk === k}">${esc(MTS[kk].short)}</button>`).join("")}</div>`;
     const stat = (big, unit, sub) => `<div><div class="sg" style="font-size:20px;font-weight:600">${big}${unit ? `<span style="font-size:13px"> ${unit}</span>` : ""}</div><div style="font-size:12px;color:#4B5966">${sub}</div></div>`;
     const cn = (n.signals || {}).cameras;
