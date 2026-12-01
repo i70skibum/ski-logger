@@ -1864,6 +1864,35 @@ def commute_route(state, key):
     return out
 
 
+def _cdot_commute(dk, line):
+    """CDOT's own I-25 reading over the commute's I-25 section: (km matched, minutes at CDOT's speeds), minutes None
+    when a matched segment has no trusted speed. Uses the speed feed log_cdot already fetched this run."""
+    import math
+    km = mins = 0.0
+    ok = True
+    for f in CDOT_RAW.get("speed") or []:
+        p = f.get("properties") or f
+        if str(p.get("route_name", "")) != COMMUTE_CDOT[dk]:
+            continue
+        coords = (f.get("geometry") or {}).get("coordinates") or []
+        while coords and isinstance(coords[0], list) and coords[0] and isinstance(coords[0][0], list):
+            coords = [pt for ln in coords for pt in ln]
+        if len(coords) < 2:
+            continue
+        (lon0, lat0), (lon1, lat1) = coords[0][:2], coords[-1][:2]
+        if (_pts_dist_m(lat0, lon0, line) or 1e9) > COMMUTE_CDOT_M or (_pts_dist_m(lat1, lon1, line) or 1e9) > COMMUTE_CDOT_M:
+            continue
+        seg = sum(math.hypot((b[0] - a[0]) * 111320 * math.cos(math.radians(a[1])), (b[1] - a[1]) * 110540)
+                  for a, b in zip(coords, coords[1:])) / 1000
+        km += seg
+        speed, conf = p.get("speed"), p.get("confidence_level") or 0
+        if speed and conf >= MIN_CONFIDENCE:
+            mins += seg / (speed * 1.609344) * 60
+        else:
+            ok = False
+    return (round(km, 2) if km else None), (round(mins, 2) if km and ok else None)
+
+
 def log_commute(state, tiles, key):
     """Each direction of the commute read off this run's tiles, by section and in total, into data/commute/ and
     data/commute_now.json. Same math as the ski stretches (score_stretch): the part the tiles don't cover counts
