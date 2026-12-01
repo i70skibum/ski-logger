@@ -1033,7 +1033,7 @@ function whyBlock(r, i, R) {
   const rows = [["Snow", f.snow / 40, `${r1(s.new24 + s.fc24)} in`], ["Drive", 1 + f.drive / 15, plusMin(r.t.delay)], ["Wind", 1 + f.wind / 20, s.gust != null ? Math.round(s.gust) + " mph" : "n/a"],
     ["Crowd", 1 + f.crowd / 9, cr && cr.closed ? "closed" : cr && cr.level ? CROWD_WORD[cr.level] : "n/a"], [`${rc && rc !== "Dry" ? rc : "Dry"} roads`, 1 + f.roads / 9, f.roads ? String(f.roads).replace("-", "−") : "0"]];
   if (r.closed) rows.push(["Closures", 0, "−40"]);
-  const bar = ([n, v, t]) => `<div class="row" style="font-size:12px"><span style="width:76px;color:#4B5966">${n}</span><span style="flex:1;height:6px;border-radius:3px;background:#CBD3DB"><span style="display:block;width:${Math.round(Math.max(0.03, Math.min(1, v)) * 100)}%;height:6px;border-radius:3px;background:#1F5FA8"></span></span><span style="width:52px;text-align:right">${esc(t)}</span></div>`;
+  const bar = ([n, v, t]) => `<div class="row" style="font-size:12px"><span style="width:76px;color:#4B5966">${n}</span><span style="flex:1;height:6px;border-radius:3px;background:#CBD3DB"><span style="display:block;width:${Math.round(Math.max(0.03, Math.min(1, v)) * 100)}%;height:6px;border-radius:3px;background:#4B5966"></span></span><span style="width:52px;text-align:right">${esc(t)}</span></div>`;
   let line;
   if (i === 0 && R[1]) line = R[1].score === r.score ? `Tied with ${MTS[R[1].k].name} at ${r.score}; ${MTS[r.k].name} wins on the shorter drive.` : `${r.score - R[1].score} point${r.score - R[1].score > 1 ? "s" : ""} ahead of ${MTS[R[1].k].name}.`;
   else { const worst = [["wind", f.wind, `Gusts to ${Math.round(s.gust || 0)} mph pull it down`], ["drive", f.drive, `the drive is ${Math.round(r.t.delay)} min slow`], ["roads", f.roads, `${(rc || "snowy").toLowerCase()} roads cost it`], ["closure", f.closure, "a closure on the way"]].sort((a, b) => a[1] - b[1])[0];
@@ -1053,7 +1053,7 @@ function renderMountains(R, dir, phone) {
         <td style="white-space:nowrap">${meterBig(cr && cr.level, 8, 12)} <span style="margin-left:6px;color:#5B3FC4">${crowdWord(cr)}</span></td>
         <td style="white-space:nowrap"><span class="sg" style="font-weight:600">${hm(t.minutes)}</span> <span style="color:${TXT_T(tone(t.pct))};font-size:12px">${plusMin(t.delay)}</span></td>
         <td>${flagChips(r, { crowd: false, short: true })}</td>
-        <td><div class="row" style="gap:8px"><span style="flex:1;height:6px;border-radius:3px;background:#CBD3DB"><span style="display:block;width:${r.score}%;height:6px;border-radius:3px;background:#1F5FA8"></span></span><span>${r.score}</span></div></td></tr>` +
+        <td><div class="row" style="gap:8px"><span style="flex:1;height:6px;border-radius:3px;background:#CBD3DB"><span style="display:block;width:${r.score}%;height:6px;border-radius:3px;background:#4B5966"></span></span><span>${r.score}</span></div></td></tr>` +
         (on ? `<tr style="background:#FFFFFF"><td colspan="9" style="border-top:0;padding:0 10px 18px 50px"><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
           <div style="display:flex;flex-direction:column;gap:8px">${evidence(r.k, cr)}${crowdStrip(r.k, iso, hour, false)}</div>
           <div style="display:flex;flex-direction:column;gap:8px"><div class="kick">Cameras</div>${camsBlock(r.k, false)}</div>
@@ -1210,7 +1210,7 @@ function weekPlanner(iso, b, phone) {
   const big = phone ? 20 : 24, st = (k, v, s, c) => `<div><div class="kick">${k}</div><div class="sg" style="font-size:${big}px;font-weight:600">${v}</div><div style="font-size:12px;color:${c}">${s}</div></div>`;
   const stats = [st(`At ${clock(at)}`, hm(M.base + vals[at]), `${plusMin(vals[at])} min`, TXT_T(tone(vals[at] / M.base))), st("Clear", clear[0], `${plusMin(clear[1])} min`, "#1E7B45"),
     st("Worst", vals[worst] < 1 ? "None" : clock(worst), `${plusMin(vals[worst])} min`, TXT_T(tone(vals[worst] / M.base)))];
-  const mx = Math.min(60, Math.max(15, Math.ceil(Math.max(...vals) * 1.2 / 15) * 15)), Hp = phone ? 96 : 150;
+  const mx = Math.min(60, Math.max(15, Math.ceil(Math.max(...vals) * 1.2 / 15) * 15)), Hp = phone ? 96 : 120;
   const bars = `<div style="display:grid;grid-template-columns:${phone ? 28 : 34}px minmax(0,1fr);column-gap:8px"><div style="height:${Hp}px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:#4B5966;text-align:right"><span>+${mx}</span><span>+${mx / 2}</span><span>0</span></div>
     <div style="position:relative;height:${Hp}px;display:flex;align-items:flex-end;gap:${phone ? 3 : 4}px;border-bottom:1px solid #A3ADB7;background-image:linear-gradient(#E6EAEE 1px,transparent 1px);background-size:100% 50%">${M.eldora ? "" : goi70Mark(iso, dir, 0)}${vals.map((m, h) => { const c = TONE[tone(m / M.base)];
     return `<div class="hatch" title="${clock(h)}: ${plusMin(m)} min" style="flex:1;height:${Math.max(3, Math.round(Math.min(m, mx) / mx * Hp))}px;border-radius:2px 2px 0 0;color:${c};outline:${h === at ? "2px solid #0E1A24" : "none"};outline-offset:1px"></div>`; }).join("")}</div>
@@ -1225,7 +1225,7 @@ function weekPlanner(iso, b, phone) {
   const sum = `${dir === "W" ? (p.upPeak >= 10 ? `${p.leave}, ${plusMin(vals[at])} min` : "No rush going up") : `Best ${clock(at)}`}, worst ${clock(worst)}, ${plusMin(vals[worst])}`;
   if (phone) return pmod("wplan", `${dayLong(iso)} to ${esc(M.name)}`, esc(sum), `<div class="row" style="justify-content:space-between">${toggle}</div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stats.join("")}</div>${bars}<p style="margin:0;font-size:12px;color:#4B5966">${esc(note)}</p>${g70w}`, `${dayLong(iso)} departure planner`);
   return `<section class="card" style="display:flex;flex-direction:column;gap:14px;padding:20px 24px" aria-label="${dayLong(iso)} departure planner"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:12px"><h2 style="margin:0;font-size:20px;font-weight:600">${dayLong(iso)}, ${dir === "W" ? `Coors to ${esc(M.name)}` : `${esc(M.name)} to Coors`}</h2>${toggle}</div>
-    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">${stats.join("")}</div><div style="margin-top:auto">${bars}</div><p style="margin:0;font-size:13px;color:#4B5966">${esc(note)}</p>${g70w}</section>`;
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">${stats.join("")}</div><div>${bars}</div><p style="margin:0;font-size:13px;color:#4B5966">${esc(note)}</p>${g70w}</section>`;
 }
 function weekCrowd(iso, b, phone) {
   const k = UI.crowdM || b, M = MTS[k], open = liftOpen(k, iso), close = M.close;
@@ -1375,7 +1375,7 @@ function renderModelDid(iso, k = "copper") {
   const noOwn = own && p0 && !p0.mts, dumb = (name, pr, lg, err) => { const x = v => (Math.min(v, 60) / 60 * 100).toFixed(1) + "%", lo = Math.min(pr, lg), hi = Math.max(pr, lg);
     return `<li style="display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)"><span class="small" style="color:var(--ink3)">${esc(name)}</span><span class="small" style="text-align:right;color:${err >= 15 ? "var(--ambert)" : "var(--ink2)"}">off ${r1(err)} min</span>
       <span style="grid-column:1 / -1;position:relative;height:14px"><span style="position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line)"></span><span style="position:absolute;left:${x(lo)};width:calc(${x(hi)} - ${x(lo)});top:6px;height:2px;background:#7A8794"></span>
-      <span title="Predicted +${pr}" style="position:absolute;left:${x(pr)};top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid #4B5966;background:#FFFFFF;box-sizing:border-box"></span><span title="Logged +${lg}" style="position:absolute;left:${x(lg)};top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#1F5FA8"></span></span></li>`; };
+      <span title="Predicted +${pr}" style="position:absolute;left:${x(pr)};top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid #4B5966;background:#FFFFFF;box-sizing:border-box"></span><span title="Logged +${lg}" style="position:absolute;left:${x(lg)};top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#4B5966"></span></span></li>`; };
   const legend = `<div class="row small muted" style="justify-content:space-between;margin-top:-4px"><span>+0</span><span>+30</span><span>+60 min</span></div><div class="row small muted" style="gap:14px;flex-wrap:wrap"><span class="row" style="gap:6px"><span style="width:10px;height:10px;border-radius:50%;border:2px solid #4B5966;box-sizing:border-box"></span>Predicted peak</span><span class="row" style="gap:6px"><span class="dot" style="background:#1F5FA8"></span>Logged peak</span></div>`;
   let body;
   if (p && p.result && Object.keys(p.result).length) {
@@ -1743,9 +1743,10 @@ function renderData() {
   // Desktop: pairs chosen so the two sides of each row are close in height, and each row ends flush
   // (since you last looked and how smart it is beside coverage; training beside the calendar; sources beside files).
   if (isPhone()) return `<div style="display:flex;flex-direction:column;gap:14px">${L}${R2}${COV}${SRC}${CAL}${FILES}</div>`;   // phone keeps its order
+  // Approved Dec 1: rows that end flush; sources and files run full width, files in three columns, so no column trails off.
   const out = `<div class="pair"><div class="col">${L}</div><div class="col">${COV}</div></div>
     <div class="pair"><div class="col">${R2}</div><div class="col">${CAL}</div></div>
-    <div class="pair"><div class="col">${SRC}</div><div class="col">${FILES}</div></div>`;
+    ${SRC}${FILES}`;
   return out;
 }
 
