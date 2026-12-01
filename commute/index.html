@@ -110,7 +110,7 @@ const SKI = location.pathname.replace(/commute\/?(index\.html)?$/, "") || "../";
 const TZ = "America/Denver";
 const DIRS = ["to_work", "to_home"];
 const DNAME = { to_work: "To work", to_home: "Home" };
-const WHERE = { to_work: "to work", to_home: "home to Home" };
+const WHERE = { to_work: "to work", to_home: "home" };
 const WIN = { to_work: [20, 41], to_home: [56, 79] };          // planner windows in 15-minute slots, as the logger's
 const GRID = { to_work: [24, 26, 28, 30, 32, 34, 36, 38], to_home: [60, 62, 64, 66, 68, 70, 72, 74] };
 const RUSH_MIN = 2, RUSH_SHARE = 0.5, STALE_MIN = 45;
@@ -187,7 +187,7 @@ function card(id, title, sub, body, extra = "") {
     <div class="bd">${body}</div></section>`;
 }
 function header(tab) {
-  const t = D ? `Home ⇄ work · updated ${clock(D.now.at)}` : "";
+  const t = D ? `Denver ⇄ Boulder · updated ${clock(D.now.at)}` : "";
   return `<div class="top"><div class="row" style="gap:20px;flex-wrap:wrap"><div><nav class="apps" aria-label="Dashboards"><a href="${SKI}">SKI DAY</a><a href="#today" aria-current="page">COMMUTE</a></nav>
     <div class="small muted">${esc(t)}</div></div>
     <div class="seg desk-only" role="tablist" style="grid-template-columns:120px 120px">${["today", "history"].map(x => `<button type="button" role="tab" data-tab="${x}" class="${tab === x ? "on" : ""}" aria-selected="${tab === x}">${x === "today" ? "Today" : "History"}</button>`).join("")}</div></div>
@@ -198,16 +198,16 @@ function dirSwitch(key, cur, cls = "") {
   return `<div class="seg ${cls}" role="group" aria-label="Direction" style="grid-template-columns:1fr 1fr">${DIRS.map(dk => `<button type="button" data-${key}="${dk}" class="${cur === dk ? "on" : ""}" aria-pressed="${cur === dk}">${dk === "to_work" ? "To work" : "Home"}</button>`).join("")}</div>`;
 }
 
-// work on the left and home on the right (west on the left, as on the ski line map); the arrows give the way.
+// Work on the left and home on the right (west on the left, as on the ski line map); the arrows give the way.
 function strip(dk, secs, opts = {}) {
   const order = ["boulder", "us36", "i25", "streets"], by = Object.fromEntries(secs.map(s => [s.key, s]));
-  const lab = { boulder: "Foothills, Valmont", us36: "US 36", i25: "I-25", streets: dk === "to_work" ? "Park Ave" : "Park Ave, a street" };
+  const lab = { boulder: "Boulder", us36: "US 36", i25: "I-25", streets: "Denver" };
   const tot = order.reduce((a, k) => a + ((by[k] || {}).free_min || 0), 0) || 1, arrow = dk === "to_work" ? "◂" : "▸";
   const cells = order.filter(k => by[k]).map(k => { const s = by[k], w = (s.free_min / tot * 100).toFixed(2), t = opts.grey ? "n" : tone(s.delay_min, s.free_min);
     const tip = `${s.name}: ${(s.minutes ?? s.free_min).toFixed(1)} min, ${s.delay_min >= 0.1 ? "+" + s.delay_min.toFixed(1) : "no delay"} over an empty road (${s.free_min.toFixed(1)})` + (s.covered != null ? `; tiles cover ${Math.round(s.covered * 100)}%` : "");
     return `<div style="flex-grow:${w}" title="${esc(tip)}"><div class="bar" style="background:${TONE[t]}">${arrow}</div>
       <div class="lab">${lab[k]}</div><div class="val">${(s.minutes ?? s.free_min).toFixed(1)} <span class="${t}">${s.delay_min >= 0.1 ? "+" + s.delay_min.toFixed(1) : "clear"}</span></div></div>`; });
-  return `<div style="display:flex;flex-direction:column;gap:6px"><div class="row small muted" style="justify-content:space-between"><span>work</span><span>Home</span></div><div class="strip">${cells.join("")}</div></div>`;
+  return `<div style="display:flex;flex-direction:column;gap:6px"><div class="row small muted" style="justify-content:space-between"><span>Work</span><span>Home</span></div><div class="strip">${cells.join("")}</div></div>`;
 }
 function cdotLine(dk) {
   const s = (D.now.dirs[dk].sections || []).find(x => x.key === "i25");
@@ -227,7 +227,7 @@ function nowBlock(dk) {
     vs = `<span class="muted">${Math.abs(d) < 0.5 ? "same as" : `${Math.round(Math.abs(d))} min ${d > 0 ? "slower" : "faster"} than`} a ${esc(t.basis)} at this time</span>`;
   }
   return `<div style="display:flex;flex-direction:column;gap:4px">
-    <div class="kick">${dk === "to_work" ? "To work" : "Home to Home"}</div>
+    <div class="kick">${dk === "to_work" ? "To work" : "Home"}</div>
     <div class="row" style="align-items:baseline;gap:10px"><span class="big">${mins(n.minutes)}</span><span class="muted">arrive ${arrive}</span></div>
     <div style="font-size:13px"><span class="${tn}" style="font-weight:600">${n.delay_min >= 0.5 ? `+${Math.round(n.delay_min)} min` : "Clear"}</span> <span class="muted">over an empty road (${Math.round(n.free_min)} min) · </span>${vs}</div>
     <div class="small muted row" style="gap:8px">${info("TomTom's empty road is this route at the speed limits with no stops. Time at lights and on ramps isn't in it, so a real drive on a clear road runs a few minutes longer (about 3 by Google's count on Nov 30).")}Empty road = TomTom's time at the speed limits, no stops</div>
@@ -325,7 +325,7 @@ function weekCard(desk) {
 function mapCard() {
   const dk = UI.mapDir || curDir();
   const body = `${dirSwitch("mapdir", dk, "sm")}<div id="map" role="img" aria-label="Map of the commute route colored by delay"></div>`;
-  return card("map", "Route", `${D.route.dirs[dk].km.toFixed(1)} km by Park Ave, I-25, US 36, Foothills and Valmont · tap a road for its card`, body);
+  return card("map", "Route", `${D.route.dirs[dk].km.toFixed(1)} km by I-25, US 36 and Foothills · lines stop short of each end · tap a road for its card`, body);
 }
 let LMAP = null, LEAF = null;
 function leaflet() {
@@ -343,14 +343,14 @@ async function drawMap() {
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 16, className: "darktiles", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(LMAP);
   if (touchy) { const c = LMAP.getContainer(); c.addEventListener("touchstart", ev => { ev.touches.length > 1 ? LMAP.dragging.enable() : LMAP.dragging.disable(); }, { passive: true }); }
   const live = Object.fromEntries((D.now.dirs[dk].sections || []).map(s => [s.key, s])), all = [];
-  D.route.dirs[dk].sections.forEach(s => { const v = live[s.key] || {}, t = stale() ? "n" : tone(v.delay_min, v.free_min || s.free_min);
+  D.route.dirs[dk].sections.forEach(s => { if (!s.line || s.line.length < 2) return; const v = live[s.key] || {}, t = stale() ? "n" : tone(v.delay_min, v.free_min || s.free_min);
     all.push(...s.line);
     const tip = `<b>${esc(s.name)}</b><br>${(v.minutes ?? s.free_min).toFixed(1)} min now, ${v.delay_min >= 0.1 ? "+" + v.delay_min.toFixed(1) : "no delay"} over an empty road (${s.free_min.toFixed(1)})` +
       (v.covered != null ? `<br>Tiles cover ${Math.round(v.covered * 100)}%` : "") + (v.cdot_min ? `<br>CDOT sensors: ${(v.cdot_km / 1.609344 / (v.cdot_min / 60)).toFixed(0)} mph` : "") + `<br><span style="color:#9FB2C1">TomTom, ${clock(D.now.at)}</span>`;
     L.polyline(s.line, { color: TONE[t], weight: 6, opacity: .95, interactive: false }).addTo(LMAP);
     L.polyline(s.line, { color: "#000", opacity: 0, weight: 20 }).bindTooltip(tip, { sticky: true, className: "tipL", direction: "top", offset: [0, -10] }).on("click", e => e.target.openTooltip(e.latlng)).addTo(LMAP); });
-  const sec = D.route.dirs[dk].sections, a = sec[0].line[0], b = sec[sec.length - 1].line.slice(-1)[0];
-  const ends = dk === "to_work" ? [[a, "Home", "right"], [b, "work", "left"]] : [[a, "work", "left"], [b, "Home", "right"]];
+  const drawn = D.route.dirs[dk].sections.filter(s => s.line && s.line.length > 1), a = drawn[0].line[0], b = drawn[drawn.length - 1].line.slice(-1)[0];
+  const ends = dk === "to_work" ? [[a, "Denver", "right"], [b, "Boulder", "left"]] : [[a, "Boulder", "left"], [b, "Denver", "right"]];
   ends.forEach(([p, nm, side]) => L.circleMarker(p, { radius: 6, color: "#EAF1F6", weight: 2, fillColor: "#0E1A24", fillOpacity: 1 }).addTo(LMAP).bindTooltip(nm, { permanent: true, direction: side, className: "pinlab" }));
   LMAP.fitBounds(L.latLngBounds(all).pad(0.08));
 }
