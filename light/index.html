@@ -184,6 +184,7 @@ nav.bottom { background: #FFFFFF; border-top-color: var(--line); }
 nav.bottom a { font-size: 13px; } nav.bottom a.on { color: var(--ink); font-weight: 600; }
 .pip { background: #2F80D1; } .closed .pip { background: #2F80D1; }
 .nowline { background: var(--ink); } .nowtag { background: var(--ink); color: #FFFFFF; border-radius: 4px; }
+.stripe { background-image: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 5px) !important; background-color: transparent !important; }
 .hatch { background-image: none !important; background-color: currentColor !important; opacity: .42; }
 .bars { border-bottom-color: #A3ADB7; }
 .mcard.open { border-color: var(--ink); }
@@ -240,7 +241,7 @@ const BASE = `https://raw.githubusercontent.com/${owner}/${repo}/main/data/`;
 const REPO_URL = `https://github.com/${owner}/${repo}`;
 const $ = id => document.getElementById(id);
 // The commute page sits beside this one (/commute/); from the v2 preview it is one folder up.
-{ const c = $("toCommute"); if (c) c.href = location.pathname.replace(/(v2\/|light\/)?(index\.html)?$/, "") + "commute/"; }
+{ const c = $("toCommute"); if (c) c.href = location.pathname.replace(/(v2\/)?(index\.html)?$/, "") + "commute/"; }
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const num = v => v == null || v === "" || isNaN(+v) ? null : +v;
 const r1 = v => Math.round(v * 10) / 10;
@@ -383,13 +384,13 @@ function g70Live(iso, hour) {
     return hs.length ? hs.reduce((a, b) => b[1] > a[1] ? b : a) : null; };
   return iso === nowParts().iso ? { W: one("W"), E: one("E") } : {};
 }
-// One day's summary line: "up clear · home 1–6 PM", with what's logged so far today.
+// One day's summary line: "up clear, home 1–6 PM", with what's logged so far today.
 function g70Sum(iso, live) {
   const part = d => { const x = goi70For(iso, d); if (!x) return ""; const w = goi70Win(x), l = live[d];
     const busy = l && l[1] >= 15;
     return `${d === "W" ? "up" : "home"} ${x.r.none ? (busy ? "said clear" : "clear") : w ? g70Span(w) : "see text"}${busy ? `, logged ${plusMin(l[1])}` : ""}`; };
-  const x = goi70For(iso, "E") || goi70For(iso, "W"), src = !x ? "" : x.kind === "past" ? ` · last year's ${x.holiday}` : x.kind === "typical" ? " · typical, not posted" : "";
-  return [part("W"), part("E")].filter(Boolean).join(" · ") + src || "no GoI70 forecast for this day";
+  const x = goi70For(iso, "E") || goi70For(iso, "W"), src = !x ? "" : x.kind === "past" ? `, last year's ${x.holiday}` : x.kind === "typical" ? ", typical, not posted" : "";
+  return [part("W"), part("E")].filter(Boolean).join(", ") + src || "no GoI70 forecast for this day";
 }
 // Week, under the crowd module: GoI70 for the picked day only, one row (dots = logged so far if it's today); text behind "Full forecast".
 function renderGoi70Day(iso, phone) {
@@ -425,7 +426,7 @@ function renderGoi70Full(sel, phone) {
   const dir = curDir(), tx = goi70For(iso, dir), lv = g70Live(iso, hour)[dir], busy = lv && lv[1] >= 15, tw = tx && goi70Win(tx);
   const nx = days.filter(d => d > iso).map(d => ["E", "W"].map(x => [d, x, goi70For(d, x)]).find(([, , y]) => y && goi70Win(y))).find(Boolean);
   const sum = [tx ? `${dir === "W" ? "Up" : "Home"} today: ${tx.r.none ? (busy ? "said clear" : "clear") : tw ? g70Span(tw) : "see text"}${busy ? `, logged ${plusMin(lv[1])}` : ""}` : "",
-    nx ? `${g70Day(nx[0])} ${nx[1] === "W" ? "up" : "home"} ${g70Span(goi70Win(nx[2]))}` : ""].filter(Boolean).join(" · ") || "no GoI70 forecast posted";
+    nx ? `${g70Day(nx[0])} ${nx[1] === "W" ? "up" : "home"} ${g70Span(goi70Win(nx[2]))}` : ""].filter(Boolean).join(", ") || "no GoI70 forecast posted";
   const body = `${g70Grid(rows)}${lines}<div class="row" style="gap:10px;font-size:12px;align-items:flex-start">${key}<div style="flex:1;min-width:0">${text}</div></div>`;
   if (phone) return pmod("goi70", "GoI70 forecast", esc(sum), body, "GoI70 forecast", 8);
   return `<section class="card" style="display:flex;flex-direction:column;gap:8px;padding:18px 24px" aria-label="GoI70 forecast"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="sg" style="margin:0;font-size:20px;font-weight:600">GoI70 forecast</h2><span style="font-size:12px;color:#4B5966">${esc(sum)}</span></div>${body}</section>`;
@@ -563,14 +564,14 @@ const pctUp = r => Math.round((r - 1) * 100);
 function crowdWhy(cr) {
   if (cr && cr.closed) return "Lifts closed for the day";
   if (!cr || !cr.level) return "No reading yet";
-  const n = cr.now; if (!n) return `${CROWD_WORD[cr.level]} · last mile ${cr.ratio > 1.02 ? pctUp(cr.ratio) + "% slower" : "moving freely"}`;
+  const n = cr.now; if (!n) return `${CROWD_WORD[cr.level]}, last mile ${cr.ratio > 1.02 ? pctUp(cr.ratio) + "% slower" : "moving freely"}`;
   const s = n.signals || {}, lead = (n.why || [])[0], cam = s.cameras, pk = s.parking, rd = s.road;
   const wt = s.waits;
   const txt = lead === "lift waits" && wt ? `${wt.avg} min average lift wait`
     : lead === "cameras" && cam ? `${cam.n} ${cam.n === 1 ? "person" : "people"} on camera${cam.mode === "normal" ? `, normal ${cam.normal}` : ""}`
     : lead === "parking" && pk ? `lots ${(PARK_WORD[String(pk.word).toLowerCase()] || pk.word).toLowerCase()}`
     : rd ? (rd.weather ? "road slow both ways: weather" : rd.corrected > 1.02 ? `last mile +${pctUp(rd.corrected)}% after weather` : "last mile moving freely") : "";
-  return `${CROWD_WORD[cr.level]}${txt ? " · " + txt : ""}`;
+  return `${CROWD_WORD[cr.level]}${txt ? ", " + txt : ""}`;
 }
 function quality(s) {
   if (s.new24 + s.fc24 < 1) return "Old snow";
@@ -649,8 +650,8 @@ function mod(id, title, summary, body, opts = {}) {
 // ---- Bars --------------------------------------------------------------------------------------------------
 function barsHTML(vals, { H = 90, base = 90, nowH = -1, sel = -1, logged = () => false, scale = null, ticks, closed = () => false, seen = () => false } = {}) {
   scale = scale || Math.min(60, Math.max(15, Math.ceil(Math.max(0, ...vals.filter(v => v != null)) * 1.2 / 15) * 15));
-  const cells = vals.map((v, h) => { if (closed(h) && seen(h)) return `<i data-h="${h}" class="hatch" style="height:${H - 26}px;color:${TONE.a}" title="${clock(h)}: COtrip listed it closed, but TomTom saw traffic moving through${v != null ? ` (+${Math.round(v)} min)` : ""}"></i>`;
-    if (closed(h)) return `<i data-h="${h}" class="hatch" style="height:${H - 26}px;color:${TONE.r}" title="${clock(h)}: closed (COtrip)${v != null ? `, +${Math.round(v)} min on the open stretches` : ""}"></i>`;
+  const cells = vals.map((v, h) => { if (closed(h) && seen(h)) return `<i data-h="${h}" class="stripe" style="height:${H - 26}px;color:${TONE.a}" title="${clock(h)}: COtrip listed it closed, but TomTom saw traffic moving through${v != null ? ` (+${Math.round(v)} min)` : ""}"></i>`;
+    if (closed(h)) return `<i data-h="${h}" class="stripe" style="height:${H - 26}px;color:${TONE.r}" title="${clock(h)}: closed (COtrip)${v != null ? `, +${Math.round(v)} min on the open stretches` : ""}"></i>`;
     if (v == null) return `<i style="height:2px;background:#CBD3DB" title="${clock(h)}: no data"></i>`;
     const t = tone(v / base), lg = logged(h); const ht = Math.max(3, Math.min(H - 20, Math.round(v / scale * (H - 20))));
     return `<i data-h="${h}" class="${lg ? "" : "hatch"}" style="height:${ht}px;background:${TONE[t]};color:${TONE[t]};${h === sel ? "outline:2px solid #0E1A24;outline-offset:1px;" : ""}" title="${clock(h)}: +${Math.round(v)} min${lg ? " (logged)" : " (forecast)"}"></i>`; }).join("");
@@ -696,12 +697,12 @@ const STOP_DEST = { "60,420": "copper", "650,290": "winterpark", "330,340": "aba
 
 // The info for one card. A stretch: what it takes now, versus an empty road, the other way, and what COtrip says.
 function stretchTip(name, dir, now, other, src, m, shut) {
-  return { name, sub: `${dirWord(dir)[0].toUpperCase() + dirWord(dir).slice(1)} · ${src}`, now, other, shut, laws: m ? lawsOn(m, dir) : [], surf: m ? surfOn(m) : [] };
+  return { name, sub: `${dirWord(dir)[0].toUpperCase() + dirWord(dir).slice(1)}, ${src}`, now, other, shut, laws: m ? lawsOn(m, dir) : [], surf: m ? surfOn(m) : [] };
 }
 function i70Tip(key, name, dir) {
   const b = band(key, dir), o = band(key, dir === "W" ? "E" : "W"), m = [["I70", ...I70_MP[key]]];
   const at = (D.i70_stretches || {}).at;
-  const t = stretchTip(name.replace(/^I-70, /, "I-70 · "), dir, b ? { min: (b.norm_min || 0) + (b.delay_min || 0), free: b.norm_min, delay: b.delay_min || 0 } : null,
+  const t = stretchTip(name.replace(/^I-70, /, "I-70, "), dir, b ? { min: (b.norm_min || 0) + (b.delay_min || 0), free: b.norm_min, delay: b.delay_min || 0 } : null,
     o ? (o.delay_min || 0) : null, `CDOT sensors${at ? ", " + fmtTime(at) : ""}`, m, i70Shut(key, dir));
   if (!b && at && bandAny(key, dir)) t.note = `No CDOT reading since ${fmtTime(at)}.`;
   return t;
@@ -730,7 +731,7 @@ function tripParts(k, dir) {
 function destTip(k, dir) {
   const t = tripNow(k, dir), shut = closedFor(k, dir), parts = tripParts(k, dir);
   const slow = parts.filter(p => p[3] >= 1).sort((a, b) => b[3] - a[3]).slice(0, 2);
-  return { name: MTS[k].name, sub: `${dir === "W" ? "From Coors Field" : "Back to Coors Field"} · ${t.via ? `via ${t.via} (Loveland Pass closed)` : MTS[k].way}`, shut,
+  return { name: MTS[k].name, sub: `${dir === "W" ? "From Coors Field" : "Back to Coors Field"}, ${t.via ? `via ${t.via} (Loveland Pass closed)` : MTS[k].way}`, shut,
     now: t.nodata ? null : { min: t.minutes, free: t.minutes - t.delay, delay: t.delay }, laws: tractionFor(k), surf: roadCond(k) && roadCond(k) !== "Dry" ? [roadCond(k).toLowerCase()] : [],
     slow: slow.map(p => `${p[0]} ${plusMin(p[3])}`), note: destNote(k, dir, parts) };
 }
@@ -781,7 +782,7 @@ function tipHTML(t) {
     const bits = [];
     if (t.now.free != null && t.now.delay >= 1) bits.push(`${mins(t.now.free)} on an empty road, ${Math.round(p * 100)}% slower`);
     if (t.other != null) bits.push(`other way ${t.other < 1 ? "normal" : plusMin(t.other) + " min"}`);
-    if (bits.length) out.push(`<div class="mt-s">${esc(bits.join(" · ").replace(/^./, c => c.toUpperCase()))}</div>`);
+    if (bits.length) out.push(`<div class="mt-s">${esc(bits.join(", ").replace(/^./, c => c.toUpperCase()))}</div>`);
   } else if (!t.signOnly && t.now !== undefined) out.push(`<div class="mt-s">No reading right now</div>`);
   if (t.slow && t.slow.length && !shut.length) out.push(`<div class="mt-l"><span class="mt-d" style="background:${TONE.a}"></span><span>Slowest: ${esc(t.slow.join(", "))}</span></div>`);
   if (t.shutNote) out.push(`<div class="mt-l"><span class="mt-d" style="background:${TONE.a}"></span><span>${esc(t.shutNote)}</span></div>`);
@@ -832,16 +833,20 @@ function lineMap(phone, dir) {
   const hits = [], seen = {};
   const path = (x1, y1, x2, y2, t, w, tipKey, tip) => { const a = tf(x1, y1), b = tf(x2, y2), d = `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
     const i = tipKey in seen ? seen[tipKey] : (seen[tipKey] = tipOf(tip()));
-    out.push(`<path d="${d}" stroke="${TONE[t]}" stroke-width="${(w * k).toFixed(1)}" data-mv="${i}"></path>`);
+    out.push(`<path d="${d}" stroke="${TONE[t]}" stroke-width="${(t === "n" ? Math.min(w, 5) : w) * k}"${t === "n" ? ` stroke-dasharray="${(6 * k).toFixed(1)} ${(7 * k).toFixed(1)}" stroke-linecap="butt"` : ""} data-mv="${i}"></path>`);
     hits.push(`<path d="${d}" stroke="transparent" stroke-width="${(phone ? 20 : 16).toFixed(0)}" data-mt="${i}" style="cursor:pointer;pointer-events:stroke"></path>`); };
   M.alts.forEach(([x1, y1, x2, y2, name, rk, key]) => path(x1, y1, x2, y2, segTone(rk, key), P.has(name) ? 9 : 5, rk + "|" + key, () => altTip(rk, key, name, dir)));
   M.i70.forEach(([x1, y1, x2, y2, name, key]) => path(x1, y1, x2, y2, i70Shut(key, dir).length ? "r" : bandTone(key), P.has(name) ? 9 : 5, "i70|" + key, () => i70Tip(key, name, dir)));
-  out.push(`</g><g fill="none" stroke-linecap="round">${hits.join("")}</g><g fill="#F3F5F7" stroke="#0E1A24">`);
+  out.push(`</g><g fill="none" stroke-linecap="round">${hits.join("")}</g><g fill="#FFFFFF" stroke="#0E1A24">`);
   M.stops.forEach(([x, y, t]) => { const p = tf(x, y), r = (t === 1 ? 8 : t === 2 ? 6 : 3.6) * k, i = tipOf(stopTip(x, y, dir));
     out.push(`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r.toFixed(1)}" stroke-width="${2 * k}" data-mv="${i}"></circle><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${Math.max(r + 4, 11).toFixed(1)}" fill="transparent" stroke="none" data-mt="${i}" style="cursor:pointer"></circle>`); });
   out.push(`</g><g style="pointer-events:none">`);
   const fs = { 0: 13, 1: 11.5, 2: 11.5, 3: 11 }, fill = { 0: "#0E1A24", 1: "#4B5966", 2: "#2C3A47", 3: "#4B5966" };
-  const txt = (x, y, t, tier, an, rot) => out.push(`<text x="${x.toFixed ? x.toFixed(1) : x}" y="${y.toFixed ? y.toFixed(1) : y}" text-anchor="${an}" font-size="${phone && tier === 3 ? 10.5 : fs[tier]}" fill="${fill[tier]}"${tier === 0 ? ' font-weight="600"' : tier === 3 ? ' font-style="italic"' : ""}${rot ? ` transform="rotate(-90 ${x} ${y})"` : ""}>${esc(t)}</text>`);
+  const COND = "font-family:'IBM Plex Sans Condensed','IBM Plex Sans',sans-serif";
+  const txt = (x, y, t, tier, an, rot) => { t = String(t).replace(", ", ", "); const X = +(+x).toFixed(1), Y = +(+y).toFixed(1);
+    if (tier === 2 && !rot) { const w = 6.4 * t.length + 14, l = an === "start" ? X : an === "middle" ? X - w / 2 : X - w;
+      out.push(`<rect x="${l.toFixed(1)}" y="${(Y - 13).toFixed(1)}" width="${w.toFixed(1)}" height="18" rx="4" fill="#EEF1F4"></rect><text x="${(l + 7).toFixed(1)}" y="${Y}" font-size="11.5" font-weight="600" fill="#4B5966" style="${COND}">${esc(t)}</text>`); return; }
+    out.push(`<text x="${X}" y="${Y}" text-anchor="${an}" font-size="${phone && tier === 3 ? 11 : fs[tier]}" fill="${fill[tier]}"${tier === 0 ? ' font-weight="600"' : ""}${rot ? ` transform="rotate(-90 ${x} ${y})"` : ""} style="${COND}">${esc(t)}</text>`); };
   if (phone) M.phoneLabels.forEach(([x, y, t, tier, an, rot]) => txt(x, y, t, tier, an, rot));
   else M.labels.forEach(([x, y, t, tier, dx, dy, an]) => { const q = tfD(x + dx, y + dy); txt(q[0], q[1], t, tier, an, 0); });
   out.push(`</g>`);
@@ -865,8 +870,8 @@ function lineMap(phone, dir) {
   const best = dest();
   (phone ? Object.entries(M.phoneDest).map(([kk, p]) => [kk, p[0], p[1]]) : M.dest.map(([kk, x, y]) => [kk, ...tfD(x, y)])).forEach(([kk, cx, cy]) => {
     const t = tripNow(kk, dir), shut = closedFor(kk, dir).length > 0, lab = MTS[kk].name, tm = shut ? "Closed" : hm(t.minutes), wbox = 26 + 7.4 * lab.length + 8 * tm.length, on = kk === best, i = tipOf(destTip(kk, dir));
-    out.push(`<g data-mt="${i}" data-mv="${i}" tabindex="0" role="button" aria-label="${esc(lab)} ${tm}" style="cursor:pointer;outline:none"><rect x="${(cx - wbox / 2).toFixed(1)}" y="${(cy - 14).toFixed(1)}" width="${wbox.toFixed(1)}" height="28" rx="14" fill="#FFFFFF" stroke="${on ? "#1F5FA8" : "#A3ADB7"}" stroke-width="${on ? 2 : 1}"></rect>` +
-      `<text x="${(cx - wbox / 2 + 12).toFixed(1)}" y="${(cy + 4.5).toFixed(1)}" font-size="13" font-weight="600" fill="#0E1A24" style="pointer-events:none">${esc(lab)} <tspan fill="${shut ? TONE_T.r : t.nodata ? TONE_T.n : TONE_T[tone(t.pct)]}" font-weight="500">${tm}</tspan></text></g>`);
+    out.push(`<g data-mt="${i}" data-mv="${i}" tabindex="0" role="button" aria-label="${esc(lab)} ${tm}" style="cursor:pointer;outline:none"><rect x="${(cx - wbox / 2).toFixed(1)}" y="${(cy - 14).toFixed(1)}" width="${wbox.toFixed(1)}" height="28" rx="6" fill="${on ? "#0E1A24" : "#FFFFFF"}" stroke="${on ? "#0E1A24" : "#C5CDD5"}" stroke-width="1"></rect>` +
+      `<text x="${(cx - wbox / 2 + 12).toFixed(1)}" y="${(cy + 4.5).toFixed(1)}" font-size="13" font-weight="600" fill="${on ? "#FFFFFF" : "#0E1A24"}" style="pointer-events:none">${esc(lab)} <tspan fill="${on ? "#FFFFFF" : shut ? TONE_T.r : t.nodata ? TONE_T.n : TONE_T[tone(t.pct)]}" font-weight="400">${tm}</tspan></text></g>`);
   });
   out.push(`</svg>`);
   return out.join("");
@@ -912,14 +917,14 @@ async function drawRealMap() {
 }
 
 // ---- Today ---------------------------------------------------------------------------------------------------
-// Built from the approved boards (Today · Phone, Today · Desktop). Markup and spacing follow the mockups.
+// Built from the approved boards (Today, Phone, Today, Desktop). Markup and spacing follow the mockups.
 const isPhone = () => matchMedia("(max-width: 899px)").matches;
 const curDir = () => UI.dir || (nowParts().hour < S.flip ? "W" : "E");
 // Your destination: what you picked this visit, else the page's best pick.
 const dest = () => { const R = ranked(); return UI.dest && isOpen(UI.dest) ? UI.dest : (R[0] || {}).k || "copper"; };
 // One active mountain across Today and History: picking it anywhere (picker, Mountains, Ways list, either map, History) sets the
 // destination, and the Mountains section opens on it. UI.openM is null to follow the destination, "" when the person collapsed it.
-const openMtn = () => UI.openM == null ? dest() : UI.openM;
+const openMtn = () => UI.openM == null ? "" : UI.openM;
 function setDest(k) { UI.dest = k; UI.openM = null; UI.histM = null; UI.selHour = null; if (!CAMS) loadCams(); }
 const passLabel = () => [["ikon", "Ikon"], ["epic", "Epic"], ["indy", "Indy"]].filter(([k]) => S.passes[k]).map(x => x[1]).join(", ") || "No pass";
 const seasonWord = iso => { const m = +iso.slice(5, 7), d = +iso.slice(8, 10); return m >= 5 && m <= 10 ? "off-season" : (m === 11 || (m === 12 && d < 15)) ? "early season" : m >= 3 && m <= 4 ? "spring" : "midwinter"; };
@@ -1004,13 +1009,13 @@ function renderToday() {
   if (offSeason) return `<section class="card" style="background:#FFFFFF;border-color:#CBD3DB"><span class="kick" style="color:#1F5FA8">Off-season</span><h1 class="sg" style="margin:0;font-size:28px;line-height:1.1;font-weight:600">The lifts are closed. See you next winter.</h1><p style="margin:0;color:#4B5966">The logger keeps running, so the traffic model keeps learning. Switch modes in settings.</p></section>`;
   const call = renderCall(iso, hour, v, dir, phone), news = renderNews(phone), roads = renderRoads(dir, phone), plan = renderPlanner(iso, dir, hour, phone), g70 = renderGoi70Full(iso, phone), mts = renderMountains(R, dir, phone);
   const foot = `<footer style="font-size:12px;color:#4B5966;padding:4px 4px 0">Updated ${fmtTime(D.updated)}, next about ${fmtTime(new Date(Date.parse(D.updated) + 15 * 6e4).toISOString())}. Sources: CDOT COtrip, TomTom, USDA SNOTEL, NWS and 4 models, resort lift reports. <a href="#data">About this dashboard</a></footer>`;
-  if (phone) return `${call}${news}${plan}${g70}${roads}${mts}${foot}`;
-  return `${call}${news}${plan}${g70}${roads}${mts}${foot}`;
+  if (phone) return `${call}${news}${plan}${roads}${mts}${foot}`;
+  return `${call}${news}${plan}${roads}${mts}${foot}`;
 }
 
 function renderCall(iso, hour, v, dir, phone) {
   const info = dayInfo(iso), k = dest(), M = MTS[k], t = tripNow(k, dir), cr = crowdOf(k);
-  const kickTxt = `${info.type !== "typical" ? (info.tags[0] || info.type).replace(/[:;(].*$/, "") + " " : ""}${dayLong(iso)} · ${dir === "W" ? "Going up" : "Heading home"}`;
+  const kickTxt = `${info.type !== "typical" ? (info.tags[0] || info.type).replace(/[:;(].*$/, "") + " " : ""}${dayLong(iso)}, ${dir === "W" ? "Going up" : "Heading home"}`;
   // Leave: now, or the best hour ahead in this direction's window; the line under it says how long it stays clear.
   const H = hourly(k, iso, dir, hour), win = [...Array(24).keys()].filter(h => h >= hour && (dir === "W" ? h < S.flip : h < homeEnd(hour)));
   const green = h => tone(H.vals[h] / H.base) === "g";
@@ -1036,7 +1041,7 @@ function renderCall(iso, hour, v, dir, phone) {
     ${fact("Crowd", crBig, crSub, "#5B3FC4")}
     ${fact("New snow", `${r1(sn.new24)} in`, sn.fc24 >= 0.5 ? `${r1(sn.fc24)} in more in the next 24 h` : "none in the next 24 h")}</div>`;
   const recapP = recap ? `<p style="margin:0;font-size:14px;color:#4B5966">${esc(recap)}</p>` : "";
-  const head = `<div style="display:flex;flex-direction:column;gap:${phone ? 10 : 12}px"><div style="font-size:14px;color:#4B5966">${esc(kickTxt.replace(" · ", ", ").replace(", Going up", ", going up").replace(", Heading home", ", heading home"))}</div><h1 style="margin:0;font-size:${phone ? 36 : 56}px;line-height:1.05;font-weight:600;letter-spacing:-0.025em">${esc(v.line)}</h1><p style="margin:0;font-size:${phone ? 16 : 19}px;line-height:1.45;color:#4B5966;max-width:46ch">${esc(v.why)}</p></div>`;
+  const head = `<div style="display:flex;flex-direction:column;gap:${phone ? 10 : 12}px"><div style="font-size:14px;color:#4B5966">${esc(kickTxt.replace(", ", ", ").replace(", Going up", ", going up").replace(", Heading home", ", heading home"))}</div><h1 style="margin:0;font-size:${phone ? 36 : 56}px;line-height:1.05;font-weight:600;letter-spacing:-0.025em">${esc(v.line)}</h1><p style="margin:0;font-size:${phone ? 16 : 19}px;line-height:1.45;color:#4B5966;max-width:46ch">${esc(v.why)}</p></div>`;
   if (!phone) return `<section aria-label="Today's call" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px;align-items:end;padding:12px 0 4px"><div style="grid-column:span 7;display:flex;flex-direction:column;gap:14px">${head}${recapP}</div><div style="grid-column:span 5">${facts}</div></section>`;
   return `<section aria-label="Today's call" style="display:flex;flex-direction:column;gap:16px;padding:4px 0 0">${head}${facts}${dirSwitch(dir, true)}${recapP}</section>`;
 }
@@ -1084,7 +1089,7 @@ function renderNews(phone) {
     const body = `${esc(MTS[best.k].name)} ${r1(best.snow)} in (models ${r1(best.lo || 0)} to ${r1(best.hi || 0)}). ${q}. ${esc(dayProfile(best.iso, best.k).leave)}.`;
     const link = `<a href="#week" data-goweek="${best.iso}" style="font-size:14px;font-weight:600${phone ? ";margin-top:4px" : ""}">Plan ${dayLong(best.iso)} ›</a>`;
     parts.push(`<div class="row" style="align-items:flex-start;gap:12px;padding:12px${phone ? "" : " 16px"};border-radius:14px;background:#EAF2FB;border:1px solid #CBD3DB"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F5FA8" stroke-width="1.8" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"></path></svg>
-      <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1">${phone ? "" : `<div class="row" style="justify-content:space-between;align-items:baseline">`}<span style="font-weight:600">Powder alert · ${dayLong(best.iso)}</span>${phone ? "" : `${link}</div>`}<span style="font-size:14px;color:#2C3A47">${body}</span>${phone ? link : ""}</div></div>`);
+      <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1">${phone ? "" : `<div class="row" style="justify-content:space-between;align-items:baseline">`}<span style="font-weight:600">Powder alert, ${dayLong(best.iso)}</span>${phone ? "" : `${link}</div>`}<span style="font-size:14px;color:#2C3A47">${body}</span>${phone ? link : ""}</div></div>`);
   }
   // Since you last looked: lift counts and snow forecasts that moved.
   const prev = PREV.snap, ch = [];
@@ -1097,7 +1102,7 @@ function renderNews(phone) {
   parts.push(`<div class="row" style="justify-content:space-between"><span class="kick">${esc(since)}</span>${ch.length ? `<button data-dismiss style="height:32px;border:0;background:none;color:#4B5966;font:500 12px 'IBM Plex Sans';cursor:pointer">Dismiss</button>` : ""}</div>`);
   parts.push(ch.length ? `<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;${phone ? "gap:8px" : ""};font-size:14px">${ch.slice(0, 6).map(([a, b, c]) => `<li class="row" style="justify-content:space-between;${phone ? "" : "padding:8px 0;border-top:1px solid #CBD3DB"}"><span>${esc(a)}</span><span style="color:${c};font-weight:600">${esc(b)}</span></li>`).join("")}</ul>`
     : `<p style="margin:0;font-size:14px;color:#4B5966">${prev ? "No changes in lifts or snow forecasts." : "Changes in lifts and snow forecasts show here next time."}</p>`);
-  const sum = `${best ? `Powder alert for ${dayLong(best.iso)} · ` : ""}${ch.length ? `${ch.length} change${ch.length > 1 ? "s" : ""} ${prev ? since.toLowerCase().replace(/^since /, "since ") : ""}` : "no changes"}`;
+  const sum = `${best ? `Powder alert for ${dayLong(best.iso)}, ` : ""}${ch.length ? `${ch.length} change${ch.length > 1 ? "s" : ""} ${prev ? since.toLowerCase().replace(/^since /, "since ") : ""}` : "no changes"}`;
   if (phone) return pmod("new", "What's new", esc(sum), parts.join(""), "What's new");
   return `<section class="card" style="display:flex;flex-direction:column;gap:12px;padding:16px 16px 12px" aria-label="What's new">${parts.join("")}</section>`;
 }
@@ -1105,16 +1110,17 @@ const fmtSince = iso => { const d = new Date(iso), today = nowParts().iso, p = p
   return `${fmtTime(iso)}${di === today ? " today" : di === addDays(today, -1) ? " yesterday" : " " + dayMed(di)}`; };
 
 function renderRoads(dir, phone) {
-  const ways = [["copper", "I-70", "to Copper"], ["winterpark", "Berthoud Pass", "to Winter Park"], ["abasin", "Loveland Pass", "to A-Basin"], ["eldora", "Nederland", "to Eldora"]]
+  const ways = [["copper", "I-70", "to Copper"], ["winterpark", "Berthoud Pass", "to Winter Park"], ["abasin", "Loveland Pass", "to A-Basin"], ["eldora", "Boulder Canyon", "to Eldora"]]
     .map(([k, nm, to]) => { const t = tripNow(k, dir), cl = closedFor(k, dir); return { k, nm: t.via ? `${t.via} (pass closed)` : nm, to, t, cl, c: cl.length ? "r" : tone(t.pct) }; });
   const allClear = ways.every(w => w.c === "g");
-  const mode = UI.mapMode, mt = (m, n) => `<button data-mapmode="${m}" style="height:${phone ? 30 : 32}px;padding:0 ${phone ? 12 : 14}px;border:0;border-radius:999px;background:${mode === m ? "#CBD3DB" : "none"};color:${mode === m ? "#0E1A24" : "#4B5966"};font:${mode === m ? 600 : 500} 12px 'IBM Plex Sans';cursor:pointer">${n}</button>`;
-  const toggle = `<div role="group" aria-label="Map type" style="display:flex;border:1px solid #CBD3DB;border-radius:999px;padding:2px">${mt("line", "Line")}${mt("real", "Map")}</div>`;
-  const map = mode === "real" ? `<div id="realmap" style="height:${phone ? 460 : 520}px;border-radius:14px;overflow:hidden;background:#F3F5F7"></div>` : lineMap(phone, dir);
-  const time = w => w.cl.length ? "Closed" : hm(w.t.minutes), dl = w => w.cl.length ? "" : plusMin(w.t.delay);
-  const list = phone
-    ? `<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">${ways.map(w => `<li class="row" data-dest="${w.k}" role="button" tabindex="0" aria-label="Make ${esc(MTS[w.k].name)} your destination" style="padding:10px 0;border-top:1px solid #CBD3DB;cursor:pointer"><span style="width:10px;height:10px;border-radius:50%;background:${TONE[w.c]};flex:none"></span><div style="flex:1"><div style="font-weight:600">${esc(w.nm)}</div><div style="font-size:12px;color:#4B5966">${esc(w.to)}</div></div><div style="text-align:right"><div class="sg" style="font-size:16px;font-weight:600">${time(w)}</div><div style="font-size:12px;color:${TXT_T(w.c)}">${dl(w)}</div></div></li>`).join("")}</ul>`
-    : `<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">${ways.map(w => `<div class="row" data-dest="${w.k}" role="button" tabindex="0" aria-label="Make ${esc(MTS[w.k].name)} your destination" style="gap:10px;padding:8px 12px;border:1px solid ${w.k === dest() ? "#CBD3DB" : "#CBD3DB"};border-radius:12px;cursor:pointer"><span style="width:10px;height:10px;border-radius:50%;background:${TONE[w.c]};flex:none"></span><div style="flex:1;min-width:0;line-height:1.25"><div style="font-weight:600">${esc(w.nm.replace(" Pass", ""))}</div><div style="font-size:12px;color:#4B5966">${esc(w.to)}</div></div><div class="sg" style="font-size:18px;font-weight:600;white-space:nowrap">${time(w)} <span style="font-size:13px;color:${TXT_T(w.c)}">${dl(w)}</span></div></div>`).join("")}</div>`;
+  const mode = UI.mapMode, mt = (m, n) => `<button data-mapmode="${m}" aria-pressed="${mode === m}" style="height:${phone ? 36 : 32}px;padding:0 16px;border:0;border-radius:6px;background:${mode === m ? "#0E1A24" : "transparent"};color:${mode === m ? "#FFFFFF" : "#4B5966"};font:${mode === m ? 600 : 500} 14px 'IBM Plex Sans',sans-serif;cursor:pointer">${n}</button>`;
+  const toggle = `<div role="group" aria-label="Map type" style="display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;background:#EEF1F4;border-radius:8px;padding:3px">${mt("line", "Line")}${mt("real", "Map")}</div>`;
+  const map = mode === "real" ? `<div id="realmap" style="height:${phone ? 460 : 520}px;border-radius:8px;overflow:hidden;background:#F3F5F7"></div>` : (phone ? lineMap(phone, dir) : `<div style="overflow-x:auto"><div style="min-width:900px">${lineMap(phone, dir)}</div></div>`);
+  const time = w => w.cl.length ? "Closed" : hm(w.t.minutes), dl = w => w.cl.length ? "closed" : `${plusMin(w.t.delay)} min`;
+  const bar = w => w.t.nodata && !w.cl.length ? "background:repeating-linear-gradient(180deg,#A3ADB7 0 5px,transparent 5px 9px)" : `background:${TONE[w.c]}`;
+  const lg = (c, l, dash) => `<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:20px;${dash ? `border-top:3px dashed ${c}` : `height:4px;border-radius:2px;background:${c}`}"></span>${l}</span>`;
+  const legend = `<div style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#4B5966">${lg(TONE.g, "Clear")}${lg(TONE.a, phone ? "Slow" : "Slow, 12 to 30% over")}${lg(TONE.r, phone ? "Jammed" : "Jammed, over 30%")}${lg("#A3ADB7", "No recent reading", true)}</div>`;
+  const list = `<div style="display:${phone ? "flex;flex-direction:column;gap:8px" : "grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px"}">${ways.map(w => `<button data-dest="${w.k}" aria-label="Make ${esc(MTS[w.k].name)} your destination" style="display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px;border:${w.k === dest() ? "1.5px solid #0E1A24" : "1px solid #CBD3DB"};border-radius:8px;background:#FFFFFF;color:#0E1A24;font:inherit;text-align:left;cursor:pointer;min-width:0"><span style="width:4px;align-self:stretch;border-radius:2px;${bar(w)}"></span><span style="flex:1;min-width:0"><span style="display:block;font-weight:600">${esc(w.nm)}</span><span style="display:block;font-size:13px;color:#4B5966">${esc(w.to)}</span></span><span style="text-align:right"><span style="display:block;font-size:18px;font-weight:600">${time(w)}</span><span style="display:block;font-size:13px;color:${w.cl.length ? TXT_T("r") : TXT_T(w.c)}">${dl(w)}</span></span></button>`).join("")}</div>`;
   // Footer: closures, traction laws, road surface, planned closures.
   const tr = (D.events || []).filter(e => started(e) && e.class === "chainLaws" && !/commercial/i.test(e.title || "")).length;
   const shut = closures().filter(e => /I70|US6|US40|CO119|CO72|US36|I25|CO58|CO93/.test(EV_ROUTE(e.route))).length, plan = plannedClosures().filter(e => EV_ROUTE(e.route) === "I70");
@@ -1123,13 +1129,13 @@ function renderRoads(dir, phone) {
   const condTxt = Object.entries(byCond).map(([c, a]) => `${c} roads toward ${list3(a)}.`).join(" ");
   const first = shut || tr ? `${shut ? `${shut} closure${shut > 1 ? "s" : ""}` : "No closures"}${tr ? `, ${tr} traction law${tr > 1 ? "s" : ""}` : ""} (COtrip).` : "No closures or traction laws (COtrip).";
   const planTxt = plan.length ? ` Planned: ${esc(plan[0].title.replace(/\.$/, ""))} from ${esc(fmtDayTime(plan[0].began))}${plan.length > 1 ? ` (+${plan.length - 1} more nights)` : ""}.` : "";
-  const foot = `<p style="margin:0;font-size:12px;color:#4B5966">${phone ? "Tap" : "Hover over"} any road, stop or closure sign for details. ${first} ${esc(condTxt)}${planTxt} <a href="https://www.cotrip.org/travelAlerts" target="_blank" rel="noopener">All conditions ›</a></p>`;
-  const title = dir === "W" ? "Ways up" : "Ways home";
+  const foot = `<p style="margin:0;font-size:14px;color:#4B5966">${first} ${esc(condTxt)}${planTxt} <a href="https://www.cotrip.org/travelAlerts" target="_blank" rel="noopener">All conditions ›</a></p>`;
+  const title = dir === "W" ? "Every way up" : "Every way home", sub = `All the alternates at once. ${phone ? "Tap" : "Hover over"} any road, stop or closure for details.`;
   if (phone) {
-    const sum = `${allClear ? `<span style="color:#1E7B45;font-weight:600">All clear</span> · ` : ""}${ways.map(w => `${w.nm.replace(" Pass", "")} ${time(w)}`).join(" · ")}`;
-    return pmod("roads", title, sum, `<div class="row" style="justify-content:flex-end">${toggle}</div>${map}${list}${foot}`, "Roads", 10);
+    const sum = `${allClear ? `<span style="color:#1E7B45;font-weight:600">All clear</span>, ` : ""}${ways.map(w => `${w.nm.replace(" Pass", "")} ${time(w)}`).join(", ")}`;
+    return pmod("roads", title, sum, `<div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">${legend}${toggle}</div>${map}${list}${foot}`, "Every way", 16);
   }
-  return `<section class="card" style="display:flex;flex-direction:column;gap:14px;padding:24px" aria-label="Roads"><div class="row" style="justify-content:space-between"><h2 class="sg" style="margin:0;font-size:20px;font-weight:600">${title}</h2>${toggle}</div>${map}${list}${foot}</section>`;
+  return `<section class="card" style="display:flex;flex-direction:column;gap:18px" aria-label="Every way"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:16px"><div><h2 style="margin:0;font-size:20px;font-weight:600">${title}</h2><div style="font-size:14px;color:#4B5966;margin-top:2px">${sub}</div></div>${toggle}</div>${legend}${map}${list}${foot}</section>`;
 }
 
 // The hours "ahead" in this direction's window (up: until the switch hour; home: until 8 PM, or 3 hours ahead in the
@@ -1154,7 +1160,7 @@ function renderPlanner(iso, dir, hour, phone) {
   const cmpOn = !!UI.compare;
   const stat = (kick, big, sub, c) => `<div><div class="kick">${kick}</div><div class="sg" style="font-size:${phone ? 20 : 26}px;font-weight:600">${big}</div><div style="font-size:12px;color:${c}">${sub}</div></div>`;
   const shutNow = shut.length > 0 && sel === hour;
-  const shutBox = shut.length ? `<div style="padding:10px 12px;border-radius:12px;background:#FBE3E0;border:1px solid #F4B8B1;font-size:13px;color:#7A1A10"><b style="color:#B42318">${esc(closedLine(shut))}</b> Striped hours assume it reopens; expect the backup to clear for a while after it does.</div>` : "";
+  const shutBox = shut.length ? `<div style="padding:10px 12px;border-radius:12px;background:#FBE3E0;border:1px solid #F4B8B1;font-size:13px;color:#7A1A10"><b style="color:#B42318">${esc(closedLine(shut))}</b> The hours ahead assume it reopens; expect the backup to clear for a while after it does.</div>` : "";
   const stats = [shutNow ? stat(`At ${clock(sel)}`, "Closed", "COtrip", TXT_T("r")) : stat(`At ${clock(sel)}`, hm(base + cur), `${plusMin(cur)} min${H.live[sel] ? " now" : ""}`, TXT_T(tone(cur / base))),
     stat("Best ahead", best ? best.lbl : "n/a", best ? `${plusMin(best.val)} min` : "", TXT_T(tone((best || {}).val / base))),
     stat("Worst ahead", flat ? "None" : worst.lbl, flat ? "every hour about the same" : `${plusMin(worst.val)} min`, flat ? "#4B5966" : TXT_T(tone(worst.val / base)))];
@@ -1175,6 +1181,7 @@ function renderPlanner(iso, dir, hour, phone) {
   const note = `<p style="margin:0;font-size:12px;color:#4B5966;display:flex;align-items:center;gap:8px"><span class="ki kl" tabindex="0" role="button" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid #C5CDD5;color:#1F5FA8;font-size:11px;flex:none" aria-label="About the chart">i<span class="tt">${esc(noteP)}</span></span>${UI.selHour != null ? `Planning ${clock(sel)}. Tap it again to go back to now.` : "Tap any bar to plan that hour."}</p>`;
   const titleTxt = shutNow && UI.selHour == null ? `${dir === "W" ? "Way up" : "Way home"} <span style="color:#B42318">closed</span>` : dir === "W" ? `Leave Coors at ${clock(sel)}` : `Head home at ${clock(sel)}`;
   const strip = routeStrip(k, dir, phone, shut);
+  const g70l = D.goi70 && !M.eldora ? `<p style="margin:0;font-size:14px;color:#4B5966">GoI70: ${esc(g70Sum(iso, g70Live(iso, hour)))}. <a href="${esc((D.goi70 || {}).url || "https://goi70.com/travel")}" target="_blank" rel="noopener">Their forecast</a></p>` : "";
   const live = (D.roads && Object.values(D.roads).map(r => (r[dir] || {}).at).filter(Boolean).sort().pop()) || D.updated;
   const dTitle = `Your drive ${dir === "W" ? "to" : "home from"} ${esc(M.name)}`, dSub = `Each stretch sized by its minutes. Live at ${fmtTime(live)}.`;
   const cmpBtn = `<button data-compare style="flex:none;height:32px;padding:0 12px;border-radius:6px;border:1px solid ${cmpOn ? "#0E1A24" : "#CBD3DB"};background:#FFFFFF;color:#0E1A24;font:500 13px 'IBM Plex Sans',sans-serif;cursor:pointer;white-space:nowrap">${cmpOn ? "Hide compare" : "Compare mountains"}</button>`;
@@ -1182,13 +1189,13 @@ function renderPlanner(iso, dir, hour, phone) {
     const sum = `${shutNow ? "Closed now" : `${hm(base + cur)}, ${plusMin(cur)} min`}, best ${best ? (best.lbl === "Now" ? "now" : best.lbl.replace("–", " to ")) : "n/a"}, ${flat ? "no slow hour ahead" : `worst ${worst.lbl.replace(/^Now/, "now").replace("–", " to ")}, ${plusMin(worst.val)}`}`;
     const body = `${strip}<div style="height:1px;background:#CBD3DB"></div>
       <div class="row" style="justify-content:space-between;align-items:baseline"><div style="font-size:16px;font-weight:600">${titleTxt}</div>${pick}</div>
-      ${shutBox}<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stats.join("")}</div>${chart}<div class="row" style="justify-content:flex-end">${cmpBtn}</div>${cmp}${note}`;
+      ${shutBox}<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stats.join("")}</div>${chart}<div class="row" style="justify-content:flex-end">${cmpBtn}</div>${cmp}${note}${g70l}`;
     return pmod("plan", dTitle, sum, body, "Your drive", 16);
   }
   return `<section class="card" style="display:flex;flex-direction:column;gap:18px" aria-label="Your drive">
     <div class="row" style="justify-content:space-between;align-items:flex-start;gap:16px"><div><h2 style="margin:0;font-size:20px;font-weight:600">Your drive ${dir === "W" ? "to" : "home from"} <button data-pick style="padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer" aria-label="Change destination">${esc(M.name)} <span style="font-size:15px" aria-hidden="true">▾</span></button></h2><div style="font-size:14px;color:#4B5966;margin-top:2px">${dSub}</div></div>${dirSwitch(dir, false)}</div>
     ${strip}<div style="height:1px;background:#CBD3DB;margin:4px 0"></div>${shutBox}
-    <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:start"><div style="grid-column:span 9;display:flex;flex-direction:column;gap:12px"><div class="row" style="justify-content:space-between"><div style="font-size:16px;font-weight:600">If you leave later: ${titleTxt.charAt(0).toLowerCase() + titleTxt.slice(1)}</div>${cmpBtn}</div>${chart}${note}</div>
+    <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:start"><div style="grid-column:span 9;display:flex;flex-direction:column;gap:12px"><div class="row" style="justify-content:space-between"><div style="font-size:16px;font-weight:600">If you leave later: ${titleTxt.charAt(0).toLowerCase() + titleTxt.slice(1)}</div>${cmpBtn}</div>${chart}${note}${g70l}</div>
     <div style="grid-column:span 3;display:flex;flex-direction:column;gap:18px;padding-top:36px">${stats.join("")}</div></div>${cmp}</section>`;
 
 }
@@ -1203,22 +1210,22 @@ function crowdStrip(k, iso, hour, phone) {
   const Hh = phone ? 36 : 32, inner = Hh - 2;
   return `<div class="row" style="justify-content:space-between;align-items:baseline;gap:8px"><span class="kick">Crowd today by hour</span><span style="font-size:12px;font-weight:600;color:${verdict[1]};text-align:right">${verdict[0]}</span></div>
     <div style="display:flex;gap:4px">${hs.map((h, i) => `<div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1"><div style="position:relative;width:100%;height:${Hh}px;display:flex;align-items:flex-end;${h === hour ? "outline:2px solid #0E1A24;outline-offset:1px;border-radius:3px" : ""}"><div class="${h < hour ? "" : "hatch"}" style="width:100%;height:${Math.max(3, Math.round(vals[i] / mx * inner))}px;border-radius:3px 3px 0 0;${h < hour ? "background:#6B4FD8" : "color:#6B4FD8"}"></div><span style="position:absolute;left:-1px;right:-1px;bottom:${Math.round(typ[i] / mx * inner) + 4}px;height:2px;background:#0E1A24;opacity:.85"></span></div><span style="font-size:11px;color:#4B5966">${clockS(h)}</span></div>`).join("")}</div>
-    <span style="font-size:12px;color:#4B5966;margin-top:-6px">White tick is ${usual}. Striped hours are forecast. Estimated from traffic into the base area until the crowd log has a season.</span>`;
+    <span style="font-size:12px;color:#4B5966;margin-top:-6px">White tick is ${usual}. Lighter hours are forecast. Estimated from traffic into the base area until the crowd log has a season.</span>`;
 }
 const LOTS_ROAD = { copper: "CO 91 into the lots", abasin: "US 6 into the lots", winterpark: "US 40 into the lots", eldora: "Eldora Rd into the lots" };
 const EV_NAME = (key, k) => ({ waits: "Lift waits", cameras: "Base-area cameras", parking: "Parking", last_mile: LOTS_ROAD[k], lifts: "Lifts open" })[key] || null;
 const WAIT_FEEDS = ["copper", "eldora", "winterpark", "abasin"];
 function evNow(key, k, n) {
   const s = n.signals || {};
-  if (key === "waits") { const w = s.waits; return w ? `${w.avg} min average · ${w.detail}` : WAIT_FEEDS.includes(k) ? "reads 7 AM to 5 PM" : "no wait feed found yet"; }
+  if (key === "waits") { const w = s.waits; return w ? `${w.avg} min average, ${w.detail}` : WAIT_FEEDS.includes(k) ? "reads 7 AM to 5 PM" : "no wait feed found yet"; }
   if (key === "cameras") { const c = s.cameras; if (!c) return CAMS_FOR_CROWD.includes(k) ? "counts from 7 AM to 5 PM" : "no usable camera yet";
-    return `${c.n} ${c.n === 1 ? "person" : "people"}${c.cams > 1 ? ` on ${c.cams} cameras` : ""}${c.counts > 1 && c.latest !== c.n ? ` (middle of the last ${c.counts} counts; latest ${c.latest})` : ""} · ${CROWD_WORD[c.level].toLowerCase()}${c.mode === "normal" ? ` for ${MTS[k].name} (normal ${c.normal})` : `, provisional scale until day 3 (day ${Math.min(3, (c.days || 0) + 1)})`}`; }
+    return `${c.n} ${c.n === 1 ? "person" : "people"}${c.cams > 1 ? ` on ${c.cams} cameras` : ""}${c.counts > 1 && c.latest !== c.n ? ` (middle of the last ${c.counts} counts; latest ${c.latest})` : ""}, ${CROWD_WORD[c.level].toLowerCase()}${c.mode === "normal" ? ` for ${MTS[k].name} (normal ${c.normal})` : `, provisional scale until day 3 (day ${Math.min(3, (c.days || 0) + 1)})`}`; }
   if (key === "parking") { const p = s.parking; return p ? `Lots ${(PARK_WORD[String(p.word).toLowerCase()] || p.word).toLowerCase()}, ${fmtTime(p.at)}` : k === "abasin" ? "reads from 6 AM to 6 PM" : "no public lot status"; }
   if (key === "last_mile") { const r = s.road; if (!r) return "no reading yet"; if (!r.live) return "no live TomTom data, not counted";
     const raw = r.ratio > 1.02 ? `+${pctUp(r.ratio)}%` : "moving freely";
     if (!r.ref) return `${raw}, ${fmtTime(r.at)}`;
-    return r.weather ? `${raw} · ${r.ref.name} slow both ways, counted as weather` : r.ratio > 1.02 ? `${raw} · +${pctUp(r.corrected)}% after ${r.ref.name}'s weather` : raw; }
-  if (key === "lifts") { const l = n.lifts; return l ? `${l.open} of ${l.total}${(n.why || []).some(w => / lifts$/.test(w)) ? " · few open, raises the level" : ""}` : "no report"; }
+    return r.weather ? `${raw}, ${r.ref.name} slow both ways, counted as weather` : r.ratio > 1.02 ? `${raw}, +${pctUp(r.corrected)}% after ${r.ref.name}'s weather` : raw; }
+  if (key === "lifts") { const l = n.lifts; return l ? `${l.open} of ${l.total}${(n.why || []).some(w => / lifts$/.test(w)) ? ", few open, raises the level" : ""}` : "no report"; }
   return "not collected yet";
 }
 function evidence(k, cr) {
@@ -1248,7 +1255,7 @@ function camsBlock(k, phone) {
   const note = dn.length ? `<div style="font-size:12px;color:#4B5966">Down: ${esc(dn.join(", "))} (COtrip).</div>` : "";
   if (!up.length) return `<div style="font-size:12px;color:#4B5966">No working COtrip camera near ${esc(MTS[k].name)} right now.</div>${note}`;
   return `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${up.map(({ c, v }) =>
-    `<figure style="margin:0"><a href="${esc(v.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v.url)}" alt="${esc(c.name)}" style="width:100%;height:${phone ? 96 : 100}px;object-fit:cover;border-radius:10px;background:#F3F5F7;display:block"></a><figcaption style="font-size:12px;color:#4B5966;margin-top:4px">${esc(c.name.replace(/\s*:.*$/, ""))}${c.views.length > 1 ? ` · ${esc(v.name.toLowerCase())}` : ""}</figcaption></figure>`).join("")}</div>${note}`;
+    `<figure style="margin:0"><a href="${esc(v.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v.url)}" alt="${esc(c.name)}" style="width:100%;height:${phone ? 96 : 100}px;object-fit:cover;border-radius:10px;background:#F3F5F7;display:block"></a><figcaption style="font-size:12px;color:#4B5966;margin-top:4px">${esc(c.name.replace(/\s*:.*$/, ""))}${c.views.length > 1 ? `, ${esc(v.name.toLowerCase())}` : ""}</figcaption></figure>`).join("")}</div>${note}`;
 }
 function nextBigDay(k) { let b = null; weekDays().slice(0, 3).forEach(iso => { const d = dayScore(k, iso); if (d && d.during >= 1 && (!b || d.during > b.during)) b = d; }); return b; }
 function snowBlock(r) {
@@ -1270,7 +1277,7 @@ function whyBlock(r, i, R) {
 }
 function renderMountains(R, dir, phone) {
   const st = D.status || {}, { iso, hour } = nowParts(), dk = dest();
-  const sub = r => `${esc(MTS[r.k].route)}${r.k === dk ? " · your destination" : ""}`;
+  const sub = r => `${esc(MTS[r.k].route)}${r.k === dk ? ", your destination" : ""}`;
   const lifts = k => { const d = liftsDelta(k); return `${esc(statusOf(k).lifts || "n/a")}${d ? ` <span style="color:${d > 0 ? "#1E7B45" : "#B42318"};font-size:12px">${d > 0 ? "+" : "−"}${Math.abs(d)}</span>` : ""}`; };
   if (!phone) {
     const rows = R.map((r, i) => { const M = MTS[r.k], on = openMtn() === r.k, t = tripNow(r.k, dir), cr = r.crowd;
@@ -1286,18 +1293,18 @@ function renderMountains(R, dir, phone) {
           <div style="display:flex;flex-direction:column;gap:8px"><div class="kick">Cameras</div>${camsBlock(r.k, false)}</div>
           <div style="display:flex;flex-direction:column;gap:8px">${snowBlock(r)}</div>
           <div style="display:flex;flex-direction:column;gap:8px">${whyBlock(r, i, R)}</div></div></td></tr>` : ""); }).join("");
-    return `<section class="card" style="display:flex;flex-direction:column;gap:8px;padding:24px 24px 12px" aria-label="Mountains"><div class="row" style="justify-content:space-between"><h2 class="sg" style="margin:0;font-size:20px;font-weight:600">Mountains</h2><span style="font-size:12px;color:#4B5966">Tap a mountain for details · ${esc(passLabel())} · lift reports at ${esc((st.checked || "").replace(/^.*, /, ""))} · <a href="#" data-settings>change passes</a></span></div>
+    return `<section class="card" style="display:flex;flex-direction:column;gap:8px;padding:24px 24px 12px" aria-label="Mountains"><div class="row" style="justify-content:space-between"><h2 class="sg" style="margin:0;font-size:20px;font-weight:600">Mountains</h2><span style="font-size:12px;color:#4B5966">Tap a mountain for details, ${esc(passLabel())}, lift reports at ${esc((st.checked || "").replace(/^.*, /, ""))}, <a href="#" data-settings>change passes</a></span></div>
       <div style="overflow-x:auto"><table class="mt2" style="width:100%;border-collapse:collapse;min-width:1040px"><thead><tr><th style="width:40px">#</th><th>Mountain</th><th>New 24 h</th><th>Next 24 h</th><th>Lifts</th><th>Crowd now</th><th>Drive now</th><th>Flags</th><th style="width:150px">Score</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
   }
   const cards = R.map((r, i) => { const M = MTS[r.k], on = openMtn() === r.k, t = tripNow(r.k, dir), cr = r.crowd;
-    const head = `<button data-m="${r.k}" aria-expanded="${on}" style="display:flex;align-items:baseline;gap:12px;width:100%;min-height:48px;padding:0;border:0;background:none;color:#0E1A24;font:inherit;text-align:left;cursor:pointer"><span style="flex:1;min-width:0"><span class="sg" style="display:block;font-size:20px;font-weight:600">${i + 1}.&nbsp;${esc(M.name)}</span><span style="display:block;font-size:12px;color:#4B5966">${sub(r)}</span><span style="display:block;font-size:12px;color:#4B5966;white-space:nowrap">${r1(r.s.new24)}&nbsp;in new · ${r1(r.s.fc24)}&nbsp;in next 24&nbsp;h</span></span><span style="text-align:right"><span class="sg" style="display:block;font-size:20px;font-weight:600">${hm(t.minutes)}</span><span style="display:block;font-size:12px;color:${TXT_T(tone(t.pct))}">${plusMin(t.delay)}</span></span><span class="pip" style="${on ? "" : "background:#1F5FA8"}" aria-hidden="true"></span></button>`;
+    const head = `<button data-m="${r.k}" aria-expanded="${on}" style="display:flex;align-items:baseline;gap:12px;width:100%;min-height:48px;padding:0;border:0;background:none;color:#0E1A24;font:inherit;text-align:left;cursor:pointer"><span style="flex:1;min-width:0"><span class="sg" style="display:block;font-size:20px;font-weight:600">${i + 1}.&nbsp;${esc(M.name)}</span><span style="display:block;font-size:12px;color:#4B5966">${sub(r)}</span><span style="display:block;font-size:12px;color:#4B5966;white-space:nowrap">${r1(r.s.new24)}&nbsp;in new, ${r1(r.s.fc24)}&nbsp;in next 24&nbsp;h</span></span><span style="text-align:right"><span class="sg" style="display:block;font-size:20px;font-weight:600">${hm(t.minutes)}</span><span style="display:block;font-size:12px;color:${TXT_T(tone(t.pct))}">${plusMin(t.delay)}</span></span><span class="pip" style="${on ? "" : "background:#1F5FA8"}" aria-hidden="true"></span></button>`;
     const chips = `<div style="display:flex;flex-wrap:wrap;gap:6px">${flagChips(r)}</div>`;
     const det = on ? `<div style="display:flex;flex-direction:column;gap:12px"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div><div class="kick">New 24 h</div><div style="font-weight:600">${r1(r.s.new24)} in</div></div><div><div class="kick">Next 24 h</div><div style="font-weight:600;color:#1F5FA8">${r1(r.s.fc24)} in</div></div><div><div class="kick">Lifts</div><div style="font-weight:600">${lifts(r.k)}</div></div></div>
       <div class="row" style="justify-content:space-between;padding:10px 12px;border-radius:12px;background:#F4F1FE;border:1px solid #CFC4F7"><div><div class="kick" style="color:#5B3FC4">Crowd now</div><div style="font-weight:600">${esc(crowdWhy(cr))}</div></div>${meterBig(cr && cr.level)}</div>${chips}
       <div style="border-top:1px solid #CBD3DB;padding-top:12px;display:flex;flex-direction:column;gap:12px">${evidence(r.k, cr)}${crowdStrip(r.k, iso, hour, true)}<div class="kick">Cameras</div>${camsBlock(r.k, true)}${snowBlock(r)}${whyBlock(r, i, R)}</div></div>` : chips;
     return `<article class="card" style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;border-color:${on ? "#1F5FA8" : "#CBD3DB"}">${head}${det}</article>`; }).join("");
   const closed = UI.closed.has("mtn"), order = R.map(r => MTS[r.k].name);
-  const sum = `${order[0]} first${order.length > 1 ? ", then " + order.slice(1).join(", ") : ""} · ${esc(passLabel())} · lifts at ${esc((st.checked || "").replace(/^.*, /, ""))}`;
+  const sum = `${order[0]} first${order.length > 1 ? ", then " + order.slice(1).join(", ") : ""}, ${esc(passLabel())}, lifts at ${esc((st.checked || "").replace(/^.*, /, ""))}`;
   return `<section id="m-mtn" class="${closed ? "closed" : ""}" style="display:flex;flex-direction:column;gap:10px" aria-label="Mountains"><div class="card" style="padding:12px 16px"><button data-tog="mtn" aria-expanded="${!closed}" style="${HEADBTN}"><span style="flex:1;min-width:0"><span class="sg" style="display:block;font-size:20px;font-weight:600">Mountains</span><span style="display:block;font-size:12px;color:#4B5966;margin-top:2px">${sum}</span></span>${PIP()}</button></div><div class="mbody" style="display:flex;flex-direction:column;gap:10px">${cards}</div></section>`;
 }
 let CAMS = null;
@@ -1310,12 +1317,12 @@ function renderPicker() {
   const R = ranked(), dk = dest(), dir = curDir();
   return `<div class="row" style="justify-content:space-between"><h2 class="sg" style="margin:0;font-size:20px;font-weight:600">${dir === "W" ? "Where are you going?" : "Where are you coming from?"}</h2><button class="ibtn" data-close aria-label="Close">✕</button></div>
     <div style="display:flex;flex-direction:column">${R.map((r, i) => { const t = tripNow(r.k, dir);
-      return `<button data-dest="${r.k}" class="row" style="padding:12px 4px;border:0;border-top:1px solid #CBD3DB;background:${r.k === dk ? "#FFFFFF" : "none"};color:#0E1A24;font:inherit;text-align:left;cursor:pointer;border-radius:${r.k === dk ? "12px" : "0"}"><span style="flex:1"><span style="display:block;font-weight:600">${esc(MTS[r.k].name)}${i === 0 ? ` <span style="font-size:12px;color:#1F5FA8;font-weight:500">best pick</span>` : ""}</span><span style="display:block;font-size:12px;color:#4B5966">${esc(MTS[r.k].route)} · score ${r.score}</span></span><span class="sg" style="font-size:18px;font-weight:600">${hm(t.minutes)} <span style="font-size:12px;color:${TXT_T(tone(t.pct))}">${plusMin(t.delay)}</span></span></button>`; }).join("")}</div>
+      return `<button data-dest="${r.k}" class="row" style="padding:12px 4px;border:0;border-top:1px solid #CBD3DB;background:${r.k === dk ? "#FFFFFF" : "none"};color:#0E1A24;font:inherit;text-align:left;cursor:pointer;border-radius:${r.k === dk ? "12px" : "0"}"><span style="flex:1"><span style="display:block;font-weight:600">${esc(MTS[r.k].name)}${i === 0 ? ` <span style="font-size:12px;color:#1F5FA8;font-weight:500">best pick</span>` : ""}</span><span style="display:block;font-size:12px;color:#4B5966">${esc(MTS[r.k].route)}, score ${r.score}</span></span><span class="sg" style="font-size:18px;font-weight:600">${hm(t.minutes)} <span style="font-size:12px;color:${TXT_T(tone(t.pct))}">${plusMin(t.delay)}</span></span></button>`; }).join("")}</div>
     <p style="margin:0;font-size:12px;color:#4B5966">Your pick sets the call, the planner and the map for this visit. Next time the page starts on its best pick again.</p>`;
 }
 
 // ---- Week -----------------------------------------------------------------------------------------------------
-// Built from the approved boards (Week · Phone, Week · Desktop).
+// Built from the approved boards (Week, Phone, Week, Desktop).
 const dayName = iso => { const d = new Date(iso + "T12:00:00Z"); return `${d.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short" })} ${d.getUTCDate()}`; };
 const dayTagShort = iso => { const t = dayInfo(iso).type; return t === "holiday" ? "Holiday" : t === "break" ? "School break" : t === "disrupted" ? "Storm" : ""; };
 const leaveShort = iso => { const p = dayProfile(iso); return p.upPeak >= 10 && p.leaveH != null ? `Leave by ${p.leaveH % 12 || 12}` : "No rush"; };
@@ -1340,13 +1347,13 @@ function renderWeek() {
   const grid = weekGrid(days, S2, best, sel, phone, mine);
   const call = weekCall(sel, mine, S2, phone, b), plan = weekPlanner(sel, mine, phone), crowd = weekCrowd(sel, mine, phone), g70 = renderGoi70Day(sel, phone), why = weekWhy(sel, S2, best, phone, mine), others = weekOthers(sel, S2, best, phone, mine);
   const foot = `<footer style="font-size:12px;color:#4B5966;padding:4px 4px 0">Snow: NWS plus 4 models. Traffic: the logger's model of past days like this one. Crowd: estimated from traffic until the crowd log has a season. <a href="#data">About this dashboard</a></footer>`;
-  if (phone) return `${grid}${call}${plan}${crowd}${g70}${why}${others}${foot}`;
+  if (phone) return `${grid}${call}${why}${plan}${crowd}${others}${foot}`;
   // Desktop: side-by-side pairs in equal columns, each pair the same height (no tall column next to a short one).
   // A card without a partner spans the row.
   const pair = (a, z) => a && z ? a + z : (a || z) ? `<div style="grid-column:1 / -1;display:flex;flex-direction:column">${a || z}</div>` : "";
   const inner = h => h.replace(/^\s*<section[^>]*>/, "").replace(/<\/section>\s*$/, "");
   const pick = `<section class="card" style="display:flex;flex-direction:column;gap:14px" aria-label="${dayLong(sel)}'s pick">${inner(call)}${why ? `<div style="height:1px;background:#CBD3DB;margin:6px 0"></div>${inner(why)}` : ""}</section>`;
-  return `${grid}${pick}<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch">${pair(plan, crowd)}${pair(g70, others)}</div>${foot}`;
+  return `${grid}${pick}<div style="display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch">${plan}${crowd}</div>${others}${foot}`;
 }
 function weekKey(phone) {
   const sq = (bg, ring) => `<span style="width:12px;height:12px;border-radius:3px;background:${bg};${ring || ""}"></span>`;
@@ -1411,8 +1418,8 @@ function weekCall(iso, b, S2, phone, bestK) {
   const homeH = Object.keys(p.home).map(Number).find(h => p.home[h] >= 15), homeAfter = Object.keys(p.home).map(Number).filter(h => p.home[h] >= 15).pop();
   const tags = dayTags(iso).filter(t => !/blackout/i.test(t)).map(t => `<span class="chip">${esc(t.replace(/:\s*/, " ").replace(/\s*\(.*\)$/, "").replace(/^School break Colorado$/, "Colorado school break"))}</span>`);
   ((D.model.pass_blackouts) || []).forEach(pb => (pb.dates || []).forEach(([a, z]) => { if (iso >= a && iso <= z) { const nm = (pb.pass || "").toLowerCase(), mine = nm.includes("ikon") ? S.passes.ikon : nm.includes("epic") ? S.passes.epic : false; tags.push(`<span class="chip" style="color:#4B5966">${esc(pb.pass.replace(" Base and Session", ""))} blackout${mine ? "" : " (not your pass)"}</span>`); } }));
-  const big = phone ? 20 : 24, st = (k, v, s, c) => `<div><div class="kick">${k}</div><div class="sg" style="font-size:${big}px;font-weight:600">${v}</div><div style="font-size:12px;color:${c}">${s}</div></div>`;
-  const stats = `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:${phone ? 10 : 12}px 0;border-top:1px solid #CBD3DB;border-bottom:1px solid #CBD3DB">
+  const big = phone ? 20 : 24, st = (k, v, s, c) => `<div><div class="kick">${k}</div><div style="font-size:${phone ? 22 : 30}px;font-weight:600;line-height:1.15">${v}</div><div style="font-size:12px;color:${c}">${s}</div></div>`;
+  const stats = `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:${phone ? "10px 0" : "0"}">
     ${st("Go to", esc(phone ? MTS[b].short : MTS[b].name), `crowd ${CROWD_WORD[crowdEst(iso)].toLowerCase()}`, "#5B3FC4")}
     ${st("Leave", lh != null && p.upPeak >= 10 ? `By ${clock(lh)}` : "Any time", lh != null && p.upPeak >= 10 ? `${plusMin(p.up[lh] || 0)} min then` : "no rush", "#4B5966")}
     ${st("Home", homeH != null ? `By ${clock(homeH).replace("12 PM", "noon")}` : "Any time", homeAfter != null ? `or after ${clock(homeAfter + 1)}` : "no rush", "#4B5966")}</div>`;
@@ -1420,7 +1427,7 @@ function weekCall(iso, b, S2, phone, bestK) {
   const conf = weekConfidence(b, iso, r);
   const kick = `<span class="kick">${dayLong(iso)}, ${esc(MTS[b].name)}${bestK && bestK !== b ? ` (the best pick is ${esc(MTS[bestK].name)})` : ", the best pick"}</span>`, h1 = `<h1 style="margin:0;font-size:${phone ? 28 : 40}px;line-height:1.1;font-weight:600;letter-spacing:-0.02em">${esc(line)}</h1>`;
   const whyP = why ? `<p style="margin:0;color:#2C3A47${phone ? "" : ";font-size:16px"}">${esc(why)}</p>` : "";
-  if (!phone) return `<section class="card" style="background:#FFFFFF;border-color:#CBD3DB;display:flex;flex-direction:column;gap:12px;padding:24px" aria-label="${dayLong(iso)}'s call">${kick}${h1}${whyP}${stats}${conf}${chips}</section>`;
+  if (!phone) return `<section class="card" style="display:flex;flex-direction:column;gap:16px" aria-label="${dayLong(iso)}'s call"><div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px;align-items:end"><div style="grid-column:span 7;display:flex;flex-direction:column;gap:8px">${kick}${h1}${whyP}</div><div style="grid-column:span 5">${stats}</div></div>${conf}${chips}</section>`;
   const closed = UI.closed.has("wcall");
   return `<section class="card${closed ? " closed" : ""}" id="m-wcall" style="background:#FFFFFF;border-color:#CBD3DB;display:flex;flex-direction:column;gap:10px;padding:16px" aria-label="${dayLong(iso)}'s call"><button data-tog="wcall" aria-expanded="${!closed}" style="display:flex;align-items:flex-start;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;color:#0E1A24;font:inherit;text-align:left;cursor:pointer"><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">${kick}${h1}</span>${PIP("k")}</button><div class="mbody" style="display:flex;flex-direction:column;gap:10px">${whyP}${stats}${conf}${chips}</div></section>`;
 }
@@ -1446,12 +1453,13 @@ function weekPlanner(iso, b, phone) {
   const other = dir === "W" ? "E" : "W", ov = [...Array(24).keys()].map(h => expected(iso, other, h, b)), ow = (other === "W" ? [5, 6, 7, 8, 9, 10] : [11, 12, 13, 14, 15, 16, 17, 18]);
   const owH = ow.reduce((a, h) => ov[h] > ov[a] ? h : a, ow[0]);
   const note = `All forecast, so every bar is lighter. ${src === "Estimate" ? `Estimate: ${tag ? `no ${tag} logged yet` : `few ${dayLong(iso)}s logged yet`}.` : `From logged ${dayLong(iso)}s.`}${phone ? "" : ` ${other === "E" ? "Heading home" : "Going up"}, the worst is ${plusMin(ov[owH])} min around ${clock(owH)}.`}${M.eldora ? " Eldora uses a rough Boulder Canyon pattern until its route has a season logged." : ""}`;
-  const seg = (d, n) => `<button data-wdir="${d}" style="height:32px;padding:0 ${phone ? 12 : 14}px;border:0;border-radius:999px;background:${dir === d ? "#0E1A24" : "none"};color:${dir === d ? "#FFFFFF" : "#4B5966"};font:${dir === d ? 600 : 500} 12px 'IBM Plex Sans';cursor:pointer">${n}</button>`;
-  const toggle = `<div role="group" aria-label="Direction" style="display:flex;border:1px solid #CBD3DB;border-radius:999px;padding:2px">${seg("W", phone ? "Up" : "Going up")}${seg("E", phone ? "Home" : "Heading home")}</div>`;
-  const sum = `${dir === "W" ? (p.upPeak >= 10 ? `${p.leave}, ${plusMin(vals[at])} min` : "No rush going up") : `Best ${clock(at)}`} · worst ${clock(worst)}, ${plusMin(vals[worst])}`;
-  if (phone) return pmod("wplan", `${dayLong(iso)} to ${esc(M.name)}`, esc(sum), `<div class="row" style="justify-content:space-between">${toggle}</div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stats.join("")}</div>${bars}<p style="margin:0;font-size:12px;color:#4B5966">${esc(note)}</p>`, `${dayLong(iso)} departure planner`);
-  return `<section class="card" style="display:flex;flex-direction:column;gap:14px;padding:20px 24px" aria-label="${dayLong(iso)} departure planner"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 class="sg" style="margin:0;font-size:20px;font-weight:600">${dayLong(iso)}, ${dir === "W" ? `Coors to ${esc(M.name)}` : `${esc(M.name)} to Coors`}</h2>${toggle}</div>
-    <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end"><div style="display:flex;gap:32px;flex:0 0 auto">${stats.join("")}</div><div style="flex:1 1 320px;min-width:0">${bars}</div></div><p style="margin:0;font-size:12px;color:#4B5966">${esc(note)}</p></section>`;
+  const g70w = D.goi70 && !M.eldora && (goi70For(iso, "W") || goi70For(iso, "E")) ? `<p style="margin:0;font-size:14px;color:#4B5966">GoI70: ${esc(g70Sum(iso, {}))}.</p>` : "";
+  const seg = (d, n) => `<button data-wdir="${d}" style="height:32px;padding:0 ${phone ? 12 : 14}px;border:0;border-radius:6px;background:${dir === d ? "#0E1A24" : "none"};color:${dir === d ? "#FFFFFF" : "#4B5966"};font:${dir === d ? 600 : 500} 12px 'IBM Plex Sans';cursor:pointer">${n}</button>`;
+  const toggle = `<div role="group" aria-label="Direction" style="display:flex;gap:2px;background:#EEF1F4;border-radius:8px;padding:3px">${seg("W", phone ? "Up" : "Going up")}${seg("E", phone ? "Home" : "Heading home")}</div>`;
+  const sum = `${dir === "W" ? (p.upPeak >= 10 ? `${p.leave}, ${plusMin(vals[at])} min` : "No rush going up") : `Best ${clock(at)}`}, worst ${clock(worst)}, ${plusMin(vals[worst])}`;
+  if (phone) return pmod("wplan", `${dayLong(iso)} to ${esc(M.name)}`, esc(sum), `<div class="row" style="justify-content:space-between">${toggle}</div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stats.join("")}</div>${bars}<p style="margin:0;font-size:12px;color:#4B5966">${esc(note)}</p>${g70w}`, `${dayLong(iso)} departure planner`);
+  return `<section class="card" style="display:flex;flex-direction:column;gap:14px;padding:20px 24px" aria-label="${dayLong(iso)} departure planner"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:12px"><h2 style="margin:0;font-size:20px;font-weight:600">${dayLong(iso)}, ${dir === "W" ? `Coors to ${esc(M.name)}` : `${esc(M.name)} to Coors`}</h2>${toggle}</div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">${stats.join("")}</div><div style="margin-top:auto">${bars}</div><p style="margin:0;font-size:13px;color:#4B5966">${esc(note)}</p>${g70w}</section>`;
 }
 function weekCrowd(iso, b, phone) {
   const k = UI.crowdM || b, M = MTS[k], open = liftOpen(k, iso), close = M.close;
@@ -1498,17 +1506,18 @@ function weekWhy(iso, S2, best, phone, mk) {
     cmp = ` ${rank === 1 ? "Next best" : "Best"} is ${MTS[nxt.k].name} at ${nxt.score}${why.length ? ": " + why.join(why.length > 1 && /^more|^less/.test(why[0]) ? " but " : " and ") : ""}.`; }
   const body = `${rows}${models}<span style="font-size:12px;color:#4B5966">Score ${b.score}.${cmp}</span>`;
   const title = rank === 1 ? `Why ${MTS[b.k].name} ${dayLong(iso)}` : `${MTS[b.k].name} ${dayLong(iso)}: #${rank}`;
-  if (phone) return pmod("wwhy", title, `Score ${b.score}${nxt ? ` · ${rank === 1 ? "next best" : "best"} ${MTS[nxt.k].name} ${nxt.score}` : ""}`, body, title, 10);
+  if (phone) return pmod("wwhy", title, `Score ${b.score}${nxt ? `, ${rank === 1 ? "next best" : "best"} ${MTS[nxt.k].name} ${nxt.score}` : ""}`, body, title, 10);
   return `<section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px 24px" aria-label="${title}"><h2 class="sg" style="margin:0;font-size:20px;font-weight:600">${title}</h2>${body}</section>`;
 }
 function weekOthers(iso, S2, best, phone, mk) {
   const all = MKEYS.map(k => S2[k + iso]).filter(Boolean).sort((a, b) => b.score - a.score), shown = (mk && S2[mk + iso]) ? mk : (all[0] || {}).k;
   const rs = all.filter(r => r.k !== shown);
   if (!rs.length) return "";
-  const rows = rs.map((r, i) => `<div class="row" data-wcell="${r.k}|${iso}" role="button" tabindex="0" aria-label="Show ${esc(MTS[r.k].name)} ${dayLong(iso)}" style="cursor:pointer;padding:${phone ? 10 : 12}px 0;${i ? "border-top:1px solid #CBD3DB" : ""}"><span class="sg" style="font-weight:600;color:#4B5966;width:${phone ? 14 : 16}px">${all.indexOf(r) + 1}</span><div style="flex:1"><div style="font-weight:600">${esc(MTS[r.k].name)}</div><div style="font-size:12px;color:#4B5966">${r1(r.snow)} in${phone || r.lo == null ? "" : ` (${r1(r.lo)}–${r1(r.hi)})`} · ${phone ? "peak" : "traffic peak"} +${Math.round(r.drivePeak)} · gusts ${r.gust != null ? Math.round(r.gust) : "n/a"}</div></div><span class="chip" style="border-color:#CFC4F7;color:#5B3FC4">Crowd ${CROWD_WORD[crowdEst(iso)].toLowerCase()}</span><span class="sg" style="font-weight:600;width:${phone ? 24 : 28}px;text-align:right">${r.score}</span></div>`).join("");
+  const rows = rs.map((r, i) => `<div class="row" data-wcell="${r.k}|${iso}" role="button" tabindex="0" aria-label="Show ${esc(MTS[r.k].name)} ${dayLong(iso)}" style="cursor:pointer;padding:${phone ? 10 : 12}px 0;${i ? "border-top:1px solid #CBD3DB" : ""}"><span class="sg" style="font-weight:600;color:#4B5966;width:${phone ? 14 : 16}px">${all.indexOf(r) + 1}</span><div style="flex:1"><div style="font-weight:600">${esc(MTS[r.k].name)}</div><div style="font-size:12px;color:#4B5966">${r1(r.snow)} in${phone || r.lo == null ? "" : ` (${r1(r.lo)}–${r1(r.hi)})`}, ${phone ? "peak" : "traffic peak"} +${Math.round(r.drivePeak)}, gusts ${r.gust != null ? Math.round(r.gust) : "n/a"}</div></div><span class="chip" style="border-color:#CFC4F7;color:#5B3FC4">Crowd ${CROWD_WORD[crowdEst(iso)].toLowerCase()}</span><span class="sg" style="font-weight:600;width:${phone ? 24 : 28}px;text-align:right">${r.score}</span></div>`).join("");
   if (phone) { const closed = UI.closed.has("wother");
-    return `<section class="card${closed ? " closed" : ""}" id="m-wother" style="display:flex;flex-direction:column;padding:6px 16px" aria-label="Other mountains ${dayLong(iso)}"><button data-tog="wother" aria-expanded="${!closed}" style="${HEADBTN}"><span style="flex:1;min-width:0"><span class="sg" style="display:block;font-size:20px;font-weight:600">Other mountains</span><span style="display:block;font-size:12px;color:#4B5966;margin-top:2px">${rs.map(r => `${MTS[r.k].name} ${r.score}`).join(" · ")}</span></span>${PIP()}</button><div class="mbody" style="display:flex;flex-direction:column;gap:0">${rows}</div></section>`; }
-  return `<section class="card" style="display:flex;flex-direction:column;gap:0;padding:8px 24px" aria-label="Other mountains ${dayLong(iso)}">${rows}</section>`;
+    return `<section class="card${closed ? " closed" : ""}" id="m-wother" style="display:flex;flex-direction:column;padding:6px 16px" aria-label="Other mountains ${dayLong(iso)}"><button data-tog="wother" aria-expanded="${!closed}" style="${HEADBTN}"><span style="flex:1;min-width:0"><span class="sg" style="display:block;font-size:20px;font-weight:600">Other mountains</span><span style="display:block;font-size:12px;color:#4B5966;margin-top:2px">${rs.map(r => `${MTS[r.k].name} ${r.score}`).join(", ")}</span></span>${PIP()}</button><div class="mbody" style="display:flex;flex-direction:column;gap:0">${rows}</div></section>`; }
+  const cards = rs.map(r => `<button data-wcell="${r.k}|${iso}" aria-label="Show ${esc(MTS[r.k].name)} ${dayLong(iso)}" style="display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:56px;border:1px solid #CBD3DB;border-radius:8px;background:#FFFFFF;color:#0E1A24;font:inherit;text-align:left;cursor:pointer;min-width:0"><span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">${all.indexOf(r) + 1}. ${esc(MTS[r.k].name)}</span><span style="display:block;font-size:13px;color:#4B5966">${r1(r.snow)} in. Drive peak ${plusMin(r.drivePeak)}.${r.gust != null ? ` Gusts ${Math.round(r.gust)} mph.` : ""}</span></span><span style="color:#5B3FC4;white-space:nowrap">${CROWD_WORD[crowdEst(iso)]}</span><span style="font-size:18px;font-weight:600;min-width:28px;text-align:right">${r.score}</span></button>`).join("");
+  return `<section class="card" style="display:flex;flex-direction:column;gap:14px" aria-label="The rest of ${dayLong(iso)}"><h2 style="margin:0;font-size:20px;font-weight:600">The rest of ${dayLong(iso)}</h2><div style="display:grid;grid-template-columns:repeat(${rs.length},minmax(0,1fr));gap:12px">${cards}</div></section>`;
 }
 
 // ---- History ---------------------------------------------------------------------------------------------------
@@ -1531,9 +1540,9 @@ const holdsDay = (H, k, iso) => [...new Set((H.cr || []).filter(r => r.resort ==
 function renderHistory(H) {
   const iso = UI.histDay, day = H && H.day, today = nowParts().iso;
   const phone = isPhone(), dn = dayMed(iso).replace(",", ""), tagChips = dayTags(iso).filter(t => !/blackout/i.test(t)).map(t => `<span class="chip">${esc(t.replace(/:\s*/, " ").replace(/\s*\(.*\)$/, "").replace(/^School break Colorado$/, "Colorado school break"))}</span>`);
-  ((D.model.pass_blackouts) || []).forEach(pb => (pb.dates || []).forEach(([a, z]) => { if (iso >= a && iso <= z) { const nm = (pb.pass || "").toLowerCase(), mine = nm.includes("ikon") ? S.passes.ikon : nm.includes("epic") ? S.passes.epic : false; tagChips.push(`<span class="chip" style="color:#4B5966">${esc(pb.pass.replace(" Base and Session", ""))} blackout${mine ? "" : " · not your pass"}</span>`); } }));
+  ((D.model.pass_blackouts) || []).forEach(pb => (pb.dates || []).forEach(([a, z]) => { if (iso >= a && iso <= z) { const nm = (pb.pass || "").toLowerCase(), mine = nm.includes("ikon") ? S.passes.ikon : nm.includes("epic") ? S.passes.epic : false; tagChips.push(`<span class="chip" style="color:#4B5966">${esc(pb.pass.replace(" Base and Session", ""))} blackout${mine ? "" : ", not your pass"}</span>`); } }));
   const nav = `<button class="ibtn" data-hday="-1" aria-label="Previous day"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
-    <div style="${phone ? "flex:1;" : "min-width:180px;"}text-align:center;line-height:1.2"><div class="sg" style="font-size:22px;font-weight:600">${dn}</div><div style="font-size:12px;color:#4B5966">${iso === addDays(today, -1) ? "Yesterday · logged" : "Logged"}</div></div>
+    <div style="${phone ? "flex:1;" : "min-width:180px;"}text-align:center;line-height:1.2"><div class="sg" style="font-size:22px;font-weight:600">${dn}</div><div style="font-size:12px;color:#4B5966">${iso === addDays(today, -1) ? "Yesterday, logged" : "Logged"}</div></div>
     <button class="ibtn" data-hday="1" aria-label="Next day" ${addDays(iso, 1) >= today ? "disabled style='opacity:.4'" : ""}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
     <label class="ibtn" aria-label="Pick a date" style="position:relative;overflow:hidden;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><input type="date" id="hdate" value="${iso}" max="${addDays(today, -1)}" min="${D.model.first_day || ""}" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>`;
   const picker = phone ? `<div class="row" style="justify-content:space-between;gap:8px">${nav}</div>${tagChips.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${tagChips.join("")}</div>` : ""}`
@@ -1563,8 +1572,8 @@ function renderHistory(H) {
   const sumBody = `<p style="margin:0;color:var(--ink3)">${esc(M.name)}: ${up ? `the worst drive up was +${Math.round(up.v)} min at ${clock(up.h)}` : "no drive-up hours logged"}${home ? `, and the drive home peaked at +${Math.round(home.v)} min at ${clock(home.h)}` : ""}${runsUp.length || runsHome.length ? `. COtrip had the way ${[runsUp.length ? `up closed ${spans(runsUp)}${seenUp.length ? ` (TomTom saw traffic moving through ${spans(seenUp)})` : ""}` : "", runsHome.length ? `home closed ${spans(runsHome)}${seenHome.length ? ` (TomTom saw traffic moving through ${spans(seenHome)})` : ""}` : ""].filter(Boolean).join(", and the way ")}` : ""}. ${snows.some(v => v >= 1) ? `New snow: up to ${Math.max(...snows)} in.` : "No new snow anywhere."}${his.length ? ` Highs ran ${Math.min(...his)} to ${Math.max(...his)}°F.` : ""}</p>
     <div class="stats" style="padding-top:10px;border-top:1px solid var(--line)"><div><div class="kick">Up to ${esc(M.short)}</div><div class="big">${hm(base + (up ? up.v : 0))}</div><div class="sub ${shutUp ? "r" : tone((up ? up.v : 0) / base)}">${shutUp ? `closed ${clock(shutUp[0])}` : `+${Math.round(up ? up.v : 0)} at worst`}</div></div>
       <div><div class="kick">Home</div><div class="big">${hm(base + (home ? home.v : 0))}</div><div class="sub ${shutHome ? "r" : tone((home ? home.v : 0) / base)}">${shutHome ? `closed ${clock(shutHome[0])}` : `+${Math.round(home ? home.v : 0)} at worst`}</div></div>
-      <div><div class="kick">Crowd</div><div class="big v">${crowdPk ? CROWD_WORD[crowdPk] : "n/a"}</div><div class="sub muted">${crowdPk ? "at its busiest" : iso < "2026-11-28" ? "crowd log starts Nov 28" : "no crowd reading"}${heldDay.length ? ` · ${heldDay.length} lift${heldDay.length > 1 ? "s" : ""} held` : ""}</div></div></div>`;
-  const summary = mod("hsum", `<h1 class="call" style="font-size:26px">${esc(head)}</h1>`, "", sumBody, { call: true, cls: "call", label: "Day summary", kick: `<span class="kick">${esc((dayTags(iso)[0] || dayLong(iso)).replace(/:.*$/, ""))} · logged</span>` });
+      <div><div class="kick">Crowd</div><div class="big v">${crowdPk ? CROWD_WORD[crowdPk] : "n/a"}</div><div class="sub muted">${crowdPk ? "at its busiest" : iso < "2026-11-28" ? "crowd log starts Nov 28" : "no crowd reading"}${heldDay.length ? `, ${heldDay.length} lift${heldDay.length > 1 ? "s" : ""} held` : ""}</div></div></div>`;
+  const summary = mod("hsum", `<h1 class="call" style="font-size:26px">${esc(head)}</h1>`, "", sumBody, { call: true, cls: "call", label: "Day summary", kick: `<span class="kick">${esc((dayTags(iso)[0] || dayLong(iso)).replace(/:.*$/, ""))}, logged</span>` });
   // Planner, logged
   const dir = UI.histDir;
   const vals = [...Array(24).keys()].map(h => loggedAt(day, dir, h, null, k)), shut = h => shutAt(dir, h), sp = dir === "W" ? shutUp : shutHome;
@@ -1581,15 +1590,15 @@ function renderHistory(H) {
       <div><div class="kick">Day's peak</div><div class="big">${pk ? "+" + Math.round(pk[1]) : "n/a"}</div><div class="sub muted">${pk ? "at " + clock(pk[0]) : ""}</div></div></div>
     ${barsHTML(vals, { H: 96, base, logged: () => true, closed: shut, seen: h => seenAt(dir, h) })}
     <p class="small muted" style="margin:0">All logged, so all solid. ${esc(HIST_WAY[k])} Best and worst cover the ski window (${dir === "W" ? "5 to 11 AM" : "11 AM to 7 PM"}); day's peak covers all 24 hours.${vals.some((v, h) => shut(h) && !seenAt(dir, h)) ? " Striped red: COtrip had the way closed most of that hour, so it can't be best, worst or the peak." : ""}${vals.some((v, h) => seenAt(dir, h)) ? " Striped amber: COtrip listed it closed, but TomTom's live data showed traffic moving through the closed stretch (COtrip still rules, so it can't be best, worst or the peak either)." : ""}</p>`;
-  const planner = mod("hdrive", `${dayLong(iso)}, ${dir === "W" ? `Coors to ${esc(M.name)}` : `${esc(M.name)} to Coors`}`, bH != null ? `Best ${clock(bH)} · ${sp ? `closed ${span(sp)}` : `worst ${clock(wH)}, +${Math.round(vals[wH])}`}` : sp ? `Closed ${span(sp)}` : "No logged hours in the window", pBody, { label: "Drive by hour", right: phone ? "" : hseg });
+  const planner = mod("hdrive", `${dayLong(iso)}, ${dir === "W" ? `Coors to ${esc(M.name)}` : `${esc(M.name)} to Coors`}`, bH != null ? `Best ${clock(bH)}, ${sp ? `closed ${span(sp)}` : `worst ${clock(wH)}, +${Math.round(vals[wH])}`}` : sp ? `Closed ${span(sp)}` : "No logged hours in the window", pBody, { label: "Drive by hour", right: phone ? "" : hseg });
   const mBody = `<ul class="plain"${phone ? "" : ' style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px"'}>${MKEYS.map(kk => { const sd = snowDay(kk), l = liftsDay(kk), dp = depthDay(kk), hi = hiDay(kk), w = (() => { let m = null; for (let h = 5; h < 11; h++) { const v = loggedAt(day, "W", h, null, kk); if (v != null && (m == null || v > m)) m = v; } return m; })(), cpk = crowdPeakDay(H, kk, iso);
-      return `<li><button data-hm="${kk}" class="row" style="width:100%;border:0;background:${kk === k ? "#FFFFFF" : "none"};border-radius:10px;padding:6px 8px;text-align:left;cursor:pointer"><span style="flex:1;min-width:0"><b>${esc(MTS[kk].name)}</b><span class="small muted" style="display:block">${esc(MTS[kk].route)} · ${l ? esc(l) + " lifts" : "no lift report"} · ${sd != null ? sd + " in new" : "no snow reading"}${dp != null ? ", " + dp + " in base" : ""}${hi != null ? " · high " + hi + "°F" : ""}</span></span><span class="chip" style="border-color:#CFC4F7;color:#5B3FC4;flex:none">Crowd ${cpk ? CROWD_WORD[cpk].toLowerCase() : "n/a"}</span><span style="text-align:right;flex:none;min-width:56px"><b class="sg" style="color:${w != null ? TXT_T(tone(w / MTS[kk].base)) : "#4B5966"}">${w != null ? "+" + Math.round(w) : "n/a"}</b><span style="display:block;font-size:12px;color:${w != null ? TXT_T(tone(w / MTS[kk].base)) : "#4B5966"}">worst up</span></span></button></li>`; }).join("")}</ul>
+      return `<li><button data-hm="${kk}" class="row" style="width:100%;border:0;background:${kk === k ? "#FFFFFF" : "none"};border-radius:10px;padding:6px 8px;text-align:left;cursor:pointer"><span style="flex:1;min-width:0"><b>${esc(MTS[kk].name)}</b><span class="small muted" style="display:block">${esc(MTS[kk].route)}, ${l ? esc(l) + " lifts" : "no lift report"}, ${sd != null ? sd + " in new" : "no snow reading"}${dp != null ? ", " + dp + " in base" : ""}${hi != null ? ", high " + hi + "°F" : ""}</span></span><span class="chip" style="border-color:#CFC4F7;color:#5B3FC4;flex:none">Crowd ${cpk ? CROWD_WORD[cpk].toLowerCase() : "n/a"}</span><span style="text-align:right;flex:none;min-width:56px"><b class="sg" style="color:${w != null ? TXT_T(tone(w / MTS[kk].base)) : "#4B5966"}">${w != null ? "+" + Math.round(w) : "n/a"}</b><span style="display:block;font-size:12px;color:${w != null ? TXT_T(tone(w / MTS[kk].base)) : "#4B5966"}">worst up</span></span></button></li>`; }).join("")}</ul>
     <p class="small muted" style="margin:0">These are ${dayLong(iso)}'s values, not today's.</p>`;
   const liftAt = (H.st.filter(r => (r.checked_at || "").startsWith(iso)).pop() || {}).checked_at;
   const mts = mod("hmtn", "Mountains that day", `Lifts, snow and highs as of ${dayLong(iso)}${phone && liftAt ? `<span style="display:block;margin-top:8px">Lifts at ${fmtTime(liftAt)}</span>` : ""}`, mBody, { label: "Mountains that day", right: phone || !liftAt ? "" : `<span style="font-size:12px;color:#4B5966;white-space:nowrap">Lifts at ${fmtTime(liftAt)}</span>` });
   if (phone) return picker + summary + planner + mts + renderModelDid(iso, k);
   // Desktop: the day's summary across, then the drive beside how the model did (same height), then the mountains across.
-  return picker + `<div style="display:flex;flex-direction:column;gap:20px">${summary}<div class="pair"><div class="col">${planner}</div><div class="col">${renderModelDid(iso, k)}</div></div>${mts}</div>`;
+  return picker + `<div style="display:flex;flex-direction:column;gap:20px">${summary}${planner}<div style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:stretch">${renderModelDid(iso, k)}${mts}</div></div>`;
 }
 // How the forecast did for the picked mountain: Copper is the I-70 forecast; Winter Park and A-Basin have their own since
 // Nov 29 ("mts"); Eldora has none yet.
@@ -1714,7 +1723,7 @@ function crCompare(phone) {
     return `<button data-crm="${k}" aria-pressed="${on}" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:${on ? "#F4F1FE" : "#FFFFFF"};border:1px solid ${on ? "#6B4FD8" : "#CBD3DB"};border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0">
       <span style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px"><span class="sg" style="font-size:17px;font-weight:600">${esc(MTS[k].name)}</span>${meterBig(cr && !cr.closed && cr.level, 8, 12)}</span>
       <span class="sg" style="font-size:${cr && cr.closed ? 20 : 26}px;font-weight:600;color:#5B3FC4">${word}</span>${last ? `<span style="font-size:12px;color:#4B5966;margin-top:-6px">${last}</span>` : ""}
-      <span style="display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px;width:100%">${row("Lifts open", L ? `${L.open} of ${L.total}${L.hold ? ` <span style="color:#8F5A00">(${L.hold} held)</span>` : ""}` : "n/a")}${row("Longest wait", w ? waitTxt(w.min) : "none posted")}${row(pk ? "On camera · lot" : "On cameras", cam ? `${cam.n}${pk ? ` · ${esc(PARK_WORD[String(pk.word).toLowerCase()] || pk.word)}` : " people"}` : CAMS_FOR_CROWD.includes(k) ? "no count now" : "no cams")}</span></button>`; }).join("")}</div>`;
+      <span style="display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px;width:100%">${row("Lifts open", L ? `${L.open} of ${L.total}${L.hold ? ` <span style="color:#8F5A00">(${L.hold} held)</span>` : ""}` : "n/a")}${row("Longest wait", w ? waitTxt(w.min) : "none posted")}${row(pk ? "On camera, lot" : "On cameras", cam ? `${cam.n}${pk ? `, ${esc(PARK_WORD[String(pk.word).toLowerCase()] || pk.word)}` : " people"}` : CAMS_FOR_CROWD.includes(k) ? "no count now" : "no cams")}</span></button>`; }).join("")}</div>`;
 }
 function crWhy(k) {
   const n = crNow(k), cr = crowdOf(k), M = MTS[k];
@@ -1762,11 +1771,11 @@ function crLiftsBlock(k, phone) {
   const bucket = l => l.text && !/^\.\.\.|not available/i.test(l.text) ? esc(l.text.replace(/\s*wait$/i, "")) : "...";
   let list;
   if (!ran.length) list = `<p style="margin:0;color:#4B5966">No lifts running right now.</p>`;
-  else if (phone) list = `<div style="display:flex;flex-direction:column">${ran.map(l => `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid #CBD3DB"><span style="font-weight:600">${esc(liftName(l.name))}</span><span class="sg" style="font-size:${l.wait != null ? 17 : 13}px;font-weight:${l.wait != null ? 600 : 400};color:${l.wait != null ? "#0E1A24" : "#4B5966"}">${l.state === "open" ? waitTxt(l.wait) : "—"}</span><span style="font-size:12px;color:#4B5966">${stChip(l, true)}${l.wait != null ? ` app says ${bucket(l)}` : ""}${l.sched ? ` · restart ${esc(l.sched)}` : ""}</span><span style="font-size:12px;color:#4B5966">${l.peak ? `peak ${waitTxt(l.peak[0])}` : ""}</span></div>`).join("")}</div>`;
+  else if (phone) list = `<div style="display:flex;flex-direction:column">${ran.map(l => `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid #CBD3DB"><span style="font-weight:600">${esc(liftName(l.name))}</span><span class="sg" style="font-size:${l.wait != null ? 17 : 13}px;font-weight:${l.wait != null ? 600 : 400};color:${l.wait != null ? "#0E1A24" : "#4B5966"}">${l.state === "open" ? waitTxt(l.wait) : "—"}</span><span style="font-size:12px;color:#4B5966">${stChip(l, true)}${l.wait != null ? ` app says ${bucket(l)}` : ""}${l.sched ? `, restart ${esc(l.sched)}` : ""}</span><span style="font-size:12px;color:#4B5966">${l.peak ? `peak ${waitTxt(l.peak[0])}` : ""}</span></div>`).join("")}</div>`;
   else list = `<div style="overflow-x:auto"><table class="mt2" style="width:100%;border-collapse:collapse;min-width:760px"><thead><tr><th>Lift</th><th>Status</th><th>Wait now</th><th>App says</th><th>Today, 8 AM to 4 PM</th><th>Holds today</th></tr></thead><tbody>${ran.map(l => `<tr><td style="font-weight:600">${esc(liftName(l.name))}${l.msg ? `<div style="font-size:12px;font-weight:400;color:#4B5966">${esc(l.msg)}${l.sched ? `, restart ${esc(l.sched)}` : ""}</div>` : ""}</td><td style="white-space:nowrap">${stChip(l)}</td><td class="sg" style="font-size:${l.wait != null ? 18 : 14}px;font-weight:${l.wait != null ? 600 : 400};color:${l.wait != null ? "#0E1A24" : "#4B5966"};white-space:nowrap">${l.state === "open" ? waitTxt(l.wait) : "—"}</td><td style="color:#2C3A47">${l.state === "open" ? bucket(l) : ""}</td><td style="white-space:nowrap">${spark(l)}</td><td style="color:${(l.holds || []).length ? "#8F5A00" : "#4B5966"};font-size:13px">${holdsTxt(l)}</td></tr>`).join("")}</tbody></table></div>`;
   const held = holds.length ? holds.map(l => `${esc(liftName(l.name))}: ${holdsTxt(l)}`).join(". ") + "." : "No holds so far today.";
   const windBox = `<div style="border:1px solid #F2D9A6;border-radius:14px;padding:${phone ? "12px 14px" : "14px 16px"};background:#F7F5EF;display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:8px;color:#8F5A00;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"></path></svg>Wind and holds</div><div style="color:#2C3A47;font-size:13px">${held}${holds.length ? "" : " A held lift jumps to the top in amber with how long it's been held, and every hold is logged."}</div>${gust != null ? `<div style="font-size:12px;color:#4B5966">Gusts to ${Math.round(gust)} mph in the next 24 hours (forecast)</div>` : ""}</div>`;
-  const closedBox = closed.length ? `<details style="border:1px solid #CBD3DB;border-radius:14px;padding:${phone ? "12px 14px" : "14px 16px"}"><summary style="cursor:pointer;font-weight:600">${closed.length} closed</summary><p style="margin:10px 0 0;color:#4B5966;font-size:13px;line-height:1.7">${closed.map(l => esc(liftName(l.name)) + (l.state === "scheduled" ? " (scheduled)" : "")).join(" · ")}</p></details>` : "";
+  const closedBox = closed.length ? `<details style="border:1px solid #CBD3DB;border-radius:14px;padding:${phone ? "12px 14px" : "14px 16px"}"><summary style="cursor:pointer;font-weight:600">${closed.length} closed</summary><p style="margin:10px 0 0;color:#4B5966;font-size:13px;line-height:1.7">${closed.map(l => esc(liftName(l.name)) + (l.state === "scheduled" ? " (scheduled)" : "")).join(", ")}</p></details>` : "";
   const states = `<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:#4B5966;align-items:center">States: <span class="chip" style="border-color:#A9DCC0;color:#1E7B45">Open</span><span class="chip" style="border-color:#F2D9A6;color:#8F5A00">Wind hold</span><span class="chip" style="border-color:#F4B8B1;color:#B42318">On hold</span><span class="chip" style="color:#4B5966">Closed</span></div>`;
   const intro = `<p style="margin:0;color:#4B5966;font-size:13px">From the resort's lift report and ${app}, every 15 minutes${C.lifts_at ? `, last at ${fmtTime(C.lifts_at)}` : ""}. Lifts join this list when they open and drop to Closed when they stop, so it grows with the season on its own.</p>`;
   return phone ? `${list}${windBox}${closedBox}<p style="margin:0;font-size:12px;color:#4B5966">Resort lift report and ${app}, every 15 minutes.</p>`
@@ -1780,11 +1789,11 @@ function crCams(k, iso, phone) {
     const fl = c.frame_day === iso ? "11 AM frame" : c.frame_day ? `${dshort(c.frame_day)}, 11 AM` : "";
     const img = c.frame ? `<a href="${BASE + c.frame}" target="_blank" rel="noopener" aria-label="Open the boxed frame from ${esc(c.name)}"><img loading="lazy" src="${BASE + c.frame}" alt="${esc(c.name)} camera with the people counted boxed" style="width:100%;height:100%;object-fit:cover;display:block;${c.empty ? "opacity:.55" : ""}"></a>` : `<span style="display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;color:#4B5966">Frame saved at 11 AM</span>`;
     const badge = `<span class="sg" style="position:absolute;left:${phone ? 6 : 8}px;top:${phone ? 6 : 8}px;padding:${phone ? "1px 8px" : "2px 10px"};border-radius:999px;background:rgba(14,26,36,.85);font-weight:600;font-size:${phone ? 13 : 14}px;${c.empty || c.now == null ? "color:#4B5966" : ""}">${c.empty ? (phone ? "0" : "0 all day") : c.now == null ? "–" : c.now + (phone ? "" : " now")}</span>`;
-    const sub = c.empty ? (phone ? "no people in view" : "No people in view all day, so it doesn't move the count.") : phone ? (c.peak ? `peak ${c.peak[1]} at ${hmClock(c.peak[0]).replace(":00", "")}` : "no count yet") : [fl && c.frame_count != null ? `${fl}: ${c.frame_count} counted` : "", c.peak ? `peak ${c.peak[1]} at ${hmClock(c.peak[0])}` : ""].filter(Boolean).join(" · ");
+    const sub = c.empty ? (phone ? "no people in view" : "No people in view all day, so it doesn't move the count.") : phone ? (c.peak ? `peak ${c.peak[1]} at ${hmClock(c.peak[0]).replace(":00", "")}` : "no count yet") : [fl && c.frame_count != null ? `${fl}: ${c.frame_count} counted` : "", c.peak ? `peak ${c.peak[1]} at ${hmClock(c.peak[0])}` : ""].filter(Boolean).join(", ");
     return `<figure style="margin:0;display:flex;flex-direction:column;gap:${phone ? 6 : 8}px;min-width:0"><div style="position:relative;border-radius:${phone ? 12 : 14}px;overflow:hidden;aspect-ratio:16/9;background:#FFFFFF">${img}${badge}</div><figcaption style="display:flex;flex-direction:column;gap:${phone ? 0 : 4}px;font-size:${phone ? 12 : 14}px"><span style="font-weight:600">${esc(c.name.replace(/, Center Village$/, ""))}</span><span style="font-size:12px;color:#4B5966">${sub}</span>${phone || c.empty ? "" : sparkHours(c.today, "mean")}</figcaption></figure>`; };
   const cols = phone ? 2 : cams.length >= 4 ? 4 : 3;
   const yd = crCompareOpts(k, iso).find(o => o[0] === "prev"), yv = yd ? (crDay(k, yd[1]) || {})[nowParts().hour] : null;
-  const right = `${n && n.mode === "normal" ? `usual while the lifts run: <b style="color:#0E1A24">${n.normal}</b>` : n ? "provisional scale until 3 days of counts" : ""}${yv && yv.cams != null ? `${n ? " · " : ""}${esc(dayLong(yd[1]))} at this hour: <b style="color:#0E1A24">${yv.cams}</b>` : ""}`;
+  const right = `${n && n.mode === "normal" ? `usual while the lifts run: <b style="color:#0E1A24">${n.normal}</b>` : n ? "provisional scale until 3 days of counts" : ""}${yv && yv.cams != null ? `${n ? ", " : ""}${esc(dayLong(yd[1]))} at this hour: <b style="color:#0E1A24">${yv.cams}</b>` : ""}`;
   return { total, sum: `${total} ${total === 1 ? "person" : "people"} on ${cams.length} cam${cams.length === 1 ? "" : "s"}`, right,
     body: `${phone ? "" : `<p style="margin:0;color:#4B5966;font-size:13px">A people detector counts every camera each 15 minutes. Boxes show what it counted in the day's 11 AM frame; tap one to see it full size.</p>`}<div style="display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:${phone ? 10 : 16}px">${cams.map(tile).join("")}</div>${phone && right ? `<div style="font-size:12px;color:#4B5966">${right.replace(/<\/?b[^>]*>/g, "")}. Boxes show what the counter saw at 11 AM.</div>` : ""}` };
 }
@@ -1804,7 +1813,7 @@ function crPatterns(k, iso, phone) {
   const best = days.map(d => [d, crPeakRun(C.days[d])]).filter(x => x[1]).sort((a, b) => b[1].level - a[1].level || (b[1].to - b[1].from) - (a[1].to - a[1].from))[0];
   const calm = days.filter(d => d < iso).map(d => [d, crPeakRun(C.days[d])]).filter(x => x[1]).sort((a, b) => a[1].level - b[1].level)[0];
   const line = best ? `Busiest: ${dayLong(best[0])}, ${dayMed(best[0]).split(", ")[1]}, ${runTxt(best[1])}.${days.length >= 5 && calm && calm[0] !== best[0] ? ` Calmest: ${dayLong(calm[0])}, no worse than ${CROWD_WORD[calm[1].level]}.` : ""}` : "No crowd readings yet.";
-  return { sum: `${days.length} day${days.length === 1 ? "" : "s"} logged${best ? ` · busiest ${dshort(best[0])}` : ""}`,
+  return { sum: `${days.length} day${days.length === 1 ? "" : "s"} logged${best ? `, busiest ${dshort(best[0])}` : ""}`,
     body: `${grid}<p style="margin:0;font-size:13px;color:#2C3A47">${esc(line)} ${days.length < 14 ? "Best day and best hour sharpen as weekends pile up." : ""}</p><p style="margin:0;font-size:12px;color:#4B5966">Each cell is the busiest reading that hour. Dashed: no reading.</p>` };
 }
 const CR_SRC = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 24px;font-size:13px;color:#4B5966">
@@ -1840,10 +1849,10 @@ function renderCrowds() {
       <p style="margin:0;color:#2C3A47;font-size:13px">${esc([w ? `Longest wait ${waitTxt(w.min)} at ${w.lift}.` : "No lift posting a wait right now.", tr ? `Today: ${runTxt(tr, true)}.` : "", yd && crPeakRun(crDay(k, yd[1])) ? `${dayLong(yd[1])}: ${runTxt(crPeakRun(crDay(k, yd[1])))}.` : ""].filter(Boolean).join(" "))}</p>
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stat(w ? (w.min < 10 ? r1(w.min) : Math.round(w.min)) : "–", w ? "min" : "", w ? "longest wait" : "no wait posted")}${stat(cn ? cn.n : "–", "", cn ? (cn.mode === "normal" ? `on cams, usual ${cn.normal}` : "on cams") : (crData(k).cams || []).length ? "cams: no count now" : "no cams")}${stat(L ? L.open : "–", L ? `of ${L.total}` : "", L && L.hold ? `lifts open, ${L.hold} held` : "lifts open")}</div></section>`;
     const others = `<div style="display:flex;flex-direction:column">${MKEYS.filter(kk => kk !== k).map(kk => { const c2 = crowdOf(kk), w2 = crLongest(kk), L2 = crLifts(kk);
-      return `<button data-crm="${kk}" style="${HEADBTN};padding:10px 0;border-top:1px solid #CBD3DB"><span style="flex:1;min-width:0"><b>${esc(MTS[kk].name)}</b><span style="display:block;font-size:12px;color:#4B5966">${L2 ? `${L2.open} of ${L2.total} lifts` : "no lift report"} · longest wait ${w2 ? waitTxt(w2.min) : "none posted"}</span></span>${meterBig(c2 && !c2.closed && c2.level, 8, 12)}<span style="width:74px;text-align:right;color:#5B3FC4;font-size:13px">${c2 && c2.closed ? "Closed" : crowdWord(c2)}</span></button>`; }).join("")}</div>`;
+      return `<button data-crm="${kk}" style="${HEADBTN};padding:10px 0;border-top:1px solid #CBD3DB"><span style="flex:1;min-width:0"><b>${esc(MTS[kk].name)}</b><span style="display:block;font-size:12px;color:#4B5966">${L2 ? `${L2.open} of ${L2.total} lifts` : "no lift report"}, longest wait ${w2 ? waitTxt(w2.min) : "none posted"}</span></span>${meterBig(c2 && !c2.closed && c2.level, 8, 12)}<span style="width:74px;text-align:right;color:#5B3FC4;font-size:13px">${c2 && c2.closed ? "Closed" : crowdWord(c2)}</span></button>`; }).join("")}</div>`;
     const oSum = (() => { const ws = MKEYS.filter(kk => kk !== k).map(kk => crowdOf(kk)); const same = ws.every(c => c && !c.closed && cr && c.level === cr.level); return same ? `Also ${word.toLowerCase()}` : MKEYS.filter(kk => kk !== k).map(kk => `${MTS[kk].short} ${crowdWord(crowdOf(kk)).toLowerCase()}`).join(", "); })();
     return `${err}${pills}${hero}
-      ${pmod("cr-lifts", "Lifts", `${L ? `${L.open} of ${L.total} open` : "Lift report"}${holdsN ? ` · ${holdsN} held today` : " · no holds"}`, lifts, "Lifts")}
+      ${pmod("cr-lifts", "Lifts", `${L ? `${L.open} of ${L.total} open` : "Lift report"}${holdsN ? `, ${holdsN} held today` : ", no holds"}`, lifts, "Lifts")}
       ${pmod("cr-cams", "Cameras", cams.sum, cams.body, "Cameras")}
       ${pmod("cr-hour", "Today by hour", esc(hr.sum), `${hr.ctrls}${hr.body}`, "Today by hour")}
       ${pmod("cr-why", `Why it's ${cr && cr.closed ? (n.level ? CROWD_WORD[n.level] : "closed") : word}`, "Lift waits and cameras lead; parking and the road count less", why, "Why")}
@@ -1852,14 +1861,13 @@ function renderCrowds() {
       ${pmod("cr-pat", "Patterns", esc(pat.sum), pat.body, "Patterns")}
       ${pmod("cr-src", "Where this comes from", "Resort apps, lift reports, webcams, TomTom, A-Basin's lot page", CR_SRC, "Sources")}`;
   }
-  const card = (kick, title, body, right = "") => `<section class="card" style="padding:20px 24px"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div><div class="kick">${kick}</div><h3 class="sg" style="margin:4px 0 0;font-size:20px;font-weight:600">${title}</h3></div>${right}</div>${body}</section>`;
-  return `${err}<section style="display:flex;flex-direction:column;gap:6px"><div class="kick" style="color:#5B3FC4">Crowds ${MKEYS.every(kk => (crowdOf(kk) || {}).closed) ? "today" : "right now"}</div><h1 class="sg" style="margin:0;font-size:32px;line-height:1.1;font-weight:600">${esc(hd.h)}</h1><p style="margin:0;color:#4B5966;max-width:820px">${esc(hd.s)}</p></section>
+  const card = (kick, title, body, right = "") => `<section class="card" style="height:100%;box-sizing:border-box"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><h3 style="margin:0;font-size:20px;font-weight:600">${title}</h3>${right}</div>${body}</section>`;
+  return `${err}<section style="display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font-size:40px;line-height:1.05;font-weight:600;letter-spacing:-0.02em">${esc(hd.h)}</h1><p style="margin:0;color:#4B5966;max-width:820px">${esc(hd.s)}</p></section>
     ${crCompare(false)}
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px"><h2 class="sg" style="margin:0 8px 0 0;font-size:24px;font-weight:600">${esc(M.name)}</h2>${chips}</div>
     <div class="pair"><div class="col">${card("How the call is made", `Why it's ${cr && cr.closed ? (n.level ? CROWD_WORD[n.level] : "closed") : word}`, why)}</div>
       <div class="col">${card("Today by hour", (crData(k).cams || []).length && UI.crMet !== "wait" ? `People on ${esc(M.name)}'s cameras` : `Lift waits at ${esc(M.name)}`, hr.body, hr.ctrls)}</div></div>
-    ${card("Lift lines", `${esc(M.name)}'s lifts`, lifts, L ? `<span style="font-size:13px;color:#4B5966">${L.open} open${L.hold ? ` · <span style="color:#8F5A00">${L.hold} on hold</span>` : ""} · ${L.total - L.open} closed</span>` : "")}
-    ${card("Webcam people count", (crData(k).cams || []).length ? `${cams.total} ${cams.total === 1 ? "person" : "people"} on ${esc(M.name)}'s cameras` : "No people-counting camera", cams.body, cams.right ? `<div style="font-size:13px;color:#4B5966">${cams.right}</div>` : "")}
+    ${(crData(k).cams || []).length ? `<div class="pair"><div class="col">${card("Lift lines", `${esc(M.name)}'s lifts`, lifts, L ? `<span style="font-size:13px;color:#4B5966">${L.open} open${L.hold ? `, <span style="color:#8F5A00">${L.hold} on hold</span>` : ""}, ${L.total - L.open} closed</span>` : "")}</div><div class="col">${card("Webcam people count", `${cams.total} ${cams.total === 1 ? "person" : "people"} on ${esc(M.name)}'s cameras`, cams.body, cams.right ? `<div style="font-size:13px;color:#4B5966">${cams.right}</div>` : "")}</div></div>` : card("Lift lines", `${esc(M.name)}'s lifts`, lifts + `<p style="margin:0;font-size:14px;color:#4B5966"><b style="color:#0E1A24">No people-counting camera.</b> ${plain(cams.body)}</p>`, L ? `<span style="font-size:13px;color:#4B5966">${L.open} open${L.hold ? `, <span style="color:#8F5A00">${L.hold} on hold</span>` : ""}, ${L.total - L.open} closed</span>` : "")}
     <div class="pair"><div class="col">${card("The season so far", "Lifts open by day", season.body)}</div><div class="col">${card("Patterns", `${esc(M.name)}'s crowd by hour, last ${Object.keys(crData(k).days || {}).length} days`, pat.body)}</div></div>
     <details class="card" style="padding:16px 24px"><summary style="cursor:pointer;font-weight:600">Where this comes from</summary><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">${CR_SRC}</div></details>`;
 }
@@ -1935,10 +1943,10 @@ function renderData() {
     ["SNOTEL snow", "Hourly", src.snotel ? src.snotel.replace(" ", "T") + ":00-07:00" : null, "", "snotel"], ["Resort lifts and trails", "Twice a day", null, (D.status || {}).checked || "", "resort_status"],
     ["COtrip cameras", "Daily", src.cameras, "", "cameras"],
     ["GoI70 travel forecast", "Every 3 hours (posted Thursdays)", (D.goi70 || {}).checked, (() => { const b = (D.goi70 || {}).backfill; return b ? (b.left ? `past seasons: ${b.done} of ${b.done + b.left} archived pages read` : `past seasons: ${b.done} archived pages read`) : ""; })(), "goi70"]].map(([n, cad, at, x, key]) => { const e = errs[key] || 0, a = age(at), offHours = key === "routes" && (h => h < ((src.tomtom_hours || {}).routing || [5, 22])[0] || h >= ((src.tomtom_hours || {}).routing || [5, 22])[1] + 3)(nowParts().hour), st = e >= 3 ? "a" : a != null && a > 240 && !offHours && !/Daily|Twice/.test(cad) ? "a" : "g";
-      return `<li class="row" style="gap:10px;align-items:flex-start"><span class="dot" style="width:8px;height:8px;margin-top:6px;background:${TONE[st]}"></span><span style="flex:1;min-width:0"><b style="display:block">${n}</b><span class="small muted">${cad}${at ? " · " + esc(fmtDayTime(at)) : ""}${x ? " · " + esc(x) : ""}${e ? ` · ${e} error${e > 1 ? "s" : ""} in 48 h, retried` : ""}</span></span><span class="small" style="font-weight:600;color:${TONE_T[st]}">${st === "g" ? "OK" : "Flaky"}</span></li>`; }).join("") +
+      return `<li class="row" style="gap:10px;align-items:flex-start"><span class="dot" style="width:8px;height:8px;margin-top:6px;background:${TONE[st]}"></span><span style="flex:1;min-width:0"><b style="display:block">${n}</b><span class="small muted">${cad}${at ? ", " + esc(fmtDayTime(at)) : ""}${x ? ", " + esc(x) : ""}${e ? `, ${e} error${e > 1 ? "s" : ""} in 48 h, retried` : ""}</span></span><span class="small" style="font-weight:600;color:${TONE_T[st]}">${st === "g" ? "OK" : "Flaky"}</span></li>`; }).join("") +
     (() => { const cs = src.crowd_sources || [], on = cs.filter(c => c.status === "trial").map(c => ({ last_mile: "last mile", cameras: "cameras", parking: "parking", lifts: "lifts open", waits: "lift waits" })[c.key] || c.key), next = cs.filter(c => c.status === "not yet").map(c => ({ parking: "parking" })[c.key] || c.key), skip = cs.filter(c => c.status === "skipped").map(c => ({ app_waits: "app lift waits" })[c.key] || c.key);
       const st = on.length ? (crowdOn ? "g" : "a") : "n";
-      return `<li class="row" style="gap:10px;align-items:flex-start"><span class="dot" style="width:8px;height:8px;margin-top:6px;background:${st === "n" ? "#7A8794" : TONE[st]}"></span><span style="flex:1;min-width:0"><b style="display:block">Crowd: ${esc([...on, ...next].join(", "))}</b><span class="small muted">${on.length ? `Lift waits (all four) and cameras (Copper, A-Basin, Winter Park) lead at x3, A-Basin parking x2, last mile x1 after weather, lifts open nudges it` : "Not started"}${next.length ? ` · ${esc(next.join(", "))} next` : ""}${skip.length ? ` · ${esc(skip.join(", "))} skipped` : ""}${src.crowd ? " · " + esc(fmtDayTime(src.crowd)) : ""}</span></span><span class="small" style="font-weight:600;color:${st === "n" ? "#4B5966" : TONE_T[st]}">${st === "g" ? "Trial" : st === "a" ? "Waiting" : "Not yet"}</span></li>`; })();
+      return `<li class="row" style="gap:10px;align-items:flex-start"><span class="dot" style="width:8px;height:8px;margin-top:6px;background:${st === "n" ? "#7A8794" : TONE[st]}"></span><span style="flex:1;min-width:0"><b style="display:block">Crowd: ${esc([...on, ...next].join(", "))}</b><span class="small muted">${on.length ? `Lift waits (all four) and cameras (Copper, A-Basin, Winter Park) lead at x3, A-Basin parking x2, last mile x1 after weather, lifts open nudges it` : "Not started"}${next.length ? `, ${esc(next.join(", "))} next` : ""}${skip.length ? `, ${esc(skip.join(", "))} skipped` : ""}${src.crowd ? ", " + esc(fmtDayTime(src.crowd)) : ""}</span></span><span class="small" style="font-weight:600;color:${st === "n" ? "#4B5966" : TONE_T[st]}">${st === "g" ? "Trial" : st === "a" ? "Waiting" : "Not yet"}</span></li>`; })();
   // Calendar and conditions
   const today = nowParts().iso, up = (m.holidays || []).filter(([a, b]) => b >= today).slice(0, 4);
   const md = iso => dayMed(iso).replace(/^\w+, /, "");
@@ -1946,26 +1954,26 @@ function renderData() {
     <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px;padding-top:8px;border-top:1px solid var(--line)">${(m.pass_blackouts || []).map(pb => { const nm = (pb.pass || "").toLowerCase(), mine = nm.includes("ikon") ? S.passes.ikon : nm.includes("epic") ? S.passes.epic : false;
         const ours = /Copper, Winter Park, A-Basin and Eldora have no blackouts/i.test(pb.where || "");
         const ds = (pb.dates || []).filter(([a, b]) => b >= today).slice(0, 3).map(([a, b]) => `${md(a)} to ${md(b)}`).join(", ");
-        return `<span class="muted">${esc(pb.pass.replace(" Base and Session", ""))}</span><span>${ours ? "No blackouts at Copper, Winter Park, A-Basin or Eldora" : `Blackouts ${esc(ds || "none left this season")}`}${mine ? "" : " · not your pass"}</span>`; }).join("")}
+        return `<span class="muted">${esc(pb.pass.replace(" Base and Session", ""))}</span><span>${ours ? "No blackouts at Copper, Winter Park, A-Basin or Eldora" : `Blackouts ${esc(ds || "none left this season")}`}${mine ? "" : ", not your pass"}</span>`; }).join("")}
       <span class="muted">Seen so far</span><span>${Object.entries(m.conditions_seen || {}).filter(([, v]) => v.length).map(([k, v]) => `${v.length} ${k === "disrupted" ? "storm or closure" : k} weekend${v.length > 1 ? "s" : ""}`).join(", ") || "Nothing special yet"}</span></div>`;
-  const FDESC = { "dashboard.json": ["Everything the page shows, one file · Every run", 1], travel: ["CDOT travel times · 15 min"], routes: [`TomTom trip times, every route · 15 min, ${ttHours()}`], routes_derived: ["I-25 direct, built from CDOT's I-70 sensors and the I-25 stretch other routes time · 15 min", 1], "cdot_coverage.json": ["What CDOT's free feeds cover beyond I-70 · Once, Nov 29", 1], speed: ["Speeds by stretch · 15 min"], forecast: ["NWS forecasts as issued · Hourly"],
-    snotel: ["Snow depth and temps · Hourly"], outlook: ["Five-model snow outlook · Every 3 hours"], history: ["Delay by hour, every day · Daily"], "traffic_model.json": ["Model, coverage and grades · Daily"], crowd: ["Crowd readings by source, lift waits and each lift's state changes · 15 min", 1], "crowds.json": ["Crowds tab: lifts, waits, holds, cameras and crowd by hour · Every run", 1],
-    "daily_predictions.json": ["Each day's forecast and its grade · Daily", 1], errors: ["Every failed fetch · As they happen"], events: ["COtrip closures and traction laws · 15 min"], road_conditions: ["CDOT road surface reports · When they change"], resort_status: ["Lifts and trails · Twice a day"],
-    "cameras.json": ["COtrip camera list · Daily"], "calendar.json": ["Holidays, breaks and blackouts"], "resort_status.json": ["Latest lifts and trails"], "routes_now.json": ["Latest trip times with route shapes · 15 min"], "outlook.json": ["Latest five-model outlook"], "recent.json": ["Last 14 days, by hour"], "state.json": ["Logger state between runs"], "goi70.json": ["GoI70 forecasts as issued, past seasons from the Wayback Machine, and grades · Every 3 hours", 1] };
+  const FDESC = { "dashboard.json": ["Everything the page shows, one file, Every run", 1], travel: ["CDOT travel times, 15 min"], routes: [`TomTom trip times, every route, 15 min, ${ttHours()}`], routes_derived: ["I-25 direct, built from CDOT's I-70 sensors and the I-25 stretch other routes time, 15 min", 1], "cdot_coverage.json": ["What CDOT's free feeds cover beyond I-70, Once, Nov 29", 1], speed: ["Speeds by stretch, 15 min"], forecast: ["NWS forecasts as issued, Hourly"],
+    snotel: ["Snow depth and temps, Hourly"], outlook: ["Five-model snow outlook, Every 3 hours"], history: ["Delay by hour, every day, Daily"], "traffic_model.json": ["Model, coverage and grades, Daily"], crowd: ["Crowd readings by source, lift waits and each lift's state changes, 15 min", 1], "crowds.json": ["Crowds tab: lifts, waits, holds, cameras and crowd by hour, Every run", 1],
+    "daily_predictions.json": ["Each day's forecast and its grade, Daily", 1], errors: ["Every failed fetch, As they happen"], events: ["COtrip closures and traction laws, 15 min"], road_conditions: ["CDOT road surface reports, When they change"], resort_status: ["Lifts and trails, Twice a day"],
+    "cameras.json": ["COtrip camera list, Daily"], "calendar.json": ["Holidays, breaks and blackouts"], "resort_status.json": ["Latest lifts and trails"], "routes_now.json": ["Latest trip times with route shapes, 15 min"], "outlook.json": ["Latest five-model outlook"], "recent.json": ["Last 14 days, by hour"], "state.json": ["Logger state between runs"], "goi70.json": ["GoI70 forecasts as issued, past seasons from the Wayback Machine, and grades, Every 3 hours", 1] };
   const ORDER = ["dashboard.json", "travel", "routes", "speed", "forecast", "snotel", "outlook", "history", "traffic_model.json", "crowd", "crowds.json", "daily_predictions.json", "goi70.json", "errors"];
   const fkey = pth => FDESC[pth] ? pth : pth.split("/")[0];
   const flist = [{ path: "dashboard.json", bytes: null }].concat((D.files || []).filter(f => /\.[a-z]+$/.test(f.path) && f.path !== "dashboard.json"))
     .filter(f => ORDER.includes(fkey(f.path))).sort((a, b) => ORDER.indexOf(fkey(a.path)) - ORDER.indexOf(fkey(b.path)) || a.path.localeCompare(b.path));
   const files = `<ul class="plain">${flist.map(f => { const dsc = FDESC[fkey(f.path)] || [""], sz = f.bytes ? (f.bytes > 1048576 ? r1(f.bytes / 1048576) + " MB" : Math.max(1, Math.round(f.bytes / 1024)) + " KB") : "~100 KB";
-      return `<li class="row"><span style="flex:1;min-width:0"><span class="row" style="gap:8px"><code style="font-size:12px">${esc(f.path)}</code>${dsc[1] ? `<span class="chip" style="border-color:#CBD3DB;color:#1F5FA8;padding:1px 8px">New in 2.0</span>` : ""}</span><span class="small muted" style="display:block">${esc(dsc[0])}${dsc[0] ? " · " : ""}${sz}</span></span><a class="ibtn" style="width:36px;height:36px;border-radius:999px" href="${BASE + f.path}" download aria-label="Download ${esc(f.path)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg></a></li>`; }).join("")}</ul>
+      return `<li class="row"><span style="flex:1;min-width:0"><span class="row" style="gap:8px"><code style="font-size:12px">${esc(f.path)}</code>${dsc[1] ? `<span class="chip" style="border-color:#CBD3DB;color:#1F5FA8;padding:1px 8px">New in 2.0</span>` : ""}</span><span class="small muted" style="display:block">${esc(dsc[0])}${dsc[0] ? ", " : ""}${sz}</span></span><a class="ibtn" style="width:36px;height:36px;border-radius:999px" href="${BASE + f.path}" download aria-label="Download ${esc(f.path)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg></a></li>`; }).join("")}</ul>
     <p class="small muted" style="margin:0">The main files; the rest (events, road conditions, route shapes, plows and more) are in the repo. Monthly files, public on GitHub. <a href="${REPO_URL}/tree/main/data">Browse the repo ›</a></p>`;
   const L = mod("since", "Since you last looked", prev ? `Since ${fmtDayTime(prev.at)}` : `${days} days logged`, since, { label: "Since you last looked", right: prev ? `<span style="font-size:12px;color:#4B5966">Since ${esc(fmtDayTime(prev.at))}</span>` : "" }) +
-    mod("smart", "How smart is it", `Traffic ${conf}% · Routes ${rconf}% · Crowd ${crowdOn ? 1 : 0}%`, smart, { label: "How smart is it" });
-  const R2 = mod("prog", "Training progress", `${conf}% today${eta ? " · 100% around " + dayMed(eta).replace(/^\w+, /, "") : ""}`, prog + `<p class="small muted" style="margin:0">Only typical days count toward the weekly pattern, so holidays and breaks pause it.</p>`, { label: "Training progress", right: `<span style="font-size:12px;color:#4B5966">Traffic, I-70</span>` });
+    mod("smart", "How smart is it", `Traffic ${conf}%, Routes ${rconf}%, Crowd ${crowdOn ? 1 : 0}%`, smart, { label: "How smart is it" });
+  const R2 = mod("prog", "Training progress", `${conf}% today${eta ? ", 100% around " + dayMed(eta).replace(/^\w+, /, "") : ""}`, prog + `<p class="small muted" style="margin:0">Only typical days count toward the weekly pattern, so holidays and breaks pause it.</p>`, { label: "Training progress", right: `<span style="font-size:12px;color:#4B5966">Traffic, I-70</span>` });
   const COV = mod("cov", "Coverage", "Days logged of 6 needed", `<div style="display:flex;flex-direction:column;gap:4px">${grid}</div><p class="small muted" style="margin:0">Weekdays count only typical days. Alternates count a day once every side road was timed through it; ${phone ? "crowd" : "each crowd column"} once ${phone ? "all four mountains were" : "the mountain was"} logged through the lift day. A special day seen fewer than 6 times is capped at 25% confidence.${((m.conditions_seen || {}).powder || []).length ? "" : " Not seen yet: a powder day."}</p>`, { label: "Coverage", right: `<span style="font-size:12px;color:#4B5966">Days logged of 6 needed</span>` });
   const SRC = mod("src", "Sources", `Last run ${fmtTime(src.last_run)}`, `<ul class="plain">${srcRows}</ul><a href="${BASE}errors/${month}.csv" class="small" style="font-weight:600">Error log ›</a>`, { label: "Sources", right: `<span style="font-size:12px;color:#4B5966">Last run ${fmtTime(src.last_run)}</span>` });
   const CAL = mod("cal", "Calendar and conditions", up.length ? `Next: ${up[0][2]}, ${dayMed(up[0][0])}` : "", cal, { label: "Calendar and conditions" });
-  const FILES = mod("files", "Files", `${(D.files || []).length + 1} files · download any or all`, files, { label: "Files", right: `<a href="${REPO_URL}/archive/refs/heads/main.zip" style="font-size:12px;font-weight:600">Download all (.zip)</a>` });
+  const FILES = mod("files", "Files", `${(D.files || []).length + 1} files, download any or all`, files, { label: "Files", right: `<a href="${REPO_URL}/archive/refs/heads/main.zip" style="font-size:12px;font-weight:600">Download all (.zip)</a>` });
   // Desktop: pairs chosen so the two sides of each row are close in height, and each row ends flush
   // (since you last looked and how smart it is beside coverage; training beside the calendar; sources beside files).
   if (isPhone()) return `<div style="display:flex;flex-direction:column;gap:14px">${L}${R2}${COV}${SRC}${CAL}${FILES}</div>`;   // phone keeps its order
@@ -2014,12 +2022,12 @@ function render() {
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + UI.tab));
   const { hour } = nowParts();
   const fresh = (Date.now() - Date.parse(D.updated)) / 6e4 < 40, { iso: tIso } = nowParts();
-  $("sub").innerHTML = UI.tab === "today" ? `<span style="width:7px;height:7px;border-radius:50%;background:${fresh ? "#2E9D5B" : "#C97F00"}" title="${fresh ? "Live" : "Data is more than 40 minutes old"}"></span>${dayMed(tIso).replace(",", "")} · ${fmtTime(D.updated)} · ${seasonWord(tIso)}` : UI.tab === "week" ? `${dayMed(tIso).replace(",", "")} · forecast from ${fmtTime((D.outlook || {}).updated)}` : UI.tab === "history" ? "History · logged data" : UI.tab === "crowds" ? `Crowds · ${CR && CR.updated ? "updated " + fmtTime(CR.updated) : "lift lines, lifts and cameras"}` : "Data · model, sources and files";
-  $("sub").innerHTML = $("sub").innerHTML.split(" · ").map(x => `<span>${x}</span>`).join("");
+  $("sub").innerHTML = UI.tab === "today" ? `<span style="width:7px;height:7px;border-radius:50%;background:${fresh ? "#2E9D5B" : "#C97F00"}" title="${fresh ? "Live" : "Data is more than 40 minutes old"}"></span>${dayMed(tIso).replace(",", "")}, ${fmtTime(D.updated)}, ${seasonWord(tIso)}` : UI.tab === "week" ? `${dayMed(tIso).replace(",", "")}, forecast from ${fmtTime((D.outlook || {}).updated)}` : UI.tab === "history" ? "History, logged data" : UI.tab === "crowds" ? `Crowds, ${CR && CR.updated ? "updated " + fmtTime(CR.updated) : "lift lines, lifts and cameras"}` : "Data, model, sources and files";
+  $("sub").innerHTML = $("sub").innerHTML.split(", ").map(x => `<span>${x}</span>`).join("");
   $("bell").style.display = UI.tab === "today" ? "" : "none"; $("belldot").style.display = powderPick() ? "" : "none";
   if (UI.tab === "week" && !UI.weekDay) { const wd = weekDays(); UI.weekDay = wd[0]; }
   const wIso = UI.weekDay || nowParts().iso, lift = liftFor(wIso);
-  $("headchip").innerHTML = UI.tab === "week" ? `<span class="chip" style="border-color:#F2D9A6;color:#8F5A00">Traffic: ${trafficSource(wIso)}${isPhone() ? "" : isOffDay(wIso) && lift > 1 ? ` · holiday +${Math.round((lift - 1) * 100)}%` : ""}</span>` : "";
+  $("headchip").innerHTML = UI.tab === "week" ? `<span class="chip" style="border-color:#F2D9A6;color:#8F5A00">Traffic: ${trafficSource(wIso)}${isPhone() ? "" : isOffDay(wIso) && lift > 1 ? `, holiday +${Math.round((lift - 1) * 100)}%` : ""}</span>` : "";
   $("gear").style.display = UI.tab === "week" && isPhone() ? "none" : "";
   let html = "";
   try {
