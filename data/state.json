@@ -6,32 +6,32 @@
  "commute_events_last": "2026-12-01T13:16:03-07:00",
  "crowd_now": {
   "abasin": {
-   "at": "2026-12-01T15:46:04-07:00",
+   "at": "2026-12-01T16:00:58-07:00",
    "level": 1,
    "lifts": {
-    "open": 3,
+    "open": 0,
     "total": 7
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-01T15:46:04-07:00",
+     "at": "2026-12-01T16:00:58-07:00",
      "cams": 1,
      "counts": 3,
      "days": 4,
-     "latest": 6,
+     "latest": 10,
      "level": 1,
      "mode": "normal",
-     "n": 9,
+     "n": 10,
      "normal": 20,
-     "pct": 0.12
+     "pct": 0.16
     },
     "parking": {
-     "at": "2026-12-01T15:30:57-07:00",
+     "at": "2026-12-01T16:00:58-07:00",
      "level": 1,
      "word": "Empty"
     },
     "road": {
-     "at": "2026-12-01T15:30:57-07:00",
+     "at": "2026-12-01T16:00:58-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
@@ -44,9 +44,9 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-01T15:30:57-07:00",
+     "at": "2026-12-01T16:00:58-07:00",
      "avg": 0.2,
-     "detail": "longest 0.2 min at Lenawee Express; 1 lifts; Ikon Pass app",
+     "detail": "longest 0.2 min at Black Mtn Express; 1 lifts; Ikon Pass app",
      "level": 1
     }
    },
@@ -55,7 +55,7 @@
    ]
   },
   "copper": {
-   "at": "2026-12-01T15:46:04-07:00",
+   "at": "2026-12-01T16:00:58-07:00",
    "level": 1,
    "lifts": {
     "open": 5,
@@ -63,27 +63,27 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-01T15:46:04-07:00",
+     "at": "2026-12-01T16:00:58-07:00",
      "cams": 4,
      "counts": 3,
      "days": 4,
-     "latest": 13,
+     "latest": 20,
      "level": 1,
      "mode": "normal",
      "n": 20,
      "normal": 25,
-     "pct": 0.29
+     "pct": 0.3
     },
     "road": {
-     "at": "2026-12-01T15:30:57-07:00",
+     "at": "2026-12-01T16:00:58-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.04,
+      "down": 0.09,
       "name": "I-70 Frisco to Copper",
-      "up": 0.13
+      "up": 0.08
      },
      "weather": false
     }
@@ -93,7 +93,7 @@
    ]
   },
   "eldora": {
-   "at": "2026-12-01T15:46:04-07:00",
+   "at": "2026-12-01T16:00:58-07:00",
    "level": 1,
    "lifts": {
     "open": 2,
@@ -101,7 +101,7 @@
    },
    "signals": {
     "road": {
-     "at": "2026-12-01T15:30:57-07:00",
+     "at": "2026-12-01T16:00:58-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
@@ -109,7 +109,7 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-01T15:46:04-07:00",
+     "at": "2026-12-01T16:00:58-07:00",
      "avg": 0.2,
      "detail": "longest 0.2 min at Alpenglow Lift; 1 lifts; Ikon Pass app",
      "level": 1
@@ -120,15 +120,15 @@
    ]
   },
   "winterpark": {
-   "at": "2026-12-01T15:46:04-07:00",
+   "at": "2026-12-01T16:00:58-07:00",
    "level": 1,
    "lifts": {
-    "open": 6,
+    "open": 1,
     "total": 22
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-01T15:46:04-07:00",
+     "at": "2026-12-01T16:00:58-07:00",
      "cams": 2,
      "counts": 3,
      "days": 3,
@@ -140,7 +140,7 @@
      "pct": 0.21
     },
     "road": {
-     "at": "2026-12-01T15:30:57-07:00",
+     "at": "2026-12-01T16:00:58-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
@@ -629,6 +629,20 @@
    "pos_bearing": "E",
    "route": "US 160",
    "title": "US 160 in both directions: Traffic impacts.",
+   "type": "routine"
+  },
+  "roadReports:CDOT-36703061529WB": {
+   "began": "2026-12-01T15:55:29-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36703061529WB",
+   "lat": 39.72542,
+   "lon": -105.02705,
+   "mp_end": "",
+   "mp_start": 283.7596352041415,
+   "pos_bearing": "E",
+   "route": "US 6",
+   "title": "US 6 westbound: Left lane closed.",
    "type": "routine"
   },
   "roadWork:CDOT-35509814419BOTH": {
@@ -2059,20 +2073,6 @@
    "title": "US 160 in both directions: Right lane closed.",
    "type": "routine"
   },
-  "roadWork:CDOT-36677699491BOTH": {
-   "began": "2026-12-01T08:00:00-07:00",
-   "class": "roadWork",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36677699491BOTH",
-   "lat": 37.23363,
-   "lon": -107.86668,
-   "mp_end": 92.01325628664806,
-   "mp_start": 86.00042707324741,
-   "pos_bearing": "E",
-   "route": "US 160",
-   "title": "US 160 in both directions: Right lane closed.",
-   "type": "routine"
-  },
   "roadWork:CDOT-36677699521BOTH": {
    "began": "2026-12-02T08:00:00-07:00",
    "class": "roadWork",
@@ -2128,20 +2128,6 @@
    "route": "I-70",
    "title": "I-70 eastbound: Road closed.",
    "type": "critical"
-  },
-  "roadWork:CDOT-36680175502EB": {
-   "began": "2026-12-01T08:00:00-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36680175502EB",
-   "lat": 39.78225,
-   "lon": -104.9979,
-   "mp_end": 281.0236732743343,
-   "mp_start": 273.4795911986615,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Right shoulder closed.",
-   "type": "routine"
   },
   "roadWork:CDOT-36686362952EB": {
    "began": "2026-12-02T10:00:00-07:00",
@@ -2517,14 +2503,14 @@
  },
  "goi70_last": "2026-12-01T20:01:01+00:00",
  "history_v": 5,
- "last_run": "2026-12-01T15:46:04-07:00",
+ "last_run": "2026-12-01T16:00:58-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
-   "Black Mountain Express Lift": "open",
+   "Black Mountain Express Lift": "scheduled",
    "Lazy J Tow": "closed",
-   "Lenawee Express Lift": "open",
-   "Molly Hogan Lift": "open",
+   "Lenawee Express Lift": "scheduled",
+   "Molly Hogan Lift": "scheduled",
    "Pallavicini Lift": "closed",
    "Zuma Lift": "closed",
    "_day": "2026-12-01"
@@ -2569,15 +2555,15 @@
    "_day": "2026-12-01"
   },
   "winterpark": {
-   "Arrow": "open",
+   "Arrow": "closed",
    "Cabriolet": "open",
    "Challenger": "closed",
-   "Discovery": "open",
+   "Discovery": "closed",
    "Eagle Wind": "closed",
-   "Endeavour": "open",
+   "Endeavour": "closed",
    "Explorer Express": "closed",
    "Galloping Goose": "closed",
-   "Gemini Express": "open",
+   "Gemini Express": "closed",
    "Gondola": "closed",
    "Hi-Lonesome Express": "closed",
    "Iron Horse": "closed",
@@ -2586,7 +2572,7 @@
    "Olympia Express": "closed",
    "Panoramic Express": "closed",
    "Pony Express": "closed",
-   "Prospector Express": "open",
+   "Prospector Express": "closed",
    "Sunnyside Express": "closed",
    "Super Gauge Express": "closed",
    "Wild Spur Express": "closed",
@@ -2597,7 +2583,7 @@
  "lifts_now": {
   "abasin": {
    "app": "Ikon Pass app",
-   "at": "2026-12-01T15:46:04-07:00",
+   "at": "2026-12-01T16:00:58-07:00",
    "feed": true,
    "lifts": [
     {
@@ -2607,7 +2593,7 @@
      "msg": "",
      "name": "Black Mountain Express Lift",
      "sched": "",
-     "state": "open",
+     "state": "scheduled",
      "text": "",
      "wait": null,
      "wind": false
@@ -2619,7 +2605,7 @@
      "msg": "",
      "name": "Lenawee Express Lift",
      "sched": "",
-     "state": "open",
+     "state": "scheduled",
      "text": "",
      "wait": null,
      "wind": false
@@ -2643,7 +2629,7 @@
      "msg": "",
      "name": "Molly Hogan Lift",
      "sched": "",
-     "state": "open",
+     "state": "scheduled",
      "text": "",
      "wait": null,
      "wind": false
@@ -2686,7 +2672,7 @@
   },
   "copper": {
    "app": "Copper app",
-   "at": "2026-12-01T15:46:04-07:00",
+   "at": "2026-12-01T16:00:58-07:00",
    "feed": true,
    "lifts": [
     {
@@ -2967,7 +2953,7 @@
   },
   "eldora": {
    "app": "Ikon Pass app",
-   "at": "2026-12-01T15:46:04-07:00",
+   "at": "2026-12-01T16:00:58-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3089,7 +3075,7 @@
   },
   "winterpark": {
    "app": "Ikon Pass app",
-   "at": "2026-12-01T15:46:04-07:00",
+   "at": "2026-12-01T16:00:58-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3218,9 +3204,9 @@
      "msg": "",
      "name": "Arrow",
      "sched": "",
-     "state": "open",
-     "text": "0-2 min wait",
-     "wait": 0.16666666666666666,
+     "state": "closed",
+     "text": "",
+     "wait": null,
      "wind": false
     },
     {
@@ -3240,7 +3226,7 @@
      "msg": "",
      "name": "Discovery",
      "sched": "",
-     "state": "open",
+     "state": "closed",
      "text": "",
      "wait": null,
      "wind": false
@@ -3252,7 +3238,7 @@
      "msg": "",
      "name": "Endeavour",
      "sched": "",
-     "state": "open",
+     "state": "closed",
      "text": "",
      "wait": null,
      "wind": false
@@ -3276,9 +3262,9 @@
      "msg": "",
      "name": "Gemini Express",
      "sched": "",
-     "state": "open",
-     "text": "0-2 min wait",
-     "wait": 0.16666666666666666,
+     "state": "closed",
+     "text": "",
+     "wait": null,
      "wind": false
     },
     {
@@ -3346,9 +3332,9 @@
      "msg": "",
      "name": "Prospector Express",
      "sched": "",
-     "state": "open",
-     "text": "0-2 min wait",
-     "wait": 0.16666666666666666,
+     "state": "closed",
+     "text": "",
+     "wait": null,
      "wind": false
     }
    ]
@@ -4010,7 +3996,7 @@
   "wolfcreek": "https://api.weather.gov/gridpoints/PUB/15,36"
  },
  "outlook_last": "2026-12-01T22:30:57+00:00",
- "parking_last": "2026-12-01T15:30:57-07:00",
+ "parking_last": "2026-12-01T16:00:58-07:00",
  "road_conditions": {
   "100": "3 - dry",
   "101": "3 - dry",
@@ -4109,9 +4095,9 @@
   "monarch": "2026-12-01 14:00",
   "powderhorn": "2026-12-01 14:00",
   "purgatory": "2026-12-01 14:00",
-  "steamboat": "2026-12-01 14:00",
+  "steamboat": "2026-12-01 15:00",
   "sunlight": "2026-12-01 14:00",
-  "telluride": "2026-12-01 13:00",
+  "telluride": "2026-12-01 14:00",
   "vail": "2026-12-01 14:00",
   "winterpark": "2026-12-01 14:00",
   "wolfcreek": "2026-12-01 14:00"
@@ -4370,22 +4356,22 @@
   "I70W083",
   "I70W088"
  ],
- "tomtom_crowd_last": "2026-12-01T22:30:57+00:00",
- "tomtom_flow_last": "2026-12-01T22:30:57+00:00",
- "tomtom_routing_last": "2026-12-01T22:46:04+00:00",
- "tomtom_tiles_last": "2026-12-01T22:46:04+00:00",
+ "tomtom_crowd_last": "2026-12-01T23:00:58+00:00",
+ "tomtom_flow_last": "2026-12-01T23:00:58+00:00",
+ "tomtom_routing_last": "2026-12-01T23:00:58+00:00",
+ "tomtom_tiles_last": "2026-12-01T23:00:58+00:00",
  "tomtom_use": {
   "crowd": {
-   "2026-12": 80
+   "2026-12": 84
   },
   "flow": {
-   "2026-12": 352
+   "2026-12": 368
   },
   "routing": {
-   "2026-12": 374
+   "2026-12": 386
   },
   "tiles": {
-   "2026-12": 2432
+   "2026-12": 2470
   }
  },
  "traffic_model_last": "2026-12-01T22:01:00+00:00",
