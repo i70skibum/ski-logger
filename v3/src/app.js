@@ -1407,7 +1407,9 @@ async function loadCrowds() {
   CR_AT = Date.now(); CR_BUSY = false;
   if (UI.tab === "crowds") render();
 }
-const LV_BG = ["#FFFFFF", "#CFC4F7", "#8C72E6", "#6B4FD8", "#5B3FC4"];
+// Crowd levels as cells, spaced from pale to near-ink so Packed and Slammed never read alike (Dec 1, Ian).
+const LV_BG = ["#FFFFFF", "#E4DEFC", "#B3A3F2", "#7B5FE0", "#3A2399"];
+const lvKey = () => `<div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#4B5966">${[1, 2, 3, 4].map(l => `<span style="display:inline-flex;align-items:center;gap:6px"><i style="display:block;width:14px;height:14px;border-radius:3px;background:${LV_BG[l]}"></i>${CROWD_WORD[l]}</span>`).join("")}<span style="display:inline-flex;align-items:center;gap:6px"><i style="display:block;width:14px;height:14px;border-radius:3px;border:1px dashed #C5CDD5;box-sizing:border-box"></i>No reading</span></div>`;
 const lvCell = (l, h = 22) => `<i style="display:block;height:${h}px;border-radius:4px;${l ? `background:${LV_BG[l]}` : "border:1px dashed #C5CDD5"}" title="${l ? CROWD_WORD[l] : "No reading"}"></i>`;
 const hmH = t => +t.slice(0, 2) + +t.slice(3, 5) / 60;
 const hmClock = t => clock(hmH(t));
@@ -1580,7 +1582,7 @@ function crPatterns(k, iso, phone) {
   const calm = days.filter(d => d < iso).map(d => [d, crPeakRun(C.days[d])]).filter(x => x[1]).sort((a, b) => a[1].level - b[1].level)[0];
   const line = best ? `Busiest: ${dayLong(best[0])}, ${dayMed(best[0]).split(", ")[1]}, ${runTxt(best[1])}.${days.length >= 5 && calm && calm[0] !== best[0] ? ` Calmest: ${dayLong(calm[0])}, no worse than ${CROWD_WORD[calm[1].level]}.` : ""}` : "No crowd readings yet.";
   return { sum: `${days.length} day${days.length === 1 ? "" : "s"} logged${best ? `, busiest ${dshort(best[0])}` : ""}`,
-    body: `${grid}<p style="margin:0;font-size:13px;color:#2C3A47">${esc(line)} ${days.length < 14 ? "Best day and best hour sharpen as weekends pile up." : ""}</p><p style="margin:0;font-size:12px;color:#4B5966">Each cell is the busiest reading that hour. Dashed: no reading.</p>` };
+    body: `${grid}<p style="margin:0;font-size:13px;color:#2C3A47">${esc(line)} ${days.length < 14 ? "Best day and best hour sharpen as weekends pile up." : ""}</p>${lvKey()}<p style="margin:0;font-size:12px;color:#4B5966">Each cell is the busiest reading that hour.</p>` };
 }
 const CR_SRC = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 24px;font-size:13px;color:#4B5966">
   <span><span style="color:#0E1A24">Lift waits:</span> the Copper app (Copper) and the Ikon Pass app (the other three), every 15 min, 7 AM to 5 PM</span>
