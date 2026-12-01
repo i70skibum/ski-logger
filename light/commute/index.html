@@ -330,6 +330,27 @@ function weekCard(desk) {
   return card("week", "Week ahead", sub, body);
 }
 
+
+function accCard(desk) {
+  const A = D.accuracy; if (!A) return "";
+  const NM = { to_work: "To work, 5 to 10 AM", to_home: "Home, 2 to 8 PM" };
+  const anyG = DIRS.some(dk => (A.by_dir[dk] || {}).graded);
+  const col = dk => { const x = A.by_dir[dk] || { graded: 0, days: [], pending: [] };
+    if (!x.graded) return `<div style="display:flex;flex-direction:column;gap:8px;min-width:0"><div style="font-size:14px;color:var(--ink2)">${NM[dk]}</div><div style="font-size:20px;font-weight:600">No graded days yet</div><div class="small muted">${x.pending.length ? `Saved for ${x.pending.map(d => dayName(d)).join(", ")}; graded once the drive is logged.` : "The next workday's forecast is saved before its rush, then graded once the drive is logged."}</div></div>`;
+    const ds = x.days.slice().reverse(), last = x.days[0];
+    const dots = ds.map(d => `<div style="display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0" title="${esc(dayName(d.date))}: said worst +${d.pred_worst[1]} min at ${slotLabel(d.pred_worst[0])}, logged +${d.worst[1]} min at ${slotLabel(d.worst[0])}"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:600;color:#fff;background:${d.hit ? "#2E9D5B" : "#C97F00"}">${d.hit ? "✓" : "✗"}</span><span style="font-size:11px;color:var(--ink2);white-space:nowrap">${desk ? dayName(d.date).replace(/^(\w+), \w+ (\d+)$/, "$1 $2") : +d.date.slice(8)}</span></div>`).join("");
+    return `<div style="display:flex;flex-direction:column;gap:12px;min-width:0"><div style="font-size:14px;color:var(--ink2)">${NM[dk]}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div style="font-size:30px;font-weight:600;line-height:1.1">${x.mean_off_min != null ? x.mean_off_min.toFixed(1) + " min" : "n/a"}</div><div class="small muted">off on average, hour by hour</div></div>
+      <div><div style="font-size:30px;font-weight:600;line-height:1.1">${x.hits} of ${x.avg_of}</div><div class="small muted">rushes caught</div></div></div>
+      <div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px">${dots}</div>
+      <p style="margin:0;font-size:13px">${esc(dayName(last.date))}: said worst +${last.pred_worst[1]} min at ${slotLabel(last.pred_worst[0])}, logged +${last.worst[1]} min at ${slotLabel(last.worst[0])}. ${last.hit ? "Rush caught." : "Missed."}</p></div>`; };
+  const sep = desk ? "padding-left:28px;border-left:1px solid var(--line)" : "padding-top:16px;border-top:1px solid var(--line)";
+  const n = Math.max(...DIRS.map(dk => (A.by_dir[dk] || {}).avg_of || 0));
+  const sub = anyG ? `Last ${n} graded workday${n === 1 ? "" : "s"}. Each forecast is saved before its rush starts, then checked against the logged drive.` : "Each forecast is saved before its rush starts, then checked against the logged drive. Grading started Dec 2.";
+  const body = `<div style="display:grid;grid-template-columns:${desk ? "minmax(0,1fr) minmax(0,1fr)" : "minmax(0,1fr)"};gap:${desk ? 28 : 18}px">${col("to_work")}<div style="${sep};min-width:0">${col("to_home")}</div></div>
+    <p class="small muted" style="margin:0">Caught means the logged worst moment fell inside the forecast rush, give or take 15 minutes, or both said no rush. Off is the average gap between forecast and logged minutes, every 15 minutes across the window. How many days back each hour is in the usual-week cards.</p>`;
+  return card("acc", "How the forecast did", sub, body);
+}
 function mapCard() {
   const dk = UI.mapDir || curDir();
   const body = `${dirSwitch("mapdir", dk, "sm")}<div id="map" role="img" aria-label="Map of the commute route colored by delay"></div>`;
@@ -386,8 +407,8 @@ function rawCard() {
 function today() {
   const ph = isPhone(), dk = curDir(), dirs = ph ? [dk] : DIRS;
   const top = header("today") + (ph ? dirSwitch("dir", dk) : "");
-  if (ph) return top + nowCard([dk]) + plannerCard(dk) + weekCard(false) + mapCard() + usualCard(dk) + rawCard();
-  return top + `<div class="grid2">${nowCard(DIRS)}${mapCard()}</div><div class="grid2">${plannerCard("to_work")}${plannerCard("to_home")}</div>${weekCard(true)}<div class="grid3">${usualCard("to_work")}${usualCard("to_home")}${rawCard()}</div>`;
+  if (ph) return top + nowCard([dk]) + plannerCard(dk) + weekCard(false) + accCard(false) + mapCard() + usualCard(dk) + rawCard();
+  return top + `<div class="grid2">${nowCard(DIRS)}${mapCard()}</div><div class="grid2">${plannerCard("to_work")}${plannerCard("to_home")}</div>${weekCard(true)}${accCard(true)}<div class="grid3">${usualCard("to_work")}${usualCard("to_home")}${rawCard()}</div>`;
 }
 
 // ---- History ----

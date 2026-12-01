@@ -36,6 +36,33 @@ th { letter-spacing: 0 !important; text-transform: none !important; }
 '''
 c = c.replace('</style>', extra + '</style>', 1)
 c = re.sub(r'>SKI DAY<', '>Ski Day<', c).replace('>COMMUTE<', '>Commute<')
+# "How the forecast did" (approved Dec 1): reads the accuracy block the logger adds to commute_dashboard.json.
+ACC = r"""
+function accCard(desk) {
+  const A = D.accuracy; if (!A) return "";
+  const NM = { to_work: "To work, 5 to 10 AM", to_home: "Home, 2 to 8 PM" };
+  const anyG = DIRS.some(dk => (A.by_dir[dk] || {}).graded);
+  const col = dk => { const x = A.by_dir[dk] || { graded: 0, days: [], pending: [] };
+    if (!x.graded) return `<div style="display:flex;flex-direction:column;gap:8px;min-width:0"><div style="font-size:14px;color:var(--ink2)">${NM[dk]}</div><div style="font-size:20px;font-weight:600">No graded days yet</div><div class="small muted">${x.pending.length ? `Saved for ${x.pending.map(d => dayName(d)).join(", ")}; graded once the drive is logged.` : "The next workday's forecast is saved before its rush, then graded once the drive is logged."}</div></div>`;
+    const ds = x.days.slice().reverse(), last = x.days[0];
+    const dots = ds.map(d => `<div style="display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0" title="${esc(dayName(d.date))}: said worst +${d.pred_worst[1]} min at ${slotLabel(d.pred_worst[0])}, logged +${d.worst[1]} min at ${slotLabel(d.worst[0])}"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:600;color:#fff;background:${d.hit ? "#2E9D5B" : "#C97F00"}">${d.hit ? "✓" : "✗"}</span><span style="font-size:11px;color:var(--ink2);white-space:nowrap">${desk ? dayName(d.date).replace(/^(\w+), \w+ (\d+)$/, "$1 $2") : +d.date.slice(8)}</span></div>`).join("");
+    return `<div style="display:flex;flex-direction:column;gap:12px;min-width:0"><div style="font-size:14px;color:var(--ink2)">${NM[dk]}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div style="font-size:30px;font-weight:600;line-height:1.1">${x.mean_off_min != null ? x.mean_off_min.toFixed(1) + " min" : "n/a"}</div><div class="small muted">off on average, hour by hour</div></div>
+      <div><div style="font-size:30px;font-weight:600;line-height:1.1">${x.hits} of ${x.avg_of}</div><div class="small muted">rushes caught</div></div></div>
+      <div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px">${dots}</div>
+      <p style="margin:0;font-size:13px">${esc(dayName(last.date))}: said worst +${last.pred_worst[1]} min at ${slotLabel(last.pred_worst[0])}, logged +${last.worst[1]} min at ${slotLabel(last.worst[0])}. ${last.hit ? "Rush caught." : "Missed."}</p></div>`; };
+  const sep = desk ? "padding-left:28px;border-left:1px solid var(--line)" : "padding-top:16px;border-top:1px solid var(--line)";
+  const n = Math.max(...DIRS.map(dk => (A.by_dir[dk] || {}).avg_of || 0));
+  const sub = anyG ? `Last ${n} graded workday${n === 1 ? "" : "s"}. Each forecast is saved before its rush starts, then checked against the logged drive.` : "Each forecast is saved before its rush starts, then checked against the logged drive. Grading started Dec 2.";
+  const body = `<div style="display:grid;grid-template-columns:${desk ? "minmax(0,1fr) minmax(0,1fr)" : "minmax(0,1fr)"};gap:${desk ? 28 : 18}px">${col("to_work")}<div style="${sep};min-width:0">${col("to_home")}</div></div>
+    <p class="small muted" style="margin:0">Caught means the logged worst moment fell inside the forecast rush, give or take 15 minutes, or both said no rush. Off is the average gap between forecast and logged minutes, every 15 minutes across the window. How many days back each hour is in the usual-week cards.</p>`;
+  return card("acc", "How the forecast did", sub, body);
+}
+"""
+c = c.replace('function mapCard() {', ACC + 'function mapCard() {', 1)
+c = c.replace('plannerCard(dk) + weekCard(false) + mapCard()', 'plannerCard(dk) + weekCard(false) + accCard(false) + mapCard()', 1)
+c = c.replace('${weekCard(true)}<div class="grid3">', '${weekCard(true)}${accCard(true)}<div class="grid3">', 1)
+assert c.count('accCard(') == 3, c.count('accCard(')
 os.makedirs(os.path.join(here, '..', 'light', 'commute'), exist_ok=True)
 open(os.path.join(here, '..', 'light', 'commute', 'index.html'), 'w', encoding='utf-8').write(c)
 print('commute', len(c), sorted(set(re.findall(r'#[0-9A-Fa-f]{6}\b', c)))[:40])
