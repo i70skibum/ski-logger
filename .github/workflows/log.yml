@@ -24,6 +24,7 @@ jobs:
     env:
       CDOT_API_KEY: ${{ secrets.CDOT_API_KEY }}
       TOMTOM_API_KEY: ${{ secrets.TOMTOM_API_KEY }}
+      COMMUTE_KEY: ${{ secrets.COMMUTE_KEY }}     # unlocks data/commute_private.enc (the commute's exact ends)
       RESORT_STATUS: ${{ inputs.status }}
     steps:
       - uses: actions/checkout@v5

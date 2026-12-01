@@ -1682,42 +1682,91 @@ def log_tiles(state):
 
 
 # ---------------------------------------------------------------------------
-# Ian's work commute (Nov 30, 2026): his door at home in Denver to work, the office
-# Circle in Boulder, by Park Ave, I-25, US 36, Foothills Parkway and Valmont, both ways, around the clock. It is
-# kept apart from the ski data on purpose: its own route (data/commute_route.json, asked of TomTom once), its own
-# files (data/commute/YYYY-MM.csv, data/commute_now.json), and nothing in the ski stretches, nodes, model or
-# dashboard.json reads it or changes for it. It is read off the flow tiles log_tiles has already downloaded (both
-# ends sit in tiles it fetches), so it costs no TomTom requests per run.
-# To work, the route is TomTom's fastest on an empty road, which on Nov 30 was exactly the way Ian drives
-# (probe-commute, probe_out/commute1). Home, TomTom took Park Ave and a street, but Ian drives Park Ave, a street,
-# a street and a street to home street (v2, from 11:30 AM Nov 30; rows before that time took a street), so that way
-# has waypoints on those streets (probe_out/commute2b). They sit mid-block, clear of the alleys, checked against
-# the flow tile's road lines (a street one-way SE, home street one-way NE, a street two-way). No waypoints on US 36 or
-# Foothills: TomTom takes them anyway, and one there snapped to the westbound side and looped (commute2).
-# If commute_route.json is missing or COMMUTE_V goes up, the route is asked for again (2 routing requests);
+# Ian's work commute (Nov 30, 2026): his door in Denver to his office in Boulder, by I-25, US 36 and Foothills
+# Parkway, both ways, around the clock. It is kept apart from the ski data on purpose: its own route, its own files
+# (data/commute/YYYY-MM.csv, data/commute_now.json), and nothing in the ski stretches, nodes, model or dashboard.json
+# reads it or changes for it. It is read off the flow tiles log_tiles has already downloaded, so it costs no TomTom
+# requests per run.
+# Privacy (Dec 1, 2026): this repo is public, so the two addresses, the door-to-door line, the waypoints and the
+# turn list live only in data/commute_private.enc, encrypted (AES-256, openssl) with the COMMUTE_KEY Actions secret.
+# The public data/commute_route.json has "Home" and "Work" for names and each line clipped COMMUTE_CLIP_M short of
+# either door; it is what the commute page draws. The logger scores the full line from the private file.
+# If the private route is missing or COMMUTE_V goes up, the route is asked for again (2 routing requests);
 # a route longer than COMMUTE_MAX_KM went somewhere else and is not saved.
 COMMUTE_V = 2
 COMMUTE_MAX_KM = 47
+COMMUTE_CLIP_M = 1200
+COMMUTE_PRIVATE = "commute_private.enc"
 COMMUTE = {
-    "home": {"name": "Home", "at": (39.7, -105.0)},             # TomTom's entry point
-    "work": {"name": "Work", "at": (40.0, -105.2)},
+    "home": {"name": "Home"},
+    "work": {"name": "Work"},
     "dirs": {
-        "to_work": {"from": "home", "to": "work", "via": [],
-                    # Where each section starts, in driving order: the ramp onto I-25 off Park Ave, exit 217A onto
-                    # US 36, the Foothills Parkway exit.
+        "to_work": {"from": "home", "to": "work",
+                    # Where each section starts, in driving order: the ramp onto I-25, exit 217A onto US 36, the
+                    # Foothills Parkway exit.
                     "sections": [("streets", "Denver streets to I-25", None),
-                                 ("i25", "I-25, Park Ave to US 36", (39.76683, -104.99484)),
+                                 ("i25", "I-25 to US 36", (39.76683, -104.99484)),
                                  ("us36", "US 36, I-25 to Foothills", (39.82143, -104.98252)),
-                                 ("boulder", "Foothills Pkwy and Valmont", (39.98317, -105.22715))]},
+                                 ("boulder", "Boulder streets", (39.98317, -105.22715))]},
         "to_home": {"from": "work", "to": "home",
-                    # a street (Market to Larimer, home street to a street), a street (a street to a street), a street (a street to home street)
-                    "via": [(39.7, -105.0), (39.7, -105.0), (39.7, -105.0), (39.7, -105.0)],
-                    "sections": [("boulder", "Valmont and Foothills Pkwy", None),
+                    "sections": [("boulder", "Boulder streets", None),
                                  ("us36", "US 36, Foothills to I-25", (39.98888, -105.23177)),
-                                 ("i25", "I-25, US 36 to Park Ave", (39.82748, -104.98693)),
+                                 ("i25", "I-25, US 36 to downtown", (39.82748, -104.98693)),
                                  ("streets", "Denver streets home", (39.77584, -104.98962))]},
     },
 }
+
+
+def _commute_crypt(data, decrypt):
+    """openssl AES-256-CBC with PBKDF2, keyed by the COMMUTE_KEY secret. Bytes in, bytes out; None without a key."""
+    import subprocess
+    if not os.environ.get("COMMUTE_KEY"):
+        return None
+    args = ["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-a", "-A", "-pass", "env:COMMUTE_KEY"]
+    r = subprocess.run(args + (["-d"] if decrypt else ["-salt"]), input=data, capture_output=True, timeout=30)
+    if r.returncode:
+        raise RuntimeError(f"openssl {'decrypt' if decrypt else 'encrypt'} failed: {r.stderr.decode(errors='replace')[:200]}")
+    return r.stdout
+
+
+def commute_private():
+    """The private commute data: {"home": [lat, lon], "work": [lat, lon], "via": {dir: [[lat, lon], ...]},
+    "route": the full door-to-door route or None}. None when there is no key or no file."""
+    path = os.path.join(DATA, COMMUTE_PRIVATE)
+    if not os.path.exists(path):
+        return None
+    with open(path, "rb") as f:
+        raw = _commute_crypt(f.read().strip(), True)
+    return json.loads(raw) if raw is not None else None
+
+
+def commute_save_private(priv):
+    out = _commute_crypt(json.dumps(priv, separators=(",", ":")).encode(), False)
+    with open(os.path.join(DATA, COMMUTE_PRIVATE), "wb") as f:
+        f.write(out + b"\n")
+
+
+def commute_public(route, priv):
+    """What may be published of a full route: no addresses, no turns, every line clipped COMMUTE_CLIP_M short of
+    both doors (a section left with fewer than 2 points gets an empty line)."""
+    import math
+    ends = [tuple(priv["home"]), tuple(priv["work"])]
+    def far(p):
+        return all(math.hypot((p[0] - a) * 110540, (p[1] - b) * 111320 * math.cos(math.radians(a))) > COMMUTE_CLIP_M
+                   for a, b in ends)
+    dirs = {}
+    for dk, R in route["dirs"].items():
+        secs = []
+        for s in R["sections"]:
+            line = [p for p in s["line"] if far(p)]
+            secs.append({"key": s["key"], "name": s["name"], "km": s["km"], "free_min": s["free_min"],
+                         "line": line if len(line) >= 2 else []})
+        dirs[dk] = {"km": R["km"], "free_min": R["free_min"], "sections": secs}
+    return {"v": route["v"], "made": route["made"], "home": COMMUTE["home"]["name"], "work": COMMUTE["work"]["name"],
+            "source": "TomTom routing, fastest on an empty road. Lines stop about 1 km short of each end on purpose.",
+            "dirs": dirs}
+
+
 COMMUTE_CDOT = {"to_work": "I25N", "to_home": "I25S"}   # CDOT's I-25 sensors, read next to the tiles on the I-25 section
 COMMUTE_CDOT_M = 150                                    # a CDOT segment counts when both its ends are this close to it
 
@@ -1782,18 +1831,21 @@ def commute_build(dk, route):
 
 
 def commute_route(state, key):
-    """The commute's fixed route, both ways: data/commute_route.json, asked of TomTom only when it is missing or
-    COMMUTE_V went up (2 routing requests, counted against the routing allowance)."""
-    path = os.path.join(DATA, "commute_route.json")
-    cur = _read_json("commute_route.json", None)
+    """The commute's fixed route, both ways, door to door, from the private file; asked of TomTom only when it is
+    missing or COMMUTE_V went up (2 routing requests, counted against the routing allowance). Each rebuild also
+    rewrites the clipped public data/commute_route.json."""
+    priv = commute_private()
+    if priv is None:
+        raise RuntimeError("no private commute data: the COMMUTE_KEY secret or data/commute_private.enc is missing")
+    cur = priv.get("route")
     if cur and cur.get("v") == COMMUTE_V:
         return cur
     if not tomtom_budget(state, "routing", 2, gap_min=0):
         return cur
     out = {"v": COMMUTE_V, "made": NOW_ISO, "home": COMMUTE["home"]["name"], "work": COMMUTE["work"]["name"],
-           "source": "TomTom routing, fastest on an empty road; home with waypoints on a street, a street and a street", "dirs": {}}
+           "source": "TomTom routing, fastest on an empty road; home with waypoints", "dirs": {}}
     for dk, C in COMMUTE["dirs"].items():
-        stops = [COMMUTE[C["from"]]["at"], *C["via"], COMMUTE[C["to"]]["at"]]
+        stops = [priv[C["from"]], *priv.get("via", {}).get(dk, []), priv[C["to"]]]
         locs = ":".join(f"{lat},{lon}" for lat, lon in stops)
         j = tomtom_get(TOMTOM_ROUTE.format(locs) + f"?key={key}&traffic=false&computeTravelTimeFor=all&routeType=fastest"
                        "&travelMode=car&sectionType=speedLimit&instructionsType=text&language=en-US", key, f"commute:route:{dk}")
@@ -1804,39 +1856,12 @@ def commute_route(state, key):
             log_error(f"commute:route:{dk}", f"TomTom's route is {km:.1f} km, over {COMMUTE_MAX_KM}: a waypoint sent it another way")
             return cur
         out["dirs"][dk] = commute_build(dk, j["routes"][0])
-    with open(path, "w") as f:
-        json.dump(out, f, indent=1)
+    priv["route"] = out
+    commute_save_private(priv)
+    with open(os.path.join(DATA, "commute_route.json"), "w") as f:
+        json.dump(commute_public(out, priv), f, indent=1)
         f.write("\n")
     return out
-
-
-def _cdot_commute(dk, line):
-    """CDOT's own I-25 reading over the commute's I-25 section: (km matched, minutes at CDOT's speeds), minutes None
-    when a matched segment has no trusted speed. Uses the speed feed log_cdot already fetched this run."""
-    import math
-    km = mins = 0.0
-    ok = True
-    for f in CDOT_RAW.get("speed") or []:
-        p = f.get("properties") or f
-        if str(p.get("route_name", "")) != COMMUTE_CDOT[dk]:
-            continue
-        coords = (f.get("geometry") or {}).get("coordinates") or []
-        while coords and isinstance(coords[0], list) and coords[0] and isinstance(coords[0][0], list):
-            coords = [pt for ln in coords for pt in ln]
-        if len(coords) < 2:
-            continue
-        (lon0, lat0), (lon1, lat1) = coords[0][:2], coords[-1][:2]
-        if (_pts_dist_m(lat0, lon0, line) or 1e9) > COMMUTE_CDOT_M or (_pts_dist_m(lat1, lon1, line) or 1e9) > COMMUTE_CDOT_M:
-            continue
-        seg = sum(math.hypot((b[0] - a[0]) * 111320 * math.cos(math.radians(a[1])), (b[1] - a[1]) * 110540)
-                  for a, b in zip(coords, coords[1:])) / 1000
-        km += seg
-        speed, conf = p.get("speed"), p.get("confidence_level") or 0
-        if speed and conf >= MIN_CONFIDENCE:
-            mins += seg / (speed * 1.609344) * 60
-        else:
-            ok = False
-    return (round(km, 2) if km else None), (round(mins, 2) if km and ok else None)
 
 
 def log_commute(state, tiles, key):
