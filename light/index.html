@@ -240,7 +240,7 @@ const BASE = `https://raw.githubusercontent.com/${owner}/${repo}/main/data/`;
 const REPO_URL = `https://github.com/${owner}/${repo}`;
 const $ = id => document.getElementById(id);
 // The commute page sits beside this one (/commute/); from the v2 preview it is one folder up.
-{ const c = $("toCommute"); if (c) c.href = location.pathname.replace(/(v2\/)?(index\.html)?$/, "") + "commute/"; }
+{ const c = $("toCommute"); if (c) c.href = location.pathname.replace(/(v2\/|light\/)?(index\.html)?$/, "") + "commute/"; }
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const num = v => v == null || v === "" || isNaN(+v) ? null : +v;
 const r1 = v => Math.round(v * 10) / 10;
