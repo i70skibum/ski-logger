@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T10:16:04-07:00",
+ "at": "2026-12-01T10:31:00-07:00",
  "tiles": "38/38",
  "stretches": {
   "coors>i25i70|W": {
@@ -22,7 +22,7 @@
   },
   "golden>floyd|W": {
    "covered": 1.0,
-   "delay_min": 0.0,
+   "delay_min": 0.01,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
@@ -34,19 +34,19 @@
   },
   "x261>golden|E": {
    "covered": 1.0,
-   "delay_min": 0.02,
+   "delay_min": 0.03,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "i25i70>x261|E": {
    "covered": 1.0,
-   "delay_min": 0.0,
+   "delay_min": 0.02,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "coors>i25i70|E": {
    "covered": 0.74,
-   "delay_min": 0.0,
+   "delay_min": 0.25,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
@@ -99,32 +99,32 @@
    "closed_km": 0.0
   },
   "coors>i25|W": {
-   "covered": 0.81,
+   "covered": 0.936,
    "delay_min": 0.0,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "i25>us6|W": {
    "covered": 1.0,
-   "delay_min": 0.79,
-   "slow_km": 1.18,
+   "delay_min": 0.22,
+   "slow_km": 0.0,
    "closed_km": 0.0
   },
   "us6>golden|W": {
    "covered": 1.0,
-   "delay_min": 0.96,
-   "slow_km": 0.65,
+   "delay_min": 0.51,
+   "slow_km": 0.0,
    "closed_km": 0.0
   },
   "us6>golden|E": {
    "covered": 1.0,
-   "delay_min": 0.37,
+   "delay_min": 0.63,
    "slow_km": 0.29,
    "closed_km": 0.0
   },
   "i25>us6|E": {
    "covered": 0.999,
-   "delay_min": 0.2,
+   "delay_min": 0.18,
    "slow_km": 0.29,
    "closed_km": 0.0
   },
@@ -136,8 +136,8 @@
   },
   "i25i70>boulder|W": {
    "covered": 1.0,
-   "delay_min": 0.82,
-   "slow_km": 0.84,
+   "delay_min": 0.68,
+   "slow_km": 0.58,
    "closed_km": 0.0
   },
   "boulder>nederland|W": {
@@ -160,13 +160,13 @@
   },
   "boulder>nederland|E": {
    "covered": 0.989,
-   "delay_min": 0.13,
+   "delay_min": 0.19,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "i25i70>boulder|E": {
    "covered": 1.0,
-   "delay_min": 0.0,
+   "delay_min": 0.08,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
@@ -178,7 +178,7 @@
   },
   "coal>nederland|W": {
    "covered": 0.929,
-   "delay_min": 0.07,
+   "delay_min": 0.05,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
@@ -190,7 +190,7 @@
   },
   "golden>coal|E": {
    "covered": 0.931,
-   "delay_min": 0.0,
+   "delay_min": 0.19,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
