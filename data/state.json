@@ -6,7 +6,7 @@
  "commute_events_last": "2026-12-02T01:31:02-07:00",
  "crowd_now": {
   "abasin": {
-   "at": "2026-12-02T12:03:29-07:00",
+   "at": "2026-12-02T12:16:03-07:00",
    "level": 2,
    "lifts": {
     "open": 3,
@@ -14,16 +14,16 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-02T12:03:29-07:00",
+     "at": "2026-12-02T12:16:03-07:00",
      "cams": 1,
      "counts": 3,
      "days": 5,
-     "latest": 42,
+     "latest": 41,
      "level": 3,
      "mode": "normal",
      "n": 42,
      "normal": 21,
-     "pct": 0.81
+     "pct": 0.8
     },
     "parking": {
      "at": "2026-12-02T12:03:29-07:00",
@@ -44,7 +44,7 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-02T12:03:29-07:00",
+     "at": "2026-12-02T12:16:03-07:00",
      "avg": 0.2,
      "detail": "longest 0.2 min at Black Mtn Express; 2 lifts; Ikon Pass app",
      "level": 1
@@ -55,7 +55,7 @@
    ]
   },
   "copper": {
-   "at": "2026-12-02T12:03:29-07:00",
+   "at": "2026-12-02T12:16:03-07:00",
    "level": 1,
    "lifts": {
     "open": 6,
@@ -63,16 +63,16 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-02T12:03:29-07:00",
+     "at": "2026-12-02T12:16:03-07:00",
      "cams": 4,
      "counts": 3,
      "days": 5,
-     "latest": 29,
+     "latest": 25,
      "level": 2,
      "mode": "normal",
-     "n": 29,
-     "normal": 26,
-     "pct": 0.57
+     "n": 28,
+     "normal": 27,
+     "pct": 0.53
     },
     "road": {
      "at": "2026-12-02T12:03:29-07:00",
@@ -81,25 +81,26 @@
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.09,
+      "down": 0.13,
       "name": "I-70 Frisco to Copper",
-      "up": 0.04
+      "up": 0.11
      },
-     "weather": false
+     "weather": true
     },
     "waits": {
-     "at": "2026-12-02T12:03:29-07:00",
-     "avg": 0.8,
-     "detail": "longest 2.0 min at American Eagle; 3 lifts; Copper app",
+     "at": "2026-12-02T12:16:03-07:00",
+     "avg": 0.9,
+     "detail": "longest 2.2 min at American Eagle; 3 lifts; Copper app",
      "level": 1
     }
    },
    "why": [
-    "lift waits"
+    "lift waits",
+    "I-70 Frisco to Copper slow both ways (weather)"
    ]
   },
   "eldora": {
-   "at": "2026-12-02T12:03:29-07:00",
+   "at": "2026-12-02T12:16:03-07:00",
    "level": 1,
    "lifts": {
     "open": 2,
@@ -115,7 +116,7 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-02T12:03:29-07:00",
+     "at": "2026-12-02T12:16:03-07:00",
      "avg": 0.2,
      "detail": "longest 0.2 min at Alpenglow Lift; 1 lifts; Ikon Pass app",
      "level": 1
@@ -126,7 +127,7 @@
    ]
   },
   "winterpark": {
-   "at": "2026-12-02T12:03:29-07:00",
+   "at": "2026-12-02T12:16:03-07:00",
    "level": 2,
    "lifts": {
     "open": 6,
@@ -134,16 +135,16 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-02T12:03:29-07:00",
+     "at": "2026-12-02T12:16:03-07:00",
      "cams": 2,
      "counts": 3,
      "days": 4,
-     "latest": 15,
+     "latest": 17,
      "level": 3,
      "mode": "normal",
      "n": 15,
      "normal": 6,
-     "pct": 0.88
+     "pct": 0.87
     },
     "road": {
      "at": "2026-12-02T12:03:29-07:00",
@@ -159,7 +160,7 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-02T12:03:29-07:00",
+     "at": "2026-12-02T12:16:03-07:00",
      "avg": 0.2,
      "detail": "longest 0.2 min at Gemini Express; 3 lifts; Ikon Pass app",
      "level": 1
@@ -2426,6 +2427,20 @@
    "title": "I-70 westbound: Right lane closed.",
    "type": "routine"
   },
+  "roadWork:CDOT-36719011611SB": {
+   "began": "2026-12-02T12:01:19-07:00",
+   "class": "roadWork",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36719011611SB",
+   "lat": 39.78107,
+   "lon": -104.99424,
+   "mp_end": "",
+   "mp_start": 273.7975,
+   "pos_bearing": "",
+   "route": "I-70",
+   "title": "I-70 eastbound: Right shoulder closed.",
+   "type": "routine"
+  },
   "winterDriving:COSEG-522893": {
    "began": "2026-12-02T11:26:20.982000-07:00",
    "class": "winterDriving",
@@ -2716,7 +2731,7 @@
  },
  "goi70_last": "2026-12-02T18:31:11+00:00",
  "history_v": 5,
- "last_run": "2026-12-02T12:03:29-07:00",
+ "last_run": "2026-12-02T12:16:03-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -2796,7 +2811,7 @@
  "lifts_now": {
   "abasin": {
    "app": "Ikon Pass app",
-   "at": "2026-12-02T12:03:29-07:00",
+   "at": "2026-12-02T12:16:03-07:00",
    "feed": true,
    "lifts": [
     {
@@ -2885,7 +2900,7 @@
   },
   "copper": {
    "app": "Copper app",
-   "at": "2026-12-02T12:03:29-07:00",
+   "at": "2026-12-02T12:16:03-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3040,7 +3055,7 @@
      "sched": "",
      "state": "open",
      "text": "2-5 min wait",
-     "wait": 2.033333333333333,
+     "wait": 2.2333333333333334,
      "wind": false
     },
     {
@@ -3166,7 +3181,7 @@
   },
   "eldora": {
    "app": "Ikon Pass app",
-   "at": "2026-12-02T12:03:29-07:00",
+   "at": "2026-12-02T12:16:03-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3288,7 +3303,7 @@
   },
   "winterpark": {
    "app": "Ikon Pass app",
-   "at": "2026-12-02T12:03:29-07:00",
+   "at": "2026-12-02T12:16:03-07:00",
    "feed": true,
    "lifts": [
     {
@@ -4293,7 +4308,7 @@
   "98": "3 - dry"
  },
  "snotel_last": {
-  "abasin": "2026-12-02 10:00",
+  "abasin": "2026-12-02 11:00",
   "aspen": "2026-12-02 10:00",
   "beavercreek": "2026-12-02 10:00",
   "breck": "2026-12-02 10:00",
@@ -4303,7 +4318,7 @@
   "echo": "2026-12-02 10:00",
   "eldora": "2026-12-02 10:00",
   "granby": "2026-12-02 10:00",
-  "keystone": "2026-12-02 10:00",
+  "keystone": "2026-12-02 11:00",
   "loveland": "2026-12-02 10:00",
   "monarch": "2026-12-02 10:00",
   "powderhorn": "2026-12-02 10:00",
@@ -4571,8 +4586,8 @@
  ],
  "tomtom_crowd_last": "2026-12-02T19:03:29+00:00",
  "tomtom_flow_last": "2026-12-02T19:03:29+00:00",
- "tomtom_routing_last": "2026-12-02T19:03:29+00:00",
- "tomtom_tiles_last": "2026-12-02T19:03:29+00:00",
+ "tomtom_routing_last": "2026-12-02T19:16:03+00:00",
+ "tomtom_tiles_last": "2026-12-02T19:16:03+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 144
@@ -4581,10 +4596,10 @@
    "2026-12": 704
   },
   "routing": {
-   "2026-12": 806
+   "2026-12": 811
   },
   "tiles": {
-   "2026-12": 5396
+   "2026-12": 5434
   }
  },
  "traffic_model_last": "2026-12-02T17:01:02+00:00",
