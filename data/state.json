@@ -2045,20 +2045,6 @@
    "title": "I-70 westbound: Road construction.",
    "type": "routine"
   },
-  "roadWork:CDOT-36700280757SB": {
-   "began": "2026-12-01T19:00:00-07:00",
-   "class": "roadWork",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36700280757SB",
-   "lat": 40.07163,
-   "lon": -105.20922,
-   "mp_end": 46.20721641436582,
-   "mp_start": 47.993365299264525,
-   "pos_bearing": "N",
-   "route": "CO 119",
-   "title": "CO 119 southbound: Right lane closed.",
-   "type": "routine"
-  },
   "roadWork:CDOT-36700878998EB": {
    "began": "2026-12-01T13:30:00-07:00",
    "class": "roadWork",
@@ -2410,16 +2396,16 @@
    "type": "standard"
   }
  },
- "forecast_last": "2026-12-02T08:46:00+00:00",
+ "forecast_last": "2026-12-02T12:00:58+00:00",
  "goi70_backfill": {
   "done": 140,
   "failed": [],
   "listed": "2026-11-28T19:16:04-07:00",
   "todo": []
  },
- "goi70_last": "2026-12-02T08:46:00+00:00",
+ "goi70_last": "2026-12-02T12:00:58+00:00",
  "history_v": 5,
- "last_run": "2026-12-02T04:45:59-07:00",
+ "last_run": "2026-12-02T05:00:58-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4011,9 +3997,9 @@
   "monarch": "2026-12-02 03:00",
   "powderhorn": "2026-12-02 03:00",
   "purgatory": "2026-12-02 03:00",
-  "steamboat": "2026-12-02 03:00",
+  "steamboat": "2026-12-02 04:00",
   "sunlight": "2026-12-02 03:00",
-  "telluride": "2026-12-02 02:00",
+  "telluride": "2026-12-02 03:00",
   "vail": "2026-12-02 03:00",
   "winterpark": "2026-12-02 03:00",
   "wolfcreek": "2026-12-02 03:00"
@@ -4273,21 +4259,21 @@
   "I70W088"
  ],
  "tomtom_crowd_last": "2026-12-02T00:31:03+00:00",
- "tomtom_flow_last": "2026-12-02T02:30:58+00:00",
- "tomtom_routing_last": "2026-12-02T04:46:00+00:00",
- "tomtom_tiles_last": "2026-12-02T11:45:59+00:00",
+ "tomtom_flow_last": "2026-12-02T12:00:58+00:00",
+ "tomtom_routing_last": "2026-12-02T12:00:58+00:00",
+ "tomtom_tiles_last": "2026-12-02T12:00:58+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 96
   },
   "flow": {
-   "2026-12": 480
+   "2026-12": 496
   },
   "routing": {
-   "2026-12": 578
+   "2026-12": 590
   },
   "tiles": {
-   "2026-12": 4408
+   "2026-12": 4446
   }
  },
  "traffic_model_last": "2026-12-02T10:46:00+00:00",
