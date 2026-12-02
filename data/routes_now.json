@@ -7405,7 +7405,7 @@
     "minutes": 30.6,
     "free_min": 31.6,
     "detour": false,
-    "at": "2026-12-02T05:31:01-07:00",
+    "at": "2026-12-02T05:45:58-07:00",
     "line": [
      [
       39.76107,
@@ -8572,7 +8572,7 @@
     "minutes": 30.6,
     "free_min": 31.7,
     "detour": false,
-    "at": "2026-12-02T05:31:01-07:00",
+    "at": "2026-12-02T05:45:58-07:00",
     "line": [
      [
       39.88623,
@@ -13909,10 +13909,10 @@
    "points_at": "2026-12-02T05:31:01-07:00",
    "W": {
     "delay_min": 0.0,
-    "minutes": 66.0,
+    "minutes": 66.3,
     "free_min": 66.7,
     "detour": false,
-    "at": "2026-12-02T05:31:01-07:00",
+    "at": "2026-12-02T05:45:58-07:00",
     "line": [
      [
       39.75702,
@@ -15281,8 +15281,8 @@
       "to": "boulder",
       "key": "i25i70>boulder",
       "km": 39.5,
-      "minutes": 24.0,
-      "free_min": 24.0,
+      "minutes": 24.1,
+      "free_min": 24.1,
       "delay_min": 0.0,
       "jam_min": 0.0,
       "line": [
@@ -15529,8 +15529,8 @@
       "to": "nederland",
       "key": "boulder>nederland",
       "km": 26.6,
-      "minutes": 23.8,
-      "free_min": 23.8,
+      "minutes": 23.9,
+      "free_min": 23.9,
       "delay_min": 0.0,
       "jam_min": 0.0,
       "line": [
@@ -27086,7 +27086,7 @@
     "minutes": 25.2,
     "free_min": 25.3,
     "detour": false,
-    "at": "2026-12-02T05:31:01-07:00",
+    "at": "2026-12-02T05:45:58-07:00",
     "line": [
      [
       39.74245,
@@ -27507,8 +27507,8 @@
       "to": "i25",
       "key": "i25>us6",
       "km": 15.8,
-      "minutes": 11.1,
-      "free_min": 11.1,
+      "minutes": 11.2,
+      "free_min": 11.2,
       "delay_min": 0.0,
       "jam_min": 0.0,
       "line": [
@@ -27729,10 +27729,10 @@
    "points_at": "2026-12-02T05:31:01-07:00",
    "W": {
     "delay_min": 0.0,
-    "minutes": 28.6,
+    "minutes": 28.7,
     "free_min": 29.0,
     "detour": false,
-    "at": "2026-12-02T05:31:01-07:00",
+    "at": "2026-12-02T05:45:58-07:00",
     "line": [
      [
       39.75702,
@@ -28105,8 +28105,8 @@
       "to": "i25",
       "key": "coors>i25",
       "km": 6.3,
-      "minutes": 8.6,
-      "free_min": 8.6,
+      "minutes": 8.7,
+      "free_min": 8.7,
       "delay_min": 0.0,
       "jam_min": 0.0,
       "line": [
@@ -28213,8 +28213,8 @@
       "to": "us6",
       "key": "i25>us6",
       "km": 15.7,
-      "minutes": 9.9,
-      "free_min": 9.9,
+      "minutes": 10.0,
+      "free_min": 10.0,
       "delay_min": 0.0,
       "jam_min": 0.0,
       "line": [
@@ -28518,11 +28518,11 @@
   "i25direct": {
    "name": "I-25 and I-70 direct (Coors Field to I-70 exit 244)",
    "W": {
-    "minutes": 36.1,
+    "minutes": 35.3,
     "free_min": 33.9,
-    "delay_min": 2.2,
+    "delay_min": 1.4,
     "detour": false,
-    "at": "2026-12-02T05:31:01-07:00",
+    "at": "2026-12-02T05:45:58-07:00",
     "derived": "tomtom:eldora_boulder + tomtom:canyon + cdot:golden_us6 + cdot:us6_floyd",
     "segs": [
      {
@@ -28555,9 +28555,9 @@
       "from": "us6",
       "to": "floyd",
       "key": "us6>floyd",
-      "minutes": 15.9,
+      "minutes": 15.1,
       "free_min": 13.7,
-      "delay_min": 2.2
+      "delay_min": 1.4
      }
     ]
    },
@@ -28565,20 +28565,20 @@
    "points": [],
    "points_at": "2026-12-02T05:31:01-07:00",
    "E": {
-    "minutes": 40.3,
+    "minutes": 39.2,
     "free_min": 36.2,
-    "delay_min": 4.1,
+    "delay_min": 3.0,
     "detour": false,
-    "at": "2026-12-02T05:31:01-07:00",
+    "at": "2026-12-02T05:45:58-07:00",
     "derived": "tomtom:canyon + cdot:golden_us6 + cdot:us6_floyd",
     "segs": [
      {
       "from": "floyd",
       "to": "us6",
       "key": "us6>floyd",
-      "minutes": 20.4,
+      "minutes": 19.3,
       "free_min": 16.3,
-      "delay_min": 4.1
+      "delay_min": 3.0
      },
      {
       "from": "us6",
@@ -29965,12 +29965,12 @@
    "points_at": "2026-12-02T05:31:01-07:00"
   }
  },
- "updated": "2026-12-02T05:31:01-07:00",
+ "updated": "2026-12-02T05:45:58-07:00",
  "tomtom_use": {
   "crowd": 96,
   "flow": 512,
-  "routing": 607,
-  "tiles": 4484
+  "routing": 612,
+  "tiles": 4522
  },
  "tomtom_caps": {
   "routing": 19000,
