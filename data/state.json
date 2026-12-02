@@ -243,6 +243,34 @@
    "title": "US 550 northbound: Commercial motor vehicle chain law.",
    "type": "standard"
   },
+  "chainLaws:CDOT-36714079384NB": {
+   "began": "2026-12-02T05:51:44-07:00",
+   "class": "chainLaws",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36714079384NB",
+   "lat": 37.89619,
+   "lon": -107.71355,
+   "mp_end": 95.00109489848064,
+   "mp_start": 80.00012510369761,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550 northbound: Passenger vehicle traction law.",
+   "type": "standard"
+  },
+  "chainLaws:CDOT-36714152718NB": {
+   "began": "2026-12-02T05:57:28-07:00",
+   "class": "chainLaws",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36714152718NB",
+   "lat": 37.89619,
+   "lon": -107.71355,
+   "mp_end": 95.00109489848064,
+   "mp_start": 80.00012510369761,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550 northbound: Commercial motor vehicle chain law.",
+   "type": "standard"
+  },
   "roadClosures:CDOT-20653903231BOTH": {
    "began": "2026-11-20T08:48:39-07:00",
    "class": "roadClosures",
@@ -1737,48 +1765,6 @@
    "title": "US 50 eastbound: Roadwork.",
    "type": "urgent"
   },
-  "roadWork:CDOT-36669002543WB": {
-   "began": "2026-12-01T21:00:00-07:00",
-   "class": "roadWork",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36669002543WB",
-   "lat": 39.78007,
-   "lon": -104.94132,
-   "mp_end": 275.2519999479264,
-   "mp_start": 276.5352101688186,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Right lane closed.",
-   "type": "routine"
-  },
-  "roadWork:CDOT-36669066363WB": {
-   "began": "2026-12-01T21:00:00-07:00",
-   "class": "roadWork",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36669066363WB",
-   "lat": 39.7802,
-   "lon": -104.95054,
-   "mp_end": 275.2519999479264,
-   "mp_start": 276.04358704785614,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Road maintenance operations.",
-   "type": "routine"
-  },
-  "roadWork:CDOT-36669206473WB": {
-   "began": "2026-12-01T23:00:00-07:00",
-   "class": "roadWork",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36669206473WB",
-   "lat": 39.78007,
-   "lon": -104.94132,
-   "mp_end": 275.2519999479264,
-   "mp_start": 276.5352101688186,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Two right lanes closed.",
-   "type": "urgent"
-  },
   "roadWork:CDOT-36669269047EB": {
    "began": "2026-12-02T23:00:00-07:00",
    "class": "roadWork",
@@ -2475,7 +2461,7 @@
  },
  "goi70_last": "2026-12-02T12:00:58+00:00",
  "history_v": 5,
- "last_run": "2026-12-02T05:45:58-07:00",
+ "last_run": "2026-12-02T06:04:07-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -3968,7 +3954,7 @@
   "wolfcreek": "https://api.weather.gov/gridpoints/PUB/15,36"
  },
  "outlook_last": "2026-12-02T11:01:07+00:00",
- "parking_last": "2026-12-01T17:31:03-07:00",
+ "parking_last": "2026-12-02T06:04:07-07:00",
  "road_conditions": {
   "100": "3 - dry",
   "101": "3 - dry",
@@ -4067,9 +4053,9 @@
   "monarch": "2026-12-02 04:00",
   "powderhorn": "2026-12-02 04:00",
   "purgatory": "2026-12-02 04:00",
-  "steamboat": "2026-12-02 04:00",
+  "steamboat": "2026-12-02 05:00",
   "sunlight": "2026-12-02 04:00",
-  "telluride": "2026-12-02 03:00",
+  "telluride": "2026-12-02 04:00",
   "vail": "2026-12-02 04:00",
   "winterpark": "2026-12-02 04:00",
   "wolfcreek": "2026-12-02 04:00"
@@ -4328,22 +4314,22 @@
   "I70W083",
   "I70W088"
  ],
- "tomtom_crowd_last": "2026-12-02T00:31:03+00:00",
- "tomtom_flow_last": "2026-12-02T12:31:01+00:00",
- "tomtom_routing_last": "2026-12-02T12:45:58+00:00",
- "tomtom_tiles_last": "2026-12-02T12:45:58+00:00",
+ "tomtom_crowd_last": "2026-12-02T13:04:07+00:00",
+ "tomtom_flow_last": "2026-12-02T13:04:07+00:00",
+ "tomtom_routing_last": "2026-12-02T13:04:07+00:00",
+ "tomtom_tiles_last": "2026-12-02T13:04:07+00:00",
  "tomtom_use": {
   "crowd": {
-   "2026-12": 96
+   "2026-12": 100
   },
   "flow": {
-   "2026-12": 512
+   "2026-12": 528
   },
   "routing": {
-   "2026-12": 612
+   "2026-12": 624
   },
   "tiles": {
-   "2026-12": 4560
+   "2026-12": 4598
   }
  },
  "traffic_model_last": "2026-12-02T10:46:00+00:00",
