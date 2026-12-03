@@ -376,7 +376,7 @@ function usualCard(dk) {
       <td class="small muted" style="text-align:right;white-space:nowrap">${cnt[String(w)]}/${tgt}</td></tr>`; }).join("");
   const conf = Object.values(cnt).reduce((x, y) => x + Math.min(y, tgt), 0) / (5 * tgt);
   const body = `<div style="overflow-x:auto"><table class="mt" style="table-layout:fixed;font-size:12px"><thead><tr><th style="width:36px"></th>${cols.map(i => `<th>${slotTime(i)}</th>`).join("")}<th style="width:30px"></th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="small muted" style="margin:0">Typical days only: holidays and school breaks are kept apart. Dashed = not logged yet; a dashed ring = one missed reading, filled from either side. Today counts as it is logged. A weekday counts once 80% of its ${dk === "to_work" ? "6 to 10 AM" : "3 to 7 PM"} is logged.</p>`;
+    <p class="small muted" style="margin:0">Typical days only: holidays and school breaks are kept apart. Dashed = not logged yet; a dashed ring = one missed reading, filled from either side. A weekday counts once 80% of its ${dk === "to_work" ? "6 to 10 AM" : "3 to 7 PM"} is logged.</p>`;
   return card(`usual-${dk}`, dk === "to_work" ? "Usual week to work" : "Usual week home", `Leaving at · minutes over an empty road · confidence ${Math.round(conf * 100)}%`, body);
 }
 
