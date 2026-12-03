@@ -51,6 +51,7 @@ p, h1, h2, h3, li, .kick { text-wrap: pretty; }
 .chart { position: relative; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid #A3ADB7; padding-top: 22px; }
 .chart .b { flex: 1; min-width: 0; border-radius: 3px 3px 0 0; position: relative; }
 .chart button.b { border: 0; padding: 0; cursor: pointer; }
+.chart button.b::before { content: ""; position: absolute; left: -1px; right: -1px; bottom: 0; height: var(--ch, 74px); }
 .chart .b.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
 .hatch { background-image: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 5px) !important; background-color: transparent !important; }
 .nowline { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); pointer-events: none; }
@@ -247,22 +248,22 @@ function staleBanner() {
 
 // Bars: solid = logged (the trip if you left then), striped = ahead (the road now fading toward the usual day).
 function chart(dk, opts) {
-  const { trip, ahead, now_slot, h = 96, sel = null, whole = false, clickable = false, rush = null, free } = opts;
+  const { trip, ahead, now_slot, h = 96, sel = null, whole = false, clickable = false, rush = null, free, attr = "bar", showNow = false } = opts;
   const [a, b] = whole ? [0, 96] : WIN[dk], n = b - a;
   const vals = []; for (let i = a; i < b; i++) vals.push(trip && trip[i] != null && (now_slot == null || i <= now_slot) ? [trip[i], "log"] : ahead && ahead[i] != null ? [ahead[i], "ahead"] : [null, null]);
   const max = Math.max(6, ...vals.map(v => v[0] || 0)), H = h - 24;
   const bars = vals.map(([v, k], j) => { const i = a + j, t = v == null ? "n" : stale() && k === "log" && i === now_slot ? "n" : tone(v, free), hh = v == null ? 4 : Math.max(3, v / max * H);
     const lab = `${slotLabel(i)}: ${v == null ? "no reading" : `${mins(free + v)}, ${plus(v)}`}${k === "ahead" ? " (forecast)" : k === "log" ? " (logged)" : ""}`;
-    const cls = `b${v == null ? " hatch" : k === "ahead" ? " hatch" : ""}${sel === i ? " sel" : ""}${now_slot === i && !clickable ? " sel" : ""}`;
+    const cls = `b${v == null ? " hatch" : k === "ahead" ? " hatch" : ""}${sel === i ? " sel" : ""}${now_slot === i && (!clickable || (showNow && sel == null)) ? " sel" : ""}`;
     const st = `height:${hh.toFixed(0)}px;background-color:${TONE[t]};color:${v == null ? "#C5CDD5" : TONE[t]}`;
-    return clickable ? `<button type="button" class="${cls}" data-bar="${i}" title="${esc(lab)}" aria-label="${esc(lab)}" style="${st}"></button>` : `<div class="${cls}" title="${esc(lab)}" style="${st}"></div>`; });
+    return clickable ? `<button type="button" class="${cls}" data-${attr}="${attr === "pbar" ? dk + "|" : ""}${i}" title="${esc(lab)}" aria-label="${esc(lab)}" style="${st}"></button>` : `<div class="${cls}" title="${esc(lab)}" style="${st}"></div>`; });
   const pos = i => ((i - a + 0.5) / n * 100).toFixed(2);
   let over = "";
   if (rush && rush[1] >= a && rush[0] < b) { const s0 = Math.max(a, rush[0]), s1 = Math.min(b - 1, rush[1]);
     over += `<div class="rushband" style="left:${((s0 - a) / n * 100).toFixed(2)}%;width:${((s1 - s0 + 1) / n * 100).toFixed(2)}%"></div><span style="position:absolute;left:${(((s0 + s1 + 1) / 2 - a) / n * 100).toFixed(2)}%;top:0;transform:translateX(-50%);font-size:11px;color:var(--ambert)">rush</span>`; }
-  if (now_slot != null && now_slot >= a && now_slot < b && !clickable) over += `<div class="nowline" style="left:${pos(now_slot)}%"></div><span class="nowlab" style="left:${pos(now_slot)}%">Now</span>`;
+  if (now_slot != null && now_slot >= a && now_slot < b && (!clickable || showNow)) over += `<div class="nowline" style="left:${pos(now_slot)}%"></div><span class="nowlab" style="left:${pos(now_slot)}%">Now</span>`;
   const ticks = []; for (let i = a; i < b; i++) if (i % (whole ? 12 : 4) === 0) ticks.push(`<span style="left:${pos(i)}%">${slotLabel(i, true)}</span>`);
-  return `<div class="chart" style="height:${h}px">${over}${bars.join("")}</div><div class="axis">${ticks.join("")}</div>`;
+  return `<div class="chart" style="height:${h}px;--ch:${h - 22}px">${over}${bars.join("")}</div><div class="axis">${ticks.join("")}</div>`;
 }
 
 function plannerCard(dk) {
@@ -289,15 +290,19 @@ function plannerCard(dk) {
     const bb = dk === "to_work" ? p.before : (p.after || p.before);
     if (bb) s2 = [dk === "to_work" ? "Beat it by" : "Quieter at", slotTime(bb[0]), `<span class="${tone(bb[1], free)}">${mins(free + (bb[1] || 0))}, ${plus(bb[1])}</span>`];
   }
+  // Dec 3 (Ian): every bar can be tapped, as on the ski page; the first figure shows that time.
+  const ps = UI.psel && UI.psel[dk] != null ? UI.psel[dk] : null, pv = ps == null ? null : (t.trip && t.trip[ps] != null && (ns == null || ps <= ns) ? [t.trip[ps], "logged"] : t.ahead && t.ahead[ps] != null ? [t.ahead[ps], "forecast"] : [null, ""]);
+  const first = ps == null ? `<div><div class="kick">Now${ns != null ? " " + slotTime(ns) : ""}</div><div class="v">${mins(n.minutes)}</div><div class="small ${stale() ? "n" : tone(n.delay_min, n.free_min)}">${stale() ? "old reading" : plus(n.delay_min)}</div></div>`
+    : `<div><div class="kick">At ${slotTime(ps)}</div><div class="v">${pv[0] == null ? "–" : mins(free + pv[0])}</div><div class="small ${pv[0] == null ? "n" : tone(pv[0], free)}">${pv[0] == null ? "no reading" : `${plus(pv[0])}, ${pv[1]}`}</div></div>`;
   const st = `<div class="stats">
-    <div><div class="kick">Now${ns != null ? " " + slotTime(ns) : ""}</div><div class="v">${mins(n.minutes)}</div><div class="small ${stale() ? "n" : tone(n.delay_min, n.free_min)}">${stale() ? "old reading" : plus(n.delay_min)}</div></div>
+    ${first}
     <div><div class="kick">${s2[0] === "–" ? (dk === "to_work" ? "Beat it by" : "Quieter at") : s2[0]}</div><div class="v">${s2[1] || "–"}</div><div class="small">${s2[2]}</div></div>
     <div><div class="kick">Worst</div><div class="v">${s3[1] || "–"}</div><div class="small">${s3[2]}</div></div></div>`;
   const tmr = D.week[0], tp = tmr && tmr.dirs[dk].plan;
   const tomorrow = tmr ? `${dayName(tmr.date).split(",")[0]}: ${tp ? (tp.rush ? (dk === "to_work" ? `leave by ${tp.before ? slotTime(tp.before[0]) : "early"}` : `after ${tp.after ? slotTime(tp.after[0]) : "–"}`) : "no rush expected") : "a forecast once a usual weekday is logged"}` : "";
-  const body = `${st}${chart(dk, { trip: t.trip, ahead: t.ahead, now_slot: ns, h: isPhone() ? 96 : 120, whole, rush: p && p.rush, free })}
+  const body = `${st}${chart(dk, { trip: t.trip, ahead: t.ahead, now_slot: ns, h: isPhone() ? 96 : 120, whole, rush: p && p.rush, free, clickable: true, attr: "pbar", showNow: true, sel: ps })}
     <p class="small muted row" style="gap:8px;margin:0">${info("Each bar is the trip if you left then, read section by section at the time you'd reach it. Solid = logged, striped = forecast: the road now fading toward the usual day (by weekday once there is one). Green under 12% over an empty road, amber 12 to 30%, red over 30%.")}
-      <span style="flex:1">${esc(tomorrow)}</span><button type="button" class="ibtn" data-whole="${dk}" style="min-height:32px;padding:0 10px;font-size:12px">${whole ? "Window" : "Whole day"}</button></p>`;
+      <span style="flex:1">${ps == null ? "Tap any bar to see that time. " : `${slotLabel(ps)} selected; tap it again for now. `}${esc(tomorrow)}</span><button type="button" class="ibtn" data-whole="${dk}" style="min-height:32px;padding:0 10px;font-size:12px">${whole ? "Window" : "Whole day"}</button></p>`;
   return card(`plan-${dk}`, head, esc(sub), body);
 }
 
@@ -475,7 +480,8 @@ function bind() {
   document.querySelectorAll("[data-hdir]").forEach(b => b.onclick = () => { UI.hdir = b.dataset.hdir; UI.hsel = null; render(); });
   document.querySelectorAll("[data-hday]").forEach(b => b.onclick = () => { if (!b.dataset.hday) return; UI.hday = b.dataset.hday; UI.hsel = null; render(); });
   document.querySelectorAll("[data-whole]").forEach(b => b.onclick = () => { UI.whole[b.dataset.whole] = !UI.whole[b.dataset.whole]; UI.tab === "history" ? fillHistory() : render(); });
-  document.querySelectorAll("[data-bar]").forEach(b => b.onclick = () => { UI.hsel = +b.dataset.bar; fillHistory(); });
+  document.querySelectorAll("[data-bar]").forEach(b => b.onclick = () => { UI.hsel = UI.hsel === +b.dataset.bar ? null : +b.dataset.bar; fillHistory(); });
+  document.querySelectorAll("[data-pbar]").forEach(b => b.onclick = () => { const [dk, i] = b.dataset.pbar.split("|"); UI.psel = UI.psel || {}; UI.psel[dk] = UI.psel[dk] === +i ? null : +i; const y = b.getBoundingClientRect().top; render(); const nb = document.querySelector(`[data-pbar="${dk}|${i}"]`); if (nb) scrollBy(0, nb.getBoundingClientRect().top - y); });
   document.querySelectorAll("[data-tog]").forEach(b => b.onclick = () => { const id = b.dataset.tog; UI.closed[id] = !UI.closed[id];
     const c = $("c-" + id); c.classList.toggle("closed", !!UI.closed[id]); b.setAttribute("aria-expanded", UI.closed[id] ? "false" : "true"); if (id === "map" && !UI.closed[id]) drawMap(); });
   const hd = $("hdate"); if (hd) hd.onchange = () => { if (hd.value) { UI.hday = hd.value; UI.hsel = null; render(); } };
