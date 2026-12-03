@@ -903,10 +903,14 @@ function loadLeaflet() {
     const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"; s.onload = ok; s.onerror = no; document.head.append(s); });
   return LEAFLET;
 }
+// Only the latest draw goes ahead (two renders close together would both draw into one box, which Leaflet refuses).
+let MAPGEN = 0;
 async function drawRealMap() {
-  const box = $("realmap"); if (LMAP) { LMAP.remove(); LMAP = null; } if (!box) return;
-  try { await loadLeaflet(); } catch (e) { box.innerHTML = `<p class="small muted" style="padding:16px">The map couldn't load. The line map has the same information.</p>`; return; }
-  if (!$("realmap")) return;
+  const gen = ++MAPGEN, box = $("realmap"); if (LMAP) { LMAP.remove(); LMAP = null; } if (!box) return;
+  try { await loadLeaflet(); } catch (e) { if (gen === MAPGEN && $("realmap")) $("realmap").innerHTML = `<p class="small muted" style="padding:16px">The map couldn't load. The line map has the same information.</p>`; return; }
+  if (gen !== MAPGEN || !$("realmap")) return;
+  if (LMAP) { LMAP.remove(); LMAP = null; }
+  { const el = $("realmap"); if (el._leaflet_id) { el._leaflet_id = undefined; el.innerHTML = ""; } }
   const dir = curDir(), G = GEO, touchy = matchMedia("(pointer: coarse)").matches;
   LMAP = L.map("realmap", { scrollWheelZoom: false, dragging: !touchy, tap: false, zoomControl: true, attributionControl: true });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 13, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(LMAP);
