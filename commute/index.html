@@ -362,16 +362,22 @@ function mapCard() {
   return card("map", "Route", `${D.route.dirs[dk].km.toFixed(1)} km by I-25, US 36 and Foothills, lines stop short of each end, tap a road for its card`, body);
 }
 let LMAP = null, LEAF = null;
-function leaflet() {
+// Named so it isn't overwritten: Leaflet 1.9 puts its own "leaflet" object on window when it loads, which broke every redraw.
+function loadLeafletLib() {
   if (LEAF) return LEAF;
   LEAF = new Promise((ok, no) => { const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"; document.head.append(c);
     const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"; s.onload = ok; s.onerror = no; document.head.append(s); });
   return LEAF;
 }
+// Dec 3 (Ian: the map broke on any click): two renders close together both drew into the same box, and Leaflet
+// refuses a box it already holds. Only the latest draw goes ahead, and it clears whatever map the box still holds.
+let MAPGEN = 0;
 async function drawMap() {
-  const box = $("map"); if (LMAP) { LMAP.remove(); LMAP = null; } if (!box || UI.closed.map) return;
-  try { await leaflet(); } catch (e) { box.innerHTML = `<p class="small muted" style="padding:16px">The map couldn't load. The strip above has the same roads.</p>`; return; }
-  if (!$("map")) return;
+  const gen = ++MAPGEN, box = $("map"); if (LMAP) { LMAP.remove(); LMAP = null; } if (!box || UI.closed.map) return;
+  try { await loadLeafletLib(); } catch (e) { if (gen === MAPGEN && $("map")) $("map").innerHTML = `<p class="small muted" style="padding:16px">The map couldn't load. The strip above has the same roads.</p>`; return; }
+  if (gen !== MAPGEN || !$("map")) return;
+  if (LMAP) { LMAP.remove(); LMAP = null; }
+  const el = $("map"); if (el._leaflet_id) { el._leaflet_id = undefined; el.innerHTML = ""; }
   const dk = UI.mapDir || curDir(), touchy = matchMedia("(pointer: coarse)").matches;
   LMAP = L.map("map", { scrollWheelZoom: false, dragging: !touchy, tap: false, zoomControl: true, attributionControl: true });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 16, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(LMAP);
