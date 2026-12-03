@@ -95,6 +95,8 @@ nav.bottom a.on { color: var(--accent); font-weight: 600; }
 /* bars */
 .bars { display: flex; align-items: flex-end; gap: 3px; border-bottom: 1px solid #A3ADB7; position: relative; }
 .bars i { flex: 1; border-radius: 3px 3px 0 0; display: block; min-height: 3px; }
+.bars i[data-h], .bars i[data-hh] { position: relative; cursor: pointer; }
+.bars i[data-h]::before, .bars i[data-hh]::before { content: ""; position: absolute; left: -2px; right: -2px; bottom: 0; height: var(--bh, 70px); }
 .hatch { background-image: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 5px) !important; background-color: transparent !important; }
 .axis { position: relative; height: 18px; margin-top: -6px; font-size: 12px; color: var(--ink2); white-space: nowrap; }
 .axis span { position: absolute; transform: translateX(-50%); } .axis span:first-child { transform: none; } .axis span:last-child { transform: translateX(-100%); }
