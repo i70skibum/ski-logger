@@ -10,7 +10,7 @@ print(out, len(html))
 
 # Commute page in the same light system: generated from the live commute/index.html, so it keeps its data and logic.
 import re
-c = open(os.path.join(here, '..', 'commute', 'index.html'), encoding='utf-8').read()
+c = open(os.path.join(here, '..', 'dark', 'commute', 'index.html'), encoding='utf-8').read()
 CMAP = {'#9FB2C1': '#4B5966', '#EAF1F6': '@INK@', '#7FD1FF': '#1F5FA8', '#22364A': '#CBD3DB', '#FFC566': '#8F5A00', '#C9D6E0': '#2C3A47',
         '#5BE3A1': '#1E7B45', '#13283A': '#FFFFFF', '#0E1A24': '@BG@', '#FF8A7F': '#B42318', '#2B5573': '#CBD3DB', '#3A5266': '#A3ADB7',
         '#15232F': '#FFFFFF', '#F5B841': '#C97F00', '#2C4459': '#C5CDD5', '#3DD68C': '#2E9D5B', '#E8584A': '#D7372A', '#0B1520': '#F3F5F7',

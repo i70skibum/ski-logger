@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E1A24">
+<meta name="theme-color" content="#F3F5F7">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Commute">
 <title>Commute</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root { --bg:#0E1A24; --card:#15232F; --card2:#13283A; --line:#22364A; --ink:#EAF1F6; --ink2:#9FB2C1; --ink3:#C9D6E0; --accent:#7FD1FF;
-  --good:#3DD68C; --goodt:#5BE3A1; --amber:#F5B841; --ambert:#FFC566; --red:#E8584A; --redt:#FF8A7F; --grey:#5C6F80; }
+:root { --bg:#F3F5F7; --card:#FFFFFF; --card2:#FFFFFF; --line:#CBD3DB; --ink:#0E1A24; --ink2:#4B5966; --ink3:#2C3A47; --accent:#1F5FA8;
+  --good:#2E9D5B; --goodt:#1E7B45; --amber:#C97F00; --ambert:#8F5A00; --red:#D7372A; --redt:#B42318; --grey:#A3ADB7; }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 Inter, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
-a { color: var(--accent); text-decoration: none; } a:hover { color: #B5E6FF; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 "IBM Plex Sans", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+a { color: var(--accent); text-decoration: none; } a:hover { color: #123F73; }
 button, input { font: inherit; color: inherit; }
 p, h1, h2, h3, li, .kick { text-wrap: pretty; }
-.sg { font-family: "Space Grotesk", Inter, sans-serif; }
+.sg { font-family: "IBM Plex Sans", sans-serif; }
 .kick { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); }
 .muted { color: var(--ink2); } .small { font-size: 12px; }
 .g { color: var(--goodt); } .a { color: var(--ambert); } .r { color: var(--redt); } .n { color: var(--ink2); }
@@ -28,27 +28,27 @@ p, h1, h2, h3, li, .kick { text-wrap: pretty; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .hd { display: flex; align-items: flex-start; gap: 12px; }
 .hd .tt { flex: 1; min-width: 0; }
-.hd h2 { margin: 0; font: 600 20px/1.25 "Space Grotesk", Inter, sans-serif; }
+.hd h2 { margin: 0; font: 600 20px/1.25 "IBM Plex Sans", sans-serif; }
 .hd .sub { font-size: 12px; color: var(--ink2); margin-top: 2px; }
 .tog { all: unset; display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: 0; cursor: pointer; }
 .tog:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
 .pip { flex: none; margin-top: 11.5px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-.closed .pip { background: #2C4459; }
+.closed .pip { background: #C5CDD5; }
 .closed > .bd { display: none; }
 .bd { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.seg { display: grid; gap: 4px; padding: 4px; border-radius: 14px; background: #0B1620; border: 1px solid var(--line); }
+.seg { display: grid; gap: 4px; padding: 4px; border-radius: 14px; background: #F3F5F7; border: 1px solid var(--line); }
 .seg button { min-height: 40px; border-radius: 10px; border: 0; background: none; color: var(--ink2); font-weight: 600; cursor: pointer; padding: 0 12px; }
-.seg button.on { background: #1E3446; color: var(--ink); }
+.seg button.on { background: #EEF1F4; color: var(--ink); }
 .seg.sm button { min-height: 32px; font-size: 12px; }
 .ibtn { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; cursor: pointer; }
 .ibtn[disabled] { opacity: .4; cursor: default; }
-.info { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #2C4459; color: var(--accent); font-size: 11px; flex: none; cursor: help; background: none; padding: 0; }
-.chip { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; border: 1px solid #2C4459; font-size: 11px; color: var(--ink3); max-width: 100%; }
-.chip.ev { border-color: #5A4520; color: var(--ambert); } .chip.hol { border-color: #2B5573; color: var(--accent); }
-.big { font: 600 40px/1 "Space Grotesk", Inter, sans-serif; }
+.info { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #C5CDD5; color: var(--accent); font-size: 11px; flex: none; cursor: help; background: none; padding: 0; }
+.chip { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; border: 1px solid #C5CDD5; font-size: 11px; color: var(--ink3); max-width: 100%; }
+.chip.ev { border-color: #F2D9A6; color: var(--ambert); } .chip.hol { border-color: #CBD3DB; color: var(--accent); }
+.big { font: 600 40px/1 "IBM Plex Sans", sans-serif; }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.stats .v { font: 600 20px/1.2 "Space Grotesk", Inter, sans-serif; }
-.chart { position: relative; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid #3A5266; padding-top: 22px; }
+.stats .v { font: 600 20px/1.2 "IBM Plex Sans", sans-serif; }
+.chart { position: relative; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid #A3ADB7; padding-top: 22px; }
 .chart .b { flex: 1; min-width: 0; border-radius: 3px 3px 0 0; position: relative; }
 .chart button.b { border: 0; padding: 0; cursor: pointer; }
 .chart .b.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -67,30 +67,38 @@ table.mt { border-collapse: collapse; width: 100%; }
 .mt td, .mt th { padding: 8px 6px; border-top: 1px solid var(--line); text-align: left; vertical-align: middle; }
 .mt th { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); border-top: 0; }
 .cell { height: 22px; border-radius: 5px; display: flex; align-items: center; justify-content: center; color: var(--bg); font-size: 10px; font-weight: 700; }
-.cell.empty { border: 1px dashed #2C4459; }
+.cell.empty { border: 1px dashed #C5CDD5; }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 20px; align-items: stretch; }
 .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px; align-items: stretch; }
 .wk { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 10px; padding: 10px 0; border-top: 1px solid var(--line); }
 .coming li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 2px 10px; padding: 8px 0; border-top: 1px solid var(--line); }
-#map { height: 340px; border-radius: 14px; overflow: hidden; background: #0B1520; }
+#map { height: 340px; border-radius: 14px; overflow: hidden; background: #F3F5F7; }
 @media (min-width: 900px) { #c-map .bd { flex: 1; } #map { flex: 1; min-height: 260px; height: auto; } }
 .darktiles { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.4); }
-.leaflet-container { font-family: Inter, sans-serif; background: #0B1520; }
-.leaflet-tooltip.pinlab { background: #15232F; color: #EAF1F6; border: 1px solid #3A5266; border-radius: 10px; font-weight: 600; box-shadow: none; }
+.leaflet-container { font-family: "IBM Plex Sans", sans-serif; background: #F3F5F7; }
+.leaflet-tooltip.pinlab { background: #FFFFFF; color: #0E1A24; border: 1px solid #A3ADB7; border-radius: 10px; font-weight: 600; box-shadow: none; }
 .leaflet-tooltip.pinlab::before { display: none; }
-.leaflet-tooltip.tipL { max-width: 260px; padding: 10px 12px; border-radius: 12px; background: #0B1520; border: 1px solid #2B5573; color: var(--ink); font: 12px/1.4 Inter, sans-serif; white-space: normal; width: max-content; }
+.leaflet-tooltip.tipL { max-width: 260px; padding: 10px 12px; border-radius: 12px; background: #F3F5F7; border: 1px solid #CBD3DB; color: var(--ink); font: 12px/1.4 "IBM Plex Sans", sans-serif; white-space: normal; width: max-content; }
 .leaflet-tooltip.tipL::before { display: none; }
-.banner { border: 1px solid #5A4520; background: #2A2212; color: var(--ambert); border-radius: 14px; padding: 10px 12px; font-size: 13px; }
+.banner { border: 1px solid #F2D9A6; background: #FFF7E8; color: var(--ambert); border-radius: 14px; padding: 10px 12px; font-size: 13px; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 /* Dashboards switch (Nov 30): the same two links lead the header on the ski page and the commute page. */
 .apps { display: flex; align-items: center; }
-.apps a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; font: 700 14px "Space Grotesk", Inter, sans-serif; letter-spacing: .16em; color: var(--ink2); text-decoration: none; }
-.apps a:first-child { padding-left: 0; } .apps a + a { border-left: 1px solid #2C4459; }
+.apps a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; font: 700 14px "IBM Plex Sans", sans-serif; letter-spacing: .16em; color: var(--ink2); text-decoration: none; }
+.apps a:first-child { padding-left: 0; } .apps a + a { border-left: 1px solid #C5CDD5; }
 .apps a[aria-current="page"] { color: var(--ink); } .apps a:not([aria-current]):hover { color: var(--accent); }
 @media (min-width: 900px) { .apps a { font-size: 18px; } }
-input[type=date] { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: #0B1620; color: var(--ink); font-weight: 600; padding: 0 12px; color-scheme: dark; width: 100%; }
+input[type=date] { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: #F3F5F7; color: var(--ink); font-weight: 600; padding: 0 12px; color-scheme: dark; width: 100%; }
 @media (min-width: 900px) { .wrap { padding: 28px 32px 48px; gap: 20px; } .card { padding: 20px; } .phone-only { display: none !important; } }
 @media (max-width: 899px) { .desk-only { display: none !important; } }
+
+.kick { font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink2); }
+.card { border-radius: 12px; } .chip { border-radius: 4px; }
+.apps a { font: 600 19px "IBM Plex Sans", sans-serif; letter-spacing: 0; color: #7A8794; text-transform: none; } .apps a + a { border-left: 0; } .apps a[aria-current="page"] { color: var(--ink); }
+.seg, .pills { border-radius: 8px; } .seg button, .pill { border-radius: 6px; }
+.darktiles { filter: none !important; } .leaflet-container { background: #F3F5F7; }
+th { letter-spacing: 0 !important; text-transform: none !important; }
+:focus-visible { outline: 2px solid #2F80D1; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -114,7 +122,7 @@ const WHERE = { to_work: "to work", to_home: "home" };
 const WIN = { to_work: [20, 41], to_home: [56, 79] };          // planner windows in 15-minute slots, as the logger's
 const GRID = { to_work: [24, 26, 28, 30, 32, 34, 36, 38], to_home: [60, 62, 64, 66, 68, 70, 72, 74] };
 const RUSH_MIN = 2, RUSH_SHARE = 0.5, STALE_MIN = 45;
-const TONE = { g: "#3DD68C", a: "#F5B841", r: "#E8584A", n: "#5C6F80" };
+const TONE = { g: "#2E9D5B", a: "#C97F00", r: "#D7372A", n: "#A3ADB7" };
 const DOW = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 let D = null, ERR = null;
 const UI = { tab: (location.hash || "#today").slice(1) === "history" ? "history" : "today", dir: null, whole: {}, closed: {}, hday: null, hdir: null, hsel: null, mapDir: null };
@@ -187,8 +195,8 @@ function card(id, title, sub, body, extra = "") {
     <div class="bd">${body}</div></section>`;
 }
 function header(tab) {
-  const t = D ? `Denver ⇄ Boulder · updated ${clock(D.now.at)}` : "";
-  return `<div class="top"><div class="row" style="gap:20px;flex-wrap:wrap"><div><nav class="apps" aria-label="Dashboards"><a href="${SKI}">SKI DAY</a><a href="#today" aria-current="page">COMMUTE</a></nav>
+  const t = D ? `Denver ⇄ Boulder, updated ${clock(D.now.at)}` : "";
+  return `<div class="top"><div class="row" style="gap:20px;flex-wrap:wrap"><div><nav class="apps" aria-label="Dashboards"><a href="${SKI}">Ski Day</a><a href="#today" aria-current="page">Commute</a></nav>
     <div class="small muted">${esc(t)}</div></div>
     <div class="seg desk-only" role="tablist" style="grid-template-columns:120px 120px">${["today", "history"].map(x => `<button type="button" role="tab" data-tab="${x}" class="${tab === x ? "on" : ""}" aria-selected="${tab === x}">${x === "today" ? "Today" : "History"}</button>`).join("")}</div></div>
 </div>
@@ -229,7 +237,7 @@ function nowBlock(dk) {
   return `<div style="display:flex;flex-direction:column;gap:4px">
     <div class="kick">${dk === "to_work" ? "To work" : "Home"}</div>
     <div class="row" style="align-items:baseline;gap:10px"><span class="big">${mins(n.minutes)}</span><span class="muted">arrive ${arrive}</span></div>
-    <div style="font-size:13px"><span class="${tn}" style="font-weight:600">${n.delay_min >= 0.5 ? `+${Math.round(n.delay_min)} min` : "Clear"}</span> <span class="muted">over an empty road (${Math.round(n.free_min)} min) · </span>${vs}</div>
+    <div style="font-size:13px"><span class="${tn}" style="font-weight:600">${n.delay_min >= 0.5 ? `+${Math.round(n.delay_min)} min` : "Clear"}</span> <span class="muted">over an empty road (${Math.round(n.free_min)} min), </span>${vs}</div>
     <div class="small muted row" style="gap:8px">${info("TomTom's empty road is this route at the speed limits with no stops. Time at lights and on ramps isn't in it, so a real drive on a clear road runs a few minutes longer (about 3 by Google's count on Nov 30).")}Empty road = TomTom's time at the speed limits, no stops</div>
   </div>`;
 }
@@ -246,7 +254,7 @@ function chart(dk, opts) {
   const bars = vals.map(([v, k], j) => { const i = a + j, t = v == null ? "n" : stale() && k === "log" && i === now_slot ? "n" : tone(v, free), hh = v == null ? 4 : Math.max(3, v / max * H);
     const lab = `${slotLabel(i)}: ${v == null ? "no reading" : `${mins(free + v)}, ${plus(v)}`}${k === "ahead" ? " (forecast)" : k === "log" ? " (logged)" : ""}`;
     const cls = `b${v == null ? " hatch" : k === "ahead" ? " hatch" : ""}${sel === i ? " sel" : ""}${now_slot === i && !clickable ? " sel" : ""}`;
-    const st = `height:${hh.toFixed(0)}px;background-color:${TONE[t]};color:${v == null ? "#2C4459" : TONE[t]}`;
+    const st = `height:${hh.toFixed(0)}px;background-color:${TONE[t]};color:${v == null ? "#C5CDD5" : TONE[t]}`;
     return clickable ? `<button type="button" class="${cls}" data-bar="${i}" title="${esc(lab)}" aria-label="${esc(lab)}" style="${st}"></button>` : `<div class="${cls}" title="${esc(lab)}" style="${st}"></div>`; });
   const pos = i => ((i - a + 0.5) / n * 100).toFixed(2);
   let over = "";
@@ -267,15 +275,15 @@ function plannerCard(dk) {
     sub = usualTxt;
   } else {
     const [pk, pv] = p.worst, past = ns != null && ns > (p.rush ? p.rush[1] : pk), inRush = p.rush && ns != null && ns >= p.rush[0] && ns <= p.rush[1];
-    if (!p.rush) { head = past ? "No rush in this window" : "No rush expected"; sub = `worst ${plus(pv)} at ${slotTime(pk)} · ${past ? "logged" : usualTxt}`; }
+    if (!p.rush) { head = past ? "No rush in this window" : "No rush expected"; sub = `worst ${plus(pv)} at ${slotTime(pk)}, ${past ? "logged" : usualTxt}`; }
     else if (dk === "to_work") {
       const by = p.before ? slotTime(p.before[0]) : null;
       head = inRush ? `In the rush now; it eases about ${p.after ? slotTime(p.after[0]) : "later"}` : past ? (by ? `Leaving by <span style="color:var(--accent)">${by}</span> beat the rush` : "The rush started early") : (by ? `Leave by <span style="color:var(--accent)">${by}</span> to beat the rush` : "The rush starts at the top of the window");
-      sub = `rush ${slotTime(p.rush[0])} to ${slotTime(p.rush[1])} · worst ${plus(pv)} at ${slotTime(pk)} · ${past ? "logged" : usualTxt}`;
+      sub = `rush ${slotTime(p.rush[0])} to ${slotTime(p.rush[1])}, worst ${plus(pv)} at ${slotTime(pk)}, ${past ? "logged" : usualTxt}`;
     } else {
       const aft = p.after ? slotTime(p.after[0]) : null, bef = p.before ? slotTime(p.before[0]) : null;
       head = inRush ? `In the rush now; quieter after ${aft || "later"}` : past ? `Quieter after <span style="color:var(--accent)">${aft || "–"}</span>` : `Head home ${bef ? `before <span style="color:var(--accent)">${bef}</span> or ` : ""}after <span style="color:var(--accent)">${aft || "–"}</span>`;
-      sub = `rush ${slotTime(p.rush[0])} to ${slotTime(p.rush[1])} · worst ${plus(pv)} at ${slotTime(pk)} · ${past ? "logged" : usualTxt}`;
+      sub = `rush ${slotTime(p.rush[0])} to ${slotTime(p.rush[1])}, worst ${plus(pv)} at ${slotTime(pk)}, ${past ? "logged" : usualTxt}`;
     }
     const w = p.worst; s3 = ["Worst", slotTime(w[0]), `<span class="${tone(w[1], free)}">${mins(free + w[1])}, ${plus(w[1])}</span>`];
     const bb = dk === "to_work" ? p.before : (p.after || p.before);
@@ -312,20 +320,41 @@ function weekCard(desk) {
     <div>${D.week.map(w => `<div class="wk"><div><div style="font-weight:600">${dayName(w.date).split(",")[0]}</div><div class="small muted">${dayName(w.date).split(", ")[1]}</div></div><div class="row" style="gap:6px;flex-wrap:wrap;align-self:center">${chips(w)}</div></div>`).join("")}</div>`;
   else if (desk) rows = `<div style="overflow-x:auto"><table class="mt" style="font-size:13px"><thead><tr><th>Day</th><th>To work</th><th>Worst</th><th>Home</th><th>Worst</th><th>What's on</th></tr></thead><tbody>${D.week.map(w => `<tr><td style="font-weight:600;white-space:nowrap">${dayName(w.date)}</td><td>${cell(w, "to_work")}</td><td>${worst(w, "to_work")}</td><td>${cell(w, "to_home")}</td><td>${worst(w, "to_home")}</td><td><div class="row" style="gap:6px;flex-wrap:wrap">${chips(w)}</div></td></tr>`).join("")}</tbody></table></div>`;
   else rows = `<div>${D.week.map(w => `<div class="wk"><div style="grid-row:span 2"><div style="font-weight:600">${dayName(w.date).split(",")[0]}</div><div class="small muted">${dayName(w.date).split(", ")[1]}</div></div>
-      <div style="font-size:13px">To work ${cell(w, "to_work")} · home ${cell(w, "to_home")}</div><div class="row" style="gap:6px;flex-wrap:wrap">${chips(w)}</div></div>`).join("")}</div>`;
+      <div style="font-size:13px">To work ${cell(w, "to_work")}, home ${cell(w, "to_home")}</div><div class="row" style="gap:6px;flex-wrap:wrap">${chips(w)}</div></div>`).join("")}</div>`;
   const fmtR = c => c.from === c.to ? dayName(c.from).replace(/^\w+, /, "") : `${dayName(c.from).replace(/^\w+, /, "")} to ${dayName(c.to).replace(/^\w+, /, "")}`;
   const coming = `<div><div class="kick" style="margin-bottom:4px">Coming up</div><ul class="coming" style="list-style:none;margin:0;padding:0">${(D.coming || []).filter(c => c.kind === "event" || (new Date(c.from + "T12:00:00Z") - new Date(D.today.date + "T12:00:00Z")) / 864e5 <= 60).slice(0, 10).map(c => `<li><span style="font-weight:600;font-size:13px">${fmtR(c)}</span><span style="font-size:13px">${esc(c.what)}</span></li>`).join("") || `<li><span class="muted">Nothing marked</span></li>`}</ul></div>`;
-  const eff = D.events.effects, effTxt = Object.entries(eff).map(([k, v]) => `${({ rockies: "Rockies", avalanche: "Avalanche", nuggets: "Nuggets", broncos: "Broncos", cu_football: "CU football", cu_mbb: "CU basketball" })[k]}: ${v.extra_min != null ? `+${v.extra_min} min` : `${v.days} of ${D.events.min_days}`}`).join(" · ");
+  const eff = D.events.effects, effTxt = Object.entries(eff).map(([k, v]) => `${({ rockies: "Rockies", avalanche: "Avalanche", nuggets: "Nuggets", broncos: "Broncos", cu_football: "CU football", cu_mbb: "CU basketball" })[k]}: ${v.extra_min != null ? `+${v.extra_min} min` : `${v.days} of ${D.events.min_days}`}`).join(", ");
   const foot = `<p class="small muted row" style="gap:8px;margin:0">${info("Holidays by rule and school breaks (DPS, Jeffco, CU Boulder and Boulder Valley) from the same calendar as the ski side. Games from the official schedules: Rockies at Coors Field, Nuggets and Avalanche at Ball Arena, Broncos at Empower Field, CU football and men's basketball in Boulder. Each kind is flagged first and gets its own measured effect on the drive home once " + D.events.min_days + " workdays with one are logged. " + effTxt)}Games are flagged until a few are logged; then each kind gets its own measured effect.</p>`;
   const sub = basis ? `Best time to leave each workday, from the ${basis}, with what's on` : "Best time to leave each workday, once a usual weekday is logged; what's on already shows";
   const body = desk ? `<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:28px;align-items:start"><div>${rows}</div>${coming}</div>${foot}` : `${rows}${coming}${foot}`;
   return card("week", "Week ahead", sub, body);
 }
 
+
+function accCard(desk) {
+  const A = D.accuracy; if (!A) return "";
+  const NM = { to_work: "To work, 5 to 10 AM", to_home: "Home, 2 to 8 PM" };
+  const anyG = DIRS.some(dk => (A.by_dir[dk] || {}).graded);
+  const col = dk => { const x = A.by_dir[dk] || { graded: 0, days: [], pending: [] };
+    if (!x.graded) return `<div style="display:flex;flex-direction:column;gap:8px;min-width:0"><div style="font-size:14px;color:var(--ink2)">${NM[dk]}</div><div style="font-size:20px;font-weight:600">No graded days yet</div><div class="small muted">${x.pending.length ? `Saved for ${x.pending.map(d => dayName(d)).join(", ")}; graded once the drive is logged.` : "The next workday's forecast is saved before its rush, then graded once the drive is logged."}</div></div>`;
+    const ds = x.days.slice().reverse(), last = x.days[0];
+    const dots = ds.map(d => `<div style="display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0" title="${esc(dayName(d.date))}: said worst +${d.pred_worst[1]} min at ${slotLabel(d.pred_worst[0])}, logged +${d.worst[1]} min at ${slotLabel(d.worst[0])}"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:600;color:#fff;background:${d.hit ? "#2E9D5B" : "#C97F00"}">${d.hit ? "✓" : "✗"}</span><span style="font-size:11px;color:var(--ink2);white-space:nowrap">${desk ? dayName(d.date).replace(/^(\w+), \w+ (\d+)$/, "$1 $2") : +d.date.slice(8)}</span></div>`).join("");
+    return `<div style="display:flex;flex-direction:column;gap:12px;min-width:0"><div style="font-size:14px;color:var(--ink2)">${NM[dk]}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div style="font-size:30px;font-weight:600;line-height:1.1">${x.mean_off_min != null ? x.mean_off_min.toFixed(1) + " min" : "n/a"}</div><div class="small muted">off on average, hour by hour</div></div>
+      <div><div style="font-size:30px;font-weight:600;line-height:1.1">${x.hits} of ${x.avg_of}</div><div class="small muted">rushes caught</div></div></div>
+      <div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px">${dots}</div>
+      <p style="margin:0;font-size:13px">${esc(dayName(last.date))}: said worst +${last.pred_worst[1]} min at ${slotLabel(last.pred_worst[0])}, logged +${last.worst[1]} min at ${slotLabel(last.worst[0])}. ${last.hit ? "Rush caught." : "Missed."}</p></div>`; };
+  const sep = desk ? "padding-left:28px;border-left:1px solid var(--line)" : "padding-top:16px;border-top:1px solid var(--line)";
+  const n = Math.max(...DIRS.map(dk => (A.by_dir[dk] || {}).avg_of || 0));
+  const sub = anyG ? `Last ${n} graded workday${n === 1 ? "" : "s"}. Each forecast is saved before its rush starts, then checked against the logged drive.` : "Each forecast is saved before its rush starts, then checked against the logged drive. Grading started Dec 2.";
+  const body = `<div style="display:grid;grid-template-columns:${desk ? "minmax(0,1fr) minmax(0,1fr)" : "minmax(0,1fr)"};gap:${desk ? 28 : 18}px">${col("to_work")}<div style="${sep};min-width:0">${col("to_home")}</div></div>
+    <p class="small muted" style="margin:0">Caught means the logged worst moment fell inside the forecast rush, give or take 15 minutes, or both said no rush. Off is the average gap between forecast and logged minutes, every 15 minutes across the window. How many days back each hour is in the usual-week cards.</p>`;
+  return card("acc", "How the forecast did", sub, body);
+}
 function mapCard() {
   const dk = UI.mapDir || curDir();
   const body = `${dirSwitch("mapdir", dk, "sm")}<div id="map" role="img" aria-label="Map of the commute route colored by delay"></div>`;
-  return card("map", "Route", `${D.route.dirs[dk].km.toFixed(1)} km by I-25, US 36 and Foothills · lines stop short of each end · tap a road for its card`, body);
+  return card("map", "Route", `${D.route.dirs[dk].km.toFixed(1)} km by I-25, US 36 and Foothills, lines stop short of each end, tap a road for its card`, body);
 }
 let LMAP = null, LEAF = null;
 function leaflet() {
@@ -340,18 +369,18 @@ async function drawMap() {
   if (!$("map")) return;
   const dk = UI.mapDir || curDir(), touchy = matchMedia("(pointer: coarse)").matches;
   LMAP = L.map("map", { scrollWheelZoom: false, dragging: !touchy, tap: false, zoomControl: true, attributionControl: true });
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 16, className: "darktiles", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(LMAP);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 16, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(LMAP);
   if (touchy) { const c = LMAP.getContainer(); c.addEventListener("touchstart", ev => { ev.touches.length > 1 ? LMAP.dragging.enable() : LMAP.dragging.disable(); }, { passive: true }); }
   const live = Object.fromEntries((D.now.dirs[dk].sections || []).map(s => [s.key, s])), all = [];
   D.route.dirs[dk].sections.forEach(s => { if (!s.line || s.line.length < 2) return; const v = live[s.key] || {}, t = stale() ? "n" : tone(v.delay_min, v.free_min || s.free_min);
     all.push(...s.line);
     const tip = `<b>${esc(s.name)}</b><br>${(v.minutes ?? s.free_min).toFixed(1)} min now, ${v.delay_min >= 0.1 ? "+" + v.delay_min.toFixed(1) : "no delay"} over an empty road (${s.free_min.toFixed(1)})` +
-      (v.covered != null ? `<br>Tiles cover ${Math.round(v.covered * 100)}%` : "") + (v.cdot_min ? `<br>CDOT sensors: ${(v.cdot_km / 1.609344 / (v.cdot_min / 60)).toFixed(0)} mph` : "") + `<br><span style="color:#9FB2C1">TomTom, ${clock(D.now.at)}</span>`;
+      (v.covered != null ? `<br>Tiles cover ${Math.round(v.covered * 100)}%` : "") + (v.cdot_min ? `<br>CDOT sensors: ${(v.cdot_km / 1.609344 / (v.cdot_min / 60)).toFixed(0)} mph` : "") + `<br><span style="color:#4B5966">TomTom, ${clock(D.now.at)}</span>`;
     L.polyline(s.line, { color: TONE[t], weight: 6, opacity: .95, interactive: false }).addTo(LMAP);
     L.polyline(s.line, { color: "#000", opacity: 0, weight: 20 }).bindTooltip(tip, { sticky: true, className: "tipL", direction: "top", offset: [0, -10] }).on("click", e => e.target.openTooltip(e.latlng)).addTo(LMAP); });
   const drawn = D.route.dirs[dk].sections.filter(s => s.line && s.line.length > 1), a = drawn[0].line[0], b = drawn[drawn.length - 1].line.slice(-1)[0];
   const ends = dk === "to_work" ? [[a, "Denver", "right"], [b, "Boulder", "left"]] : [[a, "Boulder", "left"], [b, "Denver", "right"]];
-  ends.forEach(([p, nm, side]) => L.circleMarker(p, { radius: 6, color: "#EAF1F6", weight: 2, fillColor: "#0E1A24", fillOpacity: 1 }).addTo(LMAP).bindTooltip(nm, { permanent: true, direction: side, className: "pinlab" }));
+  ends.forEach(([p, nm, side]) => L.circleMarker(p, { radius: 6, color: "#0E1A24", weight: 2, fillColor: "#F3F5F7", fillOpacity: 1 }).addTo(LMAP).bindTooltip(nm, { permanent: true, direction: side, className: "pinlab" }));
   LMAP.fitBounds(L.latLngBounds(all).pad(0.08));
 }
 
@@ -364,7 +393,7 @@ function usualCard(dk) {
   const conf = Object.values(cnt).reduce((x, y) => x + Math.min(y, tgt), 0) / (5 * tgt);
   const body = `<div style="overflow-x:auto"><table class="mt" style="table-layout:fixed;font-size:12px"><thead><tr><th style="width:36px"></th>${cols.map(i => `<th>${slotTime(i)}</th>`).join("")}<th style="width:30px"></th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="small muted" style="margin:0">Typical days only: holidays and school breaks are kept apart. Dashed = not logged yet. A weekday counts once 80% of its ${dk === "to_work" ? "6 to 10 AM" : "3 to 7 PM"} is logged.</p>`;
-  return card(`usual-${dk}`, dk === "to_work" ? "Usual week to work" : "Usual week home", `Leaving at · minutes over an empty road · confidence ${Math.round(conf * 100)}%`, body);
+  return card(`usual-${dk}`, dk === "to_work" ? "Usual week to work" : "Usual week home", `Leaving at, minutes over an empty road, confidence ${Math.round(conf * 100)}%`, body);
 }
 
 function rawCard() {
@@ -372,14 +401,14 @@ function rawCard() {
   const body = `<ul style="list-style:none;margin:0;padding:0">${f(`commute/${m}.csv`, "every reading, by section, both ways")}${f("commute_now.json", "the latest reading")}${f("commute_route.json", "the fixed route and its empty-road times")}${f(`commute_days/${m}.json`, "each day's trips, slot by slot")}${f("commute_events.json", "home games from the official schedules")}</ul>
     <div class="row" style="gap:8px;flex-wrap:wrap"><a class="ibtn" href="${BASE}commute/${m}.csv" download>Download this month (CSV)</a></div>
     <p class="small muted" style="margin:0">Read off the TomTom tiles the ski logger already fetches: no extra requests. CDOT checks I-25. Kept apart from the ski data.</p>`;
-  return card("raw", "Raw data", `Logged since ${D.logging_since ? dayName(D.logging_since) : "–"} · every 15 min, around the clock`, body);
+  return card("raw", "Raw data", `Logged since ${D.logging_since ? dayName(D.logging_since) : "–"}, every 15 min, around the clock`, body);
 }
 
 function today() {
   const ph = isPhone(), dk = curDir(), dirs = ph ? [dk] : DIRS;
   const top = header("today") + (ph ? dirSwitch("dir", dk) : "");
-  if (ph) return top + nowCard([dk]) + plannerCard(dk) + weekCard(false) + mapCard() + usualCard(dk) + rawCard();
-  return top + `<div class="grid2">${nowCard(DIRS)}${mapCard()}</div><div class="grid2">${plannerCard("to_work")}${plannerCard("to_home")}</div>${weekCard(true)}<div class="grid3">${usualCard("to_work")}${usualCard("to_home")}${rawCard()}</div>`;
+  if (ph) return top + nowCard([dk]) + plannerCard(dk) + weekCard(false) + accCard(false) + mapCard() + usualCard(dk) + rawCard();
+  return top + `<div class="grid2">${nowCard(DIRS)}${mapCard()}</div><div class="grid2">${plannerCard("to_work")}${plannerCard("to_home")}</div>${weekCard(true)}${accCard(true)}<div class="grid3">${usualCard("to_work")}${usualCard("to_home")}${rawCard()}</div>`;
 }
 
 // ---- History ----
@@ -403,7 +432,7 @@ async function fillHistory() {
   const up = u ? plan(u, dk) : null, isToday = day === D.today.date;
   if (UI.hsel == null || dd.trip[UI.hsel] == null) UI.hsel = p ? p.worst[0] : null;
   const tags = [...o.tags.map(t => `<span class="chip hol">${esc(t)}</span>`), ...o.events.map(e => `<span class="chip ev">${esc(e.team)}${e.start ? " " + clock(e.start).replace(":00", "") : ""}, ${esc(e.venue)}</span>`)].join("");
-  const sub = p ? (p.rush ? `rush ${slotTime(p.rush[0])} to ${slotTime(p.rush[1])} · worst ${plus(p.worst[1])} at ${slotTime(p.worst[0])}${dk === "to_work" && p.before ? ` · best before ${slotTime(p.rush[0])}` : ""}` : `no rush · worst ${plus(p.worst[1])} at ${slotTime(p.worst[0])}`) : "nothing logged in this window";
+  const sub = p ? (p.rush ? `rush ${slotTime(p.rush[0])} to ${slotTime(p.rush[1])}, worst ${plus(p.worst[1])} at ${slotTime(p.worst[0])}${dk === "to_work" && p.before ? `, best before ${slotTime(p.rush[0])}` : ""}` : `no rush, worst ${plus(p.worst[1])} at ${slotTime(p.worst[0])}`) : "nothing logged in this window";
   const typeTxt = o.type === "typical" ? `Typical ${DOW[wd]}` : o.type === "weekend" ? "Weekend" : o.type[0].toUpperCase() + o.type.slice(1);
   let vs = ["Vs usual", "–", `<span class="muted">${o.type !== "typical" ? "not a typical day" : "no usual day yet"}</span>`];
   if (p && up && o.type === "typical") { const d = p.worst[1] - up.worst[1]; vs = ["Vs usual", `${d >= 0 ? "+" : "−"}${Math.abs(Math.round(d))} min`, `<span class="muted">worst against the usual worst</span>`]; }
@@ -412,7 +441,7 @@ async function fillHistory() {
     <div><div class="kick">${dk === "to_work" ? "Beat it by" : "Quieter at"}</div><div class="v">${bb ? slotTime(bb[0]) : p && !p.rush ? "any time" : "–"}</div><div class="small">${bb ? `<span class="${tone(bb[1], free)}">${mins(free + (bb[1] || 0))}, ${plus(bb[1])}</span>` : ""}</div></div>
     <div><div class="kick">${vs[0]}</div><div class="v">${vs[1]}</div><div class="small">${vs[2]}</div></div></div>`;
   const whole = !!UI.whole["h" + dk];
-  const dayCard = card("hday", `${dayName(day)} ${dk === "to_work" ? "to work" : "home"}`, `${typeTxt}${isToday ? " (so far)" : ""} · ${sub}`,
+  const dayCard = card("hday", `${dayName(day)} ${dk === "to_work" ? "to work" : "home"}`, `${typeTxt}${isToday ? " (so far)" : ""}, ${sub}`,
     `${tags ? `<div class="row" style="gap:6px;flex-wrap:wrap">${tags}</div>` : ""}${stats}${chart(dk, { trip: dd.trip, now_slot: null, h: 110, sel: UI.hsel, whole, clickable: true, rush: p && p.rush, free })}
      <p class="small muted row" style="gap:8px;margin:0"><span style="flex:1">${UI.hsel != null ? `${slotLabel(UI.hsel)} selected. Tap a bar to see where the time went.` : "Tap a bar to see where the time went."}</span><button type="button" class="ibtn" data-whole="h${dk}" style="min-height:32px;padding:0 10px;font-size:12px">${whole ? "Window" : "Whole day"}</button></p>`);
   let where = "";
@@ -424,8 +453,8 @@ async function fillHistory() {
   }
   const days = (D.days || []).filter(d => d.type !== "weekend").slice(0, 15);
   const rowsW = days.map(d => { const w = d.dirs.to_work.plan, h = d.dirs.to_home.plan, cell = (pp, k) => pp ? `<span class="${tone(pp.worst[1], freeOf(k))}">${plus(pp.worst[1])} at ${slotTime(pp.worst[0])}</span>` : `<span class="muted">not logged</span>`;
-    return `<tr style="${d.date === day ? "background:#13283A" : ""}"><td><button type="button" data-hday="${d.date}" style="all:unset;cursor:pointer;font-weight:600;color:var(--accent)">${dayName(d.date)}</button></td><td>${cell(w, "to_work")}</td><td>${cell(h, "to_home")}</td></tr>`; }).join("");
-  const wdCard = card("workdays", "Workdays", "Worst each way · tap a day to open it", `<table class="mt" style="font-size:13px"><thead><tr><th>Day</th><th>To work</th><th>Home</th></tr></thead><tbody>${rowsW || `<tr><td colspan="3" class="muted">Nothing logged yet</td></tr>`}</tbody></table>`);
+    return `<tr style="${d.date === day ? "background:#FFFFFF" : ""}"><td><button type="button" data-hday="${d.date}" style="all:unset;cursor:pointer;font-weight:600;color:var(--accent)">${dayName(d.date)}</button></td><td>${cell(w, "to_work")}</td><td>${cell(h, "to_home")}</td></tr>`; }).join("");
+  const wdCard = card("workdays", "Workdays", "Worst each way, tap a day to open it", `<table class="mt" style="font-size:13px"><thead><tr><th>Day</th><th>To work</th><th>Home</th></tr></thead><tbody>${rowsW || `<tr><td colspan="3" class="muted">Nothing logged yet</td></tr>`}</tbody></table>`);
   box.innerHTML = isPhone() ? dayCard + where + wdCard : `<div class="grid2">${dayCard}<div style="display:flex;flex-direction:column;gap:20px">${where}${wdCard}</div></div>`;
   bind();
 }
