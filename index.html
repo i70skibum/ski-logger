@@ -95,6 +95,8 @@ nav.bottom a.on { color: var(--accent); font-weight: 600; }
 /* bars */
 .bars { display: flex; align-items: flex-end; gap: 3px; border-bottom: 1px solid #A3ADB7; position: relative; }
 .bars i { flex: 1; border-radius: 3px 3px 0 0; display: block; min-height: 3px; }
+.bars i[data-h], .bars i[data-hh] { position: relative; cursor: pointer; }
+.bars i[data-h]::before, .bars i[data-hh]::before { content: ""; position: absolute; left: -2px; right: -2px; bottom: 0; height: var(--bh, 70px); }
 .hatch { background-image: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 5px) !important; background-color: transparent !important; }
 .axis { position: relative; height: 18px; margin-top: -6px; font-size: 12px; color: var(--ink2); white-space: nowrap; }
 .axis span { position: absolute; transform: translateX(-50%); } .axis span:first-child { transform: none; } .axis span:last-child { transform: translateX(-100%); }
@@ -664,16 +666,16 @@ function mod(id, title, summary, body, opts = {}) {
 }
 
 // ---- Bars --------------------------------------------------------------------------------------------------
-function barsHTML(vals, { H = 90, base = 90, nowH = -1, sel = -1, logged = () => false, scale = null, ticks, closed = () => false, seen = () => false } = {}) {
+function barsHTML(vals, { H = 90, base = 90, nowH = -1, sel = -1, logged = () => false, scale = null, ticks, closed = () => false, seen = () => false, key = "h" } = {}) {
   scale = scale || Math.min(60, Math.max(15, Math.ceil(Math.max(0, ...vals.filter(v => v != null)) * 1.2 / 15) * 15));
-  const cells = vals.map((v, h) => { if (closed(h) && seen(h)) return `<i data-h="${h}" class="stripe" style="height:${H - 26}px;color:${TONE.a}" title="${clock(h)}: COtrip listed it closed, but TomTom saw traffic moving through${v != null ? ` (+${Math.round(v)} min)` : ""}"></i>`;
-    if (closed(h)) return `<i data-h="${h}" class="stripe" style="height:${H - 26}px;color:${TONE.r}" title="${clock(h)}: closed (COtrip)${v != null ? `, +${Math.round(v)} min on the open stretches` : ""}"></i>`;
+  const cells = vals.map((v, h) => { if (closed(h) && seen(h)) return `<i data-${key}="${h}" class="stripe" style="height:${H - 26}px;color:${TONE.a}" title="${clock(h)}: COtrip listed it closed, but TomTom saw traffic moving through${v != null ? ` (+${Math.round(v)} min)` : ""}"></i>`;
+    if (closed(h)) return `<i data-${key}="${h}" class="stripe" style="height:${H - 26}px;color:${TONE.r}" title="${clock(h)}: closed (COtrip)${v != null ? `, +${Math.round(v)} min on the open stretches` : ""}"></i>`;
     if (v == null) return `<i style="height:2px;background:#CBD3DB" title="${clock(h)}: no data"></i>`;
     const t = tone(v / base), lg = logged(h); const ht = Math.max(3, Math.min(H - 20, Math.round(v / scale * (H - 20))));
-    return `<i data-h="${h}" class="${lg ? "" : "hatch"}" style="height:${ht}px;background:${TONE[t]};color:${TONE[t]};${h === sel ? "outline:2px solid #0E1A24;outline-offset:1px;" : ""}" title="${clock(h)}: +${Math.round(v)} min${lg ? " (logged)" : " (forecast)"}"></i>`; }).join("");
+    return `<i data-${key}="${h}" class="${lg ? "" : "hatch"}" style="height:${ht}px;background:${TONE[t]};color:${TONE[t]};${h === sel ? "outline:2px solid #0E1A24;outline-offset:1px;" : ""}" title="${clock(h)}: +${Math.round(v)} min${lg ? " (logged)" : " (forecast)"}"></i>`; }).join("");
   const now = nowH >= 0 ? `<span class="nowline" style="left:${(nowH + 0.5) / 24 * 100}%"></span><span class="nowtag" style="left:${(nowH + 0.5) / 24 * 100}%">Now</span>` : "";
   const ax = `<div class="axis" style="margin-top:6px"><span style="left:0">12a</span><span style="left:25%">6a</span><span style="left:50%">12p</span><span style="left:75%">6p</span><span style="left:100%">12a</span>${ticks || ""}</div>`;
-  return `<div style="display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:8px"><div style="height:${H - 20}px;margin-top:20px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:#4B5966;text-align:right"><span>+${scale}</span><span>+${scale / 2}</span><span>0</span></div><div><div class="bars" style="height:${H}px;padding-top:20px;background-image:linear-gradient(#E6EAEE 1px,transparent 1px);background-size:100% ${(H - 20) / 2}px;background-position:0 20px">${cells}${now}</div>${ax}</div></div>`;
+  return `<div style="display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:8px"><div style="height:${H - 20}px;margin-top:20px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:#4B5966;text-align:right"><span>+${scale}</span><span>+${scale / 2}</span><span>0</span></div><div><div class="bars" style="--bh:${H - 20}px;height:${H}px;padding-top:20px;background-image:linear-gradient(#E6EAEE 1px,transparent 1px);background-size:100% ${(H - 20) / 2}px;background-position:0 20px">${cells}${now}</div>${ax}</div></div>`;
 }
 
 // ---- Map details: one card for every road, stop and closure sign, the same words on both maps ------------------
@@ -886,7 +888,7 @@ function lineMap(phone, dir) {
   const best = dest();
   (phone ? Object.entries(M.phoneDest).map(([kk, p]) => [kk, p[0], p[1]]) : M.dest.map(([kk, x, y]) => [kk, ...tfD(x, y)])).forEach(([kk, cx, cy]) => {
     const t = tripNow(kk, dir), shut = closedFor(kk, dir).length > 0, lab = MTS[kk].name, tm = shut ? "Closed" : hm(t.minutes), wbox = 26 + 7.4 * lab.length + 8 * tm.length, on = kk === best, i = tipOf(destTip(kk, dir));
-    out.push(`<g data-mt="${i}" data-mv="${i}" tabindex="0" role="button" aria-label="${esc(lab)} ${tm}" style="cursor:pointer;outline:none"><rect x="${(cx - wbox / 2).toFixed(1)}" y="${(cy - 14).toFixed(1)}" width="${wbox.toFixed(1)}" height="28" rx="6" fill="${on ? "#0E1A24" : "#FFFFFF"}" stroke="${on ? "#0E1A24" : "#C5CDD5"}" stroke-width="1"></rect>` +
+    out.push(`<g data-mt="${i}" data-mv="${i}" data-dest="${kk}" tabindex="0" role="button" aria-label="${esc(lab)} ${tm}. Make it your destination" style="cursor:pointer;outline:none"><rect x="${(cx - wbox / 2).toFixed(1)}" y="${(cy - 14).toFixed(1)}" width="${wbox.toFixed(1)}" height="28" rx="6" fill="${on ? "#0E1A24" : "#FFFFFF"}" stroke="${on ? "#0E1A24" : "#C5CDD5"}" stroke-width="1"></rect>` +
       `<text x="${(cx - wbox / 2 + 12).toFixed(1)}" y="${(cy + 4.5).toFixed(1)}" font-size="13" font-weight="600" fill="${on ? "#FFFFFF" : "#0E1A24"}" style="pointer-events:none">${esc(lab)} <tspan fill="${on ? "#FFFFFF" : shut ? TONE_T.r : t.nodata ? TONE_T.n : TONE_T[tone(t.pct)]}" font-weight="400">${tm}</tspan></text></g>`);
   });
   out.push(`</svg>`);
@@ -941,7 +943,7 @@ const dest = () => { const R = ranked(); return UI.dest && isOpen(UI.dest) ? UI.
 // One active mountain across Today and History: picking it anywhere (picker, Mountains, Ways list, either map, History) sets the
 // destination, and the Mountains section opens on it. UI.openM is null to follow the destination, "" when the person collapsed it.
 const openMtn = () => UI.openM == null ? "" : UI.openM;
-function setDest(k) { UI.dest = k; UI.openM = null; UI.histM = null; UI.selHour = null; if (!CAMS) loadCams(); }
+function setDest(k) { UI.dest = k; UI.openM = null; UI.histM = null; UI.selHour = null; UI.weekHour = null; if (!CAMS) loadCams(); }
 const passLabel = () => [["ikon", "Ikon"], ["epic", "Epic"], ["indy", "Indy"]].filter(([k]) => S.passes[k]).map(x => x[1]).join(", ") || "No pass";
 const seasonWord = iso => { const m = +iso.slice(5, 7), d = +iso.slice(8, 10); return m >= 5 && m <= 10 ? "off-season" : (m === 11 || (m === 12 && d < 15)) ? "early season" : m >= 3 && m <= 4 ? "spring" : "midwinter"; };
 const PIP = (cls = "") => `<span class="pip${cls ? " " + cls : ""}" aria-hidden="true"></span>`;
@@ -1303,7 +1305,7 @@ function renderMountains(R, dir, phone) {
         <td>${r1(r.s.new24)} in</td><td style="color:#1F5FA8;font-weight:600">${r1(r.s.fc24)} in</td><td>${lifts(r.k)}</td>
         <td style="white-space:nowrap">${meterBig(cr && cr.level, 8, 12)} <span style="margin-left:6px;color:#5B3FC4">${crowdWord(cr)}</span></td>
         <td style="white-space:nowrap"><span class="sg" style="font-weight:600">${hm(t.minutes)}</span> <span style="color:${TXT_T(tone(t.pct))};font-size:12px">${plusMin(t.delay)}</span></td>
-        <td>${flagChips(r, { crowd: false, short: true })}</td>
+        <td><div style="display:flex;flex-wrap:wrap;gap:6px">${flagChips(r, { crowd: false, short: true })}</div></td>
         <td><div class="row" style="gap:8px"><span style="flex:1;height:6px;border-radius:3px;background:#CBD3DB"><span style="display:block;width:${r.score}%;height:6px;border-radius:3px;background:#4B5966"></span></span><span>${r.score}</span></div></td></tr>` +
         (on ? `<tr style="background:#FFFFFF"><td colspan="9" style="border-top:0;padding:0 10px 18px 50px"><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
           <div style="display:flex;flex-direction:column;gap:8px">${evidence(r.k, cr)}${crowdStrip(r.k, iso, hour, false)}</div>
@@ -1452,7 +1454,7 @@ function weekPlanner(iso, b, phone) {
   const dir = UI.weekDir, M = MTS[b], vals = [...Array(24).keys()].map(h => r1(expected(iso, dir, h, b))), p = dayProfile(iso, b);
   const win = dir === "W" ? [5, 6, 7, 8, 9, 10] : [11, 12, 13, 14, 15, 16, 17, 18];
   const worst = win.reduce((a, h) => vals[h] > vals[a] ? h : a, win[0]);
-  const at = dir === "W" ? (p.upPeak >= 10 && p.leaveH != null ? p.leaveH : win.reduce((a, h) => vals[h] < vals[a] ? h : a, win[0])) : win.reduce((a, h) => vals[h] < vals[a] - 0.5 ? h : a, win[0]);
+  const at = UI.weekHour != null ? UI.weekHour : dir === "W" ? (p.upPeak >= 10 && p.leaveH != null ? p.leaveH : win.reduce((a, h) => vals[h] < vals[a] ? h : a, win[0])) : win.reduce((a, h) => vals[h] < vals[a] - 0.5 ? h : a, win[0]);
   // Clear: before the road starts to build (up), or after it settles (home).
   const quiet = h => vals[h] < 3;
   let clear;
@@ -1464,12 +1466,12 @@ function weekPlanner(iso, b, phone) {
   const mx = Math.min(60, Math.max(15, Math.ceil(Math.max(...vals) * 1.2 / 15) * 15)), Hp = phone ? 96 : 120;
   const bars = `<div style="display:grid;grid-template-columns:${phone ? 28 : 34}px minmax(0,1fr);column-gap:8px"><div style="height:${Hp}px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:#4B5966;text-align:right"><span>+${mx}</span><span>+${mx / 2}</span><span>0</span></div>
     <div style="position:relative;height:${Hp}px;display:flex;align-items:flex-end;gap:${phone ? 3 : 4}px;border-bottom:1px solid #A3ADB7;background-image:linear-gradient(#E6EAEE 1px,transparent 1px);background-size:100% 50%">${vals.map((m, h) => { const c = TONE[tone(m / M.base)];
-    return `<div class="hatch" title="${clock(h)}: ${plusMin(m)} min" style="flex:1;height:${Math.max(3, Math.round(Math.min(m, mx) / mx * Hp))}px;border-radius:2px 2px 0 0;color:${c};outline:${h === at ? "2px solid #0E1A24" : "none"};outline-offset:1px"></div>`; }).join("")}</div>
+    return `<div data-wh="${h}" title="${clock(h)}: ${plusMin(m)} min" style="flex:1;height:100%;display:flex;align-items:flex-end;cursor:pointer"><div class="hatch" style="width:100%;height:${Math.max(3, Math.round(Math.min(m, mx) / mx * Hp))}px;border-radius:2px 2px 0 0;color:${c};outline:${h === at ? "2px solid #0E1A24" : "none"};outline-offset:1px"></div></div>`; }).join("")}</div>
     <div></div><div class="row" style="justify-content:space-between;font-size:12px;color:#4B5966;margin-top:6px">${phone ? "<span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span>" : "<span>12 AM</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>12 AM</span>"}</div></div>`;
   const src = trafficSource(iso), tag = (dayTags(iso)[0] || "").replace(/[:;(].*$/, "").trim();
   const other = dir === "W" ? "E" : "W", ov = [...Array(24).keys()].map(h => expected(iso, other, h, b)), ow = (other === "W" ? [5, 6, 7, 8, 9, 10] : [11, 12, 13, 14, 15, 16, 17, 18]);
   const owH = ow.reduce((a, h) => ov[h] > ov[a] ? h : a, ow[0]);
-  const note = `All forecast, so every bar is lighter. ${src === "Estimate" ? `Estimate: ${tag ? `no ${tag} logged yet` : `few ${dayLong(iso)}s logged yet`}.` : `From logged ${dayLong(iso)}s.`}${phone ? "" : ` ${other === "E" ? "Heading home" : "Going up"}, the worst is ${plusMin(ov[owH])} min around ${clock(owH)}.`}${M.eldora ? " Eldora uses a rough Boulder Canyon pattern until its route has a season logged." : ""}`;
+  const note = `Tap any bar to plan that hour. All forecast, so every bar is lighter. ${src === "Estimate" ? `Estimate: ${tag ? `no ${tag} logged yet` : `few ${dayLong(iso)}s logged yet`}.` : `From logged ${dayLong(iso)}s.`}${phone ? "" : ` ${other === "E" ? "Heading home" : "Going up"}, the worst is ${plusMin(ov[owH])} min around ${clock(owH)}.`}${M.eldora ? " Eldora uses a rough Boulder Canyon pattern until its route has a season logged." : ""}`;
   const g70w = M.eldora ? "" : g70Track(iso, dir, phone);
   const seg = (d, n) => `<button data-wdir="${d}" style="height:32px;padding:0 ${phone ? 12 : 14}px;border:0;border-radius:6px;background:${dir === d ? "#0E1A24" : "none"};color:${dir === d ? "#FFFFFF" : "#4B5966"};font:${dir === d ? 600 : 500} 12px 'IBM Plex Sans';cursor:pointer">${n}</button>`;
   const toggle = `<div role="group" aria-label="Direction" style="display:flex;gap:2px;background:#EEF1F4;border-radius:8px;padding:3px">${seg("W", phone ? "Up" : "Going up")}${seg("E", phone ? "Home" : "Heading home")}</div>`;
@@ -1611,7 +1613,9 @@ function renderHistory(H) {
       ${sp ? `<div><div class="kick">Closed</div><div class="big" style="color:${TONE.r}">${clock(sp[0])}</div><div class="sub r">to ${sp[1] >= 24 ? "midnight" : clock(sp[1])}, COtrip${spAll.length > 1 ? ` (+${spAll.length - 1} more)` : ""}</div></div>`
         : `<div><div class="kick">Worst</div><div class="big">${wH != null ? clock(wH) : "n/a"}</div><div class="sub ${wH != null ? tone(vals[wH] / base) : ""}">${wH != null ? "+" + Math.round(vals[wH]) + " min" : ""}</div></div>`}
       <div><div class="kick">Day's peak</div><div class="big">${pk ? "+" + Math.round(pk[1]) : "n/a"}</div><div class="sub muted">${pk ? "at " + clock(pk[0]) : ""}</div></div></div>
-    ${barsHTML(vals, { H: 96, base, logged: () => true, closed: shut, seen: h => seenAt(dir, h) })}
+    ${(() => { const hh = UI.histHour; if (hh == null) return `<div style="font-size:13px;color:#4B5966;min-height:20px">Tap any bar for that hour.</div>`;
+      const v = vals[hh]; return `<div style="font-size:13px;min-height:20px"><b>${clock(hh)}</b>: ${shut(hh) ? `closed (COtrip)${v != null ? `, +${Math.round(v)} min on the open stretches` : ""}` : v == null ? "no reading logged" : `${hm(base + v)} drive, <span style="color:${TXT_T(tone(v / base))}">${plusMin(v)} min</span> over an empty road, logged`}</div>`; })()}
+    ${barsHTML(vals, { H: 96, base, logged: () => true, closed: shut, seen: h => seenAt(dir, h), key: "hh", sel: UI.histHour == null ? -1 : UI.histHour })}
     <p class="small muted" style="margin:0">All logged, so all solid. ${esc(HIST_WAY[k])} Best and worst cover the ski window (${dir === "W" ? "5 to 11 AM" : "11 AM to 7 PM"}); day's peak covers all 24 hours.${vals.some((v, h) => shut(h) && !seenAt(dir, h)) ? " Striped red: COtrip had the way closed most of that hour, so it can't be best, worst or the peak." : ""}${vals.some((v, h) => seenAt(dir, h)) ? " Striped amber: COtrip listed it closed, but TomTom's live data showed traffic moving through the closed stretch (COtrip still rules, so it can't be best, worst or the peak either)." : ""}</p>`;
   const planner = mod("hdrive", `${dayLong(iso)}, ${dir === "W" ? `Coors to ${esc(M.name)}` : `${esc(M.name)} to Coors`}`, bH != null ? `Best ${clock(bH)}, ${sp ? `closed ${span(sp)}` : `worst ${clock(wH)}, +${Math.round(vals[wH])}`}` : sp ? `Closed ${span(sp)}` : "No logged hours in the window", pBody, { label: "Drive by hour", right: phone ? "" : hseg });
   const mBody = `<ul class="plain"${phone ? "" : ' style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px"'}>${MKEYS.map(kk => { const sd = snowDay(kk), l = liftsDay(kk), dp = depthDay(kk), hi = hiDay(kk), w = (() => { let m = null; for (let h = 5; h < 11; h++) { const v = loggedAt(day, "W", h, null, kk); if (v != null && (m == null || v > m)) m = v; } return m; })(), cpk = crowdPeakDay(H, kk, iso);
@@ -1784,12 +1788,12 @@ function crHour(k, iso, hour, phone) {
   const seg = (items, cur, attr) => `<div role="group" style="display:inline-flex;border:1px solid #CBD3DB;border-radius:999px;padding:2px;flex-wrap:wrap">${items.map(([v, n]) => `<button data-${attr}="${v}" aria-pressed="${v === cur}" style="height:32px;padding:0 12px;border:0;border-radius:999px;background:${v === cur ? "#0E1A24" : "none"};color:${v === cur ? "#FFFFFF" : "#4B5966"};font:600 12px 'IBM Plex Sans',sans-serif;cursor:pointer">${n}</button>`).join("")}</div>`;
   const ctrls = `<div style="display:flex;flex-wrap:wrap;gap:8px">${opts.length > 1 ? seg(opts.map(o => [o[0], o[2]]), sel[0], "crcmp") : ""}${cams ? seg([["cams", "People on cams"], ["wait", "Lift waits"]], met, "crmet") : ""}</div>`;
   const nowH = CR_HOURS.indexOf(hour);
-  const chart = `<div style="display:grid;grid-template-columns:${cols};gap:${phone ? 3 : 6}px;align-items:end;height:${H + 8}px;border-bottom:1px solid #A3ADB7"><span style="align-self:start;font-size:11px;color:#4B5966">${met === "cams" ? "people" : "min"}</span>${CR_HOURS.map((h, i) => `<div style="display:flex;gap:2px;align-items:flex-end;justify-content:center;height:100%;${i === nowH ? "box-shadow:inset 0 -2px 0 #1F5FA8" : ""}">${bar(ov[i], "#C5CDD5")}${bar(tv[i], "#6B4FD8")}</div>`).join("")}</div>
+  const chart = `<div style="display:grid;grid-template-columns:${cols};gap:${phone ? 3 : 6}px;align-items:end;height:${H + 8}px;border-bottom:1px solid #A3ADB7"><span style="align-self:start;font-size:11px;color:#4B5966">${met === "cams" ? "people" : "min"}</span>${CR_HOURS.map((h, i) => `<div data-crh="${h}" title="${clock(h)}" style="cursor:pointer;border-radius:4px;display:flex;gap:2px;align-items:flex-end;justify-content:center;height:100%;${h === UI.crHour ? "background:#EEF1F4;" : ""}${i === nowH ? "box-shadow:inset 0 -2px 0 #1F5FA8" : ""}">${bar(ov[i], "#C5CDD5")}${bar(tv[i], "#6B4FD8")}</div>`).join("")}</div>
     <div style="display:grid;grid-template-columns:${cols};gap:${phone ? 3 : 6}px;font-size:${phone ? 10 : 12}px;color:#4B5966;text-align:center;margin-top:-6px"><span></span>${CR_HOURS.map(h => `<span${h === hour ? ' style="color:#1F5FA8;font-weight:600"' : ""}>${clockS(h)}</span>`).join("")}</div>
     <div style="display:grid;grid-template-columns:${cols};gap:${phone ? 3 : 6}px;align-items:center;font-size:${phone ? 10 : 12}px;color:#4B5966"><span>Today</span>${CR_HOURS.map(h => lvCell(h <= hour && today[h] ? today[h].level : null, phone ? 16 : 20)).join("")}${sel ? `<span>${sel[0] === "usual" ? "Usual" : esc(dayLong(sel[1]).slice(0, 3))}</span>${CR_HOURS.map(h => lvCell(other[h] ? other[h].level : null, phone ? 16 : 20)).join("")}` : ""}</div>`;
-  const li = Math.max(-1, ...CR_HOURS.map((h, i) => tv[i] != null ? i : -1)), unit = met === "cams" ? "" : " min";
+  const pickI = UI.crHour != null ? CR_HOURS.indexOf(UI.crHour) : -1, li = pickI >= 0 ? pickI : Math.max(-1, ...CR_HOURS.map((h, i) => tv[i] != null ? i : -1)), unit = met === "cams" ? "" : " min";
   const fmt = v => v == null ? "n/a" : met === "cams" ? v : r1(v);
-  const key = `<div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#4B5966"><span><i style="display:inline-block;width:10px;height:10px;background:#6B4FD8;border-radius:2px;vertical-align:-1px"></i> Today${li >= 0 ? `, ${fmt(tv[li])}${unit} at ${clock(CR_HOURS[li])}` : ""}</span>${sel ? `<span><i style="display:inline-block;width:10px;height:10px;background:#C5CDD5;border-radius:2px;vertical-align:-1px"></i> ${sel[0] === "usual" ? `Usual ${dayLong(iso)}` : esc(dayLong(sel[1]))}${li >= 0 ? `, ${fmt(ov[li])}${unit} at ${clock(CR_HOURS[li])}` : ""}</span>` : ""}<span>Strip: ${[1, 2, 3, 4].map(l => `${CROWD_WORD[l]} <i style="display:inline-block;width:10px;height:10px;background:${LV_BG[l]};border-radius:2px;vertical-align:-1px"></i>`).join(" ")}</span></div>`;
+  const key = `<div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#4B5966"><span><i style="display:inline-block;width:10px;height:10px;background:#6B4FD8;border-radius:2px;vertical-align:-1px"></i> Today${li >= 0 ? `, ${fmt(tv[li])}${unit} at ${clock(CR_HOURS[li])}` : ""}</span>${sel ? `<span><i style="display:inline-block;width:10px;height:10px;background:#C5CDD5;border-radius:2px;vertical-align:-1px"></i> ${sel[0] === "usual" ? `Usual ${dayLong(iso)}` : esc(dayLong(sel[1]))}${li >= 0 ? `, ${fmt(ov[li])}${unit} at ${clock(CR_HOURS[li])}` : ""}</span>` : ""}</div>${lvKey()}<p style="margin:0;font-size:12px;color:#4B5966">${UI.crHour != null ? "Showing the hour you tapped. Tap it again for the latest." : "Tap any hour to see its numbers."}</p>`;
   const note = !crUsual(k, iso) ? `<p style="margin:0;font-size:12px;color:#4B5966">Usual ${dayLong(iso)} shows once two ${dayLong(iso)}s are logged.</p>` : "";
   return { ctrls, body: `${chart}${key}${note}`, sum: (() => { const tr = crPeakRun(today), pr = sel && sel[0] !== "usual" ? crPeakRun(crDay(k, sel[1])) : null; return `${tr ? `Today: ${runTxt(tr, true)}` : "No reading today yet"}${pr ? `. ${dayLong(sel[1])}: ${runTxt(pr)}` : ""}`; })() };
 }
@@ -2077,13 +2081,13 @@ function render() {
 // Rows that act as buttons (role="button" on a li or div) answer Enter and Space like buttons do.
 document.addEventListener("keydown", ev => { const t = ev.target; if ((ev.key === "Enter" || ev.key === " ") && t && t.getAttribute && t.getAttribute("role") === "button" && t.tagName !== "BUTTON") { ev.preventDefault(); t.click(); } });
 document.addEventListener("click", ev => {
-  const t = ev.target.closest("[data-hgo],[data-wcell],[data-pick],[data-dest],[data-win],[data-compare],[data-dismiss],[data-goweek],[data-settings],[data-ph],[data-mapmode],[data-tog],[data-dir],[data-m],[data-day],[data-wdir],[data-cm],[data-crm],[data-crcmp],[data-crmet],[data-crgo],[data-hday],[data-hdir],[data-hm],[data-close],[data-alert],[data-pass],[data-flip],[data-season],.bars i[data-h]");
+  const t = ev.target.closest("[data-hgo],[data-wcell],[data-pick],[data-dest],[data-win],[data-compare],[data-dismiss],[data-goweek],[data-settings],[data-ph],[data-mapmode],[data-tog],[data-dir],[data-m],[data-day],[data-wdir],[data-cm],[data-crm],[data-crcmp],[data-crmet],[data-crgo],[data-hday],[data-hdir],[data-hm],[data-close],[data-alert],[data-pass],[data-flip],[data-season],[data-wh],[data-hh],[data-crh],.bars i[data-h]");
   if (!t) return;
   const d = t.dataset;
   if (d.tog) { if (!isPhone()) return; const sec = $("m-" + d.tog); const c = !sec.classList.contains("closed"); sec.classList.toggle("closed", c); t.setAttribute("aria-expanded", !c); c ? UI.closed.add(d.tog) : UI.closed.delete(d.tog); store.set("closed", [...UI.closed]); return; }
-  if (d.hgo) { ev.preventDefault(); UI.histDay = d.hgo; render(); return; }
+  if (d.hgo) { ev.preventDefault(); UI.histDay = d.hgo; UI.histHour = null; render(); return; }
   if ("pick" in d) { openSheet(renderPicker(), false); return; }
-  if (d.dest) { setDest(d.dest); $("sheet").classList.remove("on"); }
+  if (d.dest) { setDest(d.dest); $("sheet").classList.remove("on"); hideTip(true); }
   else if (d.win != null) { UI.win = +d.win; UI.selHour = null; UI.pinAt = pinNow(); }
   else if ("compare" in d) UI.compare = !UI.compare;
   else if (d.ph != null) { UI.selHour = UI.selHour === +d.ph || (UI.selHour == null && +d.ph === nowParts().hour) ? null : +d.ph; UI.pinAt = pinNow(); }
@@ -2095,26 +2099,34 @@ document.addEventListener("click", ev => {
   else if (d.dir) { UI.dir = d.dir; UI.selHour = null; UI.win = null; }
   else if (d.m) { if (d.m === dest() && openMtn() === d.m) UI.openM = ""; else setDest(d.m); }
   else if (d.wcell) { const [k, day] = d.wcell.split("|"); UI.weekDay = day; setDest(k); UI.crowdM = null; }
-  else if (d.day) { UI.weekDay = d.day; UI.crowdM = null; }
-  else if (d.wdir) UI.weekDir = d.wdir;
+  else if (d.day) { UI.weekDay = d.day; UI.crowdM = null; UI.weekHour = null; }
+  else if (d.wdir) { UI.weekDir = d.wdir; UI.weekHour = null; }
   else if (d.cm) { setDest(d.cm); UI.crowdM = null; }
-  else if (d.crm) { setDest(d.crm); UI.crCmp = null; }
+  else if (d.crm) { setDest(d.crm); UI.crCmp = null; UI.crHour = null; }
   else if (d.crcmp) UI.crCmp = d.crcmp;
   else if (d.crmet) UI.crMet = d.crmet;
   else if (d.crgo) { ev.preventDefault(); setDest(d.crgo); location.hash = "#crowds"; return; }
-  else if (d.hday) { UI.histDay = addDays(UI.histDay, +d.hday); }
-  else if (d.hdir) UI.histDir = d.hdir;
+  else if (d.hday) { UI.histDay = addDays(UI.histDay, +d.hday); UI.histHour = null; }
+  else if (d.hdir) { UI.histDir = d.hdir; UI.histHour = null; }
   else if (d.hm) setDest(d.hm);
+  else if (d.wh != null) UI.weekHour = UI.weekHour === +d.wh ? null : +d.wh;
+  else if (d.crh != null) UI.crHour = UI.crHour === +d.crh ? null : +d.crh;
+  else if (d.hh != null) UI.histHour = UI.histHour === +d.hh ? null : +d.hh;
   else if (d.h != null && t.matches(".bars i")) { UI.selHour = +d.h; UI.pinAt = pinNow(); }
   else if ("close" in d) { $("sheet").classList.remove("on"); return; }
   else if (d.alert) { S.alerts[d.alert] = !S.alerts[d.alert]; saveSettings(); $("sheetpane").innerHTML = renderSettings(); return; }
   else if (d.pass) { S.passes[d.pass] = !S.passes[d.pass]; saveSettings(); $("sheetpane").innerHTML = renderSettings(); render(); return; }
   else if (d.flip) { S.flip = +d.flip; saveSettings(); $("sheetpane").innerHTML = renderSettings(); render(); return; }
   else if (d.season) { S.season = d.season; saveSettings(); $("sheetpane").innerHTML = renderSettings(); render(); return; }
+  // Dec 3 (Ian: clicking mountains made the page jump): keep what was clicked where it was on screen.
+  const keyAttr = [...t.attributes].find(a => a.name.startsWith("data-") && a.name !== "data-mt" && a.name !== "data-mv"), top0 = t.getBoundingClientRect().top;
+  const sel = keyAttr && `[${keyAttr.name}="${CSS.escape(keyAttr.value)}"]`, idx = sel ? [...document.querySelectorAll(sel)].indexOf(t) : -1;
   render();
+  if (sel && idx >= 0 && !t.closest("#sheet")) { const n = document.querySelectorAll(sel)[idx];
+    if (n && n.getClientRects().length) { const dy = n.getBoundingClientRect().top - top0; if (Math.abs(dy) > 1) scrollBy(0, dy); } }
 });
 document.addEventListener("change", ev => {
-  if (ev.target.id === "hdate" && ev.target.value) { UI.histDay = ev.target.value; render(); }
+  if (ev.target.id === "hdate" && ev.target.value) { UI.histDay = ev.target.value; UI.histHour = null; render(); }
   if (ev.target.matches("[data-powder]")) { S.alerts.powderIn = +ev.target.value; saveSettings(); }
   if (ev.target.matches("[data-homemin]")) { S.alerts.homeMin = +ev.target.value; saveSettings(); }
   if (ev.target.matches("[data-chan]")) { S.alerts.push = ev.target.checked; saveSettings(); }
