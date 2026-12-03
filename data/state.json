@@ -183,6 +183,20 @@
   }
  },
  "events": {
+  "chainLaws:CDOT-36741895912BOTH": {
+   "began": "2026-12-03T16:23:23-07:00",
+   "class": "chainLaws",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36741895912BOTH",
+   "lat": 39.69173,
+   "lon": -105.81084,
+   "mp_end": 205.01874278409053,
+   "mp_start": 220.99927431583055,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 in both directions: Passenger vehicle traction law.",
+   "type": "standard"
+  },
   "roadClosures:CDOT-20653903231BOTH": {
    "began": "2026-11-20T08:48:39-07:00",
    "class": "roadClosures",
@@ -809,20 +823,6 @@
    "title": "US 160 eastbound: Road construction.",
    "type": "routine"
   },
-  "roadWork:CDOT-36579704361BOTH": {
-   "began": "2026-12-03T07:00:00-07:00",
-   "class": "roadWork",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36579704361BOTH",
-   "lat": 38.11583,
-   "lon": -103.89564,
-   "mp_end": "",
-   "mp_start": 357.9988647379575,
-   "pos_bearing": "E",
-   "route": "US 50",
-   "title": "US 50 in both directions: Right shoulder closed.",
-   "type": "routine"
-  },
   "roadWork:CDOT-36579704526EB": {
    "began": "2026-12-03T07:00:00-07:00",
    "class": "roadWork",
@@ -933,34 +933,6 @@
    "pos_bearing": "E",
    "route": "US 40",
    "title": "US 40 eastbound: Road construction.",
-   "type": "routine"
-  },
-  "roadWork:CDOT-36582888446WB": {
-   "began": "2026-12-03T06:30:00-07:00",
-   "class": "roadWork",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36582888446WB",
-   "lat": 40.6178,
-   "lon": -103.2113,
-   "mp_end": 398.15816387588694,
-   "mp_start": 404.0004668696125,
-   "pos_bearing": "E",
-   "route": "US 6",
-   "title": "US 6 westbound: Road maintenance operations.",
-   "type": "routine"
-  },
-  "roadWork:CDOT-36582888513EB": {
-   "began": "2026-12-03T06:30:00-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36582888513EB",
-   "lat": 40.54569,
-   "lon": -103.26643,
-   "mp_end": 404.0004668696125,
-   "mp_start": 398.15816387588694,
-   "pos_bearing": "E",
-   "route": "US 6",
-   "title": "US 6 eastbound: Road maintenance operations.",
    "type": "routine"
   },
   "roadWork:CDOT-36583232804EB": {
@@ -1087,34 +1059,6 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70 westbound: Right shoulder closed.",
-   "type": "routine"
-  },
-  "roadWork:CDOT-36586972995EB": {
-   "began": "2026-12-03T06:30:00-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36586972995EB",
-   "lat": 40.58569,
-   "lon": -102.26493,
-   "mp_end": "",
-   "mp_start": 455.99674105752536,
-   "pos_bearing": "E",
-   "route": "US 6",
-   "title": "US 6 eastbound: Bridge construction.",
-   "type": "routine"
-  },
-  "roadWork:CDOT-36586975157EB": {
-   "began": "2026-12-03T06:30:00-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36586975157EB",
-   "lat": 40.58703,
-   "lon": -102.32187,
-   "mp_end": "",
-   "mp_start": 452.9990021480323,
-   "pos_bearing": "E",
-   "route": "US 6",
-   "title": "US 6 eastbound: Bridge construction.",
    "type": "routine"
   },
   "roadWork:CDOT-36598720331WB": {
@@ -3255,7 +3199,7 @@
  },
  "goi70_last": "2026-12-03T23:00:58+00:00",
  "history_v": 5,
- "last_run": "2026-12-03T16:15:56-07:00",
+ "last_run": "2026-12-03T16:30:55-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -3335,7 +3279,7 @@
  "lifts_now": {
   "abasin": {
    "app": "Ikon Pass app",
-   "at": "2026-12-03T16:15:56-07:00",
+   "at": "2026-12-03T16:30:55-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3424,7 +3368,7 @@
   },
   "copper": {
    "app": "Copper app",
-   "at": "2026-12-03T16:15:56-07:00",
+   "at": "2026-12-03T16:30:55-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3705,7 +3649,7 @@
   },
   "eldora": {
    "app": "Ikon Pass app",
-   "at": "2026-12-03T16:15:56-07:00",
+   "at": "2026-12-03T16:30:55-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3827,7 +3771,7 @@
   },
   "winterpark": {
    "app": "Ikon Pass app",
-   "at": "2026-12-03T16:15:56-07:00",
+   "at": "2026-12-03T16:30:55-07:00",
    "feed": true,
    "lifts": [
     {
@@ -4748,7 +4692,7 @@
   "wolfcreek": "https://api.weather.gov/gridpoints/PUB/15,36"
  },
  "outlook_last": "2026-12-03T22:01:04+00:00",
- "parking_last": "2026-12-03T16:00:58-07:00",
+ "parking_last": "2026-12-03T16:30:55-07:00",
  "road_conditions": {
   "100": "4s - wet in areas",
   "101": "4 - wet; 7 - slushy",
@@ -4834,25 +4778,25 @@
  "snotel_last": {
   "abasin": "2026-12-03 15:00",
   "aspen": "2026-12-03 14:00",
-  "beavercreek": "2026-12-03 14:00",
-  "breck": "2026-12-03 14:00",
-  "cooper": "2026-12-03 14:00",
-  "copper": "2026-12-03 14:00",
-  "crestedbutte": "2026-12-03 14:00",
-  "echo": "2026-12-03 14:00",
-  "eldora": "2026-12-03 14:00",
+  "beavercreek": "2026-12-03 15:00",
+  "breck": "2026-12-03 15:00",
+  "cooper": "2026-12-03 15:00",
+  "copper": "2026-12-03 15:00",
+  "crestedbutte": "2026-12-03 15:00",
+  "echo": "2026-12-03 15:00",
+  "eldora": "2026-12-03 15:00",
   "granby": "2026-12-03 14:00",
   "keystone": "2026-12-03 15:00",
-  "loveland": "2026-12-03 14:00",
+  "loveland": "2026-12-03 15:00",
   "monarch": "2026-12-03 14:00",
-  "powderhorn": "2026-12-03 14:00",
-  "purgatory": "2026-12-03 14:00",
+  "powderhorn": "2026-12-03 15:00",
+  "purgatory": "2026-12-03 15:00",
   "steamboat": "2026-12-03 15:00",
   "sunlight": "2026-12-03 14:00",
   "telluride": "2026-12-03 14:00",
-  "vail": "2026-12-03 14:00",
-  "winterpark": "2026-12-03 14:00",
-  "wolfcreek": "2026-12-03 14:00"
+  "vail": "2026-12-03 15:00",
+  "winterpark": "2026-12-03 15:00",
+  "wolfcreek": "2026-12-03 15:00"
  },
  "speed_geo": [
   "I70E024",
@@ -5108,22 +5052,22 @@
   "I70W083",
   "I70W088"
  ],
- "tomtom_crowd_last": "2026-12-03T23:00:58+00:00",
- "tomtom_flow_last": "2026-12-03T23:00:58+00:00",
- "tomtom_routing_last": "2026-12-03T23:15:56+00:00",
- "tomtom_tiles_last": "2026-12-03T23:15:56+00:00",
+ "tomtom_crowd_last": "2026-12-03T23:30:55+00:00",
+ "tomtom_flow_last": "2026-12-03T23:30:55+00:00",
+ "tomtom_routing_last": "2026-12-03T23:30:55+00:00",
+ "tomtom_tiles_last": "2026-12-03T23:30:55+00:00",
  "tomtom_use": {
   "crowd": {
-   "2026-12": 272
+   "2026-12": 276
   },
   "flow": {
-   "2026-12": 1312
+   "2026-12": 1328
   },
   "routing": {
-   "2026-12": 1525
+   "2026-12": 1537
   },
   "tiles": {
-   "2026-12": 9690
+   "2026-12": 9728
   }
  },
  "traffic_model_last": "2026-12-03T21:00:56+00:00",
