@@ -9,3 +9,10 @@ time,source,error
 RuntimeError: fetch fail"
 2026-12-01T12:16:02-07:00,commute:cdot,name '_cdot_commute' is not defined
 2026-12-02T07:16:04-07:00,snotel,"1 stations failed, 0 not tried (powderhorn): wcc.sc.egov.usda.gov: HTTP Error 403: Forbidden"
+2026-12-02T19:45:57-07:00,outlook,"api.open-meteo.com: <urlopen error _ssl.c:994: The handshake operation timed out> | Traceback (most recent call last):
+  File ""/home/runner/work/ski-logger/ski-logger/logger.py"", line 4955, in main
+    print(f""{name}: {fn(state)}"")
+                     ^^^^^^^^^
+  File ""/home/runner/work/ski-logger/ski-logger/logger.py"", line 825, in log_outlook
+    data = fetch_json(url)
+           ^^^^^^^^^^^^^^"
