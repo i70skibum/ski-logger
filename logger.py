@@ -4645,35 +4645,24 @@ def build_commute_page(state):
             out["dirs"][dk] = {"trip": trip, "snap": snap, "sec": sec,
                                "covered": round(sum(1 for i in range(a, b) if trip[i] is not None) / (b - a), 2)}
         per_day[d] = out
-    # Usual days: typical workdays by weekday and pooled. The model (forecasts, "vs usual") uses days before today, so
-    # today is never compared with itself. The page's usual-week grid also takes today as it is logged (Dec 3, Ian: no
-    # reason to wait for midnight): each slot once its trip is complete, and the day counts toward n/6 at 80% logged.
-    # One missed run leaves one empty slot; it is filled from the slots either side, and the page marks those.
-    def usual_from(include_today):
-        prof_all, cnt_all, filled_all = {}, {}, {}
-        for dk in order:
-            by = {w: [] for w in range(5)}
-            for d, o in per_day.items():
-                if (d > today if include_today else d >= today) or o["type"] != "typical" or d.weekday() >= 5:
-                    continue
-                by[d.weekday()].append(o["dirs"][dk])
-            cnt_all[dk] = {str(w): sum(1 for x in by[w] if x["covered"] >= 0.8) for w in range(5)}
-            prof, filled = {}, {}
-            for w in range(5):
-                if by[w]:
-                    raw = [_median([x["trip"][i] for x in by[w] if x["trip"][i] is not None]) if any(x["trip"][i] is not None for x in by[w]) else None for i in range(96)]
-                    gaps = [i for i in range(1, 95) if raw[i] is None and raw[i - 1] is not None and raw[i + 1] is not None]
-                    for i in gaps:
-                        raw[i] = round((raw[i - 1] + raw[i + 1]) / 2, 2)
-                    if gaps:
-                        filled[str(w)] = gaps
-                    prof[str(w)] = _smooth(raw)
-            pooled = [x for w in range(5) for x in by[w]]
-            prof["all"] = _smooth([_median([x["trip"][i] for x in pooled if x["trip"][i] is not None]) if any(x["trip"][i] is not None for x in pooled) else None for i in range(96)]) if pooled else None
-            prof_all[dk], cnt_all[dk], filled_all[dk] = prof, cnt_all[dk], filled
-        return prof_all, cnt_all, filled_all
-    # Dec 3, Ian: the usual-week grid shows a typical week, so it uses past days only, like the model.
-    usual, counts, usual_filled = usual_from(False)
+    # Usual days: typical workdays before today, by weekday and pooled.
+    usual = {}
+    counts = {}
+    for dk in order:
+        by = {w: [] for w in range(5)}
+        for d, o in per_day.items():
+            if d >= today or o["type"] != "typical" or d.weekday() >= 5:
+                continue
+            by[d.weekday()].append(o["dirs"][dk])
+        a, b = COMMUTE_KEY_WINDOWS[dk]
+        counts[dk] = {str(w): sum(1 for x in by[w] if x["covered"] >= 0.8) for w in range(5)}
+        prof = {}
+        for w in range(5):
+            if by[w]:
+                prof[str(w)] = _smooth([_median([x["trip"][i] for x in by[w] if x["trip"][i] is not None]) if any(x["trip"][i] is not None for x in by[w]) else None for i in range(96)])
+        pooled = [x for w in range(5) for x in by[w]]
+        prof["all"] = _smooth([_median([x["trip"][i] for x in pooled if x["trip"][i] is not None]) if any(x["trip"][i] is not None for x in pooled) else None for i in range(96)]) if pooled else None
+        usual[dk] = prof
 
     def profile(dk, w):
         p = usual[dk]
@@ -4774,7 +4763,6 @@ def build_commute_page(state):
                                for dk, D in route["dirs"].items()}},
             "today": tout, "week": week, "coming": coming, "days": summary,
             "usual": usual, "confidence": {"counts": counts, "target": COMMUTE_CONF_TARGET}, "accuracy": accuracy,
-            "usual_grid": {"usual": usual, "counts": counts, "filled": usual_filled, "today_included": False},
             "events": {"effects": effects, "min_days": COMMUTE_EVENT_MIN_DAYS,
                        "feeds": {k: (_read_json("commute_events.json", {}) or {}).get(k) for k in ("updated", "feeds_ok", "feeds_failed")},
                        "upcoming": [e for e in events if today.isoformat() <= e["date"] <= (today + timedelta(days=14)).isoformat()]},
