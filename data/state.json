@@ -6,7 +6,7 @@
  "commute_events_last": "2026-12-03T02:01:07-07:00",
  "crowd_now": {
   "abasin": {
-   "at": "2026-12-03T10:31:02-07:00",
+   "at": "2026-12-03T10:46:08-07:00",
    "level": 1,
    "lifts": {
     "open": 3,
@@ -14,11 +14,11 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-03T10:31:02-07:00",
+     "at": "2026-12-03T10:46:08-07:00",
      "cams": 1,
      "counts": 3,
      "days": 6,
-     "latest": 16,
+     "latest": 25,
      "level": 1,
      "mode": "normal",
      "n": 16,
@@ -44,7 +44,7 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-03T10:31:02-07:00",
+     "at": "2026-12-03T10:46:08-07:00",
      "avg": 0.2,
      "detail": "longest 0.2 min at Black Mtn Express; 2 lifts; Ikon Pass app",
      "level": 1
@@ -55,7 +55,7 @@
    ]
   },
   "copper": {
-   "at": "2026-12-03T10:31:02-07:00",
+   "at": "2026-12-03T10:46:08-07:00",
    "level": 1,
    "lifts": {
     "open": 6,
@@ -63,16 +63,16 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-03T10:31:02-07:00",
+     "at": "2026-12-03T10:46:08-07:00",
      "cams": 4,
      "counts": 3,
      "days": 6,
-     "latest": 28,
+     "latest": 30,
      "level": 2,
      "mode": "normal",
-     "n": 28,
+     "n": 30,
      "normal": 24,
-     "pct": 0.58
+     "pct": 0.66
     },
     "road": {
      "at": "2026-12-03T10:31:02-07:00",
@@ -81,16 +81,16 @@
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.14,
+      "down": 0.12,
       "name": "I-70 Frisco to Copper",
-      "up": 0.12
+      "up": 0.18
      },
      "weather": true
     },
     "waits": {
-     "at": "2026-12-03T10:31:02-07:00",
+     "at": "2026-12-03T10:46:08-07:00",
      "avg": 0.8,
-     "detail": "longest 2.2 min at American Eagle; 3 lifts; Copper app",
+     "detail": "longest 2.1 min at American Eagle; 3 lifts; Copper app",
      "level": 1
     }
    },
@@ -100,10 +100,10 @@
    ]
   },
   "eldora": {
-   "at": "2026-12-03T10:31:02-07:00",
+   "at": "2026-12-03T10:46:08-07:00",
    "level": 1,
    "lifts": {
-    "open": 3,
+    "open": 4,
     "total": 10
    },
    "signals": {
@@ -116,7 +116,7 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-03T10:31:02-07:00",
+     "at": "2026-12-03T10:46:08-07:00",
      "avg": 0.2,
      "detail": "longest 0.2 min at Alpenglow Lift; 1 lifts; Ikon Pass app",
      "level": 1
@@ -127,24 +127,24 @@
    ]
   },
   "winterpark": {
-   "at": "2026-12-03T10:31:02-07:00",
-   "level": 2,
+   "at": "2026-12-03T10:46:08-07:00",
+   "level": 3,
    "lifts": {
     "open": 6,
     "total": 22
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-03T10:31:02-07:00",
+     "at": "2026-12-03T10:46:08-07:00",
      "cams": 2,
      "counts": 3,
      "days": 5,
-     "latest": 14,
-     "level": 3,
+     "latest": 24,
+     "level": 4,
      "mode": "normal",
-     "n": 14,
+     "n": 23,
      "normal": 7,
-     "pct": 0.81
+     "pct": 0.98
     },
     "road": {
      "at": "2026-12-03T10:31:02-07:00",
@@ -160,9 +160,9 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-03T10:31:02-07:00",
-     "avg": 0.9,
-     "detail": "longest 2.3 min at Arrow; 3 lifts; Ikon Pass app",
+     "at": "2026-12-03T10:46:08-07:00",
+     "avg": 0.8,
+     "detail": "longest 2.2 min at Arrow; 3 lifts; Ikon Pass app",
      "level": 1
     }
    },
@@ -429,34 +429,6 @@
    "title": "CO 91 in both directions: Passenger vehicle traction law.",
    "type": "standard"
   },
-  "chainLaws:CDOT-36727033930BOTH": {
-   "began": "2026-12-02T22:02:56-07:00",
-   "class": "chainLaws",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36727033930BOTH",
-   "lat": 39.55805,
-   "lon": -106.40106,
-   "mp_end": 153.99239322653926,
-   "mp_start": 148.02879946520554,
-   "pos_bearing": "E",
-   "route": "US 24",
-   "title": "US 24 in both directions: Passenger vehicle traction law.",
-   "type": "standard"
-  },
-  "chainLaws:CDOT-36727068385BOTH": {
-   "began": "2026-12-02T22:05:24-07:00",
-   "class": "chainLaws",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36727068385BOTH",
-   "lat": 39.55805,
-   "lon": -106.40106,
-   "mp_end": 153.99239322653926,
-   "mp_start": 148.02879946520554,
-   "pos_bearing": "E",
-   "route": "US 24",
-   "title": "US 24 in both directions: Commercial motor vehicle chain law.",
-   "type": "standard"
-  },
   "chainLaws:CDOT-36727121802BOTH": {
    "began": "2026-12-02T22:09:13-07:00",
    "class": "chainLaws",
@@ -469,20 +441,6 @@
    "pos_bearing": "N",
    "route": "CO 91",
    "title": "CO 91 in both directions: Commercial motor vehicle chain law.",
-   "type": "standard"
-  },
-  "chainLaws:CDOT-36728184330BOTH": {
-   "began": "2026-12-02T23:28:05-07:00",
-   "class": "chainLaws",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36728184330BOTH",
-   "lat": 39.63508,
-   "lon": -105.89447,
-   "mp_end": 228.99849663202585,
-   "mp_start": 219.99962298631988,
-   "pos_bearing": "E",
-   "route": "US 6",
-   "title": "US 6 in both directions: Commercial motor vehicle chain law.",
    "type": "standard"
   },
   "chainLaws:CDOT-36728894294BOTH": {
@@ -567,34 +525,6 @@
    "pos_bearing": "E",
    "route": "US 24",
    "title": "US 24 in both directions: Commercial motor vehicle chain law.",
-   "type": "standard"
-  },
-  "chainLaws:CDOT-36736490996BOTH": {
-   "began": "2026-12-03T09:40:29-07:00",
-   "class": "chainLaws",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36736490996BOTH",
-   "lat": 39.9688,
-   "lon": -105.48947,
-   "mp_end": 39.998775851418245,
-   "mp_start": 26.99926259814242,
-   "pos_bearing": "N",
-   "route": "CO 119",
-   "title": "CO 119 in both directions: Commercial motor vehicle chain law.",
-   "type": "standard"
-  },
-  "chainLaws:CDOT-36736572497BOTH": {
-   "began": "2026-12-03T09:46:18-07:00",
-   "class": "chainLaws",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36736572497BOTH",
-   "lat": 39.9688,
-   "lon": -105.48947,
-   "mp_end": 39.998775851418245,
-   "mp_start": 26.99926259814242,
-   "pos_bearing": "N",
-   "route": "CO 119",
-   "title": "CO 119 in both directions: Passenger vehicle traction law.",
    "type": "standard"
   },
   "roadClosures:CDOT-20653903231BOTH": {
@@ -999,6 +929,20 @@
    "title": "US 285 southbound: Road closed.",
    "type": "critical"
   },
+  "roadClosures:CDOT-36737079557BOTH": {
+   "began": "2026-12-03T10:23:45-07:00",
+   "class": "roadClosures",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36737079557BOTH",
+   "lat": 37.89619,
+   "lon": -107.71355,
+   "mp_end": 81.00045129033474,
+   "mp_start": 80.00012510369761,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550 in both directions: Road closed.",
+   "type": "critical"
+  },
   "roadClosures:COSEG-589046": {
    "began": "2026-11-22T18:22:59.216000-07:00",
    "class": "roadClosures",
@@ -1055,32 +999,32 @@
    "title": "US 160 in both directions: Traffic impacts.",
    "type": "routine"
   },
-  "roadReports:CDOT-36729498257WB": {
-   "began": "2026-12-03T01:04:53-07:00",
-   "class": "roadReports",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36729498257WB",
-   "lat": 39.50381,
-   "lon": -106.14668,
-   "mp_end": 190.00648817541213,
-   "mp_start": 195.0400157431849,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Roadway reopened to traffic.",
-   "type": "urgent"
-  },
-  "roadReports:CDOT-36732077232BOTH": {
-   "began": "2026-12-03T04:14:26-07:00",
+  "roadReports:CDOT-36727068385BOTH": {
+   "began": "2026-12-02T22:05:24-07:00",
    "class": "roadReports",
    "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36732077232BOTH",
-   "lat": 39.02131,
-   "lon": -105.79358,
-   "mp_end": 63.00062065029894,
-   "mp_start": 46.95329509311365,
-   "pos_bearing": "N",
-   "route": "CO 9",
-   "title": "CO 9 in both directions: Roadway reopened to traffic.",
+   "id": "CDOT-36727068385BOTH",
+   "lat": 39.55805,
+   "lon": -106.40106,
+   "mp_end": 153.99239322653926,
+   "mp_start": 148.02879946520554,
+   "pos_bearing": "E",
+   "route": "US 24",
+   "title": "US 24 in both directions: Roadway reopened to traffic.",
+   "type": "urgent"
+  },
+  "roadReports:CDOT-36728184330BOTH": {
+   "began": "2026-12-02T23:28:05-07:00",
+   "class": "roadReports",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36728184330BOTH",
+   "lat": 39.63508,
+   "lon": -105.89447,
+   "mp_end": 228.99849663202585,
+   "mp_start": 219.99962298631988,
+   "pos_bearing": "E",
+   "route": "US 6",
+   "title": "US 6 in both directions: Roadway reopened to traffic.",
    "type": "urgent"
   },
   "roadReports:CDOT-36734336916SB": {
@@ -1125,6 +1069,20 @@
    "title": "US 285 southbound: Road closed.",
    "type": "critical"
   },
+  "roadReports:CDOT-36736490996BOTH": {
+   "began": "2026-12-03T09:40:29-07:00",
+   "class": "roadReports",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36736490996BOTH",
+   "lat": 39.9688,
+   "lon": -105.48947,
+   "mp_end": 39.998775851418245,
+   "mp_start": 26.99926259814242,
+   "pos_bearing": "N",
+   "route": "CO 119",
+   "title": "CO 119 in both directions: Roadway reopened to traffic.",
+   "type": "urgent"
+  },
   "roadReports:CDOT-36736714391WB": {
    "began": "2026-12-03T09:56:43-07:00",
    "class": "roadReports",
@@ -1138,6 +1096,20 @@
    "route": "I-70",
    "title": "I-70 westbound: Right lane closed.",
    "type": "routine"
+  },
+  "roadReports:CDOT-36737079557BOTH": {
+   "began": "2026-12-03T10:23:45-07:00",
+   "class": "roadReports",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36737079557BOTH",
+   "lat": 37.89619,
+   "lon": -107.71355,
+   "mp_end": 81.00045129033474,
+   "mp_start": 80.00012510369761,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550 in both directions: Road closed.",
+   "type": "critical"
   },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
@@ -3753,7 +3725,7 @@
  },
  "goi70_last": "2026-12-03T16:31:09+00:00",
  "history_v": 5,
- "last_run": "2026-12-03T10:31:02-07:00",
+ "last_run": "2026-12-03T10:46:08-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -3797,7 +3769,7 @@
    "Corona": "closed",
    "EZ": "closed",
    "Indian Peaks": "closed",
-   "Little Hawk": "closed",
+   "Little Hawk": "open",
    "Race": "open",
    "Sundance": "closed",
    "Sunkid": "open",
@@ -3833,7 +3805,7 @@
  "lifts_now": {
   "abasin": {
    "app": "Ikon Pass app",
-   "at": "2026-12-03T10:31:02-07:00",
+   "at": "2026-12-03T10:46:08-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3922,7 +3894,7 @@
   },
   "copper": {
    "app": "Copper app",
-   "at": "2026-12-03T10:31:02-07:00",
+   "at": "2026-12-03T10:46:08-07:00",
    "feed": true,
    "lifts": [
     {
@@ -4077,7 +4049,7 @@
      "sched": "",
      "state": "open",
      "text": "2-5 min wait",
-     "wait": 2.1666666666666665,
+     "wait": 2.066666666666667,
      "wind": false
     },
     {
@@ -4203,7 +4175,7 @@
   },
   "eldora": {
    "app": "Ikon Pass app",
-   "at": "2026-12-03T10:31:02-07:00",
+   "at": "2026-12-03T10:46:08-07:00",
    "feed": true,
    "lifts": [
     {
@@ -4223,7 +4195,7 @@
      "msg": "",
      "name": "Little Hawk",
      "sched": "",
-     "state": "closed",
+     "state": "open",
      "text": "",
      "wait": null,
      "wind": false
@@ -4325,7 +4297,7 @@
   },
   "winterpark": {
    "app": "Ikon Pass app",
-   "at": "2026-12-03T10:31:02-07:00",
+   "at": "2026-12-03T10:46:08-07:00",
    "feed": true,
    "lifts": [
     {
@@ -4456,7 +4428,7 @@
      "sched": "",
      "state": "open",
      "text": "2-5 min wait",
-     "wait": 2.3333333333333335,
+     "wait": 2.1666666666666665,
      "wind": false
     },
     {
@@ -5252,7 +5224,7 @@
   "101": "4 - wet; 7 - slushy",
   "102": "seasonal closure",
   "118": "4-5 wet, rain",
-  "131": "4 - wet; 6 - snow; 9 - icy spots",
+  "131": "4s-9 - wet in areas, icy spots",
   "132": "6-8-10 snow, icy, snow packed",
   "141": "7-9-11 - slushy, icy spots, snow packed spots",
   "150": "7-9-11 - slushy, icy spots, snow packed spots",
@@ -5278,14 +5250,14 @@
   "249": "6-8-10 snow, icy, snow packed",
   "261": "3 - dry",
   "262": "4 - wet",
-  "270": "6 - snow; 9-11 icy spots, snow packed spots",
-  "271": "4s-9 - wet in areas, icy spots; 6 - snow",
+  "270": "4s-9 - wet in areas, icy spots",
+  "271": "4s-9 - wet in areas, icy spots",
   "272": "4s-9 - wet in areas, icy spots; 6 - snow",
-  "273": "4s-9 - wet in areas, icy spots; 6 - snow",
+  "273": "4s-9 - wet in areas, icy spots",
   "274": "4-5 wet, rain",
   "275": "7-9-11 - slushy, icy spots, snow packed spots",
   "322": "7-9-11 - slushy, icy spots, snow packed spots",
-  "335": "4 - wet; 5 - rain; 9 - icy spots",
+  "335": "4 - wet",
   "336": "4-5 wet, rain",
   "390": "4 - wet; 7 - slushy; 9 - icy spots",
   "393": "4 - wet",
@@ -5298,7 +5270,7 @@
   "410": "6-8-10 snow, icy, snow packed",
   "411": "6-8-10 snow, icy, snow packed",
   "412": "6-8-10 snow, icy, snow packed",
-  "413": "6-8-10 snow, icy, snow packed",
+  "413": "6-9-11 snow, icy spots, snow packed spots",
   "414": "4-5 wet, rain",
   "429": "4 - wet; 5 - rain; 9 - icy spots",
   "430": "8-10 icy, snow packed",
@@ -5307,19 +5279,19 @@
   "442": "4 - wet",
   "447": "4-5 wet, rain",
   "45": "4 - wet; 5 - rain; 6 - snow; 9 - icy spots",
-  "456": "4 - wet; 6 - snow; 7 - slushy; 9 - icy spots",
-  "457": "4 - wet; 6 - snow; 7 - slushy; 9 - icy spots",
-  "458": "6-8-10 snow, icy, snow packed",
-  "459": "6 - snow; 9-11 icy spots, snow packed spots",
+  "456": "4 - wet; 7 - slushy",
+  "457": "4 - wet; 7 - slushy",
+  "458": "4 - wet; 7 - slushy",
+  "459": "4s-9 - wet in areas, icy spots",
   "47": "6-8-10 snow, icy, snow packed",
   "483": "4 - wet; 7 - slushy",
-  "484": "4 - wet; 6 - snow; 7 - slushy; 9 - icy spots",
+  "484": "4 - wet; 7 - slushy",
   "485": "6-8-10 snow, icy, snow packed",
   "486": "8-10 icy, snow packed",
   "489": "6-9-11 snow, icy spots, snow packed spots",
   "49": "6-8-10 snow, icy, snow packed",
   "490": "6-8-10 snow, icy, snow packed",
-  "491": "21 - scattered showers; 6-9-11 snow, icy spots, snow packed spots",
+  "491": "9-11 icy spots, snow packed spots",
   "492": "6-9-11 snow, icy spots, snow packed spots",
   "501": "3 - dry",
   "516": "4-5 wet, rain",
@@ -5331,7 +5303,7 @@
  },
  "snotel_last": {
   "abasin": "2026-12-03 09:00",
-  "aspen": "2026-12-03 08:00",
+  "aspen": "2026-12-03 09:00",
   "beavercreek": "2026-12-03 09:00",
   "breck": "2026-12-03 09:00",
   "cooper": "2026-12-03 09:00",
@@ -5339,14 +5311,14 @@
   "crestedbutte": "2026-12-03 09:00",
   "echo": "2026-12-03 09:00",
   "eldora": "2026-12-03 09:00",
-  "granby": "2026-12-03 08:00",
+  "granby": "2026-12-03 09:00",
   "keystone": "2026-12-03 09:00",
   "loveland": "2026-12-03 09:00",
-  "monarch": "2026-12-03 08:00",
+  "monarch": "2026-12-03 09:00",
   "powderhorn": "2026-12-03 09:00",
   "purgatory": "2026-12-03 09:00",
   "steamboat": "2026-12-03 09:00",
-  "sunlight": "2026-12-03 08:00",
+  "sunlight": "2026-12-03 09:00",
   "telluride": "2026-12-03 08:00",
   "vail": "2026-12-03 09:00",
   "winterpark": "2026-12-03 09:00",
@@ -5608,8 +5580,8 @@
  ],
  "tomtom_crowd_last": "2026-12-03T17:31:02+00:00",
  "tomtom_flow_last": "2026-12-03T17:31:02+00:00",
- "tomtom_routing_last": "2026-12-03T17:31:02+00:00",
- "tomtom_tiles_last": "2026-12-03T17:31:02+00:00",
+ "tomtom_routing_last": "2026-12-03T17:46:08+00:00",
+ "tomtom_tiles_last": "2026-12-03T17:46:08+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 228
@@ -5618,13 +5590,13 @@
    "2026-12": 1136
   },
   "routing": {
-   "2026-12": 1333
+   "2026-12": 1338
   },
   "tiles": {
-   "2026-12": 8816
+   "2026-12": 8854
   }
  },
- "traffic_model_last": "2026-12-03T14:46:02+00:00",
+ "traffic_model_last": "2026-12-03T17:46:08+00:00",
  "traffic_model_v": 4,
  "yt_cams": {
   "winterpark": {
