@@ -1231,20 +1231,6 @@
    "title": "US 160 in both directions: Traffic impacts.",
    "type": "routine"
   },
-  "roadReports:CDOT-36731637769BOTH": {
-   "began": "2026-12-03T03:42:28-07:00",
-   "class": "roadReports",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36731637769BOTH",
-   "lat": 39.70221,
-   "lon": -105.20174,
-   "mp_end": 240.9986864869466,
-   "mp_start": 259.02699996241427,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 in both directions: Roadway reopened to traffic.",
-   "type": "urgent"
-  },
   "roadReports:CDOT-36733014221WB": {
    "began": "2026-12-03T05:23:44-07:00",
    "class": "roadReports",
@@ -2028,20 +2014,6 @@
    "route": "US 50",
    "title": "US 50 eastbound: Roadwork.",
    "type": "urgent"
-  },
-  "roadWork:CDOT-36669269542EB": {
-   "began": "2026-12-02T21:00:00-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36669269542EB",
-   "lat": 39.78007,
-   "lon": -104.94131,
-   "mp_end": 275.3429277714439,
-   "mp_start": 276.5355582563229,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Left lane closed.",
-   "type": "routine"
   },
   "roadWork:CDOT-36669340435EB": {
    "began": "2026-12-03T21:00:00-07:00",
@@ -3803,7 +3775,7 @@
  },
  "goi70_last": "2026-12-03T10:16:07+00:00",
  "history_v": 5,
- "last_run": "2026-12-03T05:46:01-07:00",
+ "last_run": "2026-12-03T06:02:51-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -5296,15 +5268,15 @@
   "wolfcreek": "https://api.weather.gov/gridpoints/PUB/15,36"
  },
  "outlook_last": "2026-12-03T12:31:01+00:00",
- "parking_last": "2026-12-02T17:30:57-07:00",
+ "parking_last": "2026-12-03T06:02:51-07:00",
  "road_conditions": {
-  "100": "8 - icy",
-  "101": "8 - icy",
+  "100": "6-8-10 snow, icy, snow packed",
+  "101": "6-8-10 snow, icy, snow packed",
   "102": "seasonal closure",
   "118": "4-5 wet, rain",
   "131": "6 - snow",
   "132": "4-5 wet, rain",
-  "141": "6-8-10 snow, icy, snow packed",
+  "141": "4 - wet; 9 - icy spots",
   "150": "6-8-10 snow, icy, snow packed",
   "151": "6-8-10 snow, icy, snow packed",
   "152": "6-8-10 snow, icy, snow packed",
@@ -5374,8 +5346,8 @@
   "501": "3 - dry",
   "516": "4 - wet",
   "517": "4s - wet in areas",
-  "70": "8 - icy",
-  "72": "8-10 icy, snow packed",
+  "70": "6-8-10 snow, icy, snow packed",
+  "72": "6-8-10 snow, icy, snow packed",
   "97": "4-5 wet, rain; high wind caution",
   "98": "4-5 wet, rain"
  },
@@ -5395,9 +5367,9 @@
   "monarch": "2026-12-03 04:00",
   "powderhorn": "2026-12-03 04:00",
   "purgatory": "2026-12-03 04:00",
-  "steamboat": "2026-12-03 04:00",
+  "steamboat": "2026-12-03 05:00",
   "sunlight": "2026-12-03 04:00",
-  "telluride": "2026-12-03 03:00",
+  "telluride": "2026-12-03 04:00",
   "vail": "2026-12-03 04:00",
   "winterpark": "2026-12-03 04:00",
   "wolfcreek": "2026-12-03 04:00"
@@ -5656,22 +5628,22 @@
   "I70W083",
   "I70W088"
  ],
- "tomtom_crowd_last": "2026-12-03T00:30:57+00:00",
- "tomtom_flow_last": "2026-12-03T12:31:01+00:00",
- "tomtom_routing_last": "2026-12-03T12:46:01+00:00",
- "tomtom_tiles_last": "2026-12-03T12:46:01+00:00",
+ "tomtom_crowd_last": "2026-12-03T13:02:51+00:00",
+ "tomtom_flow_last": "2026-12-03T13:02:51+00:00",
+ "tomtom_routing_last": "2026-12-03T13:02:51+00:00",
+ "tomtom_tiles_last": "2026-12-03T13:02:51+00:00",
  "tomtom_use": {
   "crowd": {
-   "2026-12": 188
+   "2026-12": 192
   },
   "flow": {
-   "2026-12": 976
+   "2026-12": 992
   },
   "routing": {
-   "2026-12": 1168
+   "2026-12": 1180
   },
   "tiles": {
-   "2026-12": 8094
+   "2026-12": 8132
   }
  },
  "traffic_model_last": "2026-12-03T11:46:02+00:00",
