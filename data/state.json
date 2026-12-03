@@ -1,5 +1,5 @@
 {
- "afd_last": "690c5fe1-e4fe-453a-a33b-909f73acd4d6",
+ "afd_last": "c4813664-7599-4bea-9f2e-339c73c48fb3",
  "cameras_last": "2026-12-02T16:16:05+00:00",
  "cameras_v": 2,
  "cdot_coverage_v": 1,
@@ -3149,20 +3149,6 @@
    "title": "US 160: Snow.",
    "type": "standard"
   },
-  "winterDriving:COSEG-590694": {
-   "began": "2026-12-02T11:25:47.130000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-590694",
-   "lat": 37.66912,
-   "lon": -106.64059,
-   "mp_end": 259.0465268721944,
-   "mp_start": 186.12914980107246,
-   "pos_bearing": "E",
-   "route": "US 160",
-   "title": "US 160: Icy spots.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-590745": {
    "began": "2026-12-02T18:17:05.511000-07:00",
    "class": "winterDriving",
@@ -3273,6 +3259,20 @@
    "pos_bearing": "E",
    "route": "US 40",
    "title": "US 40: Snow with icy and snow packed spots.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-590942": {
+   "began": "2026-12-02T23:50:37.516000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-590942",
+   "lat": 38.29089,
+   "lon": -104.6076,
+   "mp_end": 379.83304153264623,
+   "mp_start": 315.7090000555909,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50: Scattered showers.",
    "type": "standard"
   },
   "winterDriving:COSEG-590963": {
@@ -3705,7 +3705,7 @@
  },
  "goi70_last": "2026-12-03T04:16:02+00:00",
  "history_v": 5,
- "last_run": "2026-12-02T23:46:03-07:00",
+ "last_run": "2026-12-03T00:00:58-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -5218,10 +5218,10 @@
   "214": "4 - wet; 6 - snow",
   "215": "4s - wet in areas",
   "226": "6-8-10 snow, icy, snow packed",
-  "227": "21 - scattered showers; 4s - wet in areas",
-  "228": "6-9-11 snow, icy spots, snow packed spots",
+  "227": "3 - dry",
+  "228": "4s - wet in areas; 6 - snow",
   "229": "1 - high wind; 3 - dry",
-  "230": "4s - wet in areas",
+  "230": "6-9-11 snow, icy spots, snow packed spots",
   "243": "9-11 icy spots, snow packed spots",
   "245": "9-11 icy spots, snow packed spots",
   "246": "6-8-10 snow, icy, snow packed",
@@ -5240,8 +5240,8 @@
   "335": "6 - snow",
   "336": "21 - scattered showers; 4s - wet in areas",
   "390": "2 - poor visibility; 6 - snow; 7 - slushy",
-  "393": "4s - wet in areas; 5 - rain; 6 - snow",
-  "394": "3 - dry",
+  "393": "21 - scattered showers; 4s - wet in areas",
+  "394": "21 - scattered showers; 4s - wet in areas",
   "395": "1 - high wind; 3 - dry",
   "396": "1 - high wind; 3 - dry",
   "406": "6-9-11 snow, icy spots, snow packed spots",
@@ -5249,21 +5249,21 @@
   "408": "6-9-11 snow, icy spots, snow packed spots",
   "410": "6-9-11 snow, icy spots, snow packed spots",
   "411": "6-9-11 snow, icy spots, snow packed spots",
-  "412": "4 - wet; 6 - snow",
+  "412": "6-9-11 snow, icy spots, snow packed spots",
   "413": "3 - dry",
   "414": "4-5 wet, rain",
-  "429": "6-9-11 snow, icy spots, snow packed spots",
+  "429": "21 - scattered showers; 4 - wet",
   "430": "6-8-10 snow, icy, snow packed",
   "440": "4 - wet; 6 - snow",
   "441": "3 - dry; 4s - wet in areas",
   "442": "3 - dry; 4s - wet in areas",
   "447": "3 - dry",
-  "45": "4 - wet; 6 - snow; 9 - icy spots",
+  "45": "6 - snow; 9 - icy spots",
   "456": "6-8-10 snow, icy, snow packed",
   "457": "6-8-10 snow, icy, snow packed",
   "458": "6-8-10 snow, icy, snow packed",
   "459": "4 - wet; 6 - snow",
-  "47": "4 - wet; 6 - snow; 9 - icy spots",
+  "47": "6 - snow; 9 - icy spots",
   "483": "8 - icy",
   "484": "9 - icy spots",
   "485": "6-8-10 snow, icy, snow packed",
@@ -5297,9 +5297,9 @@
   "monarch": "2026-12-02 22:00",
   "powderhorn": "2026-12-02 22:00",
   "purgatory": "2026-12-02 22:00",
-  "steamboat": "2026-12-02 22:00",
+  "steamboat": "2026-12-02 23:00",
   "sunlight": "2026-12-02 22:00",
-  "telluride": "2026-12-02 21:00",
+  "telluride": "2026-12-02 22:00",
   "vail": "2026-12-02 22:00",
   "winterpark": "2026-12-02 22:00",
   "wolfcreek": "2026-12-02 22:00"
@@ -5561,7 +5561,7 @@
  "tomtom_crowd_last": "2026-12-03T00:30:57+00:00",
  "tomtom_flow_last": "2026-12-03T02:30:55+00:00",
  "tomtom_routing_last": "2026-12-03T04:46:00+00:00",
- "tomtom_tiles_last": "2026-12-03T06:46:03+00:00",
+ "tomtom_tiles_last": "2026-12-03T07:00:58+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 188
@@ -5573,7 +5573,7 @@
    "2026-12": 1134
   },
   "tiles": {
-   "2026-12": 7182
+   "2026-12": 7220
   }
  },
  "traffic_model_last": "2026-12-03T05:31:02+00:00",
