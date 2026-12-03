@@ -4672,8 +4672,8 @@ def build_commute_page(state):
             prof["all"] = _smooth([_median([x["trip"][i] for x in pooled if x["trip"][i] is not None]) if any(x["trip"][i] is not None for x in pooled) else None for i in range(96)]) if pooled else None
             prof_all[dk], cnt_all[dk], filled_all[dk] = prof, cnt_all[dk], filled
         return prof_all, cnt_all, filled_all
-    usual, counts, _ = usual_from(False)
-    grid_usual, grid_counts, grid_filled = usual_from(True)
+    # Dec 3, Ian: the usual-week grid shows a typical week, so it uses past days only, like the model.
+    usual, counts, usual_filled = usual_from(False)
 
     def profile(dk, w):
         p = usual[dk]
@@ -4774,7 +4774,7 @@ def build_commute_page(state):
                                for dk, D in route["dirs"].items()}},
             "today": tout, "week": week, "coming": coming, "days": summary,
             "usual": usual, "confidence": {"counts": counts, "target": COMMUTE_CONF_TARGET}, "accuracy": accuracy,
-            "usual_grid": {"usual": grid_usual, "counts": grid_counts, "filled": grid_filled, "today_included": True},
+            "usual_grid": {"usual": usual, "counts": counts, "filled": usual_filled, "today_included": False},
             "events": {"effects": effects, "min_days": COMMUTE_EVENT_MIN_DAYS,
                        "feeds": {k: (_read_json("commute_events.json", {}) or {}).get(k) for k in ("updated", "feeds_ok", "feeds_failed")},
                        "upcoming": [e for e in events if today.isoformat() <= e["date"] <= (today + timedelta(days=14)).isoformat()]},
