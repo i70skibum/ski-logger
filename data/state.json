@@ -2237,6 +2237,20 @@
    "title": "US 50 in both directions: Left lane closed.",
    "type": "routine"
   },
+  "roadWork:CDOT-36744074240BOTH": {
+   "began": "2026-12-11T19:00:00-07:00",
+   "class": "roadWork",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36744074240BOTH",
+   "lat": 37.23363,
+   "lon": -107.86668,
+   "mp_end": 92.01325628664806,
+   "mp_start": 86.00042707324741,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 in both directions: Right lane closed.",
+   "type": "routine"
+  },
   "winterDriving:COSEG-522787": {
    "began": "2026-12-02T23:36:49.440000-07:00",
    "class": "winterDriving",
@@ -2361,20 +2375,6 @@
    "pos_bearing": "N",
    "route": "CO 9",
    "title": "CO 9: Wet in areas.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-522892": {
-   "began": "2026-12-02T22:53:42.122000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522892",
-   "lat": 38.80821,
-   "lon": -104.80621,
-   "mp_end": 380.4639997698357,
-   "mp_start": 303.8447337676417,
-   "pos_bearing": "E",
-   "route": "US 24",
-   "title": "US 24: Snow.",
    "type": "standard"
   },
   "winterDriving:COSEG-522919": {
@@ -2811,34 +2811,6 @@
    "title": "US 285: Wet in areas.",
    "type": "standard"
   },
-  "winterDriving:COSEG-591079": {
-   "began": "2026-12-02T15:05:21.874000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591079",
-   "lat": 38.83986,
-   "lon": -106.13176,
-   "mp_end": 285.039998010669,
-   "mp_start": 210.7626940782348,
-   "pos_bearing": "E",
-   "route": "US 24",
-   "title": "US 24: Wet in areas.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-591080": {
-   "began": "2026-12-02T22:53:42.122000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591080",
-   "lat": 38.99395,
-   "lon": -105.05746,
-   "mp_end": 303.8400000124082,
-   "mp_start": 285.039998010669,
-   "pos_bearing": "E",
-   "route": "US 24",
-   "title": "US 24: Snow.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-591088": {
    "began": "2026-12-02T23:38:31.140000-07:00",
    "class": "winterDriving",
@@ -2993,20 +2965,6 @@
    "title": "US 285: Wet in areas with icy spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-591190": {
-   "began": "2026-12-03T10:32:11.081000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591190",
-   "lat": 40.13198,
-   "lon": -106.4306,
-   "mp_end": 231.52362708977432,
-   "mp_start": 178.67290150809615,
-   "pos_bearing": "E",
-   "route": "US 40",
-   "title": "US 40: Snow with icy and snow packed spots.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-591192": {
    "began": "2026-12-03T15:58:27.714000-07:00",
    "class": "winterDriving",
@@ -3062,18 +3020,60 @@
    "route": "I-70",
    "title": "I-70: Slushy with icy and snow packed spots.",
    "type": "standard"
+  },
+  "winterDriving:COSEG-591205": {
+   "began": "2026-12-03T18:52:31.864000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-591205",
+   "lat": 40.13198,
+   "lon": -106.4306,
+   "mp_end": 211.57416959762907,
+   "mp_start": 178.67290150809615,
+   "pos_bearing": "E",
+   "route": "US 40",
+   "title": "US 40: Snow with icy and snow packed spots.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-591206": {
+   "began": "2026-12-03T18:52:31.864000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-591206",
+   "lat": 40.0866,
+   "lon": -105.94949,
+   "mp_end": 231.52362708977432,
+   "mp_start": 211.57416959762907,
+   "pos_bearing": "E",
+   "route": "US 40",
+   "title": "US 40: Snow with icy and snow packed spots.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-591207": {
+   "began": "2026-12-03T19:09:25.513000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-591207",
+   "lat": 38.83986,
+   "lon": -106.13176,
+   "mp_end": 303.8400000124082,
+   "mp_start": 210.7626940782348,
+   "pos_bearing": "E",
+   "route": "US 24",
+   "title": "US 24: Wet in areas with icy spots.",
+   "type": "standard"
   }
  },
- "forecast_last": "2026-12-03T23:00:58+00:00",
+ "forecast_last": "2026-12-04T02:15:57+00:00",
  "goi70_backfill": {
   "done": 140,
   "failed": [],
   "listed": "2026-11-28T19:16:04-07:00",
   "todo": []
  },
- "goi70_last": "2026-12-03T23:00:58+00:00",
+ "goi70_last": "2026-12-04T02:15:57+00:00",
  "history_v": 5,
- "last_run": "2026-12-03T19:00:57-07:00",
+ "last_run": "2026-12-03T19:15:57-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -3944,7 +3944,7 @@
   "aspen": {
    "2026-12-03": {
     "gust": 12.7,
-    "snow": 0.1
+    "snow": 0.0
    },
    "2026-12-04": {
     "gust": 19.6,
@@ -4033,8 +4033,8 @@
   },
   "cooper": {
    "2026-12-03": {
-    "gust": 26.5,
-    "snow": 0.7
+    "gust": 20.7,
+    "snow": 0.2
    },
    "2026-12-04": {
     "gust": 23.0,
@@ -4274,7 +4274,7 @@
   "monarch": {
    "2026-12-03": {
     "gust": 28.8,
-    "snow": 0.1
+    "snow": 0.0
    },
    "2026-12-04": {
     "gust": 24.2,
@@ -4303,8 +4303,8 @@
   },
   "powderhorn": {
    "2026-12-03": {
-    "gust": 17.3,
-    "snow": 0.1
+    "gust": 12.7,
+    "snow": 0.0
    },
    "2026-12-04": {
     "gust": 28.8,
@@ -4393,7 +4393,7 @@
   },
   "sunlight": {
    "2026-12-03": {
-    "gust": 13.8,
+    "gust": 12.7,
     "snow": 0.0
    },
    "2026-12-04": {
@@ -4626,18 +4626,18 @@
   "441": "3 - dry",
   "442": "4s - wet in areas",
   "447": "4s-9 - wet in areas, icy spots",
-  "45": "4s - wet in areas",
+  "45": "4s-9 - wet in areas, icy spots",
   "456": "4 - wet",
   "457": "4 - wet",
   "458": "4 - wet",
   "459": "4s-9 - wet in areas, icy spots",
-  "47": "4s - wet in areas",
+  "47": "4s-9 - wet in areas, icy spots",
   "483": "4s - wet in areas",
   "484": "4s - wet in areas",
   "485": "9-11 icy spots, snow packed spots",
   "486": "9-11 icy spots, snow packed spots",
   "489": "4 - wet; 9 - icy spots",
-  "49": "4 - wet; 9 - icy spots",
+  "49": "4s-9 - wet in areas, icy spots",
   "490": "4 - wet; 9 - icy spots",
   "491": "9-11 icy spots, snow packed spots",
   "492": "6-9-11 snow, icy spots, snow packed spots",
@@ -4650,7 +4650,7 @@
   "98": "9-11 icy spots, snow packed spots"
  },
  "snotel_last": {
-  "abasin": "2026-12-03 17:00",
+  "abasin": "2026-12-03 18:00",
   "aspen": "2026-12-03 17:00",
   "beavercreek": "2026-12-03 17:00",
   "breck": "2026-12-03 17:00",
@@ -4660,12 +4660,12 @@
   "echo": "2026-12-03 17:00",
   "eldora": "2026-12-03 17:00",
   "granby": "2026-12-03 17:00",
-  "keystone": "2026-12-03 17:00",
+  "keystone": "2026-12-03 18:00",
   "loveland": "2026-12-03 17:00",
   "monarch": "2026-12-03 17:00",
   "powderhorn": "2026-12-03 17:00",
   "purgatory": "2026-12-03 17:00",
-  "steamboat": "2026-12-03 17:00",
+  "steamboat": "2026-12-03 18:00",
   "sunlight": "2026-12-03 17:00",
   "telluride": "2026-12-03 17:00",
   "vail": "2026-12-03 17:00",
@@ -4928,8 +4928,8 @@
  ],
  "tomtom_crowd_last": "2026-12-04T00:31:10+00:00",
  "tomtom_flow_last": "2026-12-04T02:00:57+00:00",
- "tomtom_routing_last": "2026-12-04T02:00:57+00:00",
- "tomtom_tiles_last": "2026-12-04T02:00:57+00:00",
+ "tomtom_routing_last": "2026-12-04T02:15:57+00:00",
+ "tomtom_tiles_last": "2026-12-04T02:15:57+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 284
@@ -4938,10 +4938,10 @@
    "2026-12": 1408
   },
   "routing": {
-   "2026-12": 1622
+   "2026-12": 1627
   },
   "tiles": {
-   "2026-12": 10108
+   "2026-12": 10146
   }
  },
  "traffic_model_last": "2026-12-04T00:01:01+00:00",
