@@ -1964,6 +1964,103 @@ def log_commute(state, tiles, key):
 
 
 # ---------------------------------------------------------------------------
+# Floyd Hill detour (Dec 3, 2026, Ian): while COtrip has I-70 closed for roadwork at Floyd Hill, ask TomTom for the
+# live way around it, from a point on I-70 before the closure to one after it. The extra is that drive against the
+# mainline between the same two points at DETOUR_MPH (an estimate: the mainline can't be driven while it's closed).
+# A route that still runs along the closed line, or runs far off the mainline's length, is not used. One request per
+# closed direction per run, from its own monthly cap (routing's 19,000 plus this stays under TomTom's 20,000).
+TOMTOM_HOURS["detour"] = (0, 24)
+TOMTOM_CAPS["detour"] = 800
+DETOUR_MPH = 65
+DETOUR_MP = (243.5, 247.5)
+# Ends and the mainline between them (lat, lon), from CDOT's I-70 segment ends.
+DETOUR_LINES = {
+    "E": [(39.7447, -105.4570), (39.7435, -105.4434), (39.7456, -105.4390), (39.7430, -105.4332), (39.7380, -105.4314),
+          (39.7298, -105.4256), (39.7230, -105.4155), (39.7190, -105.4017), (39.7156, -105.3882), (39.7041, -105.3426),
+          (39.7051, -105.3251)],
+    "W": [(39.7064, -105.3236), (39.7030, -105.3385), (39.7158, -105.3883), (39.7171, -105.3984), (39.7219, -105.4118),
+          (39.7298, -105.4256), (39.7380, -105.4314), (39.7456, -105.4390), (39.7444, -105.4422), (39.7468, -105.4629),
+          (39.7409, -105.4970)],
+}
+
+
+def detour_closures(events, d):
+    """Roadwork closures of I-70 in one direction that sit inside the Floyd Hill window and have begun."""
+    want = "eastbound" if d == "E" else "westbound"
+    work = {(e.get("mp_start"), e.get("began")) for e in events if e.get("class") == "roadWork"}
+    out = []
+    for e in events:
+        if e.get("class") != "roadClosures" or norm_route(e.get("route", "")) != "I70":
+            continue
+        t = str(e.get("title", "")).lower()
+        a, b = e.get("mp_start"), e.get("mp_end")
+        if not isinstance(a, (int, float)):
+            continue
+        b = b if isinstance(b, (int, float)) else a
+        if (want not in t and "both directions" not in t) or min(a, b) < DETOUR_MP[0] or max(a, b) > DETOUR_MP[1]:
+            continue
+        if e.get("began") and datetime.fromisoformat(e["began"]) > NOW:
+            continue
+        planned = re.search(r"construction|road ?work|bridge|maintenance", str(e.get("why", "")), re.I) or \
+            (not e.get("why") and (a, e.get("began")) in {(m, t0) for m, t0 in work})
+        if planned:
+            out.append(e)
+    return out
+
+
+def log_detour(state):
+    key = os.environ.get("TOMTOM_API_KEY", "").strip()
+    events = list((state.get("events") or {}).values())
+    need = [d for d in ("E", "W") if detour_closures(events, d)]
+    path = os.path.join(DATA, "detour_now.json")
+    if not need:
+        state.pop("detour", None)
+        return "no Floyd Hill roadwork closure"
+    if not key:
+        return "no TomTom key yet"
+    if not tomtom_budget(state, "detour", len(need), gap_min=8):
+        return "not due"
+    out = state.setdefault("detour", {})
+    msgs = []
+    for d in need:
+        line = DETOUR_LINES[d]
+        a, b = line[0], line[-1]
+        j = tomtom_get(TOMTOM_ROUTE.format(f"{a[0]},{a[1]}:{b[0]},{b[1]}")
+                       + f"?key={key}&traffic=true&computeTravelTimeFor=all&routeType=fastest&travelMode=car", key, f"detour:{d}")
+        if not j or not j.get("routes"):
+            out.pop(d, None)
+            msgs.append(f"{d} no route")
+            continue
+        r = j["routes"][0]
+        s = r.get("summary") or {}
+        pts = [p for leg in r.get("legs") or [] for p in leg.get("points") or []]
+        km = s.get("lengthInMeters", 0) / 1000
+        main_km = sum(_km(p, q) for p, q in zip(line, line[1:]))
+        # Points along the closed stretch: a route that ignored the closure runs right along them; a detour doesn't.
+        mids = line[3:8]
+        off = sorted(line_dist_m(m[0], m[1], pts) for m in mids)[len(mids) // 2] if pts else None
+        if off is None or off < 40 or km > main_km + 8:
+            out.pop(d, None)
+            msgs.append(f"{d} not a usable detour ({km:.1f} km, {off} m from the closed road)")
+            continue
+        minutes = s.get("travelTimeInSeconds", 0) / 60
+        main_min = main_km / (DETOUR_MPH * 1.609344) * 60
+        out[d] = {"at": NOW_ISO, "minutes": round(minutes, 1), "main_min": round(main_min, 1),
+                  "extra_min": round(max(0, minutes - main_min), 1), "km": round(km, 1), "main_km": round(main_km, 1),
+                  "line": [[round(p["latitude"], 5), round(p["longitude"], 5)] for p in pts[::max(1, len(pts) // 60)]]}
+        msgs.append(f"{d} {minutes:.1f} min, +{out[d]['extra_min']}")
+    with open(path, "w") as f:
+        json.dump(out, f, indent=1)
+        f.write("\n")
+    return ", ".join(msgs)
+
+
+def _km(p, q):
+    import math
+    return math.hypot((q[0] - p[0]) * 110.54, (q[1] - p[1]) * 111.32 * math.cos(math.radians(p[0])))
+
+
+# ---------------------------------------------------------------------------
 # Traffic model: the typical I-70 delay, C-470 to Copper, by weekday and half hour, in each
 # direction. Built from the logged speeds with the same math as the dashboard. It also tracks
 # how much data it has (weekends logged per window), which kinds of weekends it has seen,
@@ -4300,7 +4397,7 @@ def build_dashboard(state):
     dash = {"updated": NOW_ISO, "today": NOW.date().isoformat(), "roads": roads, "i70": i70, "mts_now": mts_now, "i70_stretches": stretches,
             "status": _read_json("resort_status.json", {}), "snow": snow, "forecast24": fc, "outlook": _read_json("outlook.json", {}),
             "recent": _read_json("recent.json", {}), "crowd": crowd, "crowd_now": state.get("crowd_now") or {}, "model": model, "daily_predictions": daily,
-            "weekend_predictions": _read_json("traffic_predictions.json", {}), "goi70": goi70_dashboard(), "cam_picks": (_read_json("camera_health.json", {}) or {}).get("picks"), "events": events, "conditions": list(conds.values()), "sources": sources, "files": files}
+            "weekend_predictions": _read_json("traffic_predictions.json", {}), "goi70": goi70_dashboard(), "cam_picks": (_read_json("camera_health.json", {}) or {}).get("picks"), "events": events, "detour": state.get("detour") or {}, "conditions": list(conds.values()), "sources": sources, "files": files}
     with open(os.path.join(DATA, "dashboard.json"), "w") as f:
         json.dump(dash, f, separators=(",", ":"))
     return f"{os.path.getsize(os.path.join(DATA, 'dashboard.json')) // 1024} KB"
@@ -4966,7 +5063,7 @@ def main():
     state = STATE_REF
     jobs = [("snotel", log_snotel), ("forecast", log_forecast), ("afd", log_afd),
             ("events", log_events), ("cdot", log_cdot), ("resort_status", log_resort_status),
-            ("routes", log_routes), ("tiles", log_tiles), ("plows", log_plows), ("cameras", log_cameras), ("camera_health", log_camera_health), ("outlook", log_outlook), ("traffic_model", log_traffic_model), ("recent", log_recent),
+            ("routes", log_routes), ("tiles", log_tiles), ("detour", log_detour), ("plows", log_plows), ("cameras", log_cameras), ("camera_health", log_camera_health), ("outlook", log_outlook), ("traffic_model", log_traffic_model), ("recent", log_recent),
             ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("lift_waits", log_lift_waits), ("crowd_now", log_crowd_now), ("daily_predictions", log_daily_predictions), ("goi70", log_goi70), ("dashboard", build_dashboard), ("crowds_page", build_crowds_page),
             ("commute_events", log_commute_events), ("commute_page", build_commute_page)]
     for name, fn in jobs:
