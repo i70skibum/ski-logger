@@ -2021,7 +2021,7 @@ def log_detour(state):
     if not tomtom_budget(state, "detour", len(need), gap_min=8):
         return "not due"
     out = state.setdefault("detour", {})
-    msgs = []
+    msgs, rejected = [], {}
     for d in need:
         line = DETOUR_LINES[d]
         a, b = line[0], line[-1]
@@ -2041,7 +2041,8 @@ def log_detour(state):
         off = sorted(line_dist_m(m[0], m[1], pts) for m in mids)[len(mids) // 2] if pts else None
         if off is None or off < 40 or km > main_km + 8:
             out.pop(d, None)
-            msgs.append(f"{d} not a usable detour ({km:.1f} km, {off} m from the closed road)")
+            msgs.append(f"{d} not a usable detour ({km:.1f} km against {main_km:.1f} on I-70, {off} m from the closed road)")
+            rejected[d] = [[round(p["latitude"], 5), round(p["longitude"], 5)] for p in pts[::max(1, len(pts) // 60)]]
             continue
         minutes = s.get("travelTimeInSeconds", 0) / 60
         main_min = main_km / (DETOUR_MPH * 1.609344) * 60
@@ -2050,7 +2051,8 @@ def log_detour(state):
                   "line": [[round(p["latitude"], 5), round(p["longitude"], 5)] for p in pts[::max(1, len(pts) // 60)]]}
         msgs.append(f"{d} {minutes:.1f} min, +{out[d]['extra_min']}")
     with open(path, "w") as f:
-        json.dump(out, f, indent=1)
+        # "check" is for reading why a run gave no detour; the page gets only the usable ones (state["detour"]).
+        json.dump(dict(out, check={"at": NOW_ISO, "result": msgs, "rejected": rejected}), f, indent=1)
         f.write("\n")
     return ", ".join(msgs)
 
@@ -4381,7 +4383,7 @@ def build_dashboard(state):
             files.append({"path": name, "bytes": os.path.getsize(p)})
     events = [e for e in (state.get("events") or {}).values()
               if e.get("class") in ("roadClosures", "chainLaws") or re.search(r"road closed", e.get("title", ""), re.I)]
-    events = [{k: e.get(k) for k in ("class", "route", "title", "began", "mp_start", "mp_end", "lat", "lon", "type")} for e in events]
+    events = [{k: e.get(k) for k in ("class", "route", "title", "began", "mp_start", "mp_end", "lat", "lon", "type", "why", "until")} for e in events]
     # Road conditions: the latest CDOT report for each segment (the log only records changes, so read back two months).
     conds = {}
     prev_month = (NOW.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
