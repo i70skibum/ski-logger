@@ -423,6 +423,23 @@ def log_afd(state):
 # CDOT events (no key): logged as start/end changes, not every snapshot
 # ---------------------------------------------------------------------------
 
+def closure_detail(p, rep, desc):
+    """Why COtrip says a road is closed ("due to road construction") and when the current or next closure
+    window ends. The cause only appears as text. Either is left out when the feed doesn't say."""
+    out = {}
+    for text in (p.get("tooltip"), desc.get("tooltip"), desc.get("criticalDisruptionHeader"), desc.get("tellMeText")):
+        m = re.search(r"\bdue to ([^.<;]+)", str(text or ""), re.I)
+        if m:
+            out["why"] = m.group(1).strip()[:80]
+            break
+    ends = [(o.get("endTime") or {}).get("time") for o in rep.get("scheduleOccurrences") or []]
+    ends = [t for t in ends if isinstance(t, (int, float)) and t / 1000 > datetime.now(timezone.utc).timestamp()]
+    end = min(ends) if ends else (rep.get("endTime") or {}).get("time")
+    if end:
+        out["until"] = epoch_to_local(end)
+    return out
+
+
 def parse_cars_feature(feat, classification):
     p = feat.get("properties") or {}
     rep = p.get("eventReport") or {}
@@ -439,6 +456,8 @@ def parse_cars_feature(feat, classification):
     if classification == "roadClosures" and geom.get("type") == "LineString" and len(geom.get("coordinates") or []) > 1:
         c = geom["coordinates"]
         where["line"] = [[round(y, 5), round(x, 5)] for x, y in c[::max(1, -(-len(c) // 40))]] + [[round(c[-1][1], 5), round(c[-1][0], 5)]]
+    if classification == "roadClosures" or "road closed" in str(p.get("title") or "").lower():
+        where.update(closure_detail(p, rep, desc))
     return dict(where, **{
         "id": str(p.get("id") or rep.get("id") or ""),
         "class": classification,
@@ -489,7 +508,7 @@ def log_events(state):
             rows.append([NOW_ISO, "start", ev["id"]] + [ev[f] for f in EVENT_FIELDS])
             active[k] = ev
         else:
-            for f in ("lat", "lon", "line"):     # location can be refined while an event runs
+            for f in ("lat", "lon", "line", "why", "until"):     # these can be refined while an event runs
                 if ev.get(f) is not None:
                     active[k][f] = ev[f]
     for k in list(active):
