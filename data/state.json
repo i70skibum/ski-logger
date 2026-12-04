@@ -197,6 +197,20 @@
    "title": "I-70 in both directions: Passenger vehicle traction law.",
    "type": "standard"
   },
+  "chainLaws:CDOT-36745081883BOTH": {
+   "began": "2026-12-03T20:20:24-07:00",
+   "class": "chainLaws",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36745081883BOTH",
+   "lat": 39.30254,
+   "lon": -106.06327,
+   "mp_end": 80.00021689015102,
+   "mp_start": 72.0002670906958,
+   "pos_bearing": "N",
+   "route": "CO 9",
+   "title": "CO 9 in both directions: Passenger vehicle traction law.",
+   "type": "standard"
+  },
   "roadClosures:CDOT-20653903231BOTH": {
    "began": "2026-11-20T08:48:39-07:00",
    "class": "roadClosures",
@@ -3073,7 +3087,7 @@
  },
  "goi70_last": "2026-12-04T02:15:57+00:00",
  "history_v": 5,
- "last_run": "2026-12-03T20:16:05-07:00",
+ "last_run": "2026-12-03T20:31:01-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4652,25 +4666,25 @@
  "snotel_last": {
   "abasin": "2026-12-03 19:00",
   "aspen": "2026-12-03 18:00",
-  "beavercreek": "2026-12-03 18:00",
-  "breck": "2026-12-03 18:00",
-  "cooper": "2026-12-03 18:00",
-  "copper": "2026-12-03 18:00",
-  "crestedbutte": "2026-12-03 18:00",
-  "echo": "2026-12-03 18:00",
-  "eldora": "2026-12-03 18:00",
+  "beavercreek": "2026-12-03 19:00",
+  "breck": "2026-12-03 19:00",
+  "cooper": "2026-12-03 19:00",
+  "copper": "2026-12-03 19:00",
+  "crestedbutte": "2026-12-03 19:00",
+  "echo": "2026-12-03 19:00",
+  "eldora": "2026-12-03 19:00",
   "granby": "2026-12-03 18:00",
   "keystone": "2026-12-03 19:00",
-  "loveland": "2026-12-03 18:00",
+  "loveland": "2026-12-03 19:00",
   "monarch": "2026-12-03 18:00",
-  "powderhorn": "2026-12-03 18:00",
-  "purgatory": "2026-12-03 18:00",
+  "powderhorn": "2026-12-03 19:00",
+  "purgatory": "2026-12-03 19:00",
   "steamboat": "2026-12-03 19:00",
   "sunlight": "2026-12-03 18:00",
   "telluride": "2026-12-03 18:00",
-  "vail": "2026-12-03 18:00",
-  "winterpark": "2026-12-03 18:00",
-  "wolfcreek": "2026-12-03 18:00"
+  "vail": "2026-12-03 19:00",
+  "winterpark": "2026-12-03 19:00",
+  "wolfcreek": "2026-12-03 19:00"
  },
  "speed_geo": [
   "I70E024",
@@ -4928,8 +4942,8 @@
  ],
  "tomtom_crowd_last": "2026-12-04T00:31:10+00:00",
  "tomtom_flow_last": "2026-12-04T02:31:09+00:00",
- "tomtom_routing_last": "2026-12-04T03:16:05+00:00",
- "tomtom_tiles_last": "2026-12-04T03:16:05+00:00",
+ "tomtom_routing_last": "2026-12-04T03:31:01+00:00",
+ "tomtom_tiles_last": "2026-12-04T03:31:01+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 284
@@ -4938,10 +4952,10 @@
    "2026-12": 1424
   },
   "routing": {
-   "2026-12": 1661
+   "2026-12": 1673
   },
   "tiles": {
-   "2026-12": 10298
+   "2026-12": 10336
   }
  },
  "traffic_model_last": "2026-12-04T03:16:05+00:00",
