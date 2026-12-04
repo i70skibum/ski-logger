@@ -1984,6 +1984,29 @@ DETOUR_LINES = {
 }
 
 
+# Ends to try, in order, until TomTom routes between them: (name, start, end, send a heading). The first answered
+# every run with HTTP 400 on Dec 3 and 4; each failure's reason now goes in detour_now.json "check".
+def detour_tries(d):
+    line = DETOUR_LINES[d]
+    far = ((39.7444, -105.4890), (39.7124, -105.3037)) if d == "E" else ((39.7124, -105.3037), (39.7444, -105.4890))
+    return [("ends", line[0], line[-1], False), ("ends+heading", line[0], line[-1], True),
+            ("far", far[0], far[1], False), ("far+heading", far[0], far[1], True)]
+
+
+def detour_get(url, key):
+    """One routing request that keeps TomTom's reason when it refuses. Returns (json or None, reason or None)."""
+    import urllib.request, urllib.error
+    time.sleep(0.35)
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            return json.load(r), None
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")
+        return None, f"HTTP {e.code}: {body[:300]}".replace(key, "KEY")
+    except Exception as e:
+        return None, str(e)[:300].replace(key, "KEY")
+
+
 def detour_closures(events, d):
     """Roadwork closures of I-70 in one direction that sit inside the Floyd Hill window and have begun."""
     want = "eastbound" if d == "E" else "westbound"
@@ -2024,32 +2047,47 @@ def log_detour(state):
     msgs, rejected = [], {}
     for d in need:
         line = DETOUR_LINES[d]
-        a, b = line[0], line[-1]
-        j = tomtom_get(TOMTOM_ROUTE.format(f"{a[0]},{a[1]}:{b[0]},{b[1]}")
-                       + f"?key={key}&traffic=true&computeTravelTimeFor=all&routeType=fastest&travelMode=car", key, f"detour:{d}")
-        if not j or not j.get("routes"):
-            out.pop(d, None)
-            msgs.append(f"{d} no route")
-            continue
-        r = j["routes"][0]
-        s = r.get("summary") or {}
-        pts = [p for leg in r.get("legs") or [] for p in leg.get("points") or []]
-        km = s.get("lengthInMeters", 0) / 1000
         main_km = sum(_km(p, q) for p, q in zip(line, line[1:]))
-        # Points along the closed stretch: a route that ignored the closure runs right along them; a detour doesn't.
-        mids = line[3:8]
-        off = sorted(line_dist_m(m[0], m[1], pts) for m in mids)[len(mids) // 2] if pts else None
-        if off is None or off < 40 or km > main_km + 8:
+        tries = detour_tries(d)
+        good = out.get(d, {}).get("via")
+        tries.sort(key=lambda t: t[0] != good)     # whichever worked last run goes first
+        found = None
+        for n, (name, a, b, heading) in enumerate(tries):
+            if n and not tomtom_budget(state, "detour", 1, gap_min=0):
+                break
+            url = (TOMTOM_ROUTE.format(f"{a[0]},{a[1]}:{b[0]},{b[1]}")
+                   + f"?key={key}&traffic=true&computeTravelTimeFor=all&routeType=fastest&travelMode=car"
+                   + (f"&vehicleHeading={90 if d == 'E' else 270}" if heading else ""))
+            j, why = detour_get(url, key)
+            if not j or not j.get("routes"):
+                msgs.append(f"{d} {name}: {why or 'no routes in the answer'}")
+                continue
+            r = j["routes"][0]
+            s = r.get("summary") or {}
+            pts = [p for leg in r.get("legs") or [] for p in leg.get("points") or []]
+            km = s.get("lengthInMeters", 0) / 1000
+            # Longer ends carry the extra road on both sides of the comparison.
+            lead = _km(a, line[0]) + _km(line[-1], b)
+            base_km = main_km + lead
+            mids = line[3:8]
+            off = sorted(line_dist_m(m[0], m[1], pts) for m in mids)[len(mids) // 2] if pts else None
+            shape = [[round(p["latitude"], 5), round(p["longitude"], 5)] for p in pts[::max(1, len(pts) // 60)]]
+            if off is None or off < 40 or km > base_km + 8:
+                msgs.append(f"{d} {name}: not a usable detour ({km:.1f} km against {base_km:.1f} on I-70, {off} m from the closed road)")
+                rejected[f"{d} {name}"] = shape
+                continue
+            minutes = s.get("travelTimeInSeconds", 0) / 60
+            main_min = base_km / (DETOUR_MPH * 1.609344) * 60
+            found = {"at": NOW_ISO, "minutes": round(minutes, 1), "main_min": round(main_min, 1),
+                     "extra_min": round(max(0, minutes - main_min), 1), "km": round(km, 1), "main_km": round(base_km, 1),
+                     "off_m": off, "via": name, "line": shape}
+            msgs.append(f"{d} {name}: {minutes:.1f} min, +{found['extra_min']}")
+            break
+        if found:
+            out[d] = found
+        else:
             out.pop(d, None)
-            msgs.append(f"{d} not a usable detour ({km:.1f} km against {main_km:.1f} on I-70, {off} m from the closed road)")
-            rejected[d] = [[round(p["latitude"], 5), round(p["longitude"], 5)] for p in pts[::max(1, len(pts) // 60)]]
-            continue
-        minutes = s.get("travelTimeInSeconds", 0) / 60
-        main_min = main_km / (DETOUR_MPH * 1.609344) * 60
-        out[d] = {"at": NOW_ISO, "minutes": round(minutes, 1), "main_min": round(main_min, 1),
-                  "extra_min": round(max(0, minutes - main_min), 1), "km": round(km, 1), "main_km": round(main_km, 1),
-                  "line": [[round(p["latitude"], 5), round(p["longitude"], 5)] for p in pts[::max(1, len(pts) // 60)]]}
-        msgs.append(f"{d} {minutes:.1f} min, +{out[d]['extra_min']}")
+    # "check" is for reading why a run gave no detour; the page gets only the usable ones (state["detour"]).
     with open(path, "w") as f:
         # "check" is for reading why a run gave no detour; the page gets only the usable ones (state["detour"]).
         json.dump(dict(out, check={"at": NOW_ISO, "result": msgs, "rejected": rejected}), f, indent=1)
