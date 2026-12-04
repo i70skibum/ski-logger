@@ -585,34 +585,6 @@
    "title": "I-70 eastbound: Road closed.",
    "type": "critical"
   },
-  "roadClosures:CDOT-36742531286WB": {
-   "began": "2026-12-03T17:11:00-07:00",
-   "class": "roadClosures",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36742531286WB",
-   "lat": 39.67688,
-   "lon": -105.94659,
-   "mp_end": "",
-   "mp_start": 213.00022597798144,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Road closed.",
-   "type": "critical"
-  },
-  "roadClosures:CDOT-36742531298WB": {
-   "began": "2026-12-03T17:11:02-07:00",
-   "class": "roadClosures",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36742531298WB",
-   "lat": 39.68091,
-   "lon": -105.89907,
-   "mp_end": "",
-   "mp_start": 215.59178055001732,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Road closed.",
-   "type": "critical"
-  },
   "roadClosures:COSEG-589046": {
    "began": "2026-11-22T18:22:59.216000-07:00",
    "class": "roadClosures",
@@ -724,6 +696,20 @@
    "route": "I-70",
    "title": "I-70 westbound: Road closed.",
    "type": "critical"
+  },
+  "roadReports:CDOT-36743107212NB": {
+   "began": "2026-12-03T17:53:57-07:00",
+   "class": "roadReports",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36743107212NB",
+   "lat": 37.73765,
+   "lon": -107.69796,
+   "mp_end": 69.99946529489782,
+   "mp_start": 63.985403419143076,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550 northbound: Snow removal.",
+   "type": "urgent"
   },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
@@ -3185,7 +3171,7 @@
  },
  "goi70_last": "2026-12-03T23:00:58+00:00",
  "history_v": 5,
- "last_run": "2026-12-03T17:46:08-07:00",
+ "last_run": "2026-12-03T18:01:26-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4677,7 +4663,7 @@
   "winterpark": "https://api.weather.gov/gridpoints/BOU/36,70",
   "wolfcreek": "https://api.weather.gov/gridpoints/PUB/15,36"
  },
- "outlook_last": "2026-12-03T22:01:04+00:00",
+ "outlook_last": "2026-12-04T01:01:26+00:00",
  "parking_last": "2026-12-03T17:31:10-07:00",
  "road_conditions": {
   "100": "4s - wet in areas",
@@ -4777,9 +4763,9 @@
   "monarch": "2026-12-03 16:00",
   "powderhorn": "2026-12-03 16:00",
   "purgatory": "2026-12-03 16:00",
-  "steamboat": "2026-12-03 16:00",
+  "steamboat": "2026-12-03 17:00",
   "sunlight": "2026-12-03 16:00",
-  "telluride": "2026-12-03 15:00",
+  "telluride": "2026-12-03 16:00",
   "vail": "2026-12-03 16:00",
   "winterpark": "2026-12-03 16:00",
   "wolfcreek": "2026-12-03 16:00"
@@ -5039,21 +5025,21 @@
   "I70W088"
  ],
  "tomtom_crowd_last": "2026-12-04T00:31:10+00:00",
- "tomtom_flow_last": "2026-12-04T00:31:10+00:00",
- "tomtom_routing_last": "2026-12-04T00:46:08+00:00",
- "tomtom_tiles_last": "2026-12-04T00:46:08+00:00",
+ "tomtom_flow_last": "2026-12-04T01:01:26+00:00",
+ "tomtom_routing_last": "2026-12-04T01:01:26+00:00",
+ "tomtom_tiles_last": "2026-12-04T01:01:26+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 284
   },
   "flow": {
-   "2026-12": 1360
+   "2026-12": 1376
   },
   "routing": {
-   "2026-12": 1576
+   "2026-12": 1588
   },
   "tiles": {
-   "2026-12": 9918
+   "2026-12": 9956
   }
  },
  "traffic_model_last": "2026-12-04T00:01:01+00:00",
