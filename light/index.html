@@ -1112,7 +1112,7 @@ function renderCall(iso, hour, v, dir, phone) {
   const leaveC = leave === "Wait" ? TXT_T("r") : (leaveSub.startsWith("clear") || leaveSub === "before the rush") ? TXT_T("g") : "#0E1A24";
   const facts = `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:${phone ? "18px 16px" : "24px 32px"}">
     ${fact("Leave", leave, leaveSub || "&nbsp;", leaveC)}
-    ${shut.length ? fact(`Drive to ${esc(M.name)}`, "Closed", `${shutShort(shut).replace(/^./, c => c.toUpperCase())} (COtrip)`, TXT_T("r"), TXT_T("r"), true) : fact(`Drive to ${esc(M.name)}`, hm(t.minutes), t.detour ? esc(detourLine(t.detour)) : `${plusMin(t.delay)} min over empty road${t.via ? ` via ${t.via}` : ""}`, "#0E1A24", TXT_T(tone(t.pct)), true)}
+    ${shut.length ? fact(`Drive to ${esc(M.name)}`, "Closed", `${shutShort(shut).replace(/^./, c => c.toUpperCase())} (COtrip)`, TXT_T("r"), TXT_T("r"), true) : fact(`Drive to ${esc(M.name)}`, hm(t.minutes), t.detour ? `+${Math.round(t.detour.extra_min)} min by US 40 detour${reopens(t.detour.list) ? `, until ${fmtTime(reopens(t.detour.list))}` : ""}` : `${plusMin(t.delay)} min over empty road${t.via ? ` via ${t.via}` : ""}`, "#0E1A24", TXT_T(tone(t.pct)), true)}
     ${fact("Crowd", crBig, crSub, "#5B3FC4")}
     ${fact("New snow", `${r1(sn.new24)} in`, sn.fc24 >= 0.5 ? `${r1(sn.fc24)} in more in the next 24 h` : "none in the next 24 h")}</div>`;
   const recapP = recap ? `<p style="margin:0;font-size:14px;color:#4B5966">${esc(recap)}</p>` : "";
