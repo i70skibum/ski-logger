@@ -2483,15 +2483,15 @@ def _nearest(series, t, within=SIDE_MATCH_MIN):
     return None if best is None else best[1]
 
 
-def closure_spans():
-    """Full closures (COtrip critical road closures) on I-70, US 6 and US 40: [(road, mp lo, mp hi, dirs, start, end)].
+def closure_spans(roads=("I-70", "US 6", "US 40")):
+    """Full closures (COtrip critical road closures) on I-70, US 6 and US 40 (or the roads asked for): [(road, mp lo, mp hi, dirs, start, end)].
     dirs is a set of "W" and "E" (westbound is the way up on all three). An open-ended closure runs to now."""
     import glob
     spans = {}
     for path in sorted(glob.glob(os.path.join(DATA, "events", "20*.csv"))):
         with open(path) as f:
             for r in csv.DictReader(f):
-                if r.get("class") != "roadClosures" or r.get("type") != "critical" or r.get("route") not in ("I-70", "US 6", "US 40"):
+                if r.get("class") != "roadClosures" or r.get("type") != "critical" or r.get("route") not in roads:
                     continue
                 if re.search(r"seasonal|ramp", r.get("title", ""), re.I):
                     continue
@@ -2591,9 +2591,193 @@ def mountain_delays():
                     v2, shut2, seen2 = one("abasin_tunnel", legs, d, t)
                     if not shut2:
                         v, shut, seen = v2, False, False     # through the tunnel and Keystone
-                    elif not seen:
+                    elif seen2 and not seen:     # both shut: only a way seen moving replaces the pass way's own time (Dec 4)
                         v, seen = v2, seen2
                 yield t, k, d, v, shut, seen
+
+
+# ---- The way around a closed road (Dec 4, 2026, Ian) ------------------------------------------------------------------
+# While COtrip has a mountain's way shut, what the drive was by roads already timed, the same swaps the page offers: Clear
+# Creek Canyon (or 6th Ave and the canyon) for I-70 east of Floyd Hill, Loveland Pass and Keystone for Copper when the
+# tunnel stretch is shut, Coal Creek Canyon or Black Hawk for Eldora. Built only from logged readings (no new requests).
+# It sits beside the logged drive ("a"); it never replaces it and the traffic model still leaves closed readings out.
+WAY_PREFIX = (("Clear Creek Canyon", (("canyon", "coors>i25i70"), ("canyon", "i25i70>x261"), ("canyon", "x261>golden"), ("canyon", "golden>floyd"))),
+              ("6th Ave and Clear Creek Canyon", (("sixth", "coors>i25"), ("sixth", "i25>us6"), ("sixth", "us6>golden"), ("canyon", "golden>floyd"))))
+WAY_TUNNEL = (("Loveland Pass and Keystone", (("pass", "x216>abasin"), ("pass", "abasin>keystone"), ("dillon", "silverthorne>keystone", True))),)
+PREFIX_BANDS = ("i25_golden", "golden_us6", "us6_floyd")
+WAY_LEG_ROADS = {("canyon", "i25i70>x261"): ("I-70", 265.5, 274), ("canyon", "golden>floyd"): ("US 6", 257.1, 271.5),
+                 ("sixth", "i25>us6"): ("US 6", 271.6, 290), ("sixth", "us6>golden"): ("US 6", 271.6, 290),
+                 ("pass", "x216>abasin"): ("US 6", 221, 229.9), ("pass", "abasin>keystone"): ("US 6", 216, 221),
+                 ("dillon", "silverthorne>keystone"): ("US 6", 208.7, 216)}
+ELDORA_AROUND = (("eldora_coal", "Coal Creek Canyon"), ("eldora_119", "Black Hawk (CO 119)"))
+
+
+def _active(spans, road, lo, hi, d, t):
+    return any(sp[0] == road and d in sp[3] and sp[4] <= t < sp[5] and max(sp[1], lo) <= min(sp[2], hi) for sp in spans)
+
+
+def _stretch_readings():
+    """(route, stretch, direction) -> sorted [(time, (delay, empty-road minutes))], detour readings left out."""
+    import glob
+    from collections import defaultdict
+    bad = set()
+    for path in sorted(glob.glob(os.path.join(DATA, "routes", "20*.csv"))):
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                if r.get("detour") == "True":
+                    bad.add((r["snapshot_time"], r["route"], r["dir"]))
+    out = defaultdict(list)
+    for path in sorted(glob.glob(os.path.join(DATA, "route_segments", "20*.csv"))):
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                if (r["snapshot_time"], r["route"], r["dir"]) in bad or r.get("delay_min") in (None, "") or not r.get("free_min"):
+                    continue
+                t = datetime.fromisoformat(r["snapshot_time"]).astimezone(DENVER)
+                out[(r["route"], r["segment"], r["dir"])].append((t, (max(0.0, float(r["delay_min"])), float(r["free_min"]))))
+    for v in out.values():
+        v.sort()
+    return out
+
+
+def _band_readings(times):
+    """{time: {direction: {band: (delay, normal minutes)}}} for the I-70 speed snapshots asked for."""
+    import glob
+    with open(os.path.join(DATA, "speed", "segments.csv")) as f:
+        segs = []
+        for r in csv.DictReader(f):
+            if r["route"].startswith("I70"):
+                lon0, lon1 = float(r["start_lon"]), float(r["end_lon"])
+                segs.append((r["segment_id"], "W" if r["route"].endswith("W") else "E", (lon0 + lon1) / 2,
+                             miles(lon0, float(r["start_lat"]), lon1, float(r["end_lat"]))))
+    rows = []
+    for path in sorted(glob.glob(os.path.join(DATA, "speed", "20*.csv"))):
+        with open(path) as f:
+            rows.extend(csv.DictReader(f))
+    ref = {}
+    for sid, _, _, _ in segs:
+        v = sorted(float(r[sid]) for r in rows if r.get(sid))
+        ref[sid] = max(45, min(65, v[int(len(v) * 0.85)] if len(v) >= 48 else 58))
+    out = {}
+    for r in rows:
+        t = datetime.fromisoformat(r["snapshot_time"]).astimezone(DENVER)
+        if t not in times:
+            continue
+        out[t] = {d: {} for d in "WE"}
+        for key, w, e, _, _ in I70_BANDS:
+            for d in "WE":
+                got = [(sid, ln) for sid, sd, mid, ln in segs if sd == d and w <= mid <= e and r.get(sid)]
+                if got:
+                    out[t][d][key] = (sum(max(0, ln / max(float(r[sid]), 3) - ln / ref[sid]) * 60 for sid, ln in got),
+                                      sum(ln / ref[sid] * 60 for sid, ln in got))
+    return out
+
+
+def _swap(ways, readings, spans, d, t):
+    """The quickest open way among these at a time: (empty-road minutes, delay, name), or None."""
+    best = None
+    for name, legs in ways:
+        free = delay = 0.0
+        for leg in legs:
+            rk, sk = leg[0], leg[1]
+            ld = ("E" if d == "W" else "W") if len(leg) > 2 else d
+            road = WAY_LEG_ROADS.get((rk, sk))
+            x = _nearest(readings.get((rk, sk, ld)), t)
+            if x is None or (road and _active(spans, *road, ld, t)):
+                break
+            delay += x[0]
+            free += x[1]
+        else:
+            if best is None or free + delay < best[0] + best[1]:
+                best = (free, delay, name)
+    return best
+
+
+def way_arounds(shut):
+    """{(time, mountain, direction): (drive over the usual empty road by the way around, its name)} for the closed
+    readings in shut, a list of (time, mountain, direction)."""
+    if not shut:
+        return {}
+    spans, readings, side = closure_spans(), _stretch_readings(), side_readings()
+    bands = _band_readings({t for t, _, _ in shut})
+    legs_at = {t: out for t, out in corridor_legs() if t in bands}
+    stub_free = {}
+    for d in "WE":
+        v = sorted(x[1][1] for x in readings.get(("canyon", "coors>i25i70", d), []))
+        stub_free[d] = v[len(v) // 2] if v else None
+
+    def prefix(sp):
+        return sp[0] == "I-70" and sp[1] > 244.5 and sp[2] < 276
+
+    def tunnel(sp):
+        return sp[0] == "I-70" and sp[1] > 205.2 and sp[2] < 215.9
+
+    def usual(way, d, t):
+        W, legs = MT_WAYS[way], legs_at[t][d]
+        v = sum(legs[x] for x in W["legs"])
+        for rk, sk, flip in W["side"]:
+            v += _nearest(side.get((rk, sk, ("E" if d == "W" else "W") if flip else d)), t) or 0.0
+        return v + (keystone_extra(d) if way == "abasin_tunnel" else 0.0)
+    out = {}
+    for t, k, d in shut:
+        if t not in legs_at or not legs_at[t].get(d) or stub_free[d] is None:
+            continue
+        b = bands[t][d]
+        for way in (("abasin", "abasin_tunnel") if k == "abasin" else (k,)):
+            block = _blocking(spans, way, d, t)
+            east = [sp for sp in block if prefix(sp)]
+            tun = [sp for sp in block if k == "copper" and tunnel(sp)]
+            if not (east or tun) or len(east) + len(tun) < len(block):
+                continue     # nothing here we have a way around, or something else shuts it too
+            v, names = usual(way, d, t), []
+            for on, ways, replaced, extra_free in ((east, WAY_PREFIX, PREFIX_BANDS, stub_free[d]), (tun, WAY_TUNNEL, ("x216_silverthorne",), 0.0)):
+                if not on:
+                    continue
+                s = _swap(ways, readings, spans, d, t)
+                if s is None or any(x not in b for x in replaced):
+                    break
+                v += s[0] - extra_free - sum(b[x][1] for x in replaced) + s[1] - sum(b[x][0] for x in replaced)
+                names.append(s[2])
+            else:
+                if way == "abasin_tunnel":
+                    names.append("the tunnel and Keystone")
+                out[(t, k, d)] = (v, ", then ".join(names))
+                break
+    return out
+
+
+def eldora_closed():
+    """Yield (local time, direction, Boulder Canyon delay, (way-around drive over Boulder Canyon's empty road, name) or
+    None) for each logged Eldora reading while COtrip had CO 119 in Boulder Canyon (MP 25 to 42) shut."""
+    import glob
+    from collections import defaultdict
+    spans = closure_spans(("CO 119", "US 6"))
+    if not any(sp[0] == "CO 119" and max(sp[1], 25) <= min(sp[2], 42) for sp in spans):
+        return
+    got = defaultdict(list)
+    for path in sorted(glob.glob(os.path.join(DATA, "routes", "20*.csv"))):
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                if (r.get("route") or "").startswith("eldora") and r.get("detour") != "True" and r.get("travel_s") and r.get("no_traffic_s"):
+                    t = datetime.fromisoformat(r["snapshot_time"]).astimezone(DENVER)
+                    free = float(r["no_traffic_s"]) / 60
+                    got[(r["route"], r["dir"])].append((t, (max(0.0, float(r["travel_s"]) / 60 - free), free)))
+    for v in got.values():
+        v.sort()
+    for (rk, d), series in list(got.items()):
+        if rk != "eldora_boulder":
+            continue
+        for t, (delay, free) in series:
+            if not _active(spans, "CO 119", 25, 42, d, t):
+                continue
+            best = None
+            for alt, name in ELDORA_AROUND:
+                x = _nearest(got.get((alt, d)), t)
+                if x is None or (alt == "eldora_119" and _active(spans, "US 6", 257.1, 271.5, d, t)):
+                    continue
+                v = x[1] - free + x[0]
+                if best is None or v < best[0]:
+                    best = (v, name)
+            yield t, d, delay, best
 
 
 def snow_weekends():
@@ -3103,7 +3287,7 @@ def log_cameras(state):
     return f"{len(cams)} cameras"
 
 
-HISTORY_V = 5   # 5: the Keystone way counts its extra distance; 2: per-mountain drives ("mts") and closures (Nov 29, 2026); 3: A-Basin's US 6 mileposts from CDOT segments;
+HISTORY_V = 6   # 6: the way around a closed road ("a", "av"), and A-Basin's time when both its ways are shut; 5: the Keystone way counts its extra distance; 2: per-mountain drives ("mts") and closures (Nov 29, 2026); 3: A-Basin's US 6 mileposts from CDOT segments;
                 # 4: "s", closures TomTom saw traffic moving through
 
 
@@ -3118,8 +3302,19 @@ def log_recent(state):
     i70 = defaultdict(lambda: defaultdict(list))      # day -> (dir, hour) -> delays
     rts = defaultdict(lambda: defaultdict(list))      # day -> (route, dir, hour) -> delays
     mts = defaultdict(lambda: defaultdict(list))      # day -> (mountain, dir, hour) -> (delay, closed, seen)
-    for t, k, d, v, shut, seen in mountain_delays():
-        mts[t.date().isoformat()][(k, d, t.hour)].append((v, shut, seen))
+    rows = list(mountain_delays())
+    try:
+        around = way_arounds([(t, k, d) for t, k, d, _, shut, _ in rows if shut])
+    except Exception as e:     # the way around is extra: history must still be written without it
+        log_error("recent:way_around", e)
+        around = {}
+    for t, k, d, v, shut, seen in rows:
+        mts[t.date().isoformat()][(k, d, t.hour)].append((v, shut, seen, around.get((t, k, d))))
+    try:
+        for t, d, v, a in eldora_closed():
+            mts[t.date().isoformat()][("eldora", d, t.hour)].append((v, True, False, a))
+    except Exception as e:
+        log_error("recent:eldora_closed", e)
     for t, w, e in corridor_delays():
         day = t.date().isoformat()
         for d, v in (("W", w), ("E", e)):
@@ -3136,9 +3331,14 @@ def log_recent(state):
         for (rk, d, h), v in rts[day].items():
             x["routes"].setdefault(rk, {"W": {}, "E": {}})[d][str(h)] = cell(v)
         for (k, d, h), v in mts[day].items():
-            c = cell([a for a, _, _ in v])
-            shut = sum(1 for _, b, _ in v if b) / len(v)
-            seen = sum(1 for _, _, x in v if x) / len(v)
+            c = cell([x[0] for x in v])
+            shut = sum(1 for x in v if x[1]) / len(v)
+            seen = sum(1 for x in v if x[2]) / len(v)
+            way = [x[3] for x in v if x[3]]
+            if way:     # the drive by the way around while it was shut, and the way most of those readings used
+                c["a"] = round(sum(a for a, _ in way) / len(way), 1)
+                names = [n for _, n in way]
+                c["av"] = max(set(names), key=names.count)
             if shut:
                 c["c"] = round(shut, 2)
             if seen:
