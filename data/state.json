@@ -6,7 +6,7 @@
  "commute_events_last": "2026-12-04T02:30:59-07:00",
  "crowd_now": {
   "abasin": {
-   "at": "2026-12-04T14:01:00-07:00",
+   "at": "2026-12-04T14:16:09-07:00",
    "level": 1,
    "lifts": {
     "open": 3,
@@ -14,16 +14,16 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-04T14:01:00-07:00",
+     "at": "2026-12-04T14:16:09-07:00",
      "cams": 1,
      "counts": 3,
      "days": 7,
-     "latest": 16,
+     "latest": 31,
      "level": 2,
      "mode": "normal",
-     "n": 24,
+     "n": 29,
      "normal": 21,
-     "pct": 0.58
+     "pct": 0.71
     },
     "parking": {
      "at": "2026-12-04T14:01:00-07:00",
@@ -44,7 +44,7 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-04T14:01:00-07:00",
+     "at": "2026-12-04T14:16:09-07:00",
      "avg": 0.2,
      "detail": "longest 0.2 min at Black Mtn Express; 2 lifts; Ikon Pass app",
      "level": 1
@@ -55,7 +55,7 @@
    ]
   },
   "copper": {
-   "at": "2026-12-04T14:01:00-07:00",
+   "at": "2026-12-04T14:16:09-07:00",
    "level": 1,
    "lifts": {
     "open": 6,
@@ -63,11 +63,11 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-04T14:01:00-07:00",
+     "at": "2026-12-04T14:16:09-07:00",
      "cams": 4,
      "counts": 3,
      "days": 7,
-     "latest": 44,
+     "latest": 10,
      "level": 2,
      "mode": "normal",
      "n": 29,
@@ -81,16 +81,16 @@
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.03,
+      "down": 0.0,
       "name": "I-70 Frisco to Copper",
-      "up": 0.05
+      "up": 0.0
      },
      "weather": false
     },
     "waits": {
-     "at": "2026-12-04T14:01:00-07:00",
+     "at": "2026-12-04T14:16:09-07:00",
      "avg": 1.1,
-     "detail": "longest 2.8 min at American Eagle; 3 lifts; Copper app",
+     "detail": "longest 2.5 min at American Eagle; 3 lifts; Copper app",
      "level": 1
     }
    },
@@ -99,7 +99,7 @@
    ]
   },
   "eldora": {
-   "at": "2026-12-04T14:01:00-07:00",
+   "at": "2026-12-04T14:16:09-07:00",
    "level": 1,
    "lifts": {
     "open": 5,
@@ -115,7 +115,7 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-04T14:01:00-07:00",
+     "at": "2026-12-04T14:16:09-07:00",
      "avg": 0.2,
      "detail": "longest 0.2 min at Alpenglow Lift; 1 lifts; Ikon Pass app",
      "level": 1
@@ -126,24 +126,24 @@
    ]
   },
   "winterpark": {
-   "at": "2026-12-04T14:01:00-07:00",
-   "level": 3,
+   "at": "2026-12-04T14:16:09-07:00",
+   "level": 2,
    "lifts": {
     "open": 7,
     "total": 22
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-04T14:01:00-07:00",
+     "at": "2026-12-04T14:16:09-07:00",
      "cams": 2,
      "counts": 3,
      "days": 6,
-     "latest": 24,
-     "level": 4,
+     "latest": 16,
+     "level": 3,
      "mode": "normal",
-     "n": 24,
+     "n": 16,
      "normal": 9,
-     "pct": 0.95
+     "pct": 0.76
     },
     "road": {
      "at": "2026-12-04T14:01:00-07:00",
@@ -159,9 +159,9 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-04T14:01:00-07:00",
+     "at": "2026-12-04T14:16:09-07:00",
      "avg": 0.7,
-     "detail": "longest 2.0 min at The Gondola; 4 lifts; Ikon Pass app",
+     "detail": "longest 1.9 min at The Gondola; 4 lifts; Ikon Pass app",
      "level": 1
     }
    },
@@ -3781,15 +3781,29 @@
    "title": "I-70: Icy spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-591337": {
-   "began": "2026-12-04T13:39:13.027000-07:00",
+  "winterDriving:COSEG-591341": {
+   "began": "2026-12-04T14:02:52.391000-07:00",
    "class": "winterDriving",
    "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591337",
+   "id": "COSEG-591341",
    "lat": 39.74493,
    "lon": -105.5379,
-   "mp_end": 259.7767666351,
+   "mp_end": 252.37015997775518,
    "mp_start": 238.72646079049417,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70: Wet in areas.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-591342": {
+   "began": "2026-12-04T14:02:52.391000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-591342",
+   "lat": 39.71279,
+   "lon": -105.31491,
+   "mp_end": 259.7767666351,
+   "mp_start": 252.37015997775518,
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70: Wet in areas.",
@@ -3805,7 +3819,7 @@
  },
  "goi70_last": "2026-12-04T20:46:02+00:00",
  "history_v": 6,
- "last_run": "2026-12-04T14:01:00-07:00",
+ "last_run": "2026-12-04T14:16:09-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -3885,7 +3899,7 @@
  "lifts_now": {
   "abasin": {
    "app": "Ikon Pass app",
-   "at": "2026-12-04T14:01:00-07:00",
+   "at": "2026-12-04T14:16:09-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3974,7 +3988,7 @@
   },
   "copper": {
    "app": "Copper app",
-   "at": "2026-12-04T14:01:00-07:00",
+   "at": "2026-12-04T14:16:09-07:00",
    "feed": true,
    "lifts": [
     {
@@ -4129,7 +4143,7 @@
      "sched": "",
      "state": "open",
      "text": "2-5 min wait",
-     "wait": 2.7666666666666666,
+     "wait": 2.466666666666667,
      "wind": false
     },
     {
@@ -4248,14 +4262,14 @@
      "sched": "",
      "state": "open",
      "text": "0-2 min wait",
-     "wait": 0.35,
+     "wait": 0.65,
      "wind": false
     }
    ]
   },
   "eldora": {
    "app": "Ikon Pass app",
-   "at": "2026-12-04T14:01:00-07:00",
+   "at": "2026-12-04T14:16:09-07:00",
    "feed": true,
    "lifts": [
     {
@@ -4377,7 +4391,7 @@
   },
   "winterpark": {
    "app": "Ikon Pass app",
-   "at": "2026-12-04T14:01:00-07:00",
+   "at": "2026-12-04T14:16:09-07:00",
    "feed": true,
    "lifts": [
     {
@@ -4566,7 +4580,7 @@
      "sched": "",
      "state": "open",
      "text": "0-2 min wait",
-     "wait": 0.55,
+     "wait": 0.7333333333333333,
      "wind": false
     },
     {
@@ -4577,8 +4591,8 @@
      "name": "Gondola",
      "sched": "",
      "state": "open",
-     "text": "2-5 min wait",
-     "wait": 2.05,
+     "text": "0-2 min wait",
+     "wait": 1.9,
      "wind": false
     },
     {
@@ -5301,7 +5315,7 @@
   "afd_GJT": "68f61a5b-e0c0-40c3-9925-26cbea90208d",
   "afd_PUB": "f97371c2-9bd1-4583-b56b-1084d9c4ca8a",
   "afd_checked": "2026-12-04T21:01:00+00:00",
-  "feed_steamboat": "2026-12-04T21:01:00+00:00",
+  "feed_steamboat": "2026-12-04T21:16:09+00:00",
   "snow_abasin": "2026-12-04T05:22:53-0700",
   "snow_steamboat": "2026-12-04T05:34:10-0700",
   "snow_winterpark": "2026-12-04T13:25:26-0700"
@@ -5334,8 +5348,8 @@
   "243": "4 - wet",
   "245": "4 - wet",
   "246": "6-8-10 snow, icy, snow packed",
-  "247": "6-8-10 snow, icy, snow packed",
-  "248": "8-10 icy, snow packed",
+  "247": "4s - wet in areas; 9 - icy spots",
+  "248": "4s - wet in areas; 9 - icy spots",
   "249": "4 - wet",
   "261": "4 - wet",
   "262": "4 - wet",
@@ -5378,7 +5392,7 @@
   "485": "3 - dry",
   "486": "9 - icy spots",
   "489": "4 - wet; 7 - slushy; 9 - icy spots",
-  "49": "6-9-11 snow, icy spots, snow packed spots",
+  "49": "4s - wet in areas",
   "490": "4 - wet; 7 - slushy; 9 - icy spots",
   "491": "3 - dry",
   "492": "3 - dry",
@@ -5391,7 +5405,7 @@
   "98": "4s-9 - wet in areas, icy spots"
  },
  "snotel_last": {
-  "abasin": "2026-12-04 12:00",
+  "abasin": "2026-12-04 13:00",
   "aspen": "2026-12-04 12:00",
   "beavercreek": "2026-12-04 12:00",
   "breck": "2026-12-04 12:00",
@@ -5401,7 +5415,7 @@
   "echo": "2026-12-04 11:00",
   "eldora": "2026-12-04 12:00",
   "granby": "2026-12-04 12:00",
-  "keystone": "2026-12-04 12:00",
+  "keystone": "2026-12-04 13:00",
   "loveland": "2026-12-04 12:00",
   "monarch": "2026-12-04 12:00",
   "powderhorn": "2026-12-04 12:00",
@@ -5670,8 +5684,8 @@
  "tomtom_crowd_last": "2026-12-04T21:01:00+00:00",
  "tomtom_detour_last": "2026-12-04T11:45:59+00:00",
  "tomtom_flow_last": "2026-12-04T21:01:00+00:00",
- "tomtom_routing_last": "2026-12-04T21:01:00+00:00",
- "tomtom_tiles_last": "2026-12-04T21:01:00+00:00",
+ "tomtom_routing_last": "2026-12-04T21:16:09+00:00",
+ "tomtom_tiles_last": "2026-12-04T21:16:09+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 352
@@ -5683,10 +5697,10 @@
    "2026-12": 1728
   },
   "routing": {
-   "2026-12": 2025
+   "2026-12": 2030
   },
   "tiles": {
-   "2026-12": 12958
+   "2026-12": 12996
   }
  },
  "traffic_model_last": "2026-12-04T19:31:05+00:00",
