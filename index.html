@@ -741,6 +741,9 @@ const evDirOK = (e, dir) => { const t = e.title || ""; return /both directions/i
 const i70Dir = (e, dir) => (dir === "W" ? /westbound|both/i : /eastbound|both/i).test(e.title || "");
 const evOn = (e, m) => m.some(([rt, a, b, box]) => EV_ROUTE(e.route) === rt && (box ? e.lat != null && +e.lon >= box[0] && +e.lon <= box[1] && +e.lat >= box[2] && +e.lat <= box[3] : overlaps(num(e.mp_start), num(e.mp_end), a, b)));
 const segShut = (rk, key, dir) => { const m = SEG_EV[rk + "|" + key]; return m ? closures().filter(e => evDirOK(e, dir) && evOn(e, m)) : []; };
+// I-70 closures under way only in the direction not being shown. They must not drop off the page with the toggle.
+const otherShut = dir => closures().filter(e => EV_ROUTE(e.route) === "I70" && !i70Dir(e, dir) && i70Dir(e, dir === "W" ? "E" : "W") && overlaps(num(e.mp_start), num(e.mp_end), 195, 276));
+const otherBanner = dir => { const l = otherShut(dir); return l.length ? `<div role="status" style="padding:12px 14px;border-radius:10px;background:${planned(l) ? "#FFF1E3;border:1px solid #F2C79A;color:#7A3D00" : "#FDECEC;border:1px solid #F0B4B4;color:#8A1C1C"};font-size:14px"><b>Closed now ${dir === "W" ? "heading home" : "going up"}:</b> ${esc(closedLine(l))} ${dir === "W" ? "Westbound" : "Eastbound"} is not closed there.</div>` : ""; };
 const i70Shut = (key, dir) => closures().filter(e => EV_ROUTE(e.route) === "I70" && i70Dir(e, dir) && overlaps(num(e.mp_start), num(e.mp_end), ...I70_MP[key]));
 const lawsOn = (m, dir) => (D.events || []).filter(e => started(e) && e.class === "chainLaws" && !/commercial/i.test(e.title || "") && evDirOK(e, dir) && evOn(e, m));
 const surfOn = m => [...new Set((D.conditions || []).filter(c => m.some(([rt, a, b, box]) => !box && EV_ROUTE(c.route) === rt && overlaps(num(c.mp_start), num(c.mp_end), a, b)))
@@ -917,7 +920,7 @@ function lineMap(phone, dir) {
   const signs = [];
   const addSign = (x, y, list) => { const p = tf(x, y), near = signs.find(s => Math.hypot(s.p[0] - p[0], s.p[1] - p[1]) < 18 * k);
     if (near) list.forEach(e => { if (!near.list.includes(e)) near.list.push(e); }); else signs.push({ p, list: list.slice() }); };
-  closures().filter(e => EV_ROUTE(e.route) === "I70" && i70Dir(e, dir) && overlaps(num(e.mp_start), num(e.mp_end), 195, 276)).forEach(e => {
+  closures().filter(e => EV_ROUTE(e.route) === "I70" && (i70Dir(e, "W") || i70Dir(e, "E")) && overlaps(num(e.mp_start), num(e.mp_end), 195, 276)).forEach(e => {
     const a = num(e.mp_start), b = num(e.mp_end) == null ? a : num(e.mp_end), mp = Math.max(195, Math.min(276, (Math.max(Math.min(a, b), 195) + Math.min(Math.max(a, b), 276)) / 2));
     const key = BAND_KEYS.find(kk => mp >= I70_MP[kk][0] && mp <= I70_MP[kk][1]), pc = M.i70.find(q => q[5] === key); if (!pc) return;
     const [x1, y1, x2, y2] = pc, wE = x1 < x2, wx = wE ? x1 : x2, wy = wE ? y1 : y2, ex = wE ? x2 : x1, ey = wE ? y2 : y1, f = (mp - I70_MP[key][0]) / (I70_MP[key][1] - I70_MP[key][0]);
@@ -970,7 +973,7 @@ async function drawRealMap() {
     lines.forEach(pts => line(pts, t, i70Tip(key, nm, dir), 6)); });
   // Closure signs at the spot COtrip gives, for every closure on these roads in this direction.
   const signAt = {};
-  closures().filter(e => e.lat != null && e.lon != null && ((EV_ROUTE(e.route) === "I70" && i70Dir(e, dir) && overlaps(num(e.mp_start), num(e.mp_end), 195, 276)) ||
+  closures().filter(e => e.lat != null && e.lon != null && ((EV_ROUTE(e.route) === "I70" && (i70Dir(e, "W") || i70Dir(e, "E")) && overlaps(num(e.mp_start), num(e.mp_end), 195, 276)) ||
     Object.keys(SEG_EV).some(id => evDirOK(e, dir) && evOn(e, SEG_EV[id])))).forEach(e => { const key = (+e.lat).toFixed(3) + "," + (+e.lon).toFixed(3); (signAt[key] = signAt[key] || []).push(e); });
   Object.values(signAt).forEach(list => L.marker([+list[0].lat, +list[0].lon], { zIndexOffset: 1000, keyboard: false, icon: L.divIcon({ className: "", html: `<div class="closeicon" style="background:${signColor(list)}"></div>`, iconSize: [20, 20], iconAnchor: [10, 10] }) })
     .bindTooltip(tipHTML(signTip(list, dir)), { className: "mtipL", direction: "top", offset: [0, -12] }).on("click", e => e.target.openTooltip()).addTo(LMAP));
@@ -1110,7 +1113,7 @@ function renderCall(iso, hour, v, dir, phone) {
   const sn = snowOf(k), crSub = cr && cr.closed ? "lifts closed" : cr && cr.level ? (MKEYS.filter(isOpen).every(kk => (crowdOf(kk) || {}).level === cr.level) ? `all ${MKEYS.filter(isOpen).length} mountains` : `at ${esc(M.short || M.name)}`) : "no reading yet";
   const crBig = cr && cr.closed ? "Closed" : cr && cr.level ? CROWD_WORD[cr.level] : "n/a";
   const leaveC = leave === "Wait" ? TXT_T("r") : (leaveSub.startsWith("clear") || leaveSub === "before the rush") ? TXT_T("g") : "#0E1A24";
-  const facts = `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:${phone ? "18px 16px" : "24px 32px"}">
+  const facts = `${otherBanner(dir)}<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:${phone ? "18px 16px" : "24px 32px"}">
     ${fact("Leave", leave, leaveSub || "&nbsp;", leaveC)}
     ${shut.length ? fact(`Drive to ${esc(M.name)}`, "Closed", `${shutShort(shut).replace(/^./, c => c.toUpperCase())} (COtrip)`, TXT_T("r"), TXT_T("r"), true) : fact(`Drive to ${esc(M.name)}`, hm(t.minutes), t.detour ? `+${Math.round(t.detour.extra_min)} min by US 40 detour${reopens(t.detour.list) ? `, until ${fmtTime(reopens(t.detour.list))}` : ""}` : `${plusMin(t.delay)} min over empty road${t.via ? ` via ${t.via}` : ""}`, "#0E1A24", TXT_T(tone(t.pct)), true)}
     ${fact("Crowd", crBig, crSub, "#5B3FC4")}
@@ -1208,7 +1211,7 @@ function renderRoads(dir, phone) {
   const foot = `<p style="margin:0;font-size:14px;color:#4B5966">${first} ${esc(condTxt)}${planTxt} <a href="https://www.cotrip.org/travelAlerts" target="_blank" rel="noopener">All conditions ›</a></p>`;
   const title = dir === "W" ? "Every way up" : "Every way home", sub = `All the alternates at once. ${phone ? "Tap" : "Hover over"} any road, stop or closure for details.`;
   if (phone) {
-    const sum = `${allClear ? `<span style="color:#1E7B45;font-weight:600">All clear</span>, ` : ""}${ways.map(w => `${w.nm.replace(" Pass", "")} ${time(w)}`).join(", ")}`;
+    const sum = `${allClear ? `<span style="color:#1E7B45;font-weight:600">${otherShut(dir).length ? (dir === "W" ? "Clear going up" : "Clear heading home") : "All clear"}</span>, ` : ""}${ways.map(w => `${w.nm.replace(" Pass", "")} ${time(w)}`).join(", ")}`;
     return pmod("roads", title, sum, `<div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">${legend}${toggle}</div>${map}${list}${foot}`, "Every way", 16);
   }
   return `<section class="card" style="display:flex;flex-direction:column;gap:18px" aria-label="Every way"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:16px"><div><h2 style="margin:0;font-size:20px;font-weight:600">${title}</h2><div style="font-size:14px;color:#4B5966;margin-top:2px">${sub}</div></div>${toggle}</div>${legend}${map}${list}${foot}</section>`;
