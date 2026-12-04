@@ -1989,13 +1989,16 @@ DETOUR_LINES = {
 # by Black Hawk), so "us40" times the signed detour from a point on the road beside I-70 just past the ramp, taken
 # from that loop. The stretch to reach it is estimated: I-70 at DETOUR_MPH, then the ramp at DETOUR_RAMP_MPH.
 DETOUR_RAMP_MPH = 30
-DETOUR_US40 = (39.74256, -105.43096)
+# Dec 4, 2:15 AM: starting at the top with a heading, TomTom first ran 3 km east up a dead end and back, so the
+# start sits further down the same route. DETOUR_RAMP is the way from exit 244 to it, along that route.
+DETOUR_US40 = (39.73491, -105.42806)
+DETOUR_RAMP = [(39.74198, -105.43183), (39.73998, -105.43014), DETOUR_US40]
 
 
 def detour_tries(d):
     line = DETOUR_LINES[d]
     ends = ("ends", line[0], line[-1], None)
-    return [("us40", DETOUR_US40, line[-1], 150), ends] if d == "E" else [ends]
+    return [("us40", DETOUR_US40, line[-1], 150), ("us40 any heading", DETOUR_US40, line[-1], None), ends] if d == "E" else [ends]
 
 
 def detour_get(url, key):
@@ -2072,8 +2075,9 @@ def log_detour(state):
             pts = [p for leg in r.get("legs") or [] for p in leg.get("points") or []]
             km = s.get("lengthInMeters", 0) / 1000
             lead_km, lead_min = 0, 0
-            if name == "us40":
-                i70, ramp = _km(line[0], line[1]), _km(line[1], a)
+            if name.startswith("us40"):
+                way = [line[1]] + DETOUR_RAMP
+                i70, ramp = _km(line[0], line[1]), sum(_km(p, q) for p, q in zip(way, way[1:]))
                 lead_km = i70 + ramp
                 lead_min = (i70 / DETOUR_MPH + ramp / DETOUR_RAMP_MPH) / 1.609344 * 60
             km += lead_km
