@@ -1,15 +1,15 @@
 {
- "at": "2026-12-04T13:16:00-07:00",
+ "at": "2026-12-04T13:31:04-07:00",
  "home": "Home",
  "work": "Work",
  "route_made": "2026-11-30T11:27:00-07:00",
  "dirs": {
   "to_work": {
-   "minutes": 30.6,
+   "minutes": 31.6,
    "free_min": 29.7,
-   "delay_min": 0.9,
+   "delay_min": 1.8,
    "covered": 0.994,
-   "slow_km": 0.1,
+   "slow_km": 1.1,
    "closed_km": 0.0,
    "complete": true,
    "sections": [
@@ -18,8 +18,8 @@
      "name": "Denver streets to I-25",
      "km": 1.84,
      "free_min": 2.27,
-     "minutes": 2.5,
-     "delay_min": 0.23,
+     "minutes": 2.63,
+     "delay_min": 0.36,
      "covered": 1.0,
      "slow_km": 0.0,
      "closed_km": 0.0,
@@ -31,13 +31,13 @@
      "name": "I-25 to US 36",
      "km": 6.33,
      "free_min": 4.49,
-     "minutes": 4.49,
-     "delay_min": 0.0,
+     "minutes": 4.52,
+     "delay_min": 0.03,
      "covered": 1.0,
      "slow_km": 0.0,
      "closed_km": 0.0,
      "cdot_km": 5.33,
-     "cdot_min": 3.27
+     "cdot_min": 3.19
     },
     {
      "key": "us36",
@@ -57,10 +57,10 @@
      "name": "Boulder streets",
      "km": 7.26,
      "free_min": 6.32,
-     "minutes": 6.97,
-     "delay_min": 0.65,
+     "minutes": 7.76,
+     "delay_min": 1.44,
      "covered": 0.966,
-     "slow_km": 0.1,
+     "slow_km": 1.1,
      "closed_km": 0.0,
      "cdot_km": null,
      "cdot_min": null
@@ -72,7 +72,7 @@
    "free_min": 30.9,
    "delay_min": 3.2,
    "covered": 0.988,
-   "slow_km": 2.04,
+   "slow_km": 1.82,
    "closed_km": 0.0,
    "complete": true,
    "sections": [
@@ -81,10 +81,10 @@
      "name": "Boulder streets",
      "km": 6.49,
      "free_min": 5.94,
-     "minutes": 8.3,
-     "delay_min": 2.36,
+     "minutes": 8.81,
+     "delay_min": 2.87,
      "covered": 0.962,
-     "slow_km": 1.72,
+     "slow_km": 1.59,
      "closed_km": 0.0,
      "cdot_km": null,
      "cdot_min": null
@@ -113,17 +113,17 @@
      "slow_km": 0.0,
      "closed_km": 0.0,
      "cdot_km": 3.98,
-     "cdot_min": 2.38
+     "cdot_min": 2.37
     },
     {
      "key": "streets",
      "name": "Denver streets home",
      "km": 3.33,
      "free_min": 3.73,
-     "minutes": 4.54,
-     "delay_min": 0.81,
+     "minutes": 4.09,
+     "delay_min": 0.36,
      "covered": 0.913,
-     "slow_km": 0.32,
+     "slow_km": 0.23,
      "closed_km": 0.0,
      "cdot_km": null,
      "cdot_min": null
