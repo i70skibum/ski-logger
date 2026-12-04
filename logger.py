@@ -1984,13 +1984,18 @@ DETOUR_LINES = {
 }
 
 
-# Ends to try, in order, until TomTom routes between them: (name, start, end, send a heading). The first answered
-# every run with HTTP 400 on Dec 3 and 4; each failure's reason now goes in detour_now.json "check".
+# Requests to try, in order, until one gives a usable way around: (name, start, end, heading). Dec 4, 2 AM: TomTom
+# treats the eastbound exit 244 ramp as closed along with I-70 (end to end it finds no route, or loops 48 km north
+# by Black Hawk), so "us40" times the signed detour from a point on the road beside I-70 just past the ramp, taken
+# from that loop. The stretch to reach it is estimated: I-70 at DETOUR_MPH, then the ramp at DETOUR_RAMP_MPH.
+DETOUR_RAMP_MPH = 30
+DETOUR_US40 = (39.74256, -105.43096)
+
+
 def detour_tries(d):
     line = DETOUR_LINES[d]
-    far = ((39.7444, -105.4890), (39.7124, -105.3037)) if d == "E" else ((39.7124, -105.3037), (39.7444, -105.4890))
-    return [("ends", line[0], line[-1], False), ("ends+heading", line[0], line[-1], True),
-            ("far", far[0], far[1], False), ("far+heading", far[0], far[1], True)]
+    ends = ("ends", line[0], line[-1], None)
+    return [("us40", DETOUR_US40, line[-1], 150), ends] if d == "E" else [ends]
 
 
 def detour_get(url, key):
@@ -2057,7 +2062,7 @@ def log_detour(state):
                 break
             url = (TOMTOM_ROUTE.format(f"{a[0]},{a[1]}:{b[0]},{b[1]}")
                    + f"?key={key}&traffic=true&computeTravelTimeFor=all&routeType=fastest&travelMode=car"
-                   + (f"&vehicleHeading={90 if d == 'E' else 270}" if heading else ""))
+                   + (f"&vehicleHeading={heading}" if heading is not None else ""))
             j, why = detour_get(url, key)
             if not j or not j.get("routes"):
                 msgs.append(f"{d} {name}: {why or 'no routes in the answer'}")
@@ -2066,20 +2071,23 @@ def log_detour(state):
             s = r.get("summary") or {}
             pts = [p for leg in r.get("legs") or [] for p in leg.get("points") or []]
             km = s.get("lengthInMeters", 0) / 1000
-            # Longer ends carry the extra road on both sides of the comparison.
-            lead = _km(a, line[0]) + _km(line[-1], b)
-            base_km = main_km + lead
+            lead_km, lead_min = 0, 0
+            if name == "us40":
+                i70, ramp = _km(line[0], line[1]), _km(line[1], a)
+                lead_km = i70 + ramp
+                lead_min = (i70 / DETOUR_MPH + ramp / DETOUR_RAMP_MPH) / 1.609344 * 60
+            km += lead_km
             mids = line[3:8]
             off = sorted(line_dist_m(m[0], m[1], pts) for m in mids)[len(mids) // 2] if pts else None
             shape = [[round(p["latitude"], 5), round(p["longitude"], 5)] for p in pts[::max(1, len(pts) // 60)]]
-            if off is None or off < 40 or km > base_km + 8:
-                msgs.append(f"{d} {name}: not a usable detour ({km:.1f} km against {base_km:.1f} on I-70, {off} m from the closed road)")
+            if off is None or off < 40 or km > main_km + 5:
+                msgs.append(f"{d} {name}: not a usable detour ({km:.1f} km against {main_km:.1f} on I-70, {off} m from the closed road)")
                 rejected[f"{d} {name}"] = shape
                 continue
-            minutes = s.get("travelTimeInSeconds", 0) / 60
-            main_min = base_km / (DETOUR_MPH * 1.609344) * 60
+            minutes = s.get("travelTimeInSeconds", 0) / 60 + lead_min
+            main_min = main_km / (DETOUR_MPH * 1.609344) * 60
             found = {"at": NOW_ISO, "minutes": round(minutes, 1), "main_min": round(main_min, 1),
-                     "extra_min": round(max(0, minutes - main_min), 1), "km": round(km, 1), "main_km": round(base_km, 1),
+                     "extra_min": round(max(0, minutes - main_min), 1), "km": round(km, 1), "main_km": round(main_km, 1),
                      "off_m": off, "via": name, "line": shape}
             msgs.append(f"{d} {name}: {minutes:.1f} min, +{found['extra_min']}")
             break
