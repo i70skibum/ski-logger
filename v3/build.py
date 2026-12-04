@@ -36,6 +36,12 @@ th { letter-spacing: 0 !important; text-transform: none !important; }
 '''
 c = c.replace('</style>', extra + '</style>', 1)
 c = re.sub(r'>SKI DAY<', '>Ski Day<', c).replace('>COMMUTE<', '>Commute<')
+# The same Ski Day icon and a branded tab title (Dec 4, Ian).
+import urllib.parse
+_icon = 'data:image/svg+xml,' + urllib.parse.quote(open(os.path.join(here, 'src', 'icon.svg'), encoding='utf-8').read().strip())
+c = c.replace('<link rel="icon" href="data:,">', f'<link rel="icon" type="image/svg+xml" href="{_icon}">\n<link rel="apple-touch-icon" href="/ski-logger/apple-touch-icon.png">', 1)
+c = c.replace('<title>Commute</title>', '<title>Commute | Ski Day</title>', 1)
+assert 'image/svg+xml' in c and 'Commute | Ski Day' in c
 # "How the forecast did" (approved Dec 1): reads the accuracy block the logger adds to commute_dashboard.json.
 ACC = r"""
 function accCard(desk) {
