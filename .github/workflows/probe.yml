@@ -6,6 +6,8 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      CDOT_API_KEY: ${{ secrets.CDOT_API_KEY }}
     steps:
       - uses: actions/checkout@v5
-      - run: python3 probe/resorts3.py
+      - run: python3 probe/run_other.py

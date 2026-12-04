@@ -4078,6 +4078,7 @@ def app_lift_waits():
     for key, url in SKILYNX_VIEWS.items():
         try:
             views[key] = (fetch_json(url, {"Accept": "application/json"}) or {}).get("info") or {}
+            FEED_CACHE[url] = views[key]
         except Exception as e:
             log_error(f"app_waits:{key}", str(e)[:300])
     for rk, (key, guid) in SKILYNX_RESORTS.items():
@@ -4194,6 +4195,9 @@ def lift_states(feed, app):
     return out
 
 
+FEED_CACHE = {}    # url -> parsed response this run, so later steps can reuse a download instead of repeating it
+
+
 def log_lift_waits(state):
     if not (LIFT_WAIT_HOURS[0] <= NOW.hour < LIFT_WAIT_HOURS[1]):
         return "outside lift hours"
@@ -4201,6 +4205,7 @@ def log_lift_waits(state):
     for rk, (kind, url) in LIFT_FEEDS.items():
         try:
             data = fetch_json(url, {"Accept": "application/json"})
+            FEED_CACHE[url] = data
         except Exception as e:
             log_error(f"lift_waits:{rk}", str(e)[:300])
             continue
@@ -5308,6 +5313,165 @@ def build_crowds_page(state):
     return ", ".join(f"{k} {len(v['lifts'])} lifts {len(v['cams'])} cams {len(v['days'])} days" for k, v in out["mountains"].items())
 
 
+
+# ---------------------------------------------------------------------------
+# Other mountains (Dec 4, Ian): collect what free sources carry for the resorts the page doesn't show yet, so they
+# have history when they're added. No TomTom, no CDOT requests beyond what already runs; one new request per run at
+# most (Steamboat's Mtn Powder feed) plus two NWS listings an hour. Runs last, and each part fails on its own.
+#   - Ikon Pass app (SkiLynx) view, already downloaded for the lift waits: lift status and waits for Steamboat and the
+#     four Aspen Snowmass mountains, and every Colorado parking lot it lists. Names from data/skilynx_lifts.json
+#     ("ikon_other", from each resort's map bundle on cdn.skilynx.com, probe-resorts round 3).
+#   - Mtn Powder feed: Steamboat's lifts and waits; its resort snow report (and Winter Park's and A-Basin's, from the
+#     feeds the lift-wait step already read), one row each time a report is updated.
+#   - NWS forecast discussions from Grand Junction (Steamboat, Aspen, Crested Butte, Telluride, Sunlight,
+#     Powderhorn) and Pueblo (Monarch, Wolf Creek, Cooper), saved like Boulder's.
+#   - CDOT travel times off the I-70 corridor (CO 9, US 40, CO 82 and the other access roads), from the response
+#     the CDOT step already fetched.
+# Not reachable free: Vail Resorts pages (Breckenridge, Keystone, Vail, Beaver Creek, Crested Butte) answer the
+# runner with a bot check or 403, and Liftie refuses it. Their lift counts still come twice a day where the Worker
+# reads them (data/resort_status).
+# ---------------------------------------------------------------------------
+OTHER_IKON = {    # resort key, area name, SkiLynx resort GUID in the Ikon Pass app view
+    "steamboat": [("Steamboat", "90152d1e-b978-11e5-a3bd-8cd177ddee12")],
+    "aspen": [("Aspen Mountain", "0e5ed02c-6ba4-11e9-bf6f-bee43c80cd85"), ("Snowmass", "17bbd138-6ba4-11e9-bf6f-bee43c80cd85"),
+              ("Aspen Highlands", "2134f9ec-6ba4-11e9-bf6f-bee43c80cd85"), ("Buttermilk", "2dbc2b04-6ba4-11e9-bf6f-bee43c80cd85")],
+}
+OTHER_MTNPOWDER = {"steamboat": "https://mtnpowder.com/feed?resortId=6"}
+SNOW_REPORT_FEEDS = {"steamboat": "https://mtnpowder.com/feed?resortId=6", "winterpark": "https://mtnpowder.com/feed?resortId=5",
+                     "abasin": "https://mtnpowder.com/feed?resortId=93"}
+OTHER_AFD_OFFICES = ("GJT", "PUB")
+CO_BOX = {"lat": (36.9, 41.1), "lon": (-109.1, -102.0)}
+
+
+def log_other_resorts(state):
+    t0, done = time.time(), []
+    in_hours = LIFT_WAIT_HOURS[0] <= NOW.hour < LIFT_WAIT_HOURS[1]
+    # Ikon Pass app view: reuse this run's download; no request of its own.
+    try:
+        info = FEED_CACHE.get(SKILYNX_VIEWS["ikon"])
+        if info and in_hours:
+            try:
+                with open(os.path.join(DATA, "skilynx_lifts.json")) as f:
+                    nm = json.load(f).get("ikon_other", {})
+            except (OSError, ValueError):
+                nm = {}
+            names = {g: n for v in nm.values() for g, n in v.items()}
+            stat = {x.get("resort_guid"): x for x in info.get("statuses") or []}
+            rows, srows = [], []
+            for rk, areas in OTHER_IKON.items():
+                for area, guid in areas:
+                    st = stat.get(guid) or {}
+                    srows.append([NOW_ISO, rk, area, st.get("open_lifts"), st.get("total_lifts"), st.get("scheduled_lifts"),
+                                  st.get("open_trails"), st.get("total_trails"), st.get("is_open"), st.get("show_liftwaittime")])
+                    for l in info.get("lift_info") or []:
+                        if l.get("resort_guid") != guid:
+                            continue
+                        secs = l.get("wait_time")
+                        rows.append([NOW_ISO, rk, area, "ikon_app", names.get(l.get("obj_guid"), ""), l.get("obj_guid"), l.get("status"),
+                                     secs, str(l.get("wait_time_string") or "").strip(),
+                                     _app_wait_minutes(l.get("wait_time_string"), secs), str(l.get("message") or "").strip()[:120]])
+            append_rows("other_lifts", ["snapshot_time", "resort", "area", "source", "lift", "lift_id", "status", "wait_secs",
+                                        "wait_text", "wait_min", "message"], rows)
+            append_rows("other_resort_status", ["snapshot_time", "resort", "area", "open_lifts", "total_lifts",
+                                                 "scheduled_lifts", "open_trails", "total_trails", "is_open", "shows_waits"], srows)
+            prow = []
+            for lot in info.get("parking_lots") or []:
+                la, lo = lot.get("gps_latitude"), lot.get("gps_longitude")
+                if la is None or lo is None or not (CO_BOX["lat"][0] <= la <= CO_BOX["lat"][1] and CO_BOX["lon"][0] <= lo <= CO_BOX["lon"][1]):
+                    continue
+                prow.append([NOW_ISO, lot.get("guid"), str(lot.get("title") or "").strip(), la, lo, lot.get("is_closed"),
+                             lot.get("no_capacity"), lot.get("occupied_percentage"), str(lot.get("message") or "").strip()[:120]])
+            append_rows("parking_lots", ["snapshot_time", "lot_id", "lot", "lat", "lon", "closed", "no_capacity",
+                                         "occupied_pct", "message"], prow)
+            done.append(f"ikon {len(rows)} lifts, {len(prow)} lots")
+    except Exception as e:
+        log_error("other_resorts:ikon", f"{e} | {traceback.format_exc(limit=2)}")
+    # Mtn Powder: Steamboat's lifts every run in lift hours; any feed's snow report hourly otherwise.
+    try:
+        last = state.setdefault("other_resorts", {})
+        rows = []
+        for rk, url in SNOW_REPORT_FEEDS.items():
+            if time.time() - t0 > 40:
+                break
+            data = FEED_CACHE.get(url)
+            due = in_hours or not last.get(f"feed_{rk}") or NOW_UTC - datetime.fromisoformat(last[f"feed_{rk}"]) >= timedelta(hours=1)
+            if data is None and rk in OTHER_MTNPOWDER and due:
+                data = fetch_json(url, {"Accept": "application/json"}, retries=1)
+                last[f"feed_{rk}"] = NOW_UTC.isoformat()
+            if not isinstance(data, dict):
+                continue
+            if rk in OTHER_MTNPOWDER and in_hours:
+                for a in data.get("MountainAreas") or []:
+                    for l in a.get("Lifts") or []:
+                        rows.append([NOW_ISO, rk, a.get("Name", ""), "mtnpowder", l.get("Name", ""), l.get("Id"),
+                                     l.get("StatusEnglish") or l.get("Status"), "", str(l.get("WaitTimeString") or "").strip(),
+                                     l.get("WaitTime"), str(l.get("WaitTimeStatus") or "")[:40]])
+            sr = data.get("SnowReport") or {}
+            if sr.get("LastUpdate") and sr.get("LastUpdate") != last.get(f"snow_{rk}"):
+                def area(k):
+                    v = sr.get(k) or {}
+                    return json.dumps({x: v.get(x) for x in v if re.search(r"In$|Inches|Base|24|48|72|Overnight|Temp", x)}, separators=(",", ":"))[:400]
+                append_rows("resort_snow_reports", ["report_time", "resort", "base_conditions", "base_range_in", "storm_total_in",
+                                                    "season_total_in", "open_lifts", "total_lifts", "open_trails", "total_trails",
+                                                    "open_acres", "total_acres", "groomed_trails", "base_area", "mid_area",
+                                                    "summit_area", "logged_at"],
+                            [[sr.get("LastUpdate"), rk, sr.get("BaseConditions"), sr.get("SnowBaseRangeIn"), sr.get("StormTotalIn"),
+                              sr.get("SeasonTotalIn"), sr.get("TotalOpenLifts"), sr.get("TotalLifts"), sr.get("TotalOpenTrails"),
+                              sr.get("TotalTrails"), sr.get("OpenTerrainAcres"), sr.get("TotalTerrainAcres"), sr.get("GroomedTrails"),
+                              area("BaseArea"), area("MidMountainArea"), area("SummitArea"), NOW_ISO]])
+                last[f"snow_{rk}"] = sr.get("LastUpdate")
+                path = os.path.join(DATA, "resort_snow_reports", "text", f"{rk}_{NOW.strftime('%Y%m%dT%H%M')}.html")
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w") as f:
+                    f.write(str(sr.get("Report") or ""))
+        append_rows("other_lifts", ["snapshot_time", "resort", "area", "source", "lift", "lift_id", "status", "wait_secs",
+                                    "wait_text", "wait_min", "message"], rows)
+        done.append(f"mtnpowder {len(rows)} lifts")
+    except Exception as e:
+        log_error("other_resorts:mtnpowder", f"{e} | {traceback.format_exc(limit=2)}")
+    # NWS forecast discussions for the western and southern mountains, checked once an hour.
+    try:
+        last = state.setdefault("other_resorts", {})
+        if not last.get("afd_checked") or NOW_UTC - datetime.fromisoformat(last["afd_checked"]) >= timedelta(hours=1):
+            n = 0
+            for off in OTHER_AFD_OFFICES:
+                if time.time() - t0 > 45:
+                    break
+                graph = fetch_json(f"{NWS_BASE}/products/types/AFD/locations/{off}", NWS_HEADERS, retries=1).get("@graph", [])
+                if not graph or graph[0]["id"] == last.get(f"afd_{off}"):
+                    continue
+                prod = fetch_json(f"{NWS_BASE}/products/{graph[0]['id']}", NWS_HEADERS, retries=1)
+                issued = datetime.fromisoformat(prod["issuanceTime"]).astimezone(DENVER)
+                path = os.path.join(DATA, "afd", issued.strftime("%Y-%m"), f"{off}_{issued.strftime('%Y%m%dT%H%M')}.txt")
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w") as f:
+                    f.write(prod.get("productText", ""))
+                last[f"afd_{off}"] = graph[0]["id"]
+                n += 1
+            last["afd_checked"] = NOW_UTC.isoformat()
+            done.append(f"afd {n}")
+    except Exception as e:
+        log_error("other_resorts:afd", str(e)[:300])
+    # CDOT travel times off the I-70 corridor, from the response the CDOT step already has.
+    try:
+        rows = []
+        for f in CDOT_RAW.get("destinations") or []:
+            p = f.get("properties") or f
+            parts = p.get("segmentParts") or [{}]
+            route = parts[0].get("route", "")
+            mps = [parts[0].get("startMarker"), parts[-1].get("endMarker")]
+            if not p.get("travelTime") or norm_route(route) not in ROUTES:
+                continue
+            if norm_route(route).startswith("I70") and corridor_markers_ok(route, mps):
+                continue    # already in data/travel
+            rows.append([NOW_ISO, p.get("id", ""), p.get("name", ""), route, mps[0], mps[1], p["travelTime"], p.get("lastUpdated", "")])
+        append_rows("travel_other", ["snapshot_time", "id", "name", "route", "start_mp", "end_mp", "travel_time", "cdot_updated"], rows)
+        done.append(f"travel {len(rows)}")
+    except Exception as e:
+        log_error("other_resorts:travel", str(e)[:300])
+    return ", ".join(done) or "nothing due"
+
+
 def main():
     state = load_state()
     STATE_REF.clear()
@@ -5317,7 +5481,7 @@ def main():
             ("events", log_events), ("cdot", log_cdot), ("resort_status", log_resort_status),
             ("routes", log_routes), ("tiles", log_tiles), ("detour", log_detour), ("plows", log_plows), ("cameras", log_cameras), ("camera_health", log_camera_health), ("outlook", log_outlook), ("traffic_model", log_traffic_model), ("recent", log_recent),
             ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("lift_waits", log_lift_waits), ("crowd_now", log_crowd_now), ("daily_predictions", log_daily_predictions), ("goi70", log_goi70), ("dashboard", build_dashboard), ("crowds_page", build_crowds_page),
-            ("commute_events", log_commute_events), ("commute_page", build_commute_page)]
+            ("commute_events", log_commute_events), ("commute_page", build_commute_page), ("other_resorts", log_other_resorts)]
     for name, fn in jobs:
         try:
             print(f"{name}: {fn(state)}")
