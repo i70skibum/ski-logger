@@ -506,6 +506,12 @@ const stubOrEmpty = dir => stub(dir) || asEmpty(segAny("canyon", "coors>i25i70",
 // Eldora is timed in the ski direction only: the reading for this direction if it's fresh, else the drive up if that is.
 const eldoraRead = dir => { const er = (D.roads || {}).eldora_boulder || {}; return [[er[dir], dir], [er.W, "W"]].find(([x]) => x && fresh(x.at)) || [null, null]; };
 function tripNow(k, dir) {
+  const t = tripRoad(k, dir), d = detourFor(k, dir);
+  if (!d) return t;
+  const delay = r1(t.delay + d.extra_min);
+  return { ...t, minutes: r1(t.minutes + d.extra_min), delay, pct: delay / MTS[k].base, detour: d };
+}
+function tripRoad(k, dir) {
   const M = MTS[k];
   if (viaKeystone(k, dir)) {
     let min = 0, have = 0; const st = stubOrEmpty(dir); if (st) min += st.minutes || 0;
@@ -537,7 +543,16 @@ function closuresOn(events, dir) {
 // ways closed. Through Keystone, the drive is timed stretch by stretch and its delay is against A-Basin's usual drive over
 // the pass, so the extra distance (about 25 minutes) shows as delay, the same as History and the forecasts.
 const ABASIN_ALT = { bands: 8, events: [["I70", 205, 262], ["US6", 208.7, 219.9]] };
-function closedFor(k, dir) {
+// Floyd Hill roadwork with a live detour timed by the logger (Dec 3, Ian): the way reads as a detour, not Closed. Only
+// when every closure on it is that roadwork and the detour reading is fresh; otherwise it stays Closed.
+function detourFor(k, dir) {
+  const d = (D.detour || {})[dir], list = shutOn(k, dir);
+  if (!d || !fresh(d.at) || !list.length || !planned(list)) return null;
+  return list.every(e => EV_ROUTE(e.route) === "I70" && num(e.mp_start) >= 243.5 && (num(e.mp_end) || num(e.mp_start)) <= 247.5) ? { ...d, list } : null;
+}
+const closedFor = (k, dir) => detourFor(k, dir) ? [] : shutOn(k, dir);
+const detourLine = d => { const u = reopens(d.list); return `+${Math.round(d.extra_min)} min by the US 40 detour at Floyd Hill. I-70 closed for roadwork${u ? ` until ${fmtTime(u)}` : ""}`; };
+function shutOn(k, dir) {
   const on = closuresOn(MTS[k].events, dir);
   if (k !== "abasin" || !on.length) return on;
   const alt = closuresOn(ABASIN_ALT.events, dir);
@@ -642,6 +657,8 @@ function verdictNow() {
   // The hours ahead to Copper from the nowcast (today's road, fading toward typical), the same numbers the planner draws.
   const ahead = d => Object.fromEntries(hourly("copper", iso, d, hour).vals.map((x, h) => [h, x]).filter(([h]) => h > hour));
   const out = (level, line, why) => ({ level, line, why, top, prof });
+  const det = detourFor("copper", morning ? "W" : "E");
+  if (det) { const u = reopens(det.list); return out("a", "Detour at Floyd Hill.", `I-70 ${morning ? "westbound" : "eastbound"} is closed for roadwork${u ? ` until ${fmtTime(u)}` : ""}, not a crash or storm. US 40 around it adds about ${Math.round(det.extra_min)} minutes.`); }
   // Scheduled roadwork reads as roadwork, not as a crash or storm.
   const sched = morning ? shutW : shutE;
   if (planned(sched) && !(morning && canyon)) { const u = reopens(sched), way = morning ? "westbound" : "eastbound";
@@ -774,10 +791,11 @@ function tripParts(k, dir) {
 }
 function destTip(k, dir) {
   const t = tripNow(k, dir), shut = closedFor(k, dir), parts = tripParts(k, dir);
+  const det = detourFor(k, dir);
   const slow = parts.filter(p => p[3] >= 1).sort((a, b) => b[3] - a[3]).slice(0, 2);
   return { name: MTS[k].name, sub: `${dir === "W" ? "From Coors Field" : "Back to Coors Field"}, ${t.via ? `via ${t.via} (Loveland Pass closed)` : MTS[k].way}`, shut,
     now: t.nodata ? null : { min: t.minutes, free: t.minutes - t.delay, delay: t.delay }, laws: tractionFor(k), surf: roadCond(k) && roadCond(k) !== "Dry" ? [roadCond(k).toLowerCase()] : [],
-    slow: slow.map(p => `${p[0]} ${plusMin(p[3])}`), note: destNote(k, dir, parts) };
+    slow: slow.map(p => `${p[0]} ${plusMin(p[3])}`), note: [det && detourLine(det) + ".", destNote(k, dir, parts)].filter(Boolean).join(" ") };
 }
 // What the card should say about readings it couldn't use: Eldora's drive up standing in for the drive home, or side roads
 // with no reading since the evening (counted as an empty road).
@@ -1006,6 +1024,10 @@ const meterBig = (lvl, w = 10, h = 16) => `<span style="display:inline-flex;gap:
 // The road right now on the chart's scale, if the reading is under 40 minutes old: the mountain's own drive (I-70 legs
 // plus side road, the logger's mts_now, same math as its history), or Eldora's route.
 function liveDelay(k, dir) {
+  const x = roadDelay(k, dir), d = detourFor(k, dir);
+  return x == null || !d ? x : x + d.extra_min;
+}
+function roadDelay(k, dir) {
   const M = MTS[k];
   if (M.eldora) { const r = ((D.roads || {}).eldora_boulder || {})[dir]; return r && r.delay_min != null && r.at && Date.now() - Date.parse(r.at) < 40 * 6e4 ? Math.max(0, r.delay_min) : null; }
   const m = D.mts_now || {}; if (m.at && Date.now() - Date.parse(m.at) <= 40 * 6e4 && (m[k] || {})[dir] != null) return m[k][dir];
@@ -1021,7 +1043,11 @@ const FADE_H = 2, fadeLeft = n => Math.exp(-n / FADE_H);
 // starts from the worse of now and the last logged hour, since a closure doesn't shorten the drive and the backup releases on reopening.
 function hourly(k, iso, dir, hour) {
   const M = MTS[k], day = loggedDay(iso), vals = [], logged = [], live = [];
-  const isToday = iso === nowParts().iso, now = isToday ? liveDelay(k, dir) : null, shut = isToday && closedFor(k, dir).length > 0;
+  const isToday = iso === nowParts().iso, shut = isToday && closedFor(k, dir).length > 0;
+  // A detour adds its extra to every hour until the posted reopening, and doesn't carry into the hours after.
+  const det = isToday ? detourFor(k, dir) : null, back = det ? reopens(det.list) : null;
+  const openAt = !det ? hour : back ? hour + (Date.parse(back) - Date.now()) / 36e5 : 24;
+  const now = isToday ? roadDelay(k, dir) : null;
   const typ = h => expected(iso, dir, h, k);
   const past = h => h >= hour ? null : loggedAt(day, dir, h, null, k);
   let anchor = now;
@@ -1030,8 +1056,9 @@ function hourly(k, iso, dir, hour) {
   for (let h = 0; h < 24; h++) {
     const p = past(h);
     if (p != null) { vals.push(r1(p)); logged.push(true); live.push(false); continue; }
-    if (h === hour && now != null) { vals.push(r1(now)); logged.push(true); live.push(true); continue; }
-    vals.push(r1(Math.max(0, typ(h) + (h >= hour ? gap * fadeLeft(h - hour) : 0)))); logged.push(false); live.push(false);
+    const add = det && h >= hour && h < openAt ? det.extra_min : 0;
+    if (h === hour && now != null) { vals.push(r1(now + add)); logged.push(true); live.push(true); continue; }
+    vals.push(r1(Math.max(0, typ(h) + (h >= hour ? gap * fadeLeft(h - hour) : 0)) + add)); logged.push(false); live.push(false);
   }
   return { vals, logged, live, base: M.base, shut, nowcast: anchor != null };
 }
@@ -1085,7 +1112,7 @@ function renderCall(iso, hour, v, dir, phone) {
   const leaveC = leave === "Wait" ? TXT_T("r") : (leaveSub.startsWith("clear") || leaveSub === "before the rush") ? TXT_T("g") : "#0E1A24";
   const facts = `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:${phone ? "18px 16px" : "24px 32px"}">
     ${fact("Leave", leave, leaveSub || "&nbsp;", leaveC)}
-    ${shut.length ? fact(`Drive to ${esc(M.name)}`, "Closed", `${leadCause(shut)[2].replace(/^./, c => c.toUpperCase())} (COtrip)`, TXT_T("r"), TXT_T("r"), true) : fact(`Drive to ${esc(M.name)}`, hm(t.minutes), `${plusMin(t.delay)} min over empty road${t.via ? ` via ${t.via}` : ""}`, "#0E1A24", TXT_T(tone(t.pct)), true)}
+    ${shut.length ? fact(`Drive to ${esc(M.name)}`, "Closed", `${shutShort(shut).replace(/^./, c => c.toUpperCase())} (COtrip)`, TXT_T("r"), TXT_T("r"), true) : fact(`Drive to ${esc(M.name)}`, hm(t.minutes), t.detour ? esc(detourLine(t.detour)) : `${plusMin(t.delay)} min over empty road${t.via ? ` via ${t.via}` : ""}`, "#0E1A24", TXT_T(tone(t.pct)), true)}
     ${fact("Crowd", crBig, crSub, "#5B3FC4")}
     ${fact("New snow", `${r1(sn.new24)} in`, sn.fc24 >= 0.5 ? `${r1(sn.fc24)} in more in the next 24 h` : "none in the next 24 h")}</div>`;
   const recapP = recap ? `<p style="margin:0;font-size:14px;color:#4B5966">${esc(recap)}</p>` : "";
@@ -1164,7 +1191,7 @@ function renderRoads(dir, phone) {
   const mode = UI.mapMode, mt = (m, n) => `<button data-mapmode="${m}" aria-pressed="${mode === m}" style="height:${phone ? 36 : 32}px;padding:0 16px;border:0;border-radius:6px;background:${mode === m ? "#0E1A24" : "transparent"};color:${mode === m ? "#FFFFFF" : "#4B5966"};font:${mode === m ? 600 : 500} 14px 'IBM Plex Sans',sans-serif;cursor:pointer">${n}</button>`;
   const toggle = `<div role="group" aria-label="Map type" style="display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;background:#EEF1F4;border-radius:8px;padding:3px">${mt("line", "Line")}${mt("real", "Map")}</div>`;
   const map = mode === "real" ? `<div id="realmap" style="height:${phone ? 460 : 520}px;border-radius:8px;overflow:hidden;background:#F3F5F7"></div>` : (phone ? lineMap(phone, dir) : `<div style="overflow-x:auto"><div style="min-width:900px">${lineMap(phone, dir)}</div></div>`);
-  const time = w => w.cl.length ? "Closed" : hm(w.t.minutes), dl = w => w.cl.length ? leadCause(w.cl)[2] : `${plusMin(w.t.delay)} min`;
+  const time = w => w.cl.length ? "Closed" : hm(w.t.minutes), dl = w => w.cl.length ? shutShort(w.cl) : w.t.detour ? `${plusMin(w.t.delay)} min, detour${reopens(w.t.detour.list) ? ` until ${fmtTime(reopens(w.t.detour.list))}` : ""}` : `${plusMin(w.t.delay)} min`;
   const bar = w => w.t.nodata && !w.cl.length ? "background:repeating-linear-gradient(180deg,#A3ADB7 0 5px,transparent 5px 9px)" : `background:${TONE[w.c]}`;
   const lg = (c, l, dash) => `<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:20px;${dash ? `border-top:3px dashed ${c}` : `height:4px;border-radius:2px;background:${c}`}"></span>${l}</span>`;
   const legend = `<div style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#4B5966">${lg(TONE.g, "Clear")}${lg(TONE.a, phone ? "Slow" : "Slow, 12 to 30% over")}${lg(TONE.r, phone ? "Jammed" : "Jammed, over 30%")}${lg("#A3ADB7", "No recent reading", true)}</div>`;
@@ -1210,9 +1237,11 @@ function renderPlanner(iso, dir, hour, phone) {
   const pick = `<button data-pick style="padding:0;border:0;background:none;font:inherit;color:#4B5966;cursor:pointer" aria-label="Change destination">${dir === "W" ? "for" : "from"} ${esc(M.name)} <span style="color:#1F5FA8">▾</span></button>`;
   const cmpOn = !!UI.compare;
   const stat = (kick, big, sub, c) => `<div><div class="kick">${kick}</div><div class="sg" style="font-size:${phone ? 20 : 26}px;font-weight:600">${big}</div><div style="font-size:12px;color:${c}">${sub}</div></div>`;
+  const det = iso === nowParts().iso ? detourFor(k, dir) : null;
+  const detBox = det ? `<div style="padding:10px 12px;border-radius:12px;background:#FFF1E3;border:1px solid #F2C79A;font-size:13px;color:#7A3D00"><b>${esc(detourLine(det))} (COtrip, TomTom).</b> Not a crash or storm. The extra is an estimate against I-70 at 65 mph.</div>` : "";
   const shutNow = shut.length > 0 && sel === hour;
   const shutBox = shut.length ? `<div style="padding:10px 12px;border-radius:12px;background:#FBE3E0;border:1px solid #F4B8B1;font-size:13px;color:#7A1A10"><b style="color:#B42318">${esc(closedLine(shut))}</b> ${planned(shut) ? "Scheduled work, not a crash or storm. The hours ahead assume it reopens." : "The hours ahead assume it reopens; expect the backup to clear for a while after it does."}</div>` : "";
-  const stats = [shutNow ? stat(`At ${clock(sel)}`, "Closed", leadCause(shut)[2], TXT_T("r")) : stat(`At ${clock(sel)}`, hm(base + cur), `${plusMin(cur)} min${H.live[sel] ? " now" : ""}`, TXT_T(tone(cur / base))),
+  const stats = [shutNow ? stat(`At ${clock(sel)}`, "Closed", shutShort(shut), TXT_T("r")) : stat(`At ${clock(sel)}`, hm(base + cur), `${plusMin(cur)} min${H.live[sel] ? " now" : ""}`, TXT_T(tone(cur / base))),
     stat("Best ahead", best ? best.lbl : back ? `After ${fmtTime(back).replace(":00", "")}` : "n/a", best ? `${plusMin(best.val)} min` : "", TXT_T(tone((best || {}).val / base))),
     stat("Worst ahead", !ahead.length ? "n/a" : flat ? "None" : worst.lbl, !ahead.length ? "closed until then" : flat ? "every hour about the same" : `${plusMin(worst.val)} min`, flat ? "#4B5966" : TXT_T(tone(worst.val / base)))];
   const Hpx = phone ? 96 : 150, SC = Math.min(60, Math.max(15, Math.ceil(Math.max(...vals) * 1.2 / 15) * 15));
@@ -1241,12 +1270,12 @@ function renderPlanner(iso, dir, hour, phone) {
     const sum = back && !ahead.length ? `Closed until ${fmtTime(back)}, ${leadCause(shut)[2]}` : `${shutNow ? "Closed now" : `${hm(base + cur)}, ${plusMin(cur)} min`}, best ${best ? (best.lbl === "Now" ? "now" : best.lbl.replace("–", " to ")) : "n/a"}, ${flat ? "no slow hour ahead" : `worst ${worst.lbl.replace(/^Now/, "now").replace("–", " to ")}, ${plusMin(worst.val)}`}`;
     const body = `${strip}<div style="height:1px;background:#CBD3DB"></div>
       <div class="row" style="justify-content:space-between;align-items:baseline"><div style="font-size:16px;font-weight:600">${titleTxt}</div>${pick}</div>
-      ${shutBox}<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stats.join("")}</div>${chart}${g70t}<div class="row" style="justify-content:flex-end">${cmpBtn}</div>${cmp}${note}`;
+      ${shutBox}${detBox}<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${stats.join("")}</div>${chart}${g70t}<div class="row" style="justify-content:flex-end">${cmpBtn}</div>${cmp}${note}`;
     return pmod("plan", dTitle, sum, body, "Your drive", 16);
   }
   return `<section class="card" style="display:flex;flex-direction:column;gap:18px" aria-label="Your drive">
     <div class="row" style="justify-content:space-between;align-items:flex-start;gap:16px"><div><h2 style="margin:0;font-size:20px;font-weight:600">Your drive ${dir === "W" ? "to" : "home from"} <button data-pick style="padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer" aria-label="Change destination">${esc(M.name)} <span style="font-size:15px" aria-hidden="true">▾</span></button></h2><div style="font-size:14px;color:#4B5966;margin-top:2px">${dSub}</div></div>${dirSwitch(dir, false)}</div>
-    ${strip}<div style="height:1px;background:#CBD3DB;margin:4px 0"></div>${shutBox}
+    ${strip}<div style="height:1px;background:#CBD3DB;margin:4px 0"></div>${shutBox}${detBox}
     <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:start"><div style="grid-column:span 9;display:flex;flex-direction:column;gap:12px"><div class="row" style="justify-content:space-between"><div style="font-size:16px;font-weight:600">If you leave later: ${titleTxt.charAt(0).toLowerCase() + titleTxt.slice(1)}</div>${cmpBtn}</div>${chart}${g70t}${note}</div>
     <div style="grid-column:span 3;display:flex;flex-direction:column;gap:18px;padding-top:36px">${stats.join("")}</div></div>${cmp}</section>`;
 
