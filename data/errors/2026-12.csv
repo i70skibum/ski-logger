@@ -38,3 +38,4 @@ RuntimeError: fetch failed"
   File ""/home/runner/work/ski-logger/ski-logger/logger.py"", line 825, in log_outlook
     data = fetch_json(url)
            ^^^^^^^^^^^^^^"
+2026-12-03T22:15:57-07:00,snotel,"4 stations failed, 17 not tried (copper, abasin, winterpark, keystone, eldora, steamboat, aspen, breck, vail, beavercreek, crestedbutte, telluride, loveland, echo, cooper, granby, monarch, sunlight, powderhorn, wolfcreek, purgatory): wcc.sc.egov.usda.gov: HTTP Error 504: Gateway Time-out"
