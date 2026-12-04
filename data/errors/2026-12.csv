@@ -31,3 +31,10 @@ RuntimeError: fetch fail"
     data = fetch_json(url)
            ^^^^^^^^^^^^^^^
 RuntimeError: fetch failed"
+2026-12-03T21:16:01-07:00,outlook,"api.open-meteo.com: <urlopen error _ssl.c:994: The handshake operation timed out> | Traceback (most recent call last):
+  File ""/home/runner/work/ski-logger/ski-logger/logger.py"", line 4955, in main
+    print(f""{name}: {fn(state)}"")
+                     ^^^^^^^^^
+  File ""/home/runner/work/ski-logger/ski-logger/logger.py"", line 825, in log_outlook
+    data = fetch_json(url)
+           ^^^^^^^^^^^^^^"
