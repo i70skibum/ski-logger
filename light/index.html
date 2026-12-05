@@ -295,9 +295,9 @@ const BAND_KEYS = ["i25_golden", "golden_us6", "us6_floyd", "floyd_idaho", "idah
 // stretch, and TomTom's whole Eldora route. The old guesses (Copper 90, A-Basin 90, Winter Park 96, Eldora 66) ran up to
 // 15 minutes long, so a Winter Park card read "1:38" over "1:15 on an empty road".
 const MTS = {
-  copper: { name: "Copper", short: "Copper", route: "I-70", way: "I-70", base: 86, bands: 9, seg: null, lat: 39.5022, lon: -106.1497, open: [9, 9], close: 16, events: [["I70", 195, 262]] },
-  abasin: { name: "A-Basin", short: "A-Basin", route: "Loveland Pass", way: "Loveland Pass", base: 76, bands: 7, seg: ["pass", "x216>abasin"], lat: 39.6423, lon: -105.8717, open: [9, 8.5], close: 16, events: [["I70", 216, 262], ["US6", 220, 230]] },   // US 6 from A-Basin (MP 219.9) over the pass to I-70
-  winterpark: { name: "Winter Park", short: "W. Park", route: "Berthoud", way: "Berthoud Pass", base: 82, bands: 5, seg: ["berthoud", "empire>winterpark"], lat: 39.8868, lon: -105.7625, open: [8.5, 8.5], close: 16, events: [["I70", 232, 262], ["US40", 231, 259]] },
+  copper: { name: "Copper", short: "Copper", route: "I-70", way: "I-70", base: 86, bands: 9, seg: null, lat: 39.5022, lon: -106.1497, open: [9, 9], close: 16, events: [["I70", 195, 260], ["US6", 275, 285], ["I25", 209, 213]] },
+  abasin: { name: "A-Basin", short: "A-Basin", route: "Loveland Pass", way: "Loveland Pass", base: 75, bands: 7, seg: ["pass", "x216>abasin"], lat: 39.6423, lon: -105.8717, open: [9, 8.5], close: 16, events: [["I70", 216, 260], ["US6", 220, 230], ["US6", 275, 285], ["I25", 209, 213]] },   // US 6 from A-Basin (MP 219.9) over the pass to I-70
+  winterpark: { name: "Winter Park", short: "W. Park", route: "Berthoud", way: "Berthoud Pass", base: 81, bands: 5, seg: ["berthoud", "empire>winterpark"], lat: 39.8868, lon: -105.7625, open: [8.5, 8.5], close: 16, events: [["I70", 232, 260], ["US40", 231, 259], ["US6", 275, 285], ["I25", 209, 213]] },
   eldora: { name: "Eldora", short: "Eldora", route: "Nederland", way: "Boulder Canyon", base: 67, bands: 0, seg: null, eldora: true, lat: 39.9372, lon: -105.5827, open: [8.5, 8.5], close: 16, events: [["CO119", 25, 42]] },
 };
 const MKEYS = Object.keys(MTS);
@@ -329,7 +329,7 @@ function liftFor(iso) {
 // generic pattern, which counts as PRIOR_DAYS days, so one quiet evening can't stand in for "a typical Saturday". Same
 // rule as the logger.
 const PRIOR_DAYS = 2;
-const mtModel = k => k && k !== "copper" && (D.model.mt_slots || {})[k] && (D.model.mt_generic || {})[k] ? { slots: D.model.mt_slots[k], generic: D.model.mt_generic[k] } : null;
+const mtModel = k => k && (D.model.mt_slots || {})[k] && (D.model.mt_generic || {})[k] ? { slots: D.model.mt_slots[k], generic: D.model.mt_generic[k] } : null;
 function typicalAt(dow, dir, h, k) {
   const mm = mtModel(k);
   if (!mm && k && k !== "copper") return typicalAt(dow, dir, h) * (MTS[k].bands / 9);   // until the logger's per-mountain model is in
@@ -464,8 +464,8 @@ const mtCell = (day, dir, h, k) => (((((day || {}).mts || {})[k] || {})[dir] || 
 function loggedAt(day, dir, h, rk, k) {
   if (!day) return null;
   if (!rk && k && MTS[k].eldora) rk = "eldora_boulder";
-  if (!rk && k && k !== "copper") { const m = mtCell(day, dir, h, k); if (m) return m.n >= 2 ? m.mean : null;
-    if (day.mts) return null; const c = loggedAt(day, dir, h); return c == null ? null : c * MTS[k].bands / 9; }
+  if (!rk && k) { const m = mtCell(day, dir, h, k); if (m) return m.n >= 2 ? m.mean : null;
+    if (day.mts) return null; const c = loggedAt(day, dir, h); return c == null ? null : k === "copper" ? c : c * MTS[k].bands / 9; }
   const c = rk ? (((day.routes || {})[rk] || {})[dir] || {})[h] : ((day.i70 || {})[dir] || {})[h];
   return c && c.n >= 2 ? c.mean : null;
 }
@@ -509,6 +509,19 @@ const segAt = (rk, dir) => (((D.roads || {})[rk] || {})[dir] || {}).at;
 const asEmpty = s => s ? { ...s, minutes: s.free_min || s.minutes, delay_min: 0, stale: true } : null;
 const stub = dir => segOf("canyon", "coors>i25i70", dir) || segOf("eldora_boulder", "coors>i25i70", dir);
 const stubOrEmpty = dir => stub(dir) || asEmpty(segAny("canyon", "coors>i25i70", dir) || segAny("eldora_boulder", "coors>i25i70", dir));
+// Ian's way out of town (Nov 2026; wired into every trip Dec 5): I-25 from Coors Field to 6th Ave, then 6th Ave to I-70 at
+// exit 260, timed by TomTom's 6th Ave route. The I-70 bands east of exit 260 (i25_golden, golden_us6) are I-25 direct's,
+// so trips pick up I-70 at us6_floyd (MAIN_FROM). With no 6th Ave reading at all, the old I-25 direct pieces stand in.
+const MAIN_FROM = 2;
+const HEAD_LEGS = [["sixth", "coors>i25", "I-25, Coors Field to 6th Ave"], ["sixth", "i25>us6", "6th Ave, I-25 to I-70"]];
+function headParts(dir) {
+  const got = HEAD_LEGS.map(([rk, key, name]) => { const s = segOf(rk, key, dir) || asEmpty(segAny(rk, key, dir)); return s && { ...s, name, at: s.stale && segAt(rk, dir) }; });
+  if (got.every(Boolean)) return got;
+  const st = stubOrEmpty(dir), b = ["i25_golden", "golden_us6"].map(k => bandLeg(k, dir));
+  return [st && { ...st, name: "I-25, Coors Field to I-70", at: st.stale && [segAt("canyon", dir), segAt("eldora_boulder", dir)].filter(Boolean).sort().pop() },
+    ...b.map((x, i) => x && { ...x, name: MAP.i70[i][4].replace(/^I-70, /, "I-70 "), at: null, stale: !band(x.key, dir) })].filter(Boolean);
+}
+const headSum = (dir, f) => headParts(dir).reduce((a, x) => a + (f(x) || 0), 0);
 // Eldora is timed in the ski direction only: the reading for this direction if it's fresh, else the drive up if that is.
 const eldoraRead = dir => { const er = (D.roads || {}).eldora_boulder || {}; return [[er[dir], dir], [er.W, "W"]].find(([x]) => x && fresh(x.at)) || [null, null]; };
 function tripNow(k, dir) {
@@ -520,16 +533,16 @@ function tripNow(k, dir) {
 function tripRoad(k, dir, skip) {
   const M = MTS[k];
   if (viaKeystone(k, dir, skip)) {
-    let min = 0, have = 0; const st = stubOrEmpty(dir); if (st) min += st.minutes || 0;
-    BAND_KEYS.slice(0, ABASIN_ALT.bands).forEach(b => { const x = band(b, dir) || bandAny(b, dir); if (x) { min += (x.norm_min || 0) + (band(b, dir) ? x.delay_min || 0 : 0); if (band(b, dir)) have++; } });
+    let min = headSum(dir, x => x.minutes), have = 0;
+    BAND_KEYS.slice(MAIN_FROM, ABASIN_ALT.bands).forEach(b => { const x = band(b, dir) || bandAny(b, dir); if (x) { min += (x.norm_min || 0) + (band(b, dir) ? x.delay_min || 0 : 0); if (band(b, dir)) have++; } });
     keystoneSegs(dir).forEach(([rk, key, d]) => { const x = segOf(rk, key, d) || asEmpty(segAny(rk, key, d)); min += x ? x.minutes || 0 : 10; });
     const delay = Math.max(0, min - M.base);
     return { minutes: r1(min), delay: r1(delay), pct: delay / M.base, nodata: !have, via: "Keystone" };
   }
   if (M.eldora) { const [r] = eldoraRead(dir); if (!r) return { minutes: M.base, delay: 0, pct: 0, nodata: true };
     return { minutes: r.minutes, delay: Math.max(0, r.delay_min || 0), pct: (r.delay_min || 0) / (r.free_min || M.base) }; }
-  let delay = 0, have = 0; const st = stub(dir); if (st) delay += Math.max(0, st.delay_min || 0);
-  BAND_KEYS.slice(0, M.bands).forEach(b => { const x = band(b, dir); if (x) { delay += x.delay_min || 0; have++; } });
+  let delay = headSum(dir, x => x.stale ? 0 : Math.max(0, x.delay_min || 0)), have = 0;
+  BAND_KEYS.slice(MAIN_FROM, M.bands).forEach(b => { const x = band(b, dir); if (x) { delay += x.delay_min || 0; have++; } });
   if (M.seg) { const s = segOf(M.seg[0], M.seg[1], dir); if (s) delay += Math.max(0, s.delay_min || 0); }
   return { minutes: M.base + delay, delay: r1(delay), pct: delay / M.base, nodata: !have };
 }
@@ -548,7 +561,7 @@ function closuresOn(events, dir, skip) {
 // Dillon and Keystone (CDOT mileposts: Silverthorne 208.7, A-Basin 219.9). A-Basin reads Closed only when COtrip has both
 // ways closed. Through Keystone, the drive is timed stretch by stretch and its delay is against A-Basin's usual drive over
 // the pass, so the extra distance (about 25 minutes) shows as delay, the same as History and the forecasts.
-const ABASIN_ALT = { bands: 8, events: [["I70", 205, 262], ["US6", 208.7, 219.9]] };
+const ABASIN_ALT = { bands: 8, events: [["I70", 205, 260], ["US6", 208.7, 219.9], ["US6", 275, 285], ["I25", 209, 213]] };
 // Floyd Hill roadwork with a live detour timed by the logger (Dec 3, Ian): the way reads as a detour, not Closed. Only
 // when every closure on it is that roadwork and the detour reading is fresh; otherwise it stays Closed.
 function detourFor(k, dir) {
@@ -562,12 +575,13 @@ function detourFor(k, dir) {
 // (A-Basin through the tunnel and Keystone while the pass is shut is viaKeystone above.)
 const mpIn = (e, a, b) => { const x = num(e.mp_start), y = num(e.mp_end); return x != null && Math.min(x, y == null ? x : y) > a && Math.max(x, y == null ? x : y) < b; };
 const i70On = (dir, test) => closures().filter(e => EV_ROUTE(e.route) === "I70" && i70Dir(e, dir) && test(e));
-const FLOYD_BANDS = ["i25_golden", "golden_us6", "us6_floyd"];
 const CANYON_LEGS = ["coors>i25i70", "i25i70>x261", "x261>golden", "golden>floyd"].map(key => ["canyon", key]);
 const PREFIX_WAYS = [
   { via: "Clear Creek Canyon", road: "US 6", row: "canyon", legs: CANYON_LEGS },
   { via: "6th Ave and Clear Creek Canyon", road: "US 6", row: "6th Ave and canyon", legs: [["sixth", "coors>i25"], ["sixth", "i25>us6"], ["sixth", "us6>golden"], ["canyon", "golden>floyd"]] },
 ];
+// 6th Ave shut (Dec 5): I-25 to I-70, then I-70 to exit 260 (CDOT's golden_us6 band), in place of 6th Ave.
+const I25_WAY = { via: "I-25 and I-70", road: "I-70", row: "I-25 and I-70", legs: [["canyon", "coors>i25i70"], ["canyon", "i25i70>x261"], ["band", "golden_us6"]] };
 const TUNNEL_WAY = { via: "Loveland Pass and Keystone", road: "US 6", row: "Loveland Pass", legs: [["pass", "x216>abasin"], ["pass", "abasin>keystone"], ["dillon", "silverthorne>keystone", true]] };
 const ELDORA_WAYS = [["eldora_coal", "Coal Creek Canyon"], ["eldora_119", "Black Hawk (CO 119)"]];
 const other = dir => dir === "W" ? "E" : "W";
@@ -580,6 +594,7 @@ const legShut = (rk, key, dir) => {
 function altLegs(list, dir) {
   const out = [];
   for (const [rk, key, flip] of list) {
+    if (rk === "band") { const b = bandLeg(key, dir); if (!b || i70Shut(key, dir).length) return null; out.push({ ...b, rk, at: (D.i70_stretches || {}).at, stale: !band(key, dir) }); continue; }
     const d = flip ? other(dir) : dir, r = (D.roads || {})[rk] || {};
     if (r.closed || legShut(rk, key, d).length || (r[d] || {}).detour) return null;
     const x = segOf(rk, key, d) || asEmpty(segAny(rk, key, d)); if (!x) return null;
@@ -613,17 +628,20 @@ function eldoraAlt(dir) {
 function altFor(k, dir) {
   if (MTS[k].eldora) { const e = eldoraAlt(dir); return e && e.alt ? e : null; }
   const swaps = [], gone = [];
-  // East of Floyd Hill: a closure on I-70 between exit 244 and downtown, or on the I-25 stretch to it.
-  const east = [...i70On(dir, e => mpIn(e, 244.5, 276)), ...segShut("canyon", "coors>i25i70", dir)];
-  if (east.length) { const s = swapFor([stubOrEmpty(dir), ...FLOYD_BANDS.map(b => bandLeg(b, dir))], PREFIX_WAYS, dir); if (s) { swaps.push({ ...s, at: "east" }); gone.push(...east); } }
+  // East of Floyd Hill. The usual way is 6th Ave to exit 260, then I-70 (Dec 5). I-70 shut between exit 244 and exit 260:
+  // the canyon ways, in place of 6th Ave and I-70 to Floyd Hill. Otherwise 6th Ave (or I-25 to it) shut: I-25 and I-70.
+  const east = i70On(dir, e => mpIn(e, 244.5, 276) && overlaps(num(e.mp_start), num(e.mp_end), 244, 260));
+  const six = [...new Set([...HEAD_LEGS.flatMap(([rk, key]) => segShut(rk, key, dir)), ...closures().filter(e => EV_ROUTE(e.route) === "US6" && overlaps(num(e.mp_start), num(e.mp_end), 275, 285))])];
+  if (east.length) { const s = swapFor([...headParts(dir), bandLeg("us6_floyd", dir)], PREFIX_WAYS, dir); if (s) { swaps.push({ ...s, at: "east", bands: ["us6_floyd"], usual: "I-70" }); gone.push(...east, ...six); } }
+  else if (six.length) { const s = swapFor(headParts(dir), [I25_WAY], dir); if (s) { swaps.push({ ...s, at: "east", bands: [], usual: "6th Ave" }); gone.push(...six); } }
   // Copper only: I-70 shut between exit 216 and Silverthorne.
   if (k === "copper") { const t = i70On(dir, e => mpIn(e, 205.2, 215.9));
-    if (t.length) { const s = swapFor([bandLeg("x216_silverthorne", dir)], [TUNNEL_WAY], dir); if (s) { swaps.push({ ...s, at: "tunnel" }); gone.push(...t); } } }
+    if (t.length) { const s = swapFor([bandLeg("x216_silverthorne", dir)], [TUNNEL_WAY], dir); if (s) { swaps.push({ ...s, at: "tunnel", usual: "I-70" }); gone.push(...t); } } }
   if (!swaps.length) return null;
   const skip = e => gone.includes(e);
   if (shutOn(k, dir, skip).length) return null;   // something else still blocks it, so it's Closed
   const sum = f => swaps.reduce((a, w) => a + f(w), 0);
-  return { alt: true, via: swaps.map(w => w.via).join(", then "), row: swaps.map(w => w.row).join(" and "), usual: "I-70", list: gone, skip, swaps,
+  return { alt: true, via: swaps.map(w => w.via).join(", then "), row: swaps.map(w => w.row).join(" and "), usual: [...new Set(swaps.map(w => w.usual))].join(" and "), list: gone, skip, swaps,
     freeExtra: sum(w => w.freeExtra), altDelay: sum(w => w.altDelay), extra_min: r1(sum(w => w.freeExtra + w.altDelay - w.usualDelay)), stale: swaps.some(w => w.got.some(x => x.stale)) };
 }
 // The way the page offers while the usual one is shut: a tracked alternate, or the logger's Floyd Hill US 40 detour.
@@ -883,7 +901,7 @@ function altTip(rk, key, name, dir) {
   return t;
 }
 // The stretches on a trip, from Coors Field out: [name, now, free, delay].
-const SEG_NAME = { "i25i70>x261": "I-70, I-25 to the Golden freeway", "x261>us6": "I-70, exit 265 to US 6", "us6>floyd": "I-70, US 6 to Floyd Hill" };
+const SEG_NAME = { "i25i70>x261": "I-70, I-25 to the Golden freeway", "x261>us6": "I-70, exit 265 to US 6", "us6>floyd": "I-70, US 6 to Floyd Hill", golden_us6: "I-70, exit 265 to US 6" };
 function tripParts(k, dir) {
   const M = MTS[k], out = [], nm = key => ((MAP.alts.find(a => a[6] === key) || [])[4]) || key;
   const w = wayFor(k, dir), alt = w && w.alt ? w : null, swap = at => alt && alt.swaps.find(x => x.at === at);
@@ -892,9 +910,9 @@ function tripParts(k, dir) {
   if (M.eldora) { const [r] = eldoraRead(dir); (r && r.segs || []).forEach(s => out.push([nm(s.key), s.minutes, s.free_min, s.delay_min || 0])); return out; }
   const east = swap("east"), tun = swap("tunnel");
   if (east) out.push(...east.got.map(legPart));
-  const st = !east && stubOrEmpty(dir); if (st) out.push(["I-25, Coors Field to I-70", st.minutes, st.free_min, st.delay_min || 0, st.stale && [segAt("canyon", dir), segAt("eldora_boulder", dir)].filter(Boolean).sort().pop()]);
+  if (!east) out.push(...headParts(dir).map(x => [x.name, x.minutes, x.free_min, x.delay_min || 0, x.stale && x.at]));
   const kv = viaKeystone(k, dir, alt && alt.skip);
-  BAND_KEYS.slice(0, kv ? ABASIN_ALT.bands : M.bands).forEach(b => { if (east && FLOYD_BANDS.includes(b)) return; if (tun && b === "x216_silverthorne") { out.push(...tun.got.map(legPart)); return; } const x = band(b, dir); if (x) out.push([MAP.i70.find(p => p[5] === b)[4].replace(/^I-70, /, "I-70 "), (x.norm_min || 0) + (x.delay_min || 0), x.norm_min, x.delay_min || 0]); });
+  BAND_KEYS.slice(MAIN_FROM, kv ? ABASIN_ALT.bands : M.bands).forEach(b => { if (east && east.bands.includes(b)) return; if (tun && b === "x216_silverthorne") { out.push(...tun.got.map(legPart)); return; } const x = band(b, dir); if (x) out.push([MAP.i70.find(p => p[5] === b)[4].replace(/^I-70, /, "I-70 "), (x.norm_min || 0) + (x.delay_min || 0), x.norm_min, x.delay_min || 0]); });
   if (kv) { keystoneSegs(dir).forEach(([rk, key, d]) => { const s = segOf(rk, key, d) || asEmpty(segAny(rk, key, d)); if (s) out.push([key === "abasin>keystone" ? (dir === "W" ? "US 6, Keystone to A-Basin" : "US 6, A-Basin to Keystone") : nm(key), s.minutes, s.free_min, s.delay_min || 0, s.stale && segAt(rk, d)]); }); return out; }
   if (M.seg) { const s = segOf(M.seg[0], M.seg[1], dir) || asEmpty(segAny(M.seg[0], M.seg[1], dir)); if (s) out.push([nm(M.seg[1]), s.minutes, s.free_min, s.delay_min || 0, s.stale && segAt(M.seg[0], dir)]); }
   return out;
@@ -931,9 +949,15 @@ function stopTip(x, y, dir) {
     const m = segs.reduce((a, s) => a + s.minutes, 0), f = segs.reduce((a, s) => a + (s.free_min || s.minutes), 0);
     return { name, sub: `${useDir === "W" ? "From" : "To"} Coors Field by ${nr[2]}`, now: { min: m, free: f, delay: Math.max(0, m - f) }, note: useDir !== dir ? "Timed in the ski direction only; this is the drive up." : "" };
   }
-  let min = 0, free = 0, have = 0; const st = stubOrEmpty(dir); if (st) { min += st.minutes; free += st.free_min || st.minutes; have += st.stale ? 0 : 1; }
-  MAP.i70.slice(0, i + 1).forEach(p => { const b = band(p[5], dir); if (b) { min += (b.norm_min || 0) + (b.delay_min || 0); free += b.norm_min || 0; have++; } });
-  return { name, sub: dir === "W" ? "From Coors Field by I-70" : "To Coors Field by I-70", now: have ? { min, free, delay: Math.max(0, min - free) } : null };
+  // Exit 260 and everything west of it: 6th Ave, then I-70 (Ian's way). The I-25 and I-70 junction and exit 265 are
+  // only on I-25 direct, so they're timed that way.
+  const six = i >= MAIN_FROM - 1;
+  let min = 0, free = 0, have = 0;
+  if (six) headParts(dir).forEach(x => { min += x.minutes; free += x.free_min || x.minutes; have += x.stale ? 0 : 1; });
+  else { const st = stubOrEmpty(dir); if (st) { min += st.minutes; free += st.free_min || st.minutes; have += st.stale ? 0 : 1; } }
+  MAP.i70.slice(six ? MAIN_FROM : 0, i + 1).forEach(p => { const b = band(p[5], dir); if (b) { min += (b.norm_min || 0) + (b.delay_min || 0); free += b.norm_min || 0; have++; } });
+  const by = six ? "6th Ave and I-70" : "I-25 and I-70";
+  return { name, sub: dir === "W" ? `From Coors Field by ${by}` : `To Coors Field by ${by}`, now: have ? { min, free, delay: Math.max(0, min - free) } : null };
 }
 function signTip(list, dir) {
   const ways = [...new Set(list.map(e => String(e.title || "").split(":")[0].trim()))];
@@ -1100,7 +1124,7 @@ const curDir = () => UI.dir || (nowParts().hour < S.flip ? "W" : "E");
 const dest = () => { const R = ranked(); return UI.dest && isOpen(UI.dest) ? UI.dest : (R[0] || {}).k || "copper"; };
 // One active mountain across Today and History: picking it anywhere (picker, Mountains, Ways list, either map, History) sets the
 // destination, and the Mountains section opens on it. UI.openM is null to follow the destination, "" when the person collapsed it.
-const openMtn = () => UI.openM == null ? "" : UI.openM;
+const openMtn = () => UI.openM == null ? dest() : UI.openM;
 function setDest(k) { UI.dest = k; UI.openM = null; UI.histM = null; UI.selHour = null; UI.weekHour = null; if (!CAMS) loadCams(); }
 const passLabel = () => [["ikon", "Ikon"], ["epic", "Epic"], ["indy", "Indy"]].filter(([k]) => S.passes[k]).map(x => x[1]).join(", ") || "No pass";
 const seasonWord = iso => { const m = +iso.slice(5, 7), d = +iso.slice(8, 10); return m >= 5 && m <= 10 ? "off-season" : (m === 11 || (m === 12 && d < 15)) ? "early season" : m >= 3 && m <= 4 ? "spring" : "midwinter"; };

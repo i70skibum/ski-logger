@@ -1124,7 +1124,7 @@ const curDir = () => UI.dir || (nowParts().hour < S.flip ? "W" : "E");
 const dest = () => { const R = ranked(); return UI.dest && isOpen(UI.dest) ? UI.dest : (R[0] || {}).k || "copper"; };
 // One active mountain across Today and History: picking it anywhere (picker, Mountains, Ways list, either map, History) sets the
 // destination, and the Mountains section opens on it. UI.openM is null to follow the destination, "" when the person collapsed it.
-const openMtn = () => UI.openM == null ? "" : UI.openM;
+const openMtn = () => UI.openM == null ? dest() : UI.openM;
 function setDest(k) { UI.dest = k; UI.openM = null; UI.histM = null; UI.selHour = null; UI.weekHour = null; if (!CAMS) loadCams(); }
 const passLabel = () => [["ikon", "Ikon"], ["epic", "Epic"], ["indy", "Indy"]].filter(([k]) => S.passes[k]).map(x => x[1]).join(", ") || "No pass";
 const seasonWord = iso => { const m = +iso.slice(5, 7), d = +iso.slice(8, 10); return m >= 5 && m <= 10 ? "off-season" : (m === 11 || (m === 12 && d < 15)) ? "early season" : m >= 3 && m <= 4 ? "spring" : "midwinter"; };
