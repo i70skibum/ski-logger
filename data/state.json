@@ -1,6 +1,6 @@
 {
  "afd_last": "84b58465-577b-4e70-8099-6fce9b551e69",
- "cameras_last": "2026-12-04T08:46:07+00:00",
+ "cameras_last": "2026-12-05T05:00:56+00:00",
  "cameras_v": 2,
  "cdot_coverage_v": 1,
  "commute_events_last": "2026-12-04T14:31:05-07:00",
@@ -172,8 +172,8 @@
  },
  "detour": {
   "E": {
-   "at": "2026-12-04T21:46:00-07:00",
-   "extra_min": 4.8,
+   "at": "2026-12-04T22:00:56-07:00",
+   "extra_min": 5.0,
    "km": 13.9,
    "line": [
     [
@@ -451,7 +451,7 @@
    ],
    "main_km": 13.0,
    "main_min": 7.5,
-   "minutes": 12.3,
+   "minutes": 12.4,
    "off_m": 59,
    "via": "us40"
   }
@@ -593,6 +593,20 @@
    "pos_bearing": "E",
    "route": "US 50",
    "title": "US 50 eastbound: Commercial motor vehicle chain law.",
+   "type": "standard"
+  },
+  "chainLaws:CDOT-36765638190EB": {
+   "began": "2026-12-04T21:56:29-07:00",
+   "class": "chainLaws",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36765638190EB",
+   "lat": 38.48825,
+   "lon": -107.73115,
+   "mp_end": 113.99927644260688,
+   "mp_start": 101.00134242876648,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50 eastbound: Passenger vehicle traction law.",
    "type": "standard"
   },
   "roadClosures:CDOT-20653903231BOTH": {
@@ -3296,6 +3310,20 @@
    "title": "US 160 in both directions: Right lane closed.",
    "type": "routine"
   },
+  "roadWork:CDOT-36765543559EB": {
+   "began": "2026-12-06T21:00:00-07:00",
+   "class": "roadWork",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36765543559EB",
+   "lat": 39.7797,
+   "lon": -104.98261,
+   "mp_end": 276.5355582563229,
+   "mp_start": 274.4185299667093,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 eastbound: Left lane closed.",
+   "type": "routine"
+  },
   "winterDriving:COSEG-522873": {
    "began": "2026-12-02T13:19:18.802000-07:00",
    "class": "winterDriving",
@@ -3726,7 +3754,7 @@
  },
  "goi70_last": "2026-12-05T03:16:03+00:00",
  "history_v": 6,
- "last_run": "2026-12-04T21:46:00-07:00",
+ "last_run": "2026-12-04T22:00:56-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -5329,7 +5357,7 @@
   "purgatory": "2026-12-04 20:00",
   "steamboat": "2026-12-04 20:00",
   "sunlight": "2026-12-04 20:00",
-  "telluride": "2026-12-04 19:00",
+  "telluride": "2026-12-04 20:00",
   "vail": "2026-12-04 20:00",
   "winterpark": "2026-12-04 20:00",
   "wolfcreek": "2026-12-04 20:00"
@@ -5589,16 +5617,16 @@
   "I70W088"
  ],
  "tomtom_crowd_last": "2026-12-05T00:31:08+00:00",
- "tomtom_detour_last": "2026-12-05T04:46:00+00:00",
+ "tomtom_detour_last": "2026-12-05T05:00:56+00:00",
  "tomtom_flow_last": "2026-12-05T02:31:01+00:00",
  "tomtom_routing_last": "2026-12-05T04:46:00+00:00",
- "tomtom_tiles_last": "2026-12-05T04:46:00+00:00",
+ "tomtom_tiles_last": "2026-12-05T05:00:56+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 380
   },
   "detour": {
-   "2026-12": 33
+   "2026-12": 34
   },
   "flow": {
    "2026-12": 1904
@@ -5607,7 +5635,7 @@
    "2026-12": 2285
   },
   "tiles": {
-   "2026-12": 14136
+   "2026-12": 14174
   }
  },
  "traffic_model_last": "2026-12-05T04:46:00+00:00",
