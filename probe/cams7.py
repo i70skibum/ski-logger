@@ -1,3 +1,4 @@
+import sys, os; sys.path.insert(0, os.getcwd())
 import io, time, urllib.request
 from PIL import Image
 from crowd_count import count_people
