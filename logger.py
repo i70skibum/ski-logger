@@ -2334,14 +2334,16 @@ def miles(lon0, lat0, lon1, lat1):
 # by its midpoint: downtown to Empire (US 40 junction, exit 232), Empire to exit 216 (Loveland Pass), exit 216 through the
 # tunnel to Silverthorne (exit 205), Silverthorne to Copper. Copper drives all four, A-Basin the first two (or three
 # through the tunnel), Winter Park only the first.
-EMPIRE_LON, X216_LON, SILVERTHORNE_LON = -105.6831, -105.8946, -106.0704
-LEGS = ("metro", "empire_216", "tunnel", "summit")
+# "east" is I-70 from I-25 to US 6 (exit 260), which none of the mountains' ways drive since Dec 5 (Ian's way out of town is
+# I-25 to 6th Ave to I-70 at exit 260; see HEAD_SIDE). It stays in corridor_delays, the whole-corridor I-70 profile.
+US6_I70_LON, EMPIRE_LON, X216_LON, SILVERTHORNE_LON = -105.19, -105.6831, -105.8946, -106.0704
+LEGS = ("east", "metro", "empire_216", "tunnel", "summit")
 LEG_FREE = {}       # direction -> leg -> empty-road minutes (filled by corridor_legs)
 SIDE_FREE = {}      # (route, stretch, direction) -> median empty-road minutes (filled by side_readings)
 
 
 def _leg(mid):
-    return "metro" if mid > EMPIRE_LON else "empire_216" if mid > X216_LON else "tunnel" if mid > SILVERTHORNE_LON else "summit"
+    return "east" if mid > US6_I70_LON else "metro" if mid > EMPIRE_LON else "empire_216" if mid > X216_LON else "tunnel" if mid > SILVERTHORNE_LON else "summit"
 
 
 def corridor_legs():
@@ -2396,12 +2398,17 @@ def corridor_delays():
 # so going up to A-Basin from Keystone is its eastbound reading). The Keystone way also carries its extra empty-road time
 # over the pass way (the tunnel leg plus Dillon plus Keystone to A-Basin, less exit 216 to A-Basin, about 25 minutes), so
 # its delay is against A-Basin's usual drive.
+# Every way starts the way Ian drives out of town (Nov 2026; wired in Dec 5): I-25 from Coors Field south to 6th Ave, 6th Ave
+# (US 6) west to I-70 at exit 260, timed by TomTom's 6th Ave route. US 6 mileposts there from CDOT's road-condition segments
+# (Golden 271.5 to I-25 284.5; the I-70 junction is about 275).
+HEAD_SIDE = [("sixth", "coors>i25", False), ("sixth", "i25>us6", False)]
+HEAD_ROADS = [("US 6", 275, 285)]
 MT_WAYS = {
-    "copper": {"legs": LEGS, "side": [], "roads": [("I-70", 195, 262)]},
-    "winterpark": {"legs": ("metro",), "side": [("berthoud", "empire>winterpark", False)], "roads": [("I-70", 232, 262), ("US 40", 231, 262)]},
-    "abasin": {"legs": ("metro", "empire_216"), "side": [("pass", "x216>abasin", False)], "roads": [("I-70", 216, 262), ("US 6", 220, 230)]},
-    "abasin_tunnel": {"legs": ("metro", "empire_216", "tunnel"), "side": [("dillon", "silverthorne>keystone", False), ("pass", "abasin>keystone", True)],
-                      "roads": [("I-70", 205, 262), ("US 6", 208.7, 219.9)]},
+    "copper": {"legs": LEGS[1:], "side": HEAD_SIDE, "roads": [("I-70", 195, 260)] + HEAD_ROADS},
+    "winterpark": {"legs": ("metro",), "side": HEAD_SIDE + [("berthoud", "empire>winterpark", False)], "roads": [("I-70", 232, 260), ("US 40", 231, 262)] + HEAD_ROADS},
+    "abasin": {"legs": ("metro", "empire_216"), "side": HEAD_SIDE + [("pass", "x216>abasin", False)], "roads": [("I-70", 216, 260), ("US 6", 220, 230)] + HEAD_ROADS},
+    "abasin_tunnel": {"legs": ("metro", "empire_216", "tunnel"), "side": HEAD_SIDE + [("dillon", "silverthorne>keystone", False), ("pass", "abasin>keystone", True)],
+                      "roads": [("I-70", 205, 260), ("US 6", 208.7, 219.9)] + HEAD_ROADS},
 }
 KEYSTONE_EXTRA_GUESS = 25.0
 
@@ -2603,10 +2610,12 @@ def mountain_delays():
 # It sits beside the logged drive ("a"); it never replaces it and the traffic model still leaves closed readings out.
 WAY_PREFIX = (("Clear Creek Canyon", (("canyon", "coors>i25i70"), ("canyon", "i25i70>x261"), ("canyon", "x261>golden"), ("canyon", "golden>floyd"))),
               ("6th Ave and Clear Creek Canyon", (("sixth", "coors>i25"), ("sixth", "i25>us6"), ("sixth", "us6>golden"), ("canyon", "golden>floyd"))))
+# 6th Ave shut (Dec 5): I-25 to I-70 and I-70 to exit 260 instead (the last piece is CDOT's golden_us6 band).
+WAY_I25 = (("I-25 and I-70", (("canyon", "coors>i25i70"), ("canyon", "i25i70>x261"))),)
 WAY_TUNNEL = (("Loveland Pass and Keystone", (("pass", "x216>abasin"), ("pass", "abasin>keystone"), ("dillon", "silverthorne>keystone", True))),)
-PREFIX_BANDS = ("i25_golden", "golden_us6", "us6_floyd")
+PREFIX_BANDS = ("us6_floyd",)     # with the 6th Ave stretches (HEAD_SIDE) in front of it
 WAY_LEG_ROADS = {("canyon", "i25i70>x261"): ("I-70", 265.5, 274), ("canyon", "golden>floyd"): ("US 6", 257.1, 271.5),
-                 ("sixth", "i25>us6"): ("US 6", 271.6, 290), ("sixth", "us6>golden"): ("US 6", 271.6, 290),
+                 ("sixth", "i25>us6"): ("US 6", 275, 285), ("sixth", "us6>golden"): ("US 6", 271.5, 275),
                  ("pass", "x216>abasin"): ("US 6", 221, 229.9), ("pass", "abasin>keystone"): ("US 6", 216, 221),
                  ("dillon", "silverthorne>keystone"): ("US 6", 208.7, 216)}
 ELDORA_AROUND = (("eldora_coal", "Coal Creek Canyon"), ("eldora_119", "Black Hawk (CO 119)"))
@@ -2700,13 +2709,22 @@ def way_arounds(shut):
     spans, readings, side = closure_spans(), _stretch_readings(), side_readings()
     bands = _band_readings({t for t, _, _ in shut})
     legs_at = {t: out for t, out in corridor_legs() if t in bands}
-    stub_free = {}
+    head_free = {}
     for d in "WE":
-        v = sorted(x[1][1] for x in readings.get(("canyon", "coors>i25i70", d), []))
-        stub_free[d] = v[len(v) // 2] if v else None
+        parts = []
+        for rk, sk, _ in HEAD_SIDE:
+            v = sorted(x[1][1] for x in readings.get((rk, sk, d), []))
+            parts.append(v[len(v) // 2] if v else None)
+        head_free[d] = None if None in parts else sum(parts)
+
+    def head_delay(d, t):
+        return sum(_nearest(side.get((rk, sk, d)), t) or 0.0 for rk, sk, _ in HEAD_SIDE)
 
     def prefix(sp):
         return sp[0] == "I-70" and sp[1] > 244.5 and sp[2] < 276
+
+    def sixth(sp):
+        return any(sp[0] == rd and max(sp[1], lo) <= min(sp[2], hi) for rd, lo, hi in HEAD_ROADS)
 
     def tunnel(sp):
         return sp[0] == "I-70" and sp[1] > 205.2 and sp[2] < 215.9
@@ -2719,23 +2737,29 @@ def way_arounds(shut):
         return v + (keystone_extra(d) if way == "abasin_tunnel" else 0.0)
     out = {}
     for t, k, d in shut:
-        if t not in legs_at or not legs_at[t].get(d) or stub_free[d] is None:
+        if t not in legs_at or not legs_at[t].get(d) or head_free[d] is None:
             continue
         b = bands[t][d]
         for way in (("abasin", "abasin_tunnel") if k == "abasin" else (k,)):
             block = _blocking(spans, way, d, t)
             east = [sp for sp in block if prefix(sp)]
+            six = [sp for sp in block if sixth(sp) and sp not in east]
             tun = [sp for sp in block if k == "copper" and tunnel(sp)]
-            if not (east or tun) or len(east) + len(tun) < len(block):
+            if not (east or six or tun) or len(east) + len(six) + len(tun) < len(block):
                 continue     # nothing here we have a way around, or something else shuts it too
-            v, names = usual(way, d, t), []
-            for on, ways, replaced, extra_free in ((east, WAY_PREFIX, PREFIX_BANDS, stub_free[d]), (tun, WAY_TUNNEL, ("x216_silverthorne",), 0.0)):
+            v, names, hd = usual(way, d, t), [], head_delay(d, t)
+            # (closures, ways, I-70 bands replaced, bands added, also replaces 6th Ave). The canyon ways already leave 6th
+            # Ave out, so with both shut only they apply.
+            for on, ways, replaced, plus, head in ((east, WAY_PREFIX, PREFIX_BANDS, (), True),
+                                                   ([] if east else six, WAY_I25, (), ("golden_us6",), True),
+                                                   (tun, WAY_TUNNEL, ("x216_silverthorne",), (), False)):
                 if not on:
                     continue
                 s = _swap(ways, readings, spans, d, t)
-                if s is None or any(x not in b for x in replaced):
+                if s is None or any(x not in b for x in replaced + plus):
                     break
-                v += s[0] - extra_free - sum(b[x][1] for x in replaced) + s[1] - sum(b[x][0] for x in replaced)
+                v += (s[0] + sum(b[x][1] for x in plus) - (head_free[d] if head else 0.0) - sum(b[x][1] for x in replaced)
+                      + s[1] + sum(b[x][0] for x in plus) - (hd if head else 0.0) - sum(b[x][0] for x in replaced))
                 names.append(s[2])
             else:
                 if way == "abasin_tunnel":
@@ -2902,7 +2926,7 @@ def route_window(slots, rk, dow, h0, h1, d):
     return out
 
 
-MODEL_V = 4   # 4: coverage grid counts for side roads on every weekday and for crowds (Nov 29, 2026); 2: per-mountain profiles for Winter Park and A-Basin (Nov 29, 2026); 3: Keystone way with its extra distance
+MODEL_V = 5   # 5: ways start on 6th Ave, and Copper gets its own profile (Dec 5, 2026); 4: 4: coverage grid counts for side roads on every weekday and for crowds (Nov 29, 2026); 2: per-mountain profiles for Winter Park and A-Basin (Nov 29, 2026); 3: Keystone way with its extra distance
 
 
 def mountain_model(typical):
@@ -2910,11 +2934,12 @@ def mountain_model(typical):
     typical days (closed readings left out), blended with a generic pattern. The generic pattern is the I-70 one scaled to
     the share of I-70 delay that sits on the legs the mountain drives (pooled over every logged reading with 3 or more
     minutes of I-70 delay), plus the side road's rough guess (GENERIC_ROUTES: morning hours going up, afternoon home).
-    Copper is the I-70 profile itself. Returns (slots by mountain, generic by mountain, shares)."""
+    Copper too since Dec 5 (its way starts on 6th Ave, not the I-70 profile's I-25 end). The generic side-road guess sums
+    every side route on the way (6th Ave plus the mountain's own). Returns (slots by mountain, generic by mountain, shares)."""
     from collections import defaultdict
     per_slot = defaultdict(lambda: defaultdict(list))
     tot, part = defaultdict(float), defaultdict(float)
-    fallback = {"winterpark": 5 / 9, "abasin": 7 / 9}
+    fallback = {"copper": 7 / 9, "winterpark": 3 / 9, "abasin": 5 / 9}
     for t, out in corridor_legs():
         for d in "WE":
             legs = out[d]
@@ -2927,7 +2952,7 @@ def mountain_model(typical):
                     part[(k, d)] += sum(legs[x] for x in MT_WAYS[k]["legs"])
     shares = {k: {d: round(part[(k, d)] / tot[d], 3) if tot[d] >= 300 else round(fallback[k], 3) for d in "WE"} for k in fallback}
     for t, k, d, v, shut, _ in mountain_delays():
-        if k == "copper" or shut or not typical(t.date()):
+        if shut or not typical(t.date()):
             continue
         per_slot[(k, f"{t.weekday()}-{t.hour:02d}{'00' if t.minute < 30 else '30'}-{d}")][t.date()].append(v)
     slots = {k: {} for k in fallback}
@@ -2936,7 +2961,11 @@ def mountain_model(typical):
         slots[k][key] = {"median": round(means[len(means) // 2], 1), "n": len(means)}
     gen = {}
     for k in fallback:
-        side = GENERIC_ROUTES.get(MT_WAYS[k]["side"][0][0], {})
+        side = {}
+        for rk in dict.fromkeys(x[0] for x in MT_WAYS[k]["side"]):
+            for dow, hs in GENERIC_ROUTES.get(rk, {}).items():
+                for h, v in hs.items():
+                    side.setdefault(dow, {})[h] = side.get(dow, {}).get(h, 0) + v
         g = {"W": {}, "E": {}}
         for d in "WE":
             for dow in set(GENERIC[d]) | set(side):
@@ -3287,7 +3316,7 @@ def log_cameras(state):
     return f"{len(cams)} cameras"
 
 
-HISTORY_V = 6   # 6: the way around a closed road ("a", "av"), and A-Basin's time when both its ways are shut; 5: the Keystone way counts its extra distance; 2: per-mountain drives ("mts") and closures (Nov 29, 2026); 3: A-Basin's US 6 mileposts from CDOT segments;
+HISTORY_V = 7   # 7: every mountain's way starts I-25, 6th Ave, I-70 at exit 260 (Dec 5, 2026); 6: the way around a closed road ("a", "av"), and A-Basin's time when both its ways are shut; 5: the Keystone way counts its extra distance; 2: per-mountain drives ("mts") and closures (Nov 29, 2026); 3: A-Basin's US 6 mileposts from CDOT segments;
                 # 4: "s", closures TomTom saw traffic moving through
 
 
@@ -5472,6 +5501,92 @@ def log_other_resorts(state):
     return ", ".join(done) or "nothing due"
 
 
+# ---------------------------------------------------------------------------
+# Crowd cameras at the other mountains (Dec 5, Ian: crowd estimates for the Epic and independent resorts). People
+# counted the same way as the main four (YOLOv8n, crowd_count.py), into data/crowd_other so nothing on the page or
+# in the main crowd model changes. Plain stills only: Brownrice snapshots (Vail Resorts, Purgatory, Monarch),
+# Loveland's own camera server, Telluride's village cam and Echo's YouTube stream. Each run counts the cams that
+# have waited longest until 70 seconds are used, so the run stays short; 4K frames take about 13 s each.
+# Not found as plain stills: Steamboat and Aspen Snowmass (scripted players), Wolf Creek, Cooper, Powderhorn,
+# Granby Ranch, Sunlight (mountain views only). Epic lift waits: the My Epic app's are not on any public page.
+# ---------------------------------------------------------------------------
+BROWNRICE_SNAP = "https://player.brownrice.com/snapshot/"
+OTHER_CROWD_CAMS = {
+    "keystone": [("river_run", "River Run base", BROWNRICE_SNAP + "keystoneriverrun"), ("lakeside", "Lakeside Village", BROWNRICE_SNAP + "keystonelakeside"),
+                 ("dercum", "Dercum Mountain", BROWNRICE_SNAP + "keystonedercum")],
+    "beavercreek": [("village", "Beaver Creek Village", BROWNRICE_SNAP + "bcvillage"), ("spruce_saddle", "Spruce Saddle", BROWNRICE_SNAP + "bcspruce")],
+    "crestedbutte": [("base", "Base area, above the Butte 66 deck", BROWNRICE_SNAP + "Crestedbuttebase"),
+                     ("paradise", "Paradise Warming House, bottom of Paradise Express", BROWNRICE_SNAP + "Crestedbuttewarm"),
+                     ("umbrella_bar", "Umbrella Bar at Ten Peaks", BROWNRICE_SNAP + "Crestedbuttebar")],
+    "breck": [("peak9", "Peak 8 from Peak 9", BROWNRICE_SNAP + "breckenridge9"), ("peak7", "Peak 7", BROWNRICE_SNAP + "breckenridge7"),
+              ("peak9b", "Peak 9", BROWNRICE_SNAP + "breckenridge10")],
+    "vail": [("eagles_nest", "Eagle's Nest", BROWNRICE_SNAP + "vaileaglesnest")],
+    "loveland": [("basin_deck", "Loveland Basin base deck", "https://cams.skiloveland.com/lsacams/basindeck/basindeck.jpg"),
+                 ("valley_deck", "Loveland Valley base deck", "https://cams.skiloveland.com/lsacams/valleydeck/valleydeck.jpg"),
+                 ("chets", "Top of Chet's Dream", "https://cams.skiloveland.com/lsacams/chetstop/chetstop.jpg"),
+                 ("lift9", "Lift 9", "https://cams.skiloveland.com/lsacams/lift9/lift9.jpg")],
+    "purgatory": [("plaza", "Purgatory Village Plaza", BROWNRICE_SNAP + "purgatoryplaza"), ("paradise", "Paradise", BROWNRICE_SNAP + "purgatoryparadise")],
+    "monarch": [("garfield", "Garfield", BROWNRICE_SNAP + "skimonarchgarfield"), ("sundeck", "Sundeck", BROWNRICE_SNAP + "skimonarchsundeck")],
+    "telluride": [("village", "Village cam", "https://tellurideskiresort.com/wp-content/uploads/tweb/00/netcam.jpg")],
+}
+OTHER_YT_PAGES = {"echo": "https://echomtn.com/mountain-conditions"}   # the page embeds the live stream's YouTube id
+OTHER_CAM_BUDGET_S = 70
+
+
+def log_other_crowd_cams(state):
+    if not (CROWD_CAM_HOURS[0] <= NOW.hour < CROWD_CAM_HOURS[1]):
+        return "outside camera hours"
+    try:
+        from PIL import Image, ImageDraw
+        from crowd_count import count_people
+    except ImportError as e:
+        return f"counter not installed ({e.name})"
+    import io
+    t0 = time.time()
+    st = state.setdefault("other_cams", {})
+    cams = [(rk, k, n, u) for rk, v in OTHER_CROWD_CAMS.items() for k, n, u in v]
+    yt = st.setdefault("yt", {})
+    for rk, page in OTHER_YT_PAGES.items():
+        c = yt.get(rk) or {}
+        if not c.get("id") or NOW_UTC - datetime.fromisoformat(c.get("at", "2000-01-01T00:00:00+00:00")) > YT_REFRESH:
+            try:
+                ids = _yt_ids_from(fetch(page, {"User-Agent": "Mozilla/5.0"}, retries=1))
+                if ids:
+                    c = yt[rk] = {"id": ids[0], "at": NOW_UTC.isoformat()}
+            except Exception as ex:
+                log_error(f"other_cam:{rk}:youtube_id", str(ex)[:200])
+        if c.get("id"):
+            cams.append((rk, "youtube", "YouTube live cam", f"https://i.ytimg.com/vi/{c['id']}/maxresdefault_live.jpg"))
+    last = st.setdefault("last", {})
+    cams.sort(key=lambda c: last.get(f"{c[0]}:{c[1]}", ""))      # longest wait first
+    model = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "yolov8n.onnx")
+    rows, done = [], 0
+    for rk, key, name, url in cams:
+        if time.time() - t0 > OTHER_CAM_BUDGET_S:
+            break
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "ski-logger (github.com/i70skibum/ski-logger)"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                img = Image.open(io.BytesIO(r.read())).convert("RGB")
+            boxes = count_people(img, model)
+        except Exception as e:
+            log_error(f"other_cam:{rk}:{key}", str(e)[:200])
+            last[f"{rk}:{key}"] = NOW_UTC.isoformat()
+            continue
+        last[f"{rk}:{key}"] = NOW_UTC.isoformat()
+        done += 1
+        rows.append([NOW_ISO, rk, f"camera:{key}", len(boxes), "people", "", f"{CAM_COUNTER} {img.size[0]}x{img.size[1]} {name}"])
+        if NOW.hour == 11 and not os.path.exists(os.path.join(DATA, "crowd_other", "frames", f"{rk}-{key}-{NOW.date().isoformat()}.jpg")):
+            os.makedirs(os.path.join(DATA, "crowd_other", "frames"), exist_ok=True)
+            d = ImageDraw.Draw(img)
+            for b in boxes:
+                d.rectangle(b[:4], outline=(127, 209, 255), width=3)
+            img.thumbnail((960, 960))
+            img.save(os.path.join(DATA, "crowd_other", "frames", f"{rk}-{key}-{NOW.date().isoformat()}.jpg"), quality=70)
+    append_rows("crowd_other", ["snapshot_time", "resort", "source", "value", "unit", "level", "detail"], rows)
+    return f"{done} of {len(cams)} cams counted in {time.time() - t0:.0f}s"
+
+
 def main():
     state = load_state()
     STATE_REF.clear()
@@ -5481,7 +5596,8 @@ def main():
             ("events", log_events), ("cdot", log_cdot), ("resort_status", log_resort_status),
             ("routes", log_routes), ("tiles", log_tiles), ("detour", log_detour), ("plows", log_plows), ("cameras", log_cameras), ("camera_health", log_camera_health), ("outlook", log_outlook), ("traffic_model", log_traffic_model), ("recent", log_recent),
             ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("lift_waits", log_lift_waits), ("crowd_now", log_crowd_now), ("daily_predictions", log_daily_predictions), ("goi70", log_goi70), ("dashboard", build_dashboard), ("crowds_page", build_crowds_page),
-            ("commute_events", log_commute_events), ("commute_page", build_commute_page), ("other_resorts", log_other_resorts)]
+            ("commute_events", log_commute_events), ("commute_page", build_commute_page), ("other_resorts", log_other_resorts),
+            ("other_crowd_cams", log_other_crowd_cams)]
     for name, fn in jobs:
         try:
             print(f"{name}: {fn(state)}")
