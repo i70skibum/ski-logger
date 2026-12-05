@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T04:30:56-07:00",
+ "at": "2026-12-05T04:45:55-07:00",
  "tiles": "38/38",
  "stretches": {
   "coors>i25i70|W": {
@@ -40,7 +40,7 @@
   },
   "i25i70>x261|E": {
    "covered": 1.0,
-   "delay_min": 0.02,
+   "delay_min": 0.0,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
@@ -106,8 +106,8 @@
   },
   "i25>us6|W": {
    "covered": 1.0,
-   "delay_min": 0.0,
-   "slow_km": 0.0,
+   "delay_min": 0.5,
+   "slow_km": 0.1,
    "closed_km": 0.0
   },
   "us6>golden|W": {
@@ -136,7 +136,7 @@
   },
   "i25i70>boulder|W": {
    "covered": 1.0,
-   "delay_min": 0.01,
+   "delay_min": 0.0,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
