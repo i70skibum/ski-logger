@@ -1236,20 +1236,6 @@
    "title": "US 160 in both directions: Traffic impacts.",
    "type": "routine"
   },
-  "roadReports:CDOT-36762423473EB": {
-   "began": "2026-12-04T17:57:30-07:00",
-   "class": "roadReports",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36762423473EB",
-   "lat": 39.78413,
-   "lon": -105.10747,
-   "mp_end": "",
-   "mp_start": 267.51657057937894,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Left lane closed.",
-   "type": "routine"
-  },
   "roadReports:CDOT-36762935016WB": {
    "began": "2026-12-04T18:35:35-07:00",
    "class": "roadReports",
@@ -2982,6 +2968,20 @@
    "title": "I-70 westbound: Road construction.",
    "type": "routine"
   },
+  "roadWork:CDOT-36763316948BOTH": {
+   "began": "2026-12-12T19:00:00-07:00",
+   "class": "roadWork",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36763316948BOTH",
+   "lat": 37.23363,
+   "lon": -107.86668,
+   "mp_end": 92.01325628664806,
+   "mp_start": 86.00042707324741,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 in both directions: Right lane closed.",
+   "type": "routine"
+  },
   "winterDriving:COSEG-522799": {
    "began": "2026-12-04T12:02:15.741000-07:00",
    "class": "winterDriving",
@@ -3398,7 +3398,7 @@
  },
  "goi70_last": "2026-12-05T00:01:08+00:00",
  "history_v": 6,
- "last_run": "2026-12-04T19:00:57-07:00",
+ "last_run": "2026-12-04T19:15:56-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4984,7 +4984,7 @@
   "98": "9 - icy spots"
  },
  "snotel_last": {
-  "abasin": "2026-12-04 17:00",
+  "abasin": "2026-12-04 18:00",
   "aspen": "2026-12-04 17:00",
   "beavercreek": "2026-12-04 17:00",
   "breck": "2026-12-04 17:00",
@@ -4994,7 +4994,7 @@
   "echo": "2026-12-04 17:00",
   "eldora": "2026-12-04 17:00",
   "granby": "2026-12-04 17:00",
-  "keystone": "2026-12-04 17:00",
+  "keystone": "2026-12-04 18:00",
   "loveland": "2026-12-04 17:00",
   "monarch": "2026-12-04 17:00",
   "powderhorn": "2026-12-04 17:00",
@@ -5263,8 +5263,8 @@
  "tomtom_crowd_last": "2026-12-05T00:31:08+00:00",
  "tomtom_detour_last": "2026-12-04T11:45:59+00:00",
  "tomtom_flow_last": "2026-12-05T02:00:57+00:00",
- "tomtom_routing_last": "2026-12-05T02:00:57+00:00",
- "tomtom_tiles_last": "2026-12-05T02:00:57+00:00",
+ "tomtom_routing_last": "2026-12-05T02:15:56+00:00",
+ "tomtom_tiles_last": "2026-12-05T02:15:56+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 380
@@ -5276,10 +5276,10 @@
    "2026-12": 1888
   },
   "routing": {
-   "2026-12": 2195
+   "2026-12": 2200
   },
   "tiles": {
-   "2026-12": 13718
+   "2026-12": 13756
   }
  },
  "traffic_model_last": "2026-12-05T01:45:59+00:00",
