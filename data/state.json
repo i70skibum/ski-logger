@@ -309,6 +309,20 @@
    "title": "US 550 northbound: Passenger vehicle traction law.",
    "type": "standard"
   },
+  "chainLaws:CDOT-36763748515NB": {
+   "began": "2026-12-04T19:36:07-07:00",
+   "class": "chainLaws",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36763748515NB",
+   "lat": 37.80453,
+   "lon": -107.67577,
+   "mp_end": 80.00012510369761,
+   "mp_start": 69.99946529489782,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550 northbound: Commercial motor vehicle chain law.",
+   "type": "standard"
+  },
   "roadClosures:CDOT-20653903231BOTH": {
    "began": "2026-11-20T08:48:39-07:00",
    "class": "roadClosures",
@@ -1305,20 +1319,6 @@
    "route": "US 160",
    "title": "US 160 in both directions: Traffic impacts.",
    "type": "routine"
-  },
-  "roadReports:CDOT-36762935016WB": {
-   "began": "2026-12-04T18:35:35-07:00",
-   "class": "roadReports",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36762935016WB",
-   "lat": 37.22759,
-   "lon": -107.8388,
-   "mp_end": "",
-   "mp_start": 88.91732326298934,
-   "pos_bearing": "E",
-   "route": "US 160",
-   "title": "US 160 westbound: Two left lanes closed.",
-   "type": "urgent"
   },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
@@ -3468,7 +3468,7 @@
  },
  "goi70_last": "2026-12-05T00:01:08+00:00",
  "history_v": 6,
- "last_run": "2026-12-04T19:45:59-07:00",
+ "last_run": "2026-12-04T20:01:01-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4964,7 +4964,7 @@
   "afd_GJT": "99c0bc04-83f8-4dcb-992d-e4d9dcff472b",
   "afd_PUB": "0aa924cf-48ec-49c7-9b30-47b556d95641",
   "afd_checked": "2026-12-05T02:31:01+00:00",
-  "feed_steamboat": "2026-12-05T02:00:57+00:00",
+  "feed_steamboat": "2026-12-05T03:01:01+00:00",
   "snow_abasin": "2026-12-04T05:22:53-0700",
   "snow_steamboat": "2026-12-04T05:34:10-0700",
   "snow_winterpark": "2026-12-04T13:25:26-0700"
@@ -5069,9 +5069,9 @@
   "monarch": "2026-12-04 18:00",
   "powderhorn": "2026-12-04 18:00",
   "purgatory": "2026-12-04 18:00",
-  "steamboat": "2026-12-04 18:00",
+  "steamboat": "2026-12-04 19:00",
   "sunlight": "2026-12-04 18:00",
-  "telluride": "2026-12-04 17:00",
+  "telluride": "2026-12-04 18:00",
   "vail": "2026-12-04 18:00",
   "winterpark": "2026-12-04 18:00",
   "wolfcreek": "2026-12-04 18:00"
@@ -5333,8 +5333,8 @@
  "tomtom_crowd_last": "2026-12-05T00:31:08+00:00",
  "tomtom_detour_last": "2026-12-04T11:45:59+00:00",
  "tomtom_flow_last": "2026-12-05T02:31:01+00:00",
- "tomtom_routing_last": "2026-12-05T02:45:59+00:00",
- "tomtom_tiles_last": "2026-12-05T02:45:59+00:00",
+ "tomtom_routing_last": "2026-12-05T03:01:01+00:00",
+ "tomtom_tiles_last": "2026-12-05T03:01:01+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 380
@@ -5346,10 +5346,10 @@
    "2026-12": 1904
   },
   "routing": {
-   "2026-12": 2217
+   "2026-12": 2229
   },
   "tiles": {
-   "2026-12": 13832
+   "2026-12": 13870
   }
  },
  "traffic_model_last": "2026-12-05T01:45:59+00:00",
