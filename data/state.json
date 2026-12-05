@@ -211,6 +211,34 @@
    "title": "US 550 northbound: Commercial motor vehicle chain law.",
    "type": "standard"
   },
+  "chainLaws:CDOT-36762456905NB": {
+   "began": "2026-12-04T17:59:47-07:00",
+   "class": "chainLaws",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36762456905NB",
+   "lat": 37.73765,
+   "lon": -107.69796,
+   "mp_end": 69.99946529489782,
+   "mp_start": 63.985403419143076,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550 northbound: Passenger vehicle traction law.",
+   "type": "standard"
+  },
+  "chainLaws:CDOT-36762592227NB": {
+   "began": "2026-12-04T18:10:04-07:00",
+   "class": "chainLaws",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36762592227NB",
+   "lat": 37.73765,
+   "lon": -107.69796,
+   "mp_end": 69.99946529489782,
+   "mp_start": 63.985403419143076,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550 northbound: Commercial motor vehicle chain law.",
+   "type": "standard"
+  },
   "roadClosures:CDOT-20653903231BOTH": {
    "began": "2026-11-20T08:48:39-07:00",
    "class": "roadClosures",
@@ -3426,7 +3454,7 @@
  },
  "goi70_last": "2026-12-05T00:01:08+00:00",
  "history_v": 6,
- "last_run": "2026-12-04T18:00:59-07:00",
+ "last_run": "2026-12-04T18:16:04-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4919,9 +4947,9 @@
   "wolfcreek": "https://api.weather.gov/gridpoints/PUB/15,36"
  },
  "other_resorts": {
-  "afd_GJT": "68f61a5b-e0c0-40c3-9925-26cbea90208d",
+  "afd_GJT": "99c0bc04-83f8-4dcb-992d-e4d9dcff472b",
   "afd_PUB": "0aa924cf-48ec-49c7-9b30-47b556d95641",
-  "afd_checked": "2026-12-05T00:01:08+00:00",
+  "afd_checked": "2026-12-05T01:16:04+00:00",
   "feed_steamboat": "2026-12-05T00:46:02+00:00",
   "snow_abasin": "2026-12-04T05:22:53-0700",
   "snow_steamboat": "2026-12-04T05:34:10-0700",
@@ -5012,7 +5040,7 @@
   "98": "4s-9 - wet in areas, icy spots"
  },
  "snotel_last": {
-  "abasin": "2026-12-04 16:00",
+  "abasin": "2026-12-04 17:00",
   "aspen": "2026-12-04 16:00",
   "beavercreek": "2026-12-04 16:00",
   "breck": "2026-12-04 16:00",
@@ -5022,7 +5050,7 @@
   "echo": "2026-12-04 16:00",
   "eldora": "2026-12-04 16:00",
   "granby": "2026-12-04 16:00",
-  "keystone": "2026-12-04 16:00",
+  "keystone": "2026-12-04 17:00",
   "loveland": "2026-12-04 16:00",
   "monarch": "2026-12-04 16:00",
   "powderhorn": "2026-12-04 16:00",
@@ -5291,8 +5319,8 @@
  "tomtom_crowd_last": "2026-12-05T00:31:08+00:00",
  "tomtom_detour_last": "2026-12-04T11:45:59+00:00",
  "tomtom_flow_last": "2026-12-05T01:00:59+00:00",
- "tomtom_routing_last": "2026-12-05T01:00:59+00:00",
- "tomtom_tiles_last": "2026-12-05T01:00:59+00:00",
+ "tomtom_routing_last": "2026-12-05T01:16:04+00:00",
+ "tomtom_tiles_last": "2026-12-05T01:16:04+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 380
@@ -5304,10 +5332,10 @@
    "2026-12": 1856
   },
   "routing": {
-   "2026-12": 2161
+   "2026-12": 2166
   },
   "tiles": {
-   "2026-12": 13566
+   "2026-12": 13604
   }
  },
  "traffic_model_last": "2026-12-04T22:45:59+00:00",
