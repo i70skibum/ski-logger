@@ -172,7 +172,7 @@
  },
  "detour": {
   "E": {
-   "at": "2026-12-04T22:15:57-07:00",
+   "at": "2026-12-04T22:30:56-07:00",
    "extra_min": 5.0,
    "km": 13.9,
    "line": [
@@ -3324,6 +3324,20 @@
    "title": "I-70 eastbound: Left lane closed.",
    "type": "routine"
   },
+  "roadWork:CDOT-36765962124EB": {
+   "began": "2026-12-06T23:00:00-07:00",
+   "class": "roadWork",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36765962124EB",
+   "lat": 39.78225,
+   "lon": -104.9979,
+   "mp_end": 274.6939190919781,
+   "mp_start": 273.4795911986615,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 eastbound: Right shoulder closed.",
+   "type": "routine"
+  },
   "winterDriving:COSEG-522873": {
    "began": "2026-12-02T13:19:18.802000-07:00",
    "class": "winterDriving",
@@ -3754,7 +3768,7 @@
  },
  "goi70_last": "2026-12-05T03:16:03+00:00",
  "history_v": 6,
- "last_run": "2026-12-04T22:15:57-07:00",
+ "last_run": "2026-12-04T22:30:56-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -5275,7 +5289,7 @@
   "202": "3 - dry",
   "214": "3 - dry",
   "215": "3 - dry",
-  "226": "6-8-10 snow, icy, snow packed",
+  "226": "2 - poor visibility; 6-8-10 snow, icy, snow packed",
   "227": "3 - dry",
   "228": "3 - dry",
   "229": "3 - dry",
@@ -5342,25 +5356,25 @@
  "snotel_last": {
   "abasin": "2026-12-04 21:00",
   "aspen": "2026-12-04 20:00",
-  "beavercreek": "2026-12-04 20:00",
-  "breck": "2026-12-04 20:00",
-  "cooper": "2026-12-04 20:00",
-  "copper": "2026-12-04 20:00",
-  "crestedbutte": "2026-12-04 20:00",
-  "echo": "2026-12-04 20:00",
-  "eldora": "2026-12-04 20:00",
+  "beavercreek": "2026-12-04 21:00",
+  "breck": "2026-12-04 21:00",
+  "cooper": "2026-12-04 21:00",
+  "copper": "2026-12-04 21:00",
+  "crestedbutte": "2026-12-04 21:00",
+  "echo": "2026-12-04 21:00",
+  "eldora": "2026-12-04 21:00",
   "granby": "2026-12-04 20:00",
   "keystone": "2026-12-04 21:00",
-  "loveland": "2026-12-04 20:00",
+  "loveland": "2026-12-04 21:00",
   "monarch": "2026-12-04 20:00",
-  "powderhorn": "2026-12-04 20:00",
-  "purgatory": "2026-12-04 20:00",
+  "powderhorn": "2026-12-04 21:00",
+  "purgatory": "2026-12-04 21:00",
   "steamboat": "2026-12-04 21:00",
   "sunlight": "2026-12-04 20:00",
   "telluride": "2026-12-04 20:00",
-  "vail": "2026-12-04 20:00",
-  "winterpark": "2026-12-04 20:00",
-  "wolfcreek": "2026-12-04 20:00"
+  "vail": "2026-12-04 21:00",
+  "winterpark": "2026-12-04 21:00",
+  "wolfcreek": "2026-12-04 21:00"
  },
  "speed_geo": [
   "I70E024",
@@ -5617,16 +5631,16 @@
   "I70W088"
  ],
  "tomtom_crowd_last": "2026-12-05T00:31:08+00:00",
- "tomtom_detour_last": "2026-12-05T05:15:57+00:00",
+ "tomtom_detour_last": "2026-12-05T05:30:56+00:00",
  "tomtom_flow_last": "2026-12-05T02:31:01+00:00",
  "tomtom_routing_last": "2026-12-05T04:46:00+00:00",
- "tomtom_tiles_last": "2026-12-05T05:15:57+00:00",
+ "tomtom_tiles_last": "2026-12-05T05:30:56+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 380
   },
   "detour": {
-   "2026-12": 35
+   "2026-12": 36
   },
   "flow": {
    "2026-12": 1904
@@ -5635,7 +5649,7 @@
    "2026-12": 2285
   },
   "tiles": {
-   "2026-12": 14212
+   "2026-12": 14250
   }
  },
  "traffic_model_last": "2026-12-05T04:46:00+00:00",
