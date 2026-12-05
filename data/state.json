@@ -172,7 +172,7 @@
  },
  "detour": {
   "E": {
-   "at": "2026-12-04T21:31:04-07:00",
+   "at": "2026-12-04T21:46:00-07:00",
    "extra_min": 4.8,
    "km": 13.9,
    "line": [
@@ -579,6 +579,20 @@
    "pos_bearing": "N",
    "route": "US 550",
    "title": "US 550 northbound: Commercial motor vehicle chain law.",
+   "type": "standard"
+  },
+  "chainLaws:CDOT-36765348212EB": {
+   "began": "2026-12-04T21:35:07-07:00",
+   "class": "chainLaws",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36765348212EB",
+   "lat": 38.48825,
+   "lon": -107.73115,
+   "mp_end": 113.99927644260688,
+   "mp_start": 101.00134242876648,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50 eastbound: Commercial motor vehicle chain law.",
    "type": "standard"
   },
   "roadClosures:CDOT-20653903231BOTH": {
@@ -3712,7 +3726,7 @@
  },
  "goi70_last": "2026-12-05T03:16:03+00:00",
  "history_v": 6,
- "last_run": "2026-12-04T21:31:04-07:00",
+ "last_run": "2026-12-04T21:46:00-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -5207,7 +5221,7 @@
  "other_resorts": {
   "afd_GJT": "99c0bc04-83f8-4dcb-992d-e4d9dcff472b",
   "afd_PUB": "0aa924cf-48ec-49c7-9b30-47b556d95641",
-  "afd_checked": "2026-12-05T03:46:00+00:00",
+  "afd_checked": "2026-12-05T04:46:00+00:00",
   "feed_steamboat": "2026-12-05T04:01:09+00:00",
   "snow_abasin": "2026-12-04T05:22:53-0700",
   "snow_steamboat": "2026-12-04T05:34:10-0700",
@@ -5269,7 +5283,7 @@
   "413": "4s - wet in areas; 9 - icy spots",
   "414": "3 - dry",
   "429": "3 - dry",
-  "430": "4s - wet in areas",
+  "430": "9 - icy spots",
   "440": "4 - wet",
   "441": "4 - wet",
   "442": "4 - wet",
@@ -5285,7 +5299,7 @@
   "485": "3 - dry",
   "486": "9 - icy spots",
   "489": "4 - wet; 9 - icy spots",
-  "49": "4s - wet in areas",
+  "49": "9 - icy spots",
   "490": "4s - wet in areas; 9 - icy spots",
   "491": "3 - dry",
   "492": "3 - dry",
@@ -5299,7 +5313,7 @@
  },
  "snotel_last": {
   "abasin": "2026-12-04 20:00",
-  "aspen": "2026-12-04 19:00",
+  "aspen": "2026-12-04 20:00",
   "beavercreek": "2026-12-04 20:00",
   "breck": "2026-12-04 20:00",
   "cooper": "2026-12-04 20:00",
@@ -5307,14 +5321,14 @@
   "crestedbutte": "2026-12-04 20:00",
   "echo": "2026-12-04 20:00",
   "eldora": "2026-12-04 20:00",
-  "granby": "2026-12-04 19:00",
+  "granby": "2026-12-04 20:00",
   "keystone": "2026-12-04 20:00",
   "loveland": "2026-12-04 20:00",
-  "monarch": "2026-12-04 19:00",
+  "monarch": "2026-12-04 20:00",
   "powderhorn": "2026-12-04 20:00",
   "purgatory": "2026-12-04 20:00",
   "steamboat": "2026-12-04 20:00",
-  "sunlight": "2026-12-04 19:00",
+  "sunlight": "2026-12-04 20:00",
   "telluride": "2026-12-04 19:00",
   "vail": "2026-12-04 20:00",
   "winterpark": "2026-12-04 20:00",
@@ -5575,28 +5589,28 @@
   "I70W088"
  ],
  "tomtom_crowd_last": "2026-12-05T00:31:08+00:00",
- "tomtom_detour_last": "2026-12-05T04:31:04+00:00",
+ "tomtom_detour_last": "2026-12-05T04:46:00+00:00",
  "tomtom_flow_last": "2026-12-05T02:31:01+00:00",
- "tomtom_routing_last": "2026-12-05T04:31:04+00:00",
- "tomtom_tiles_last": "2026-12-05T04:31:04+00:00",
+ "tomtom_routing_last": "2026-12-05T04:46:00+00:00",
+ "tomtom_tiles_last": "2026-12-05T04:46:00+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 380
   },
   "detour": {
-   "2026-12": 32
+   "2026-12": 33
   },
   "flow": {
    "2026-12": 1904
   },
   "routing": {
-   "2026-12": 2280
+   "2026-12": 2285
   },
   "tiles": {
-   "2026-12": 14098
+   "2026-12": 14136
   }
  },
- "traffic_model_last": "2026-12-05T01:45:59+00:00",
+ "traffic_model_last": "2026-12-05T04:46:00+00:00",
  "traffic_model_v": 4,
  "yt_cams": {
   "winterpark": {
