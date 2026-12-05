@@ -5501,6 +5501,92 @@ def log_other_resorts(state):
     return ", ".join(done) or "nothing due"
 
 
+# ---------------------------------------------------------------------------
+# Crowd cameras at the other mountains (Dec 5, Ian: crowd estimates for the Epic and independent resorts). People
+# counted the same way as the main four (YOLOv8n, crowd_count.py), into data/crowd_other so nothing on the page or
+# in the main crowd model changes. Plain stills only: Brownrice snapshots (Vail Resorts, Purgatory, Monarch),
+# Loveland's own camera server, Telluride's village cam and Echo's YouTube stream. Each run counts the cams that
+# have waited longest until 70 seconds are used, so the run stays short; 4K frames take about 13 s each.
+# Not found as plain stills: Steamboat and Aspen Snowmass (scripted players), Wolf Creek, Cooper, Powderhorn,
+# Granby Ranch, Sunlight (mountain views only). Epic lift waits: the My Epic app's are not on any public page.
+# ---------------------------------------------------------------------------
+BROWNRICE_SNAP = "https://player.brownrice.com/snapshot/"
+OTHER_CROWD_CAMS = {
+    "keystone": [("river_run", "River Run base", BROWNRICE_SNAP + "keystoneriverrun"), ("lakeside", "Lakeside Village", BROWNRICE_SNAP + "keystonelakeside"),
+                 ("dercum", "Dercum Mountain", BROWNRICE_SNAP + "keystonedercum")],
+    "beavercreek": [("village", "Beaver Creek Village", BROWNRICE_SNAP + "bcvillage"), ("spruce_saddle", "Spruce Saddle", BROWNRICE_SNAP + "bcspruce")],
+    "crestedbutte": [("base", "Base area, above the Butte 66 deck", BROWNRICE_SNAP + "Crestedbuttebase"),
+                     ("paradise", "Paradise Warming House, bottom of Paradise Express", BROWNRICE_SNAP + "Crestedbuttewarm"),
+                     ("umbrella_bar", "Umbrella Bar at Ten Peaks", BROWNRICE_SNAP + "Crestedbuttebar")],
+    "breck": [("peak9", "Peak 8 from Peak 9", BROWNRICE_SNAP + "breckenridge9"), ("peak7", "Peak 7", BROWNRICE_SNAP + "breckenridge7"),
+              ("peak9b", "Peak 9", BROWNRICE_SNAP + "breckenridge10")],
+    "vail": [("eagles_nest", "Eagle's Nest", BROWNRICE_SNAP + "vaileaglesnest")],
+    "loveland": [("basin_deck", "Loveland Basin base deck", "https://cams.skiloveland.com/lsacams/basindeck/basindeck.jpg"),
+                 ("valley_deck", "Loveland Valley base deck", "https://cams.skiloveland.com/lsacams/valleydeck/valleydeck.jpg"),
+                 ("chets", "Top of Chet's Dream", "https://cams.skiloveland.com/lsacams/chetstop/chetstop.jpg"),
+                 ("lift9", "Lift 9", "https://cams.skiloveland.com/lsacams/lift9/lift9.jpg")],
+    "purgatory": [("plaza", "Purgatory Village Plaza", BROWNRICE_SNAP + "purgatoryplaza"), ("paradise", "Paradise", BROWNRICE_SNAP + "purgatoryparadise")],
+    "monarch": [("garfield", "Garfield", BROWNRICE_SNAP + "skimonarchgarfield"), ("sundeck", "Sundeck", BROWNRICE_SNAP + "skimonarchsundeck")],
+    "telluride": [("village", "Village cam", "https://tellurideskiresort.com/wp-content/uploads/tweb/00/netcam.jpg")],
+}
+OTHER_YT_PAGES = {"echo": "https://echomtn.com/mountain-conditions"}   # the page embeds the live stream's YouTube id
+OTHER_CAM_BUDGET_S = 70
+
+
+def log_other_crowd_cams(state):
+    if not (CROWD_CAM_HOURS[0] <= NOW.hour < CROWD_CAM_HOURS[1]):
+        return "outside camera hours"
+    try:
+        from PIL import Image, ImageDraw
+        from crowd_count import count_people
+    except ImportError as e:
+        return f"counter not installed ({e.name})"
+    import io
+    t0 = time.time()
+    st = state.setdefault("other_cams", {})
+    cams = [(rk, k, n, u) for rk, v in OTHER_CROWD_CAMS.items() for k, n, u in v]
+    yt = st.setdefault("yt", {})
+    for rk, page in OTHER_YT_PAGES.items():
+        c = yt.get(rk) or {}
+        if not c.get("id") or NOW_UTC - datetime.fromisoformat(c.get("at", "2000-01-01T00:00:00+00:00")) > YT_REFRESH:
+            try:
+                ids = _yt_ids_from(fetch(page, {"User-Agent": "Mozilla/5.0"}, retries=1))
+                if ids:
+                    c = yt[rk] = {"id": ids[0], "at": NOW_UTC.isoformat()}
+            except Exception as ex:
+                log_error(f"other_cam:{rk}:youtube_id", str(ex)[:200])
+        if c.get("id"):
+            cams.append((rk, "youtube", "YouTube live cam", f"https://i.ytimg.com/vi/{c['id']}/maxresdefault_live.jpg"))
+    last = st.setdefault("last", {})
+    cams.sort(key=lambda c: last.get(f"{c[0]}:{c[1]}", ""))      # longest wait first
+    model = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "yolov8n.onnx")
+    rows, done = [], 0
+    for rk, key, name, url in cams:
+        if time.time() - t0 > OTHER_CAM_BUDGET_S:
+            break
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "ski-logger (github.com/i70skibum/ski-logger)"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                img = Image.open(io.BytesIO(r.read())).convert("RGB")
+            boxes = count_people(img, model)
+        except Exception as e:
+            log_error(f"other_cam:{rk}:{key}", str(e)[:200])
+            last[f"{rk}:{key}"] = NOW_UTC.isoformat()
+            continue
+        last[f"{rk}:{key}"] = NOW_UTC.isoformat()
+        done += 1
+        rows.append([NOW_ISO, rk, f"camera:{key}", len(boxes), "people", "", f"{CAM_COUNTER} {img.size[0]}x{img.size[1]} {name}"])
+        if NOW.hour == 11 and not os.path.exists(os.path.join(DATA, "crowd_other", "frames", f"{rk}-{key}-{NOW.date().isoformat()}.jpg")):
+            os.makedirs(os.path.join(DATA, "crowd_other", "frames"), exist_ok=True)
+            d = ImageDraw.Draw(img)
+            for b in boxes:
+                d.rectangle(b[:4], outline=(127, 209, 255), width=3)
+            img.thumbnail((960, 960))
+            img.save(os.path.join(DATA, "crowd_other", "frames", f"{rk}-{key}-{NOW.date().isoformat()}.jpg"), quality=70)
+    append_rows("crowd_other", ["snapshot_time", "resort", "source", "value", "unit", "level", "detail"], rows)
+    return f"{done} of {len(cams)} cams counted in {time.time() - t0:.0f}s"
+
+
 def main():
     state = load_state()
     STATE_REF.clear()
@@ -5510,7 +5596,8 @@ def main():
             ("events", log_events), ("cdot", log_cdot), ("resort_status", log_resort_status),
             ("routes", log_routes), ("tiles", log_tiles), ("detour", log_detour), ("plows", log_plows), ("cameras", log_cameras), ("camera_health", log_camera_health), ("outlook", log_outlook), ("traffic_model", log_traffic_model), ("recent", log_recent),
             ("crowd", log_crowd), ("crowd_cams", log_crowd_cams), ("crowd_parking", log_crowd_parking), ("lift_waits", log_lift_waits), ("crowd_now", log_crowd_now), ("daily_predictions", log_daily_predictions), ("goi70", log_goi70), ("dashboard", build_dashboard), ("crowds_page", build_crowds_page),
-            ("commute_events", log_commute_events), ("commute_page", build_commute_page), ("other_resorts", log_other_resorts)]
+            ("commute_events", log_commute_events), ("commute_page", build_commute_page), ("other_resorts", log_other_resorts),
+            ("other_crowd_cams", log_other_crowd_cams)]
     for name, fn in jobs:
         try:
             print(f"{name}: {fn(state)}")
