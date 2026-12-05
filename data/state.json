@@ -172,8 +172,8 @@
  },
  "detour": {
   "E": {
-   "at": "2026-12-05T04:15:57-07:00",
-   "extra_min": 4.7,
+   "at": "2026-12-05T04:30:56-07:00",
+   "extra_min": 4.5,
    "km": 13.9,
    "line": [
     [
@@ -451,7 +451,7 @@
    ],
    "main_km": 13.0,
    "main_min": 7.5,
-   "minutes": 12.1,
+   "minutes": 12.0,
    "off_m": 59,
    "via": "us40"
   }
@@ -887,6 +887,20 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70 eastbound: Commercial motor vehicle chain law.",
+   "type": "standard"
+  },
+  "chainLaws:CDOT-36770866829BOTH": {
+   "began": "2026-12-05T04:22:23-07:00",
+   "class": "chainLaws",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36770866829BOTH",
+   "lat": 39.63508,
+   "lon": -105.89447,
+   "mp_end": 228.99849663202585,
+   "mp_start": 219.99962298631988,
+   "pos_bearing": "E",
+   "route": "US 6",
+   "title": "US 6 in both directions: Commercial motor vehicle chain law.",
    "type": "standard"
   },
   "roadClosures:CDOT-20653903231BOTH": {
@@ -4164,20 +4178,6 @@
    "title": "US 160: Wet.",
    "type": "standard"
   },
-  "winterDriving:COSEG-591196": {
-   "began": "2026-12-05T00:16:37.763000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591196",
-   "lat": 39.55119,
-   "lon": -107.33065,
-   "mp_end": 145.78001438944648,
-   "mp_start": 116.20486386191877,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70: Snow.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-591228": {
    "began": "2026-12-03T21:30:50.519000-07:00",
    "class": "winterDriving",
@@ -4218,20 +4218,6 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70: Icy.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-591283": {
-   "began": "2026-12-05T00:16:55.780000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591283",
-   "lat": 39.52284,
-   "lon": -107.78085,
-   "mp_end": 116.20486386191877,
-   "mp_start": 90.2072229740423,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70: Snow.",
    "type": "standard"
   },
   "winterDriving:COSEG-591303": {
@@ -4443,6 +4429,20 @@
    "route": "US 550",
    "title": "US 550: Snow with ice and snow packed.",
    "type": "standard"
+  },
+  "winterDriving:COSEG-591395": {
+   "began": "2026-12-05T03:41:54.291000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-591395",
+   "lat": 39.52284,
+   "lon": -107.78085,
+   "mp_end": 145.78001438944648,
+   "mp_start": 90.2072229740423,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70: Wet and rain.",
+   "type": "standard"
   }
  },
  "forecast_last": "2026-12-05T10:00:56+00:00",
@@ -4454,7 +4454,7 @@
  },
  "goi70_last": "2026-12-05T10:00:56+00:00",
  "history_v": 6,
- "last_run": "2026-12-05T04:15:57-07:00",
+ "last_run": "2026-12-05T04:30:56-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -6042,25 +6042,25 @@
  "snotel_last": {
   "abasin": "2026-12-05 03:00",
   "aspen": "2026-12-05 02:00",
-  "beavercreek": "2026-12-05 02:00",
-  "breck": "2026-12-05 02:00",
-  "cooper": "2026-12-05 02:00",
-  "copper": "2026-12-05 02:00",
-  "crestedbutte": "2026-12-05 02:00",
-  "echo": "2026-12-05 02:00",
-  "eldora": "2026-12-05 02:00",
+  "beavercreek": "2026-12-05 03:00",
+  "breck": "2026-12-05 03:00",
+  "cooper": "2026-12-05 03:00",
+  "copper": "2026-12-05 03:00",
+  "crestedbutte": "2026-12-05 03:00",
+  "echo": "2026-12-05 03:00",
+  "eldora": "2026-12-05 03:00",
   "granby": "2026-12-05 02:00",
   "keystone": "2026-12-05 03:00",
-  "loveland": "2026-12-05 02:00",
+  "loveland": "2026-12-05 03:00",
   "monarch": "2026-12-05 02:00",
-  "powderhorn": "2026-12-05 02:00",
-  "purgatory": "2026-12-05 02:00",
+  "powderhorn": "2026-12-05 03:00",
+  "purgatory": "2026-12-05 03:00",
   "steamboat": "2026-12-05 03:00",
   "sunlight": "2026-12-05 02:00",
   "telluride": "2026-12-05 02:00",
-  "vail": "2026-12-05 02:00",
-  "winterpark": "2026-12-05 02:00",
-  "wolfcreek": "2026-12-05 02:00"
+  "vail": "2026-12-05 03:00",
+  "winterpark": "2026-12-05 03:00",
+  "wolfcreek": "2026-12-05 03:00"
  },
  "speed_geo": [
   "I70E024",
@@ -6317,16 +6317,16 @@
   "I70W088"
  ],
  "tomtom_crowd_last": "2026-12-05T00:31:08+00:00",
- "tomtom_detour_last": "2026-12-05T11:15:57+00:00",
+ "tomtom_detour_last": "2026-12-05T11:30:56+00:00",
  "tomtom_flow_last": "2026-12-05T02:31:01+00:00",
  "tomtom_routing_last": "2026-12-05T04:46:00+00:00",
- "tomtom_tiles_last": "2026-12-05T11:15:57+00:00",
+ "tomtom_tiles_last": "2026-12-05T11:30:56+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 380
   },
   "detour": {
-   "2026-12": 57
+   "2026-12": 58
   },
   "flow": {
    "2026-12": 1904
@@ -6335,7 +6335,7 @@
    "2026-12": 2285
   },
   "tiles": {
-   "2026-12": 15048
+   "2026-12": 15086
   }
  },
  "traffic_model_last": "2026-12-05T11:15:57+00:00",
