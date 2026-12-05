@@ -1250,6 +1250,20 @@
    "title": "I-70 eastbound: Left lane closed.",
    "type": "routine"
   },
+  "roadReports:CDOT-36762935016WB": {
+   "began": "2026-12-04T18:35:35-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36762935016WB",
+   "lat": 37.22759,
+   "lon": -107.8388,
+   "mp_end": "",
+   "mp_start": 88.91732326298934,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 westbound: Two left lanes closed.",
+   "type": "urgent"
+  },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
    "class": "roadWork",
@@ -3440,7 +3454,7 @@
  },
  "goi70_last": "2026-12-05T00:01:08+00:00",
  "history_v": 6,
- "last_run": "2026-12-04T18:30:55-07:00",
+ "last_run": "2026-12-04T18:45:59-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4949,7 +4963,7 @@
   "102": "seasonal closure",
   "118": "3 - dry",
   "131": "3 - dry",
-  "132": "4s-9 - wet in areas, icy spots",
+  "132": "9 - icy spots",
   "141": "3 - dry",
   "150": "3 - dry",
   "151": "3 - dry",
@@ -5023,11 +5037,11 @@
   "70": "3 - dry",
   "72": "4s-9 - wet in areas, icy spots",
   "97": "3 - dry",
-  "98": "4s-9 - wet in areas, icy spots"
+  "98": "9 - icy spots"
  },
  "snotel_last": {
   "abasin": "2026-12-04 17:00",
-  "aspen": "2026-12-04 16:00",
+  "aspen": "2026-12-04 17:00",
   "beavercreek": "2026-12-04 17:00",
   "breck": "2026-12-04 17:00",
   "cooper": "2026-12-04 17:00",
@@ -5035,14 +5049,14 @@
   "crestedbutte": "2026-12-04 17:00",
   "echo": "2026-12-04 17:00",
   "eldora": "2026-12-04 17:00",
-  "granby": "2026-12-04 16:00",
+  "granby": "2026-12-04 17:00",
   "keystone": "2026-12-04 17:00",
   "loveland": "2026-12-04 17:00",
-  "monarch": "2026-12-04 16:00",
+  "monarch": "2026-12-04 17:00",
   "powderhorn": "2026-12-04 17:00",
   "purgatory": "2026-12-04 17:00",
   "steamboat": "2026-12-04 17:00",
-  "sunlight": "2026-12-04 16:00",
+  "sunlight": "2026-12-04 17:00",
   "telluride": "2026-12-04 16:00",
   "vail": "2026-12-04 17:00",
   "winterpark": "2026-12-04 17:00",
@@ -5305,8 +5319,8 @@
  "tomtom_crowd_last": "2026-12-05T00:31:08+00:00",
  "tomtom_detour_last": "2026-12-04T11:45:59+00:00",
  "tomtom_flow_last": "2026-12-05T01:30:55+00:00",
- "tomtom_routing_last": "2026-12-05T01:30:55+00:00",
- "tomtom_tiles_last": "2026-12-05T01:30:55+00:00",
+ "tomtom_routing_last": "2026-12-05T01:45:59+00:00",
+ "tomtom_tiles_last": "2026-12-05T01:45:59+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 380
@@ -5318,13 +5332,13 @@
    "2026-12": 1872
   },
   "routing": {
-   "2026-12": 2178
+   "2026-12": 2183
   },
   "tiles": {
-   "2026-12": 13642
+   "2026-12": 13680
   }
  },
- "traffic_model_last": "2026-12-04T22:45:59+00:00",
+ "traffic_model_last": "2026-12-05T01:45:59+00:00",
  "traffic_model_v": 4,
  "yt_cams": {
   "winterpark": {
