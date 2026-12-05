@@ -10,4 +10,4 @@ jobs:
       CDOT_API_KEY: ${{ secrets.CDOT_API_KEY }}
     steps:
       - uses: actions/checkout@v5
-      - run: python3 probe/run_other.py
+      - run: python3 probe/cams1.py
