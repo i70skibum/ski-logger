@@ -267,34 +267,6 @@
    "title": "US 550 northbound: Commercial motor vehicle chain law.",
    "type": "standard"
   },
-  "chainLaws:CDOT-36763565851BOTH": {
-   "began": "2026-12-04T19:22:28-07:00",
-   "class": "chainLaws",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36763565851BOTH",
-   "lat": 37.32817,
-   "lon": -107.85156,
-   "mp_end": 49.0001935340815,
-   "mp_start": 26.000475853739463,
-   "pos_bearing": "N",
-   "route": "US 550",
-   "title": "US 550 in both directions: Commercial motor vehicle chain law.",
-   "type": "standard"
-  },
-  "chainLaws:CDOT-36763667267BOTH": {
-   "began": "2026-12-04T19:30:00-07:00",
-   "class": "chainLaws",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36763667267BOTH",
-   "lat": 37.32817,
-   "lon": -107.85156,
-   "mp_end": 49.0001935340815,
-   "mp_start": 26.000475853739463,
-   "pos_bearing": "N",
-   "route": "US 550",
-   "title": "US 550 in both directions: Passenger vehicle traction law.",
-   "type": "standard"
-  },
   "chainLaws:CDOT-36763734818NB": {
    "began": "2026-12-04T19:34:56-07:00",
    "class": "chainLaws",
@@ -1319,6 +1291,20 @@
    "route": "US 160",
    "title": "US 160 in both directions: Traffic impacts.",
    "type": "routine"
+  },
+  "roadReports:CDOT-36763565851BOTH": {
+   "began": "2026-12-04T19:22:28-07:00",
+   "class": "roadReports",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36763565851BOTH",
+   "lat": 37.32817,
+   "lon": -107.85156,
+   "mp_end": 49.0001935340815,
+   "mp_start": 26.000475853739463,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550 in both directions: Roadway reopened to traffic.",
+   "type": "urgent"
   },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
@@ -3510,7 +3496,7 @@
  },
  "goi70_last": "2026-12-05T03:16:03+00:00",
  "history_v": 6,
- "last_run": "2026-12-04T20:16:03-07:00",
+ "last_run": "2026-12-04T20:31:00-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -5098,25 +5084,25 @@
  "snotel_last": {
   "abasin": "2026-12-04 19:00",
   "aspen": "2026-12-04 18:00",
-  "beavercreek": "2026-12-04 18:00",
-  "breck": "2026-12-04 18:00",
-  "cooper": "2026-12-04 18:00",
-  "copper": "2026-12-04 18:00",
-  "crestedbutte": "2026-12-04 18:00",
-  "echo": "2026-12-04 18:00",
-  "eldora": "2026-12-04 18:00",
+  "beavercreek": "2026-12-04 19:00",
+  "breck": "2026-12-04 19:00",
+  "cooper": "2026-12-04 19:00",
+  "copper": "2026-12-04 19:00",
+  "crestedbutte": "2026-12-04 19:00",
+  "echo": "2026-12-04 19:00",
+  "eldora": "2026-12-04 19:00",
   "granby": "2026-12-04 18:00",
   "keystone": "2026-12-04 19:00",
-  "loveland": "2026-12-04 18:00",
+  "loveland": "2026-12-04 19:00",
   "monarch": "2026-12-04 18:00",
-  "powderhorn": "2026-12-04 18:00",
-  "purgatory": "2026-12-04 18:00",
+  "powderhorn": "2026-12-04 19:00",
+  "purgatory": "2026-12-04 19:00",
   "steamboat": "2026-12-04 19:00",
   "sunlight": "2026-12-04 18:00",
   "telluride": "2026-12-04 18:00",
-  "vail": "2026-12-04 18:00",
-  "winterpark": "2026-12-04 18:00",
-  "wolfcreek": "2026-12-04 18:00"
+  "vail": "2026-12-04 19:00",
+  "winterpark": "2026-12-04 19:00",
+  "wolfcreek": "2026-12-04 19:00"
  },
  "speed_geo": [
   "I70E024",
@@ -5375,8 +5361,8 @@
  "tomtom_crowd_last": "2026-12-05T00:31:08+00:00",
  "tomtom_detour_last": "2026-12-04T11:45:59+00:00",
  "tomtom_flow_last": "2026-12-05T02:31:01+00:00",
- "tomtom_routing_last": "2026-12-05T03:16:03+00:00",
- "tomtom_tiles_last": "2026-12-05T03:16:03+00:00",
+ "tomtom_routing_last": "2026-12-05T03:31:00+00:00",
+ "tomtom_tiles_last": "2026-12-05T03:31:00+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 380
@@ -5388,10 +5374,10 @@
    "2026-12": 1904
   },
   "routing": {
-   "2026-12": 2234
+   "2026-12": 2246
   },
   "tiles": {
-   "2026-12": 13908
+   "2026-12": 13946
   }
  },
  "traffic_model_last": "2026-12-05T01:45:59+00:00",
