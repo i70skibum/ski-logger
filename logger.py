@@ -3316,7 +3316,7 @@ def log_cameras(state):
     return f"{len(cams)} cameras"
 
 
-HISTORY_V = 7   # 7: every mountain's way starts I-25, 6th Ave, I-70 at exit 260 (Dec 5, 2026); 6: 6: the way around a closed road ("a", "av"), and A-Basin's time when both its ways are shut; 5: the Keystone way counts its extra distance; 2: per-mountain drives ("mts") and closures (Nov 29, 2026); 3: A-Basin's US 6 mileposts from CDOT segments;
+HISTORY_V = 7   # 7: every mountain's way starts I-25, 6th Ave, I-70 at exit 260 (Dec 5, 2026); 6: the way around a closed road ("a", "av"), and A-Basin's time when both its ways are shut; 5: the Keystone way counts its extra distance; 2: per-mountain drives ("mts") and closures (Nov 29, 2026); 3: A-Basin's US 6 mileposts from CDOT segments;
                 # 4: "s", closures TomTom saw traffic moving through
 
 
