@@ -5511,25 +5511,21 @@ def log_other_resorts(state):
 # Granby Ranch, Sunlight (mountain views only). Epic lift waits: the My Epic app's are not on any public page.
 # ---------------------------------------------------------------------------
 BROWNRICE_SNAP = "https://player.brownrice.com/snapshot/"
-OTHER_CROWD_CAMS = {
-    "keystone": [("river_run", "River Run base", BROWNRICE_SNAP + "keystoneriverrun"), ("lakeside", "Lakeside Village", BROWNRICE_SNAP + "keystonelakeside"),
-                 ("dercum", "Dercum Mountain", BROWNRICE_SNAP + "keystonedercum")],
+OTHER_CROWD_CAMS = {    # Dec 5 by eye: kept the cams whose 11 AM frames show people being counted (see the comment below for drops)
+    "keystone": [("river_run", "River Run base", BROWNRICE_SNAP + "keystoneriverrun"), ("dercum", "Dercum Mountain", BROWNRICE_SNAP + "keystonedercum")],
     "beavercreek": [("village", "Beaver Creek Village", BROWNRICE_SNAP + "bcvillage"), ("spruce_saddle", "Spruce Saddle", BROWNRICE_SNAP + "bcspruce")],
     "crestedbutte": [("base", "Base area, above the Butte 66 deck", BROWNRICE_SNAP + "Crestedbuttebase"),
-                     ("paradise", "Paradise Warming House, bottom of Paradise Express", BROWNRICE_SNAP + "Crestedbuttewarm"),
-                     ("umbrella_bar", "Umbrella Bar at Ten Peaks", BROWNRICE_SNAP + "Crestedbuttebar")],
-    "breck": [("peak9", "Peak 8 from Peak 9", BROWNRICE_SNAP + "breckenridge9"), ("peak7", "Peak 7", BROWNRICE_SNAP + "breckenridge7"),
-              ("peak9b", "Peak 9", BROWNRICE_SNAP + "breckenridge10")],
-    "vail": [("eagles_nest", "Eagle's Nest", BROWNRICE_SNAP + "vaileaglesnest")],
+                     ("paradise", "Paradise Warming House, bottom of Paradise Express", BROWNRICE_SNAP + "Crestedbuttewarm")],
     "loveland": [("basin_deck", "Loveland Basin base deck", "https://cams.skiloveland.com/lsacams/basindeck/basindeck.jpg"),
                  ("valley_deck", "Loveland Valley base deck", "https://cams.skiloveland.com/lsacams/valleydeck/valleydeck.jpg"),
-                 ("chets", "Top of Chet's Dream", "https://cams.skiloveland.com/lsacams/chetstop/chetstop.jpg"),
-                 ("lift9", "Lift 9", "https://cams.skiloveland.com/lsacams/lift9/lift9.jpg")],
+                 ("chets", "Top of Chet's Dream", "https://cams.skiloveland.com/lsacams/chetstop/chetstop.jpg")],
     "purgatory": [("plaza", "Purgatory Village Plaza", BROWNRICE_SNAP + "purgatoryplaza"), ("paradise", "Paradise", BROWNRICE_SNAP + "purgatoryparadise")],
     "monarch": [("garfield", "Garfield", BROWNRICE_SNAP + "skimonarchgarfield"), ("sundeck", "Sundeck", BROWNRICE_SNAP + "skimonarchsundeck")],
-    "telluride": [("village", "Village cam", "https://tellurideskiresort.com/wp-content/uploads/tweb/00/netcam.jpg")],
 }
-OTHER_YT_PAGES = {"echo": "https://echomtn.com/mountain-conditions"}   # the page embeds the live stream's YouTube id
+# Dropped Dec 5 after the first day's frames: Breckenridge Peaks 7, 8, 9 and Vail Eagle's Nest (scenic views, no one
+# in frame), Keystone Lakeside (village lake), Crested Butte Umbrella Bar and Loveland Lift 9 (no one all morning),
+# Telluride village cam (netcam.jpg is a stale night frame) and Echo's YouTube stream (shows only the Echo logo).
+OTHER_YT_PAGES = {}   # e.g. {"echo": "https://echomtn.com/mountain-conditions"}: a page that embeds a live stream's YouTube id
 OTHER_CAM_BUDGET_S = 70
 
 
