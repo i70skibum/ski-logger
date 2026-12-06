@@ -3,11 +3,11 @@
   "canyon": {
    "name": "Clear Creek Canyon (US 6, Golden to I-70 exit 244)",
    "W": {
-    "delay_min": 3.5,
-    "minutes": 43.5,
+    "delay_min": 4.7,
+    "minutes": 44.8,
     "free_min": 40.1,
     "detour": false,
-    "at": "2026-12-06T10:00:57-07:00",
+    "at": "2026-12-06T10:30:55-07:00",
     "line": [
      [
       39.75702,
@@ -912,9 +912,9 @@
       "to": "i25i70",
       "key": "coors>i25i70",
       "km": 3.5,
-      "minutes": 7.7,
-      "free_min": 4.5,
-      "delay_min": 3.2,
+      "minutes": 7.8,
+      "free_min": 4.2,
+      "delay_min": 3.6,
       "jam_min": 0.0,
       "line": [
        [
@@ -1169,8 +1169,8 @@
       "key": "x261>golden",
       "km": 7.9,
       "minutes": 5.2,
-      "free_min": 5.0,
-      "delay_min": 0.2,
+      "free_min": 4.9,
+      "delay_min": 0.3,
       "jam_min": 0.0,
       "line": [
        [
@@ -1260,9 +1260,9 @@
       "to": "floyd",
       "key": "golden>floyd",
       "km": 23.5,
-      "minutes": 22.3,
-      "free_min": 22.3,
-      "delay_min": 0.0,
+      "minutes": 23.4,
+      "free_min": 22.6,
+      "delay_min": 0.8,
       "jam_min": 0.0,
       "line": [
        [
@@ -1650,11 +1650,11 @@
     ]
    },
    "E": {
-    "delay_min": 34.5,
-    "minutes": 75.3,
+    "delay_min": 7.3,
+    "minutes": 48.1,
     "free_min": 40.8,
     "detour": false,
-    "at": "2026-12-06T10:00:57-07:00",
+    "at": "2026-12-06T10:30:55-07:00",
     "line": [
      [
       39.74237,
@@ -2555,10 +2555,10 @@
       "to": "golden",
       "key": "golden>floyd",
       "km": 23.5,
-      "minutes": 54.4,
-      "free_min": 24.7,
-      "delay_min": 29.7,
-      "jam_min": 32.4,
+      "minutes": 27.0,
+      "free_min": 23.8,
+      "delay_min": 3.2,
+      "jam_min": 3.5,
       "line": [
        [
         39.74237,
@@ -2947,8 +2947,8 @@
       "to": "x261",
       "key": "x261>golden",
       "km": 8.0,
-      "minutes": 4.7,
-      "free_min": 4.7,
+      "minutes": 4.8,
+      "free_min": 4.8,
       "delay_min": 0.0,
       "jam_min": 0.0,
       "line": [
@@ -3035,8 +3035,8 @@
       "to": "i25i70",
       "key": "i25i70>x261",
       "km": 13.3,
-      "minutes": 7.6,
-      "free_min": 7.6,
+      "minutes": 7.7,
+      "free_min": 7.7,
       "delay_min": 0.0,
       "jam_min": 0.0,
       "line": [
@@ -3203,9 +3203,9 @@
       "to": "coors",
       "key": "coors>i25i70",
       "km": 3.3,
-      "minutes": 8.6,
-      "free_min": 3.8,
-      "delay_min": 4.8,
+      "minutes": 8.7,
+      "free_min": 4.5,
+      "delay_min": 4.2,
       "jam_min": 0.0,
       "line": [
        [
@@ -3296,7 +3296,7 @@
    "points": [
     {
      "point": 0,
-     "mph": 30,
+     "mph": 32,
      "normal_mph": 43,
      "closed": false,
      "line": [
@@ -3616,8 +3616,8 @@
     },
     {
      "point": 1,
-     "mph": 20,
-     "normal_mph": 41,
+     "mph": 26,
+     "normal_mph": 40,
      "closed": false,
      "line": [
       [
@@ -3940,7 +3940,7 @@
     },
     {
      "point": 2,
-     "mph": 42,
+     "mph": 27,
      "normal_mph": 42,
      "closed": false,
      "line": [
@@ -4171,16 +4171,16 @@
      ]
     }
    ],
-   "points_at": "2026-12-06T10:00:57-07:00"
+   "points_at": "2026-12-06T10:30:55-07:00"
   },
   "pass": {
    "name": "Loveland Pass (US 6, I-70 exit 216 to Keystone)",
    "W": {
-    "delay_min": 2.0,
-    "minutes": 23.3,
+    "delay_min": 2.1,
+    "minutes": 23.4,
     "free_min": 21.3,
     "detour": false,
-    "at": "2026-12-06T10:00:57-07:00",
+    "at": "2026-12-06T10:30:55-07:00",
     "line": [
      [
       39.68008,
@@ -4725,8 +4725,8 @@
       "to": "abasin",
       "key": "x216>abasin",
       "km": 11.7,
-      "minutes": 12.3,
-      "free_min": 12.3,
+      "minutes": 12.4,
+      "free_min": 12.4,
       "delay_min": 0.0,
       "jam_min": 0.0,
       "line": [
@@ -5094,8 +5094,8 @@
       "key": "abasin>keystone",
       "km": 9.0,
       "minutes": 11.0,
-      "free_min": 9.0,
-      "delay_min": 2.0,
+      "free_min": 8.9,
+      "delay_min": 2.1,
       "jam_min": 0.0,
       "line": [
        [
@@ -5288,10 +5288,10 @@
    },
    "E": {
     "delay_min": null,
-    "minutes": 43.6,
+    "minutes": 43.8,
     "free_min": 39.6,
     "detour": true,
-    "at": "2026-12-06T10:00:57-07:00"
+    "at": "2026-12-06T10:30:55-07:00"
    },
    "closed": true,
    "points": [
@@ -6284,16 +6284,16 @@
      ]
     }
    ],
-   "points_at": "2026-12-06T10:00:57-07:00"
+   "points_at": "2026-12-06T10:30:55-07:00"
   },
   "berthoud": {
    "name": "Berthoud Pass (US 40, Empire to Winter Park)",
    "W": {
     "delay_min": 3.0,
-    "minutes": 34.6,
+    "minutes": 34.7,
     "free_min": 31.6,
     "detour": false,
-    "at": "2026-12-06T10:16:02-07:00",
+    "at": "2026-12-06T10:30:55-07:00",
     "line": [
      [
       39.76107,
@@ -7046,7 +7046,7 @@
       "to": "winterpark",
       "key": "empire>winterpark",
       "km": 38.8,
-      "minutes": 34.6,
+      "minutes": 34.7,
       "free_min": 31.6,
       "delay_min": 3.0,
       "jam_min": 0.0,
@@ -7456,11 +7456,11 @@
     ]
    },
    "E": {
-    "delay_min": 4.1,
-    "minutes": 35.8,
+    "delay_min": 4.2,
+    "minutes": 35.9,
     "free_min": 31.7,
     "detour": false,
-    "at": "2026-12-06T10:16:02-07:00",
+    "at": "2026-12-06T10:30:55-07:00",
     "line": [
      [
       39.88623,
@@ -8209,9 +8209,9 @@
       "to": "empire",
       "key": "empire>winterpark",
       "km": 38.7,
-      "minutes": 35.8,
+      "minutes": 35.9,
       "free_min": 31.7,
-      "delay_min": 4.1,
+      "delay_min": 4.2,
       "jam_min": 0.0,
       "line": [
        [
@@ -9274,8 +9274,8 @@
     },
     {
      "point": 2,
-     "mph": 37,
-     "normal_mph": 48,
+     "mph": 34,
+     "normal_mph": 47,
      "closed": false,
      "line": [
       [
@@ -9594,7 +9594,7 @@
     },
     {
      "point": 3,
-     "mph": 32,
+     "mph": 30,
      "normal_mph": 51,
      "closed": false,
      "line": [
@@ -9769,16 +9769,16 @@
      ]
     }
    ],
-   "points_at": "2026-12-06T10:00:57-07:00"
+   "points_at": "2026-12-06T10:30:55-07:00"
   },
   "dillon": {
    "name": "US 6 through Dillon (I-70 exit 205 at Silverthorne to Keystone)",
    "W": {
     "delay_min": 1.9,
-    "minutes": 17.1,
+    "minutes": 17.2,
     "free_min": 15.3,
     "detour": false,
-    "at": "2026-12-06T10:00:57-07:00",
+    "at": "2026-12-06T10:30:55-07:00",
     "line": [
      [
       39.62844,
@@ -9979,8 +9979,8 @@
       "to": "keystone",
       "key": "silverthorne>keystone",
       "km": 13.3,
-      "minutes": 17.1,
-      "free_min": 15.2,
+      "minutes": 17.2,
+      "free_min": 15.3,
       "delay_min": 1.9,
       "jam_min": 0.0,
       "line": [
@@ -10613,7 +10613,7 @@
    },
    "closed": false,
    "points": [],
-   "points_at": "2026-12-06T10:00:57-07:00"
+   "points_at": "2026-12-06T10:30:55-07:00"
   },
   "eldora_boulder": {
    "name": "Coors Field to Eldora by Boulder Canyon (US 36, CO 119)",
@@ -12794,13 +12794,13 @@
    },
    "closed": false,
    "points": [],
-   "points_at": "2026-12-06T10:00:57-07:00",
+   "points_at": "2026-12-06T10:30:55-07:00",
    "W": {
     "delay_min": 6.8,
     "minutes": 73.7,
-    "free_min": 66.9,
+    "free_min": 67.0,
     "detour": false,
-    "at": "2026-12-06T10:16:02-07:00",
+    "at": "2026-12-06T10:30:55-07:00",
     "line": [
      [
       39.75702,
@@ -14082,8 +14082,8 @@
       "key": "coors>i25i70",
       "km": 3.5,
       "minutes": 7.7,
-      "free_min": 5.0,
-      "delay_min": 2.7,
+      "free_min": 5.1,
+      "delay_min": 2.6,
       "jam_min": 0.0,
       "line": [
        [
@@ -14169,8 +14169,8 @@
       "to": "boulder",
       "key": "i25i70>boulder",
       "km": 39.5,
-      "minutes": 25.2,
-      "free_min": 25.2,
+      "minutes": 25.1,
+      "free_min": 25.1,
       "delay_min": 0.0,
       "jam_min": 0.0,
       "line": [
@@ -14418,8 +14418,8 @@
       "key": "boulder>nederland",
       "km": 26.7,
       "minutes": 27.4,
-      "free_min": 25.5,
-      "delay_min": 1.9,
+      "free_min": 25.4,
+      "delay_min": 2.0,
       "jam_min": 0.0,
       "line": [
        [
@@ -15035,7 +15035,7 @@
    "name": "Coors Field to Eldora by Coal Creek Canyon (I-70, US 6, CO 93, CO 72)",
    "closed": false,
    "points": [],
-   "points_at": "2026-12-06T10:00:57-07:00",
+   "points_at": "2026-12-06T10:30:55-07:00",
    "E": {
     "delay_min": 5.6,
     "minutes": 88.4,
@@ -17548,11 +17548,11 @@
     ]
    },
    "W": {
-    "delay_min": 7.3,
-    "minutes": 90.0,
+    "delay_min": 9.4,
+    "minutes": 92.1,
     "free_min": 82.7,
     "detour": false,
-    "at": "2026-12-06T10:00:57-07:00",
+    "at": "2026-12-06T10:30:55-07:00",
     "line": [
      [
       39.75702,
@@ -18857,9 +18857,9 @@
       "to": "i25i70",
       "key": "coors>i25i70",
       "km": 3.5,
-      "minutes": 7.7,
-      "free_min": 5.0,
-      "delay_min": 2.7,
+      "minutes": 7.8,
+      "free_min": 4.5,
+      "delay_min": 3.3,
       "jam_min": 0.0,
       "line": [
        [
@@ -19113,8 +19113,8 @@
       "to": "golden",
       "key": "x261>golden",
       "km": 7.9,
-      "minutes": 4.7,
-      "free_min": 4.7,
+      "minutes": 4.8,
+      "free_min": 4.8,
       "delay_min": 0.0,
       "jam_min": 0.0,
       "line": [
@@ -19205,9 +19205,9 @@
       "to": "coal",
       "key": "golden>coal",
       "km": 14.9,
-      "minutes": 14.7,
-      "free_min": 13.2,
-      "delay_min": 1.5,
+      "minutes": 15.4,
+      "free_min": 13.1,
+      "delay_min": 2.3,
       "jam_min": 0.0,
       "line": [
        [
@@ -19421,8 +19421,8 @@
       "to": "nederland",
       "key": "coal>nederland",
       "km": 37.1,
-      "minutes": 39.7,
-      "free_min": 39.7,
+      "minutes": 41.0,
+      "free_min": 41.0,
       "delay_min": 0.0,
       "jam_min": 0.0,
       "line": [
@@ -19901,9 +19901,9 @@
       "to": "eldora",
       "key": "nederland>eldora",
       "km": 8.3,
-      "minutes": 14.8,
-      "free_min": 11.7,
-      "delay_min": 3.1,
+      "minutes": 14.9,
+      "free_min": 11.1,
+      "delay_min": 3.8,
       "jam_min": 0.0,
       "line": [
        [
@@ -20139,7 +20139,7 @@
    "name": "Coors Field to Eldora by CO 119 through Black Hawk",
    "closed": false,
    "points": [],
-   "points_at": "2026-12-06T10:00:57-07:00",
+   "points_at": "2026-12-06T10:30:55-07:00",
    "E": {
     "delay_min": null,
     "minutes": 143.2,
@@ -20148,11 +20148,11 @@
     "at": "2026-12-05T21:01:02-07:00"
    },
    "W": {
-    "delay_min": 8.7,
-    "minutes": 108.7,
+    "delay_min": 10.4,
+    "minutes": 110.4,
     "free_min": 100.0,
     "detour": false,
-    "at": "2026-12-06T10:00:57-07:00",
+    "at": "2026-12-06T10:30:55-07:00",
     "line": [
      [
       39.75702,
@@ -21605,9 +21605,9 @@
       "to": "i25i70",
       "key": "coors>i25i70",
       "km": 3.5,
-      "minutes": 7.7,
-      "free_min": 4.3,
-      "delay_min": 3.4,
+      "minutes": 7.8,
+      "free_min": 4.2,
+      "delay_min": 3.6,
       "jam_min": 0.0,
       "line": [
        [
@@ -21953,9 +21953,9 @@
       "to": "blackhawk",
       "key": "golden>blackhawk",
       "km": 33.6,
-      "minutes": 34.8,
-      "free_min": 34.8,
-      "delay_min": 0.0,
+      "minutes": 36.1,
+      "free_min": 35.3,
+      "delay_min": 0.8,
       "jam_min": 0.0,
       "line": [
        [
@@ -22373,9 +22373,9 @@
       "to": "nederland",
       "key": "blackhawk>nederland",
       "km": 33.3,
-      "minutes": 37.8,
+      "minutes": 38.2,
       "free_min": 36.4,
-      "delay_min": 1.4,
+      "delay_min": 1.8,
       "jam_min": 0.0,
       "line": [
        [
@@ -22822,8 +22822,8 @@
       "key": "nederland>eldora",
       "km": 8.3,
       "minutes": 14.8,
-      "free_min": 11.0,
-      "delay_min": 3.8,
+      "free_min": 10.8,
+      "delay_min": 4.0,
       "jam_min": 0.0,
       "line": [
        [
@@ -23058,11 +23058,11 @@
   "sixth": {
    "name": "6th Ave (US 6) from Coors Field to Golden",
    "E": {
-    "delay_min": 4.9,
-    "minutes": 30.3,
+    "delay_min": 5.2,
+    "minutes": 30.6,
     "free_min": 25.4,
     "detour": false,
-    "at": "2026-12-06T10:16:02-07:00",
+    "at": "2026-12-06T10:30:55-07:00",
     "line": [
      [
       39.74245,
@@ -23359,8 +23359,8 @@
       "to": "us6",
       "key": "us6>golden",
       "km": 7.2,
-      "minutes": 6.6,
-      "free_min": 6.6,
+      "minutes": 6.7,
+      "free_min": 6.7,
       "delay_min": 0.0,
       "jam_min": 0.0,
       "line": [
@@ -23483,9 +23483,9 @@
       "to": "i25",
       "key": "i25>us6",
       "km": 15.8,
-      "minutes": 13.4,
+      "minutes": 13.8,
       "free_min": 12.0,
-      "delay_min": 1.4,
+      "delay_min": 1.8,
       "jam_min": 0.0,
       "line": [
        [
@@ -23567,9 +23567,9 @@
       "to": "coors",
       "key": "coors>i25",
       "km": 6.5,
-      "minutes": 10.3,
-      "free_min": 6.8,
-      "delay_min": 3.5,
+      "minutes": 10.1,
+      "free_min": 6.7,
+      "delay_min": 3.4,
       "jam_min": 0.0,
       "line": [
        [
@@ -23702,13 +23702,13 @@
    },
    "closed": false,
    "points": [],
-   "points_at": "2026-12-06T10:00:57-07:00",
+   "points_at": "2026-12-06T10:30:55-07:00",
    "W": {
-    "delay_min": 5.6,
-    "minutes": 34.5,
+    "delay_min": 5.4,
+    "minutes": 34.4,
     "free_min": 29.0,
     "detour": false,
-    "at": "2026-12-06T10:16:02-07:00",
+    "at": "2026-12-06T10:30:55-07:00",
     "line": [
      [
       39.75702,
@@ -24081,9 +24081,9 @@
       "to": "i25",
       "key": "coors>i25",
       "km": 6.3,
-      "minutes": 10.1,
+      "minutes": 9.8,
       "free_min": 5.7,
-      "delay_min": 4.4,
+      "delay_min": 4.1,
       "jam_min": 0.0,
       "line": [
        [
@@ -24189,9 +24189,9 @@
       "to": "us6",
       "key": "i25>us6",
       "km": 15.7,
-      "minutes": 11.9,
-      "free_min": 11.0,
-      "delay_min": 0.9,
+      "minutes": 12.1,
+      "free_min": 11.1,
+      "delay_min": 1.0,
       "jam_min": 0.0,
       "line": [
        [
@@ -24242,8 +24242,8 @@
       "key": "us6>golden",
       "km": 7.9,
       "minutes": 12.5,
-      "free_min": 12.2,
-      "delay_min": 0.3,
+      "free_min": 12.3,
+      "delay_min": 0.2,
       "jam_min": 0.0,
       "line": [
        [
@@ -24494,11 +24494,11 @@
   "i25direct": {
    "name": "I-25 and I-70 direct (Coors Field to I-70 exit 244)",
    "W": {
-    "minutes": 47.2,
-    "free_min": 32.4,
-    "delay_min": 14.8,
+    "minutes": 47.0,
+    "free_min": 32.5,
+    "delay_min": 14.5,
     "detour": false,
-    "at": "2026-12-06T10:16:02-07:00",
+    "at": "2026-12-06T10:30:55-07:00",
     "derived": "tomtom:eldora_boulder + tomtom:canyon + cdot:golden_us6 + cdot:us6_floyd",
     "segs": [
      {
@@ -24507,8 +24507,8 @@
       "key": "coors>i25i70",
       "km": 3.5,
       "minutes": 7.7,
-      "free_min": 5.0,
-      "delay_min": 2.7
+      "free_min": 5.1,
+      "delay_min": 2.6
      },
      {
       "from": "i25i70",
@@ -24523,54 +24523,54 @@
       "from": "x261",
       "to": "us6",
       "key": "x261>us6",
-      "minutes": 6.9,
+      "minutes": 6.5,
       "free_min": 5.4,
-      "delay_min": 1.5
+      "delay_min": 1.1
      },
      {
       "from": "us6",
       "to": "floyd",
       "key": "us6>floyd",
-      "minutes": 24.3,
+      "minutes": 24.5,
       "free_min": 13.7,
-      "delay_min": 10.6
+      "delay_min": 10.8
      }
     ]
    },
    "closed": false,
    "points": [],
-   "points_at": "2026-12-06T10:00:57-07:00",
+   "points_at": "2026-12-06T10:30:55-07:00",
    "E": {
-    "minutes": 52.2,
-    "free_min": 32.5,
-    "delay_min": 19.7,
+    "minutes": 58.0,
+    "free_min": 33.3,
+    "delay_min": 24.7,
     "detour": false,
-    "at": "2026-12-06T10:16:02-07:00",
+    "at": "2026-12-06T10:30:55-07:00",
     "derived": "tomtom:canyon + cdot:golden_us6 + cdot:us6_floyd",
     "segs": [
      {
       "from": "floyd",
       "to": "us6",
       "key": "us6>floyd",
-      "minutes": 30.2,
+      "minutes": 35.7,
       "free_min": 16.3,
-      "delay_min": 13.9
+      "delay_min": 19.4
      },
      {
       "from": "us6",
       "to": "x261",
       "key": "x261>us6",
-      "minutes": 5.8,
+      "minutes": 5.9,
       "free_min": 4.8,
-      "delay_min": 1.0
+      "delay_min": 1.1
      },
      {
       "from": "x261",
       "to": "i25i70",
       "key": "i25i70>x261",
       "km": 13.3,
-      "minutes": 7.6,
-      "free_min": 7.6,
+      "minutes": 7.7,
+      "free_min": 7.7,
       "delay_min": 0.0
      },
      {
@@ -24578,9 +24578,9 @@
       "to": "coors",
       "key": "coors>i25i70",
       "km": 3.3,
-      "minutes": 8.6,
-      "free_min": 3.8,
-      "delay_min": 4.8
+      "minutes": 8.7,
+      "free_min": 4.5,
+      "delay_min": 4.2
      }
     ]
    }
@@ -25938,16 +25938,16 @@
      ]
     }
    ],
-   "points_at": "2026-12-06T10:00:57-07:00"
+   "points_at": "2026-12-06T10:30:55-07:00"
   }
  },
- "updated": "2026-12-06T10:16:02-07:00",
+ "updated": "2026-12-06T10:30:55-07:00",
  "tomtom_use": {
   "crowd": 508,
   "detour": 59,
-  "flow": 2544,
-  "routing": 2960,
-  "tiles": 19038
+  "flow": 2560,
+  "routing": 2972,
+  "tiles": 19076
  },
  "tomtom_caps": {
   "routing": 19000,
