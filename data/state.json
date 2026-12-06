@@ -194,8 +194,8 @@
    "t": "2026-12-06T12:31:00+00:00"
   },
   "snotel|timed out": {
-   "n": 1,
-   "t": "2026-12-06T12:01:02+00:00"
+   "n": 0,
+   "t": "2026-12-06T13:30:56+00:00"
   }
  },
  "events": {
@@ -491,6 +491,20 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70 eastbound: Commercial motor vehicle chain law.",
+   "type": "standard"
+  },
+  "chainLaws:CDOT-36791866306EB": {
+   "began": "2026-12-06T06:31:52-07:00",
+   "class": "chainLaws",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36791866306EB",
+   "lat": 40.39664,
+   "lon": -106.80662,
+   "mp_end": 153.99984879077937,
+   "mp_start": 139.0086264740911,
+   "pos_bearing": "E",
+   "route": "US 40",
+   "title": "US 40 eastbound: Passenger vehicle traction law.",
    "type": "standard"
   },
   "roadClosures:CDOT-20653903231BOTH": {
@@ -1364,6 +1378,20 @@
    "pos_bearing": "E",
    "route": "US 24",
    "title": "US 24 westbound: Right lane closed.",
+   "type": "routine"
+  },
+  "roadReports:CDOT-36791818928WB": {
+   "began": "2026-12-06T06:28:18-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36791818928WB",
+   "lat": 39.70221,
+   "lon": -105.20174,
+   "mp_end": 205.01874278409053,
+   "mp_start": 259.02699996241427,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 westbound: Heavy traffic.",
    "type": "routine"
   },
   "roadWork:CDOT-35509814419BOTH": {
@@ -4072,7 +4100,7 @@
  },
  "goi70_last": "2026-12-06T12:01:02+00:00",
  "history_v": 7,
- "last_run": "2026-12-06T06:16:01-07:00",
+ "last_run": "2026-12-06T06:30:56-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -5606,7 +5634,7 @@
   "snow_winterpark": "2026-12-05T05:19:31-0700"
  },
  "outlook_last": "2026-12-06T10:30:59+00:00",
- "parking_last": "2026-12-06T06:02:47-07:00",
+ "parking_last": "2026-12-06T06:30:56-07:00",
  "road_conditions": {
   "100": "4 - wet; 7 - slushy",
   "101": "11 - snow packed spots; 7 - slushy; 9 - icy spots",
@@ -5966,26 +5994,26 @@
   "I70W083",
   "I70W088"
  ],
- "tomtom_crowd_last": "2026-12-06T13:02:47+00:00",
+ "tomtom_crowd_last": "2026-12-06T13:30:56+00:00",
  "tomtom_detour_last": "2026-12-05T11:45:55+00:00",
- "tomtom_flow_last": "2026-12-06T13:02:47+00:00",
- "tomtom_routing_last": "2026-12-06T13:16:01+00:00",
- "tomtom_tiles_last": "2026-12-06T13:16:01+00:00",
+ "tomtom_flow_last": "2026-12-06T13:30:56+00:00",
+ "tomtom_routing_last": "2026-12-06T13:30:56+00:00",
+ "tomtom_tiles_last": "2026-12-06T13:30:56+00:00",
  "tomtom_use": {
   "crowd": {
-   "2026-12": 476
+   "2026-12": 480
   },
   "detour": {
    "2026-12": 59
   },
   "flow": {
-   "2026-12": 2416
+   "2026-12": 2432
   },
   "routing": {
-   "2026-12": 2829
+   "2026-12": 2841
   },
   "tiles": {
-   "2026-12": 18506
+   "2026-12": 18544
   }
  },
  "traffic_model_last": "2026-12-06T12:01:02+00:00",
