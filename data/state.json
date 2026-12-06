@@ -181,10 +181,6 @@
    "n": 0,
    "t": "2026-12-05T05:46:07+00:00"
   },
-  "outlook|timed out": {
-   "n": 0,
-   "t": "2026-12-04T04:16:01+00:00"
-  },
   "snotel|HTTP Error 500": {
    "n": 0,
    "t": "2026-12-05T10:00:56+00:00"
@@ -194,8 +190,8 @@
    "t": "2026-12-05T09:00:58+00:00"
   },
   "snotel|HTTP Error 504": {
-   "n": 1,
-   "t": "2026-12-06T03:46:00+00:00"
+   "n": 0,
+   "t": "2026-12-06T04:46:00+00:00"
   },
   "snotel|timed out": {
    "n": 1,
@@ -343,18 +339,18 @@
    "title": "CO 9 in both directions: Passenger vehicle traction law.",
    "type": "standard"
   },
-  "chainLaws:CDOT-36782241963SB": {
+  "chainLaws:CDOT-36782241963BOTH": {
    "began": "2026-12-05T18:24:32-07:00",
    "class": "chainLaws",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36782241963SB",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36782241963BOTH",
    "lat": 39.39335,
    "lon": -106.05279,
    "mp_end": 72.0002670906958,
    "mp_start": 80.00021689015102,
    "pos_bearing": "N",
    "route": "CO 9",
-   "title": "CO 9 southbound: Commercial motor vehicle chain law.",
+   "title": "CO 9 in both directions: Commercial motor vehicle chain law.",
    "type": "standard"
   },
   "chainLaws:CDOT-36782409539BOTH": {
@@ -441,18 +437,18 @@
    "title": "US 550 northbound: Commercial motor vehicle chain law.",
    "type": "standard"
   },
-  "chainLaws:CDOT-36784238384EB": {
-   "began": "2026-12-05T20:53:15-07:00",
+  "chainLaws:CDOT-36784462379WB": {
+   "began": "2026-12-05T21:09:53-07:00",
    "class": "chainLaws",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36784238384EB",
-   "lat": 39.62509,
-   "lon": -106.07195,
-   "mp_end": 213.03048826018272,
-   "mp_start": 205.0228791353092,
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36784462379WB",
+   "lat": 39.50381,
+   "lon": -106.14668,
+   "mp_end": 190.00648817541213,
+   "mp_start": 195.0400157431849,
    "pos_bearing": "E",
    "route": "I-70",
-   "title": "I-70 eastbound: Commercial motor vehicle chain law.",
+   "title": "I-70 westbound: Passenger vehicle traction law.",
    "type": "standard"
   },
   "roadClosures:CDOT-20653903231BOTH": {
@@ -1345,20 +1341,6 @@
    "title": "US 160 in both directions: Traffic impacts.",
    "type": "routine"
   },
-  "roadReports:CDOT-36780277700WB": {
-   "began": "2026-12-05T15:59:17-07:00",
-   "class": "roadReports",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36780277700WB",
-   "lat": 39.72195,
-   "lon": -105.40917,
-   "mp_end": "",
-   "mp_start": 271.5006011305411,
-   "pos_bearing": "E",
-   "route": "US 40",
-   "title": "US 40 westbound: Crash.",
-   "type": "routine"
-  },
   "roadReports:CDOT-36780740792BOTH": {
    "began": "2026-12-05T16:33:50-07:00",
    "class": "roadReports",
@@ -1462,32 +1444,46 @@
    "type": "critical",
    "why": "vehicle recovery, slower speeds advised"
   },
-  "roadReports:CDOT-36784151781WB": {
-   "began": "2026-12-05T20:47:01-07:00",
-   "class": "roadReports",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36784151781WB",
-   "lat": 39.70221,
-   "lon": -105.20174,
-   "mp_end": "",
-   "mp_start": 259.02699996241427,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Right lane closed.",
-   "type": "routine"
-  },
-  "roadReports:CDOT-36784238384WB": {
+  "roadReports:CDOT-36784238384EB": {
    "began": "2026-12-05T20:53:15-07:00",
    "class": "roadReports",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36784238384WB",
-   "lat": 39.62504,
-   "lon": -106.07198,
-   "mp_end": 213.00022597798144,
-   "mp_start": 205.01874278409053,
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36784238384EB",
+   "lat": 39.62509,
+   "lon": -106.07195,
+   "mp_end": 213.03048826018272,
+   "mp_start": 205.0228791353092,
    "pos_bearing": "E",
    "route": "I-70",
-   "title": "I-70 westbound: Roadway reopened to traffic.",
+   "title": "I-70 eastbound: Roadway reopened to traffic.",
+   "type": "urgent"
+  },
+  "roadReports:CDOT-36784496668WB": {
+   "began": "2026-12-05T21:12:36-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36784496668WB",
+   "lat": 39.70381,
+   "lon": -105.25088,
+   "mp_end": "",
+   "mp_start": 255.97399999886693,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 westbound: Two right lanes closed.",
+   "type": "urgent"
+  },
+  "roadReports:CDOT-36784520873WB": {
+   "began": "2026-12-05T21:14:09-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36784520873WB",
+   "lat": 39.7039,
+   "lon": -105.25905,
+   "mp_end": "",
+   "mp_start": 255.5288801829518,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 westbound: Roadway reduced to one lane.",
    "type": "urgent"
   },
   "roadWork:CDOT-35509814419BOTH": {
@@ -3108,6 +3104,20 @@
    "title": "I-70 eastbound: Right shoulder closed.",
    "type": "routine"
   },
+  "roadWork:CDOT-36784394498WB": {
+   "began": "2026-12-13T21:00:00-07:00",
+   "class": "roadWork",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36784394498WB",
+   "lat": 38.28881,
+   "lon": -104.60767,
+   "mp_end": 316.54595487999876,
+   "mp_start": 315.8390548235719,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50 westbound: Road construction.",
+   "type": "routine"
+  },
   "winterDriving:COSEG-522787": {
    "began": "2026-12-05T16:03:55.462000-07:00",
    "class": "winterDriving",
@@ -3526,6 +3536,20 @@
    "pos_bearing": "E",
    "route": "US 160",
    "title": "US 160: Snow.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-590745": {
+   "began": "2026-12-05T21:23:55.975000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-590745",
+   "lat": 38.49131,
+   "lon": -107.88106,
+   "mp_end": 190.283999779025,
+   "mp_start": 92.43700153238498,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50: Poor visibility.",
    "type": "standard"
   },
   "winterDriving:COSEG-590746": {
@@ -4084,7 +4108,7 @@
  },
  "goi70_last": "2026-12-06T01:46:08+00:00",
  "history_v": 7,
- "last_run": "2026-12-05T21:01:02-07:00",
+ "last_run": "2026-12-05T21:46:00-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -5639,8 +5663,8 @@
   "215": "3 - dry",
   "226": "6-8-10 snow, icy, snow packed",
   "227": "3 - dry",
-  "228": "4s - wet in areas",
-  "229": "21 - scattered showers; 4s - wet in areas",
+  "228": "6-9-11 snow, icy spots, snow packed spots",
+  "229": "4s-9 - wet in areas, icy spots",
   "230": "3 - dry",
   "243": "4s-9 - wet in areas, icy spots",
   "245": "4s-9 - wet in areas, icy spots",
@@ -5659,7 +5683,7 @@
   "322": "7-9-11 - slushy, icy spots, snow packed spots",
   "335": "6-8-10 snow, icy, snow packed",
   "336": "7-9-11 - slushy, icy spots, snow packed spots",
-  "390": "3 - dry",
+  "390": "2 - poor visibility; 6 - snow; 7 - slushy",
   "393": "4s - wet in areas; 6 - snow",
   "394": "21 - scattered showers; 4s - wet in areas",
   "395": "3 - dry",
@@ -5981,8 +6005,8 @@
  "tomtom_crowd_last": "2026-12-06T00:30:59+00:00",
  "tomtom_detour_last": "2026-12-05T11:45:55+00:00",
  "tomtom_flow_last": "2026-12-06T02:30:55+00:00",
- "tomtom_routing_last": "2026-12-06T04:01:02+00:00",
- "tomtom_tiles_last": "2026-12-06T04:01:02+00:00",
+ "tomtom_routing_last": "2026-12-06T04:46:00+00:00",
+ "tomtom_tiles_last": "2026-12-06T04:46:00+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 472
@@ -5994,10 +6018,10 @@
    "2026-12": 2368
   },
   "routing": {
-   "2026-12": 2778
+   "2026-12": 2783
   },
   "tiles": {
-   "2026-12": 17328
+   "2026-12": 17366
   }
  },
  "traffic_model_last": "2026-12-06T01:46:08+00:00",
