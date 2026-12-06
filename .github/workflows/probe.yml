@@ -12,4 +12,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q -r requirements-crowd.txt
-      - run: python3 probe/run_cams.py
+      - run: python3 probe/cams8.py
