@@ -18,6 +18,7 @@ Each source is independent: if one fails, the others still log, and the failure 
 data/errors.csv.
 """
 import csv
+import hashlib
 import json
 import os
 import re
@@ -5513,7 +5514,8 @@ def log_other_resorts(state):
 BROWNRICE_SNAP = "https://player.brownrice.com/snapshot/"
 OTHER_CROWD_CAMS = {    # Dec 5 by eye: kept the cams whose 11 AM frames show people being counted (see the comment below for drops)
     "keystone": [("river_run", "River Run base", BROWNRICE_SNAP + "keystoneriverrun"), ("dercum", "Dercum Mountain", BROWNRICE_SNAP + "keystonedercum")],
-    "beavercreek": [("village", "Beaver Creek Village", BROWNRICE_SNAP + "bcvillage"), ("spruce_saddle", "Spruce Saddle", BROWNRICE_SNAP + "bcspruce")],
+    "beavercreek": [("village", "Beaver Creek Village", BROWNRICE_SNAP + "bcvillage"), ("spruce_saddle", "Spruce Saddle", BROWNRICE_SNAP + "bcspruce"),
+                    ("finish_area", "Base area by the race finish", "ots:beaver-creek:25575")],
     "crestedbutte": [("base", "Base area, above the Butte 66 deck", BROWNRICE_SNAP + "Crestedbuttebase"),
                      ("paradise", "Paradise Warming House, bottom of Paradise Express", BROWNRICE_SNAP + "Crestedbuttewarm")],
     "loveland": [("basin_deck", "Loveland Basin base deck", "https://cams.skiloveland.com/lsacams/basindeck/basindeck.jpg"),
@@ -5521,7 +5523,14 @@ OTHER_CROWD_CAMS = {    # Dec 5 by eye: kept the cams whose 11 AM frames show pe
                  ("chets", "Top of Chet's Dream", "https://cams.skiloveland.com/lsacams/chetstop/chetstop.jpg")],
     "purgatory": [("plaza", "Purgatory Village Plaza", BROWNRICE_SNAP + "purgatoryplaza"), ("paradise", "Paradise", BROWNRICE_SNAP + "purgatoryparadise")],
     "monarch": [("garfield", "Garfield", BROWNRICE_SNAP + "skimonarchgarfield"), ("sundeck", "Sundeck", BROWNRICE_SNAP + "skimonarchsundeck")],
+    # Added Dec 6 after a second sweep (OnTheSnow's cam pages, Steamboat's YouTube streams, Telluride's ipcamlive cams)
+    "breckenridge": [("peak8_base", "Peak 8 base area", "ots:breckenridge:739")],
+    "steamboat": [("gondola_square", "Gondola Square", "https://i.ytimg.com/vi/2UJDLWcSADk/maxresdefault_live.jpg"),
+                  ("base", "Base area, Christie Peak Express", "https://i.ytimg.com/vi/nfTQNv3jdSQ/maxresdefault_live.jpg")],
+    "telluride": [("plaza", "Plaza cam", "https://g1.ipcamlive.com/player/snapshot.php?alias=plazacam")],
 }
+OTHER_CAM_UPSCALE = {"breckenridge:peak8_base": 2}   # 480x270 source: people are too small for the counter at 1x
+OTS_CAM_MAX_AGE = timedelta(minutes=90)
 # Dropped Dec 5 after the first day's frames: Breckenridge Peaks 7, 8, 9 and Vail Eagle's Nest (scenic views, no one
 # in frame), Keystone Lakeside (village lake), Crested Butte Umbrella Bar and Loveland Lift 9 (no one all morning),
 # Telluride village cam (netcam.jpg is a stale night frame) and Echo's YouTube stream (shows only the Echo logo).
@@ -5554,16 +5563,41 @@ def log_other_crowd_cams(state):
         if c.get("id"):
             cams.append((rk, "youtube", "YouTube live cam", f"https://i.ytimg.com/vi/{c['id']}/maxresdefault_live.jpg"))
     last = st.setdefault("last", {})
+    seen = st.setdefault("hash", {})
     cams.sort(key=lambda c: last.get(f"{c[0]}:{c[1]}", ""))      # longest wait first
+    ots_pages = {}
+
+    def resolve(url):
+        if not url.startswith("ots:"):
+            return url
+        _, slug, cid = url.split(":")
+        if slug not in ots_pages:
+            ots_pages[slug] = fetch(f"https://www.onthesnow.com/colorado/{slug}/webcams", {"User-Agent": "Mozilla/5.0"}, retries=1)
+        hits = re.findall(rf"ots-webcams\.s3\.amazonaws\.com/(\d+)/{cid}/(\d{{4}}-\d\d-\d\d_\d{{4}})/xl\.jpg", ots_pages[slug])
+        if not hits:
+            raise ValueError("cam not on the OnTheSnow page")
+        rid, ts = max(hits, key=lambda h: h[1])
+        if NOW_UTC - datetime.strptime(ts, "%Y-%m-%d_%H%M").replace(tzinfo=timezone.utc) > OTS_CAM_MAX_AGE:
+            raise ValueError(f"stale OnTheSnow frame {ts}")
+        return f"https://ots-webcams.s3.amazonaws.com/{rid}/{cid}/{ts}/xl.jpg"
     model = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "yolov8n.onnx")
     rows, done = [], 0
     for rk, key, name, url in cams:
         if time.time() - t0 > OTHER_CAM_BUDGET_S:
             break
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "ski-logger (github.com/i70skibum/ski-logger)"})
+            req = urllib.request.Request(resolve(url), headers={"User-Agent": "ski-logger (github.com/i70skibum/ski-logger)"})
             with urllib.request.urlopen(req, timeout=15) as r:
-                img = Image.open(io.BytesIO(r.read())).convert("RGB")
+                raw = r.read()
+            h = hashlib.md5(raw).hexdigest()
+            if seen.get(f"{rk}:{key}") == h:          # same picture as last time: the cam is frozen, don't count it again
+                last[f"{rk}:{key}"] = NOW_UTC.isoformat()
+                continue
+            seen[f"{rk}:{key}"] = h
+            img = Image.open(io.BytesIO(raw)).convert("RGB")
+            up = OTHER_CAM_UPSCALE.get(f"{rk}:{key}")
+            if up:
+                img = img.resize((img.width * up, img.height * up), Image.LANCZOS)
             boxes = count_people(img, model)
         except Exception as e:
             log_error(f"other_cam:{rk}:{key}", str(e)[:200])
