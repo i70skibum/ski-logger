@@ -194,8 +194,8 @@
    "t": "2026-12-05T09:00:58+00:00"
   },
   "snotel|HTTP Error 504": {
-   "n": 3,
-   "t": "2026-12-06T02:30:55+00:00"
+   "n": 0,
+   "t": "2026-12-06T03:46:00+00:00"
   },
   "snotel|timed out": {
    "n": 1,
@@ -1244,6 +1244,36 @@
    "type": "critical",
    "why": "safety concerns, slower speeds advised"
   },
+  "roadClosures:CDOT-36783610589BOTH": {
+   "began": "2026-12-05T20:06:57-07:00",
+   "class": "roadClosures",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36783610589BOTH",
+   "lat": 39.81748,
+   "lon": -105.39957,
+   "mp_end": 0.020513863537024387,
+   "mp_start": 6.409647339109425,
+   "pos_bearing": "E",
+   "route": "CO 46",
+   "title": "CO 46 in both directions: Road closed.",
+   "type": "critical",
+   "why": "safety concerns, slower speeds advised"
+  },
+  "roadClosures:CDOT-36783776542BOTH": {
+   "began": "2026-12-05T20:18:18-07:00",
+   "class": "roadClosures",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36783776542BOTH",
+   "lat": 38.81575,
+   "lon": -106.09503,
+   "mp_end": "",
+   "mp_start": 214.0029096990637,
+   "pos_bearing": "E",
+   "route": "US 24",
+   "title": "US 24 in both directions: Road closed.",
+   "type": "critical",
+   "why": "vehicle recovery, slower speeds advised"
+  },
   "roadClosures:COSEG-589046": {
    "began": "2026-11-22T18:22:59.216000-07:00",
    "class": "roadClosures",
@@ -1330,21 +1360,6 @@
    "type": "critical",
    "why": "safety concerns"
   },
-  "roadReports:CDOT-36781867051EB": {
-   "began": "2026-12-05T17:57:43-07:00",
-   "class": "roadReports",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36781867051EB",
-   "lat": 39.7015,
-   "lon": -105.33423,
-   "mp_end": "",
-   "mp_start": 251.00060274931425,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Road closed.",
-   "type": "critical",
-   "why": "a stalled vehicle"
-  },
   "roadReports:CDOT-36782147850NB": {
    "began": "2026-12-05T18:18:26-07:00",
    "class": "roadReports",
@@ -1402,6 +1417,36 @@
    "title": "US 6 in both directions: Road closed.",
    "type": "critical",
    "why": "safety concerns, slower speeds advised"
+  },
+  "roadReports:CDOT-36783610589BOTH": {
+   "began": "2026-12-05T20:06:57-07:00",
+   "class": "roadReports",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36783610589BOTH",
+   "lat": 39.81748,
+   "lon": -105.39957,
+   "mp_end": 0.020513863537024387,
+   "mp_start": 6.409647339109425,
+   "pos_bearing": "E",
+   "route": "CO 46",
+   "title": "CO 46 in both directions: Road closed.",
+   "type": "critical",
+   "why": "safety concerns, slower speeds advised"
+  },
+  "roadReports:CDOT-36783776542BOTH": {
+   "began": "2026-12-05T20:18:18-07:00",
+   "class": "roadReports",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36783776542BOTH",
+   "lat": 38.81575,
+   "lon": -106.09503,
+   "mp_end": "",
+   "mp_start": 214.0029096990637,
+   "pos_bearing": "E",
+   "route": "US 24",
+   "title": "US 24 in both directions: Road closed.",
+   "type": "critical",
+   "why": "vehicle recovery, slower speeds advised"
   },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
@@ -3021,20 +3066,6 @@
    "title": "I-70 eastbound: Right shoulder closed.",
    "type": "routine"
   },
-  "roadWork:CDOT-36775417153EB": {
-   "began": "2026-12-05T09:57:28-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36775417153EB",
-   "lat": 39.65292,
-   "lon": -106.94719,
-   "mp_end": "",
-   "mp_start": 139.97753580336814,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Road maintenance operations.",
-   "type": "routine"
-  },
   "winterDriving:COSEG-522787": {
    "began": "2026-12-05T16:03:55.462000-07:00",
    "class": "winterDriving",
@@ -3371,20 +3402,6 @@
    "title": "US 550: Icy and snow packed.",
    "type": "standard"
   },
-  "winterDriving:COSEG-589693": {
-   "began": "2026-12-05T03:41:06.310000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-589693",
-   "lat": 37.58052,
-   "lon": -106.14952,
-   "mp_end": 113.9040305590037,
-   "mp_start": 51.15900015208005,
-   "pos_bearing": "N",
-   "route": "US 285",
-   "title": "US 285: Snow with icy and snow packed spots.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-589853": {
    "began": "2026-12-05T00:24:13.961000-07:00",
    "class": "winterDriving",
@@ -3635,20 +3652,6 @@
    "pos_bearing": "N",
    "route": "CO 145",
    "title": "CO 145: Icy.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-591179": {
-   "began": "2026-12-04T22:55:52.514000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591179",
-   "lat": 38.92214,
-   "lon": -105.96811,
-   "mp_end": 198.9953926446148,
-   "mp_start": 161.78900021183932,
-   "pos_bearing": "N",
-   "route": "US 285",
-   "title": "US 285: Poor visibility.",
    "type": "standard"
   },
   "winterDriving:COSEG-591191": {
@@ -4025,7 +4028,7 @@
  },
  "goi70_last": "2026-12-06T01:46:08+00:00",
  "history_v": 7,
- "last_run": "2026-12-05T20:16:00-07:00",
+ "last_run": "2026-12-05T20:46:00-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -5605,10 +5608,10 @@
   "394": "21 - scattered showers; 4s - wet in areas",
   "395": "3 - dry",
   "396": "3 - dry",
-  "406": "4s-9 - wet in areas, icy spots",
+  "406": "3 - dry",
   "407": "3 - dry",
   "408": "3 - dry",
-  "410": "4s-9 - wet in areas, icy spots",
+  "410": "3 - dry",
   "411": "6-9-11 snow, icy spots, snow packed spots",
   "412": "6-8-10 snow, icy, snow packed",
   "413": "6-8-10 snow, icy, snow packed",
@@ -5922,8 +5925,8 @@
  "tomtom_crowd_last": "2026-12-06T00:30:59+00:00",
  "tomtom_detour_last": "2026-12-05T11:45:55+00:00",
  "tomtom_flow_last": "2026-12-06T02:30:55+00:00",
- "tomtom_routing_last": "2026-12-06T03:16:00+00:00",
- "tomtom_tiles_last": "2026-12-06T03:16:00+00:00",
+ "tomtom_routing_last": "2026-12-06T03:46:00+00:00",
+ "tomtom_tiles_last": "2026-12-06T03:46:00+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 472
@@ -5935,10 +5938,10 @@
    "2026-12": 2368
   },
   "routing": {
-   "2026-12": 2761
+   "2026-12": 2766
   },
   "tiles": {
-   "2026-12": 17252
+   "2026-12": 17290
   }
  },
  "traffic_model_last": "2026-12-06T01:46:08+00:00",
