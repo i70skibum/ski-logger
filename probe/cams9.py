@@ -28,7 +28,11 @@ for slug in ["breckenridge", "vail", "telluride", "steamboat", "beaver-creek", "
         latest = {}
         for rid, cid, ts in re.findall(r"ots-webcams\.s3\.amazonaws\.com/(\d+)/(\d+)/([0-9_-]+)/xl\.jpg", t):
             latest[cid] = max(latest.get(cid, ""), ts)
-        names = dict(re.findall(r'"id":(\d+),"title":"([^"]{1,60})"', t))
+        names = {}
+        for cid in set(c for _, c, _ in re.findall(r"ots-webcams\.s3\.amazonaws\.com/(\d+)/(\d+)/([0-9_-]+)/xl\.jpg", t)):
+            i = t.find(f"/{cid}/"); seg = t[max(0, i - 700):i]
+            m = re.findall(r'"(?:title|name)":"([^"]{2,60})"', seg); names[cid] = m[-1] if m else ""
+            if slug == "breckenridge" and cid == "25015": print("CTX", seg[-700:].replace("\n", " "))
         for cid, ts in latest.items():
             C.append(("ots-" + slug, f"{cid}-{names.get(cid, '')[:30]}", f"https://ots-webcams.s3.amazonaws.com/{rid}/{cid}/{ts}/xl.jpg"))
     except Exception as e:
