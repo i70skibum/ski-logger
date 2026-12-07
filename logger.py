@@ -5068,9 +5068,13 @@ def build_commute_page(state):
         usual[dk] = prof
 
     def profile(dk, w):
-        p = usual[dk]
-        return (p.get(str(w)), f"usual {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'][w]}") if p.get(str(w)) else \
-               (p.get("all"), "usual weekday") if p.get("all") else (None, None)
+        # Dec 6: a weekday counts only once its planner window is mostly logged (Monday Nov 30 started at 10:45 AM,
+        # so its morning was empty and Monday had no forecast to work); until then the pooled weekday stands in.
+        p, (a, b) = usual[dk], COMMUTE_WINDOWS[dk]
+        pw = p.get(str(w))
+        if pw and sum(1 for i in range(a, b) if pw[i] is not None) >= 0.8 * (b - a):
+            return pw, f"usual {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'][w]}"
+        return (p.get("all"), "usual weekday") if p.get("all") else (None, None)
     # Today: logged trips, then the hours ahead from the usual day plus today's gap, fading.
     tinfo = per_day.get(today) or {"type": commute_day(today, ev_day)["type"], "tags": commute_day(today, ev_day)["tags"],
                                    "events": ev_day.get(today.isoformat(), []), "dirs": {}}
