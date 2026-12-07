@@ -183,7 +183,7 @@
    "t": "2026-12-07T01:15:57+00:00"
   },
   "snotel|HTTP Error 504": {
-   "n": 2,
+   "n": 3,
    "t": "2026-12-07T11:15:58+00:00"
   },
   "snotel|timed out": {
@@ -2713,34 +2713,6 @@
    "title": "US 160 in both directions: Right lane closed.",
    "type": "routine"
   },
-  "roadWork:CDOT-36765543559EB": {
-   "began": "2026-12-06T21:00:00-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36765543559EB",
-   "lat": 39.7797,
-   "lon": -104.98261,
-   "mp_end": 276.5355582563229,
-   "mp_start": 274.4185299667093,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Left lane closed.",
-   "type": "routine"
-  },
-  "roadWork:CDOT-36765962124EB": {
-   "began": "2026-12-06T23:00:00-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36765962124EB",
-   "lat": 39.78225,
-   "lon": -104.9979,
-   "mp_end": 274.6939190919781,
-   "mp_start": 273.4795911986615,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Right shoulder closed.",
-   "type": "routine"
-  },
   "roadWork:CDOT-36784394498WB": {
    "began": "2026-12-13T21:00:00-07:00",
    "class": "roadWork",
@@ -2826,76 +2798,6 @@
    "route": "I-70",
    "title": "I-70 westbound: Right lane closed.",
    "type": "routine"
-  },
-  "winterDriving:COSEG-522787": {
-   "began": "2026-12-05T16:03:55.462000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522787",
-   "lat": 40.03651,
-   "lon": -105.25845,
-   "mp_end": 57.11192951103715,
-   "mp_start": 44.23700046062379,
-   "pos_bearing": "N",
-   "route": "CO 119",
-   "title": "CO 119: Snow.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-522799": {
-   "began": "2026-12-05T07:47:47.089000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522799",
-   "lat": 39.9626,
-   "lon": -105.5104,
-   "mp_end": 54.063999083447285,
-   "mp_start": 32.36900002133916,
-   "pos_bearing": "E",
-   "route": "CO 72",
-   "title": "CO 72: Icy spots.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-522804": {
-   "began": "2026-12-05T12:01:14.680000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522804",
-   "lat": 39.7546,
-   "lon": -105.23634,
-   "mp_end": 18.849000019326922,
-   "mp_start": 0,
-   "pos_bearing": "N",
-   "route": "CO 93",
-   "title": "CO 93: Fog.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-522823": {
-   "began": "2026-12-05T18:09:38.921000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522823",
-   "lat": 39.30004,
-   "lon": -102.87374,
-   "mp_end": 454.8279999825463,
-   "mp_start": 422.70699998980854,
-   "pos_bearing": "E",
-   "route": "US 24",
-   "title": "US 24: Icy spots.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-522841": {
-   "began": "2026-12-05T18:14:42.203000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522841",
-   "lat": 40.60971,
-   "lon": -103.2155,
-   "mp_end": 453.5784634698443,
-   "mp_start": 403.37730494536066,
-   "pos_bearing": "E",
-   "route": "US 6",
-   "title": "US 6: Wet.",
-   "type": "standard"
   },
   "winterDriving:COSEG-522847": {
    "began": "2026-12-05T09:04:36.340000-07:00",
@@ -3107,20 +3009,6 @@
    "title": "CO 119: Snow with ice and snow packed.",
    "type": "standard"
   },
-  "winterDriving:COSEG-591028": {
-   "began": "2026-12-05T07:18:44.829000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591028",
-   "lat": 39.95635,
-   "lon": -105.51779,
-   "mp_end": 41.89200004393933,
-   "mp_start": 25.07837844427398,
-   "pos_bearing": "N",
-   "route": "CO 119",
-   "title": "CO 119: Slushy with icy and snow packed spots.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-591125": {
    "began": "2026-12-04T04:43:54.123000-07:00",
    "class": "winterDriving",
@@ -3135,20 +3023,6 @@
    "title": "US 285: Icy spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-591126": {
-   "began": "2026-12-05T16:03:55.462000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591126",
-   "lat": 39.63697,
-   "lon": -105.16638,
-   "mp_end": 263.94605476030455,
-   "mp_start": 250.07666474452282,
-   "pos_bearing": "N",
-   "route": "US 285",
-   "title": "US 285: Snow.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-591179": {
    "began": "2026-12-05T22:41:12.790000-07:00",
    "class": "winterDriving",
@@ -3161,20 +3035,6 @@
    "pos_bearing": "N",
    "route": "US 285",
    "title": "US 285: Icy and snow packed spots.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-591218": {
-   "began": "2026-12-05T16:06:05.323000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591218",
-   "lat": 39.71213,
-   "lon": -105.19409,
-   "mp_end": 274.07541539571974,
-   "mp_start": 259.7767666351,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70: Snow.",
    "type": "standard"
   },
   "winterDriving:COSEG-591228": {
@@ -3233,34 +3093,6 @@
    "title": "I-70: Wet in areas.",
    "type": "standard"
   },
-  "winterDriving:COSEG-591363": {
-   "began": "2026-12-05T18:28:11.197000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591363",
-   "lat": 39.26285,
-   "lon": -103.64687,
-   "mp_end": 444.4169293,
-   "mp_start": 386.0100000422681,
-   "pos_bearing": "E",
-   "route": "US 40",
-   "title": "US 40: Wet.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-591364": {
-   "began": "2026-12-05T18:28:11.197000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591364",
-   "lat": 38.76398,
-   "lon": -102.80898,
-   "mp_end": 486.9240000252903,
-   "mp_start": 444.4169293,
-   "pos_bearing": "E",
-   "route": "US 40",
-   "title": "US 40: Wet.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-591387": {
    "began": "2026-12-05T17:55:10.608000-07:00",
    "class": "winterDriving",
@@ -3273,20 +3105,6 @@
    "pos_bearing": "E",
    "route": "US 6",
    "title": "US 6: Icy.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-591388": {
-   "began": "2026-12-05T12:07:33.083000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591388",
-   "lat": 39.7543,
-   "lon": -105.23747,
-   "mp_end": 284.50217485589036,
-   "mp_start": 271.54037509806517,
-   "pos_bearing": "E",
-   "route": "US 6",
-   "title": "US 6: Wet in areas.",
    "type": "standard"
   },
   "winterDriving:COSEG-591481": {
@@ -3387,20 +3205,6 @@
    "title": "I-70: Wet in areas with icy spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-591569": {
-   "began": "2026-12-06T21:00:11.409000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591569",
-   "lat": 39.78001,
-   "lon": -104.98915,
-   "mp_end": 292.12799866882693,
-   "mp_start": 274.07541539571974,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70: Icy spots.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-591606": {
    "began": "2026-12-07T02:14:32.642000-07:00",
    "class": "winterDriving",
@@ -3425,7 +3229,7 @@
  },
  "goi70_last": "2026-12-07T09:46:11+00:00",
  "history_v": 7,
- "last_run": "2026-12-07T04:46:01-07:00",
+ "last_run": "2026-12-07T05:01:02-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4975,9 +4779,9 @@
   }
  },
  "other_resorts": {
-  "afd_GJT": "8862789c-f7d8-44a8-99d0-b8162591bf75",
-  "afd_PUB": "231cec5a-a3e7-4a53-a3a5-522b1269dd7d",
-  "afd_checked": "2026-12-07T11:00:59+00:00",
+  "afd_GJT": "b1ef6e43-e23a-42e4-a4d1-acea1b8c9997",
+  "afd_PUB": "68cfc12a-009f-424b-ad7e-c47be25554e2",
+  "afd_checked": "2026-12-07T12:01:02+00:00",
   "feed_steamboat": "2026-12-07T11:31:04+00:00",
   "snow_abasin": "2026-12-06T05:34:32-0700",
   "snow_steamboat": "2026-12-06T05:13:21-0700",
@@ -4989,9 +4793,9 @@
   "100": "3 - dry",
   "101": "3 - dry",
   "102": "3 - dry",
-  "118": "9 - icy spots",
+  "118": "3 - dry",
   "131": "4 - wet; 9 - icy spots",
-  "132": "9 - icy spots",
+  "132": "3 - dry",
   "141": "3 - dry",
   "150": "3 - dry",
   "151": "3 - dry",
@@ -5020,11 +4824,11 @@
   "271": "4 - wet; 9 - icy spots",
   "272": "4 - wet; 8 - icy",
   "273": "4 - wet; 8 - icy",
-  "274": "9 - icy spots",
-  "275": "9 - icy spots",
-  "322": "9 - icy spots",
+  "274": "3 - dry",
+  "275": "3 - dry",
+  "322": "3 - dry",
   "335": "4 - wet; 9 - icy spots",
-  "336": "9 - icy spots",
+  "336": "3 - dry",
   "390": "3 - dry",
   "393": "2 - poor visibility; 20 - fog; 9 - icy spots",
   "394": "9 - icy spots",
@@ -5037,13 +4841,13 @@
   "411": "9-11 icy spots, snow packed spots",
   "412": "9-11 icy spots, snow packed spots",
   "413": "11 - snow packed spots; 8 - icy",
-  "414": "9 - icy spots",
+  "414": "3 - dry",
   "429": "9 - icy spots",
   "430": "8-10 icy, snow packed",
   "440": "3 - dry",
   "441": "3 - dry",
   "442": "3 - dry",
-  "447": "9 - icy spots",
+  "447": "3 - dry",
   "45": "9 - icy spots",
   "456": "4s-9 - wet in areas, icy spots",
   "457": "4s-9 - wet in areas, icy spots",
@@ -5060,12 +4864,12 @@
   "491": "4 - wet; 9 - icy spots",
   "492": "3 - dry",
   "501": "9 - icy spots",
-  "516": "9 - icy spots",
-  "517": "9 - icy spots",
+  "516": "3 - dry",
+  "517": "3 - dry",
   "70": "3 - dry",
   "72": "3 - dry",
   "97": "4 - wet; 9 - icy spots",
-  "98": "9 - icy spots"
+  "98": "3 - dry"
  },
  "snotel_last": {
   "abasin": "2026-12-07 01:00",
@@ -5346,9 +5150,9 @@
  ],
  "tomtom_crowd_last": "2026-12-07T00:45:58+00:00",
  "tomtom_detour_last": "2026-12-05T11:45:55+00:00",
- "tomtom_flow_last": "2026-12-07T02:16:04+00:00",
- "tomtom_routing_last": "2026-12-07T04:46:01+00:00",
- "tomtom_tiles_last": "2026-12-07T11:46:01+00:00",
+ "tomtom_flow_last": "2026-12-07T12:01:02+00:00",
+ "tomtom_routing_last": "2026-12-07T12:01:02+00:00",
+ "tomtom_tiles_last": "2026-12-07T12:01:02+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 568
@@ -5357,13 +5161,13 @@
    "2026-12": 59
   },
   "flow": {
-   "2026-12": 2832
+   "2026-12": 2848
   },
   "routing": {
-   "2026-12": 3293
+   "2026-12": 3305
   },
   "tiles": {
-   "2026-12": 21622
+   "2026-12": 21660
   }
  },
  "traffic_model_last": "2026-12-07T09:46:11+00:00",
