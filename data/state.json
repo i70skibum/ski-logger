@@ -1,12 +1,12 @@
 {
- "afd_last": "34635d84-bf49-4d20-a763-77cec02aa28f",
- "cameras_last": "2026-12-06T21:01:03+00:00",
+ "afd_last": "acd2c434-7a9c-43f0-a709-e7f2111e3100",
+ "cameras_last": "2026-12-07T18:16:03+00:00",
  "cameras_v": 2,
  "cdot_coverage_v": 1,
  "commute_events_last": "2026-12-07T03:46:02-07:00",
  "crowd_now": {
   "abasin": {
-   "at": "2026-12-07T10:00:58-07:00",
+   "at": "2026-12-07T11:16:03-07:00",
    "level": 1,
    "lifts": {
     "open": 3,
@@ -14,11 +14,11 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-07T10:00:58-07:00",
+     "at": "2026-12-07T11:16:03-07:00",
      "cams": 1,
-     "counts": 3,
+     "counts": 1,
      "days": 10,
-     "latest": 10,
+     "latest": 17,
      "level": 1,
      "mode": "normal",
      "n": 17,
@@ -26,25 +26,20 @@
      "pct": 0.33
     },
     "parking": {
-     "at": "2026-12-07T10:00:58-07:00",
+     "at": "2026-12-07T11:16:03-07:00",
      "level": 1,
      "word": "Empty"
     },
     "road": {
-     "at": "2026-12-07T10:00:58-07:00",
+     "at": "2026-12-07T11:16:03-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
      "ratio": 1.0,
-     "ref": {
-      "down": 0.0,
-      "name": "Loveland Pass",
-      "up": 0.01
-     },
      "weather": false
     },
     "waits": {
-     "at": "2026-12-07T10:00:58-07:00",
+     "at": "2026-12-07T11:16:03-07:00",
      "avg": 0.2,
      "detail": "longest 0.2 min at Black Mtn Express; 2 lifts; Ikon Pass app",
      "level": 1
@@ -55,7 +50,7 @@
    ]
   },
   "copper": {
-   "at": "2026-12-07T10:00:58-07:00",
+   "at": "2026-12-07T11:16:03-07:00",
    "level": 1,
    "lifts": {
     "open": 8,
@@ -63,34 +58,34 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-07T10:00:58-07:00",
+     "at": "2026-12-07T11:16:03-07:00",
      "cams": 4,
-     "counts": 3,
+     "counts": 1,
      "days": 10,
-     "latest": 28,
+     "latest": 27,
      "level": 1,
      "mode": "normal",
-     "n": 28,
-     "normal": 29,
-     "pct": 0.47
+     "n": 27,
+     "normal": 28,
+     "pct": 0.44
     },
     "road": {
-     "at": "2026-12-07T10:00:58-07:00",
+     "at": "2026-12-07T11:16:03-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.09,
+      "down": 0.02,
       "name": "I-70 Frisco to Copper",
-      "up": 0.03
+      "up": 0.01
      },
      "weather": false
     },
     "waits": {
-     "at": "2026-12-07T10:00:58-07:00",
-     "avg": 0.2,
-     "detail": "longest 0.2 min at American Flyer; 2 lifts; Copper app",
+     "at": "2026-12-07T11:16:03-07:00",
+     "avg": 0.9,
+     "detail": "longest 3.0 min at American Eagle; 4 lifts; Copper app",
      "level": 1
     }
    },
@@ -99,7 +94,7 @@
    ]
   },
   "eldora": {
-   "at": "2026-12-07T10:00:58-07:00",
+   "at": "2026-12-07T11:16:03-07:00",
    "level": 1,
    "lifts": {
     "open": 7,
@@ -107,7 +102,7 @@
    },
    "signals": {
     "waits": {
-     "at": "2026-12-07T10:00:58-07:00",
+     "at": "2026-12-07T11:16:03-07:00",
      "avg": 0.2,
      "detail": "longest 0.2 min at Alpenglow Lift; 1 lifts; Ikon Pass app",
      "level": 1
@@ -118,54 +113,55 @@
    ]
   },
   "winterpark": {
-   "at": "2026-12-07T10:00:58-07:00",
-   "level": 1,
+   "at": "2026-12-07T11:16:03-07:00",
+   "level": 2,
    "lifts": {
     "open": 8,
     "total": 22
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-07T10:00:58-07:00",
+     "at": "2026-12-07T11:16:03-07:00",
      "cams": 2,
-     "counts": 3,
+     "counts": 1,
      "days": 9,
-     "latest": 6,
-     "level": 1,
+     "latest": 17,
+     "level": 2,
      "mode": "normal",
-     "n": 6,
+     "n": 17,
      "normal": 12,
-     "pct": 0.28
+     "pct": 0.69
     },
     "road": {
-     "at": "2026-12-07T10:00:58-07:00",
-     "corrected": 1.0,
-     "level": 1,
+     "at": "2026-12-07T11:16:03-07:00",
+     "corrected": 1.22,
+     "level": 2,
      "live": true,
-     "ratio": 1.0,
+     "ratio": 1.23,
      "ref": {
       "down": 0.01,
       "name": "Berthoud Pass",
-      "up": 0.01
+      "up": 0.0
      },
      "weather": false
     },
     "waits": {
-     "at": "2026-12-07T10:00:58-07:00",
+     "at": "2026-12-07T11:16:03-07:00",
      "avg": 0.5,
-     "detail": "longest 1.7 min at The Gondola; 5 lifts; Ikon Pass app",
+     "detail": "longest 2.1 min at The Gondola; 5 lifts; Ikon Pass app",
      "level": 1
     }
    },
    "why": [
-    "lift waits"
+    "lift waits",
+    "8 of 22 lifts"
    ]
   }
  },
  "err_seen": {
   "crowd|HTTP Error 400": {
-   "n": 1,
-   "t": "2026-12-07T16:30:56+00:00"
+   "n": 0,
+   "t": "2026-12-07T18:16:03+00:00"
   },
   "events|HTTP Error 500": {
    "n": 4,
@@ -1041,6 +1037,20 @@
    "until": "2026-12-11T05:00:00-07:00",
    "why": "road construction"
   },
+  "roadClosures:COSEG-591545": {
+   "began": "2026-12-07T10:41:17.958000-07:00",
+   "class": "roadClosures",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-591545",
+   "lat": 39.18576,
+   "lon": -106.80918,
+   "mp_end": 67.43132185934407,
+   "mp_start": 41.9266038100445,
+   "pos_bearing": "E",
+   "route": "CO 82",
+   "title": "CO 82: Seasonal Closure.",
+   "type": "routine"
+  },
   "roadReports:CDOT-20653903231BOTH": {
    "began": "2026-11-20T08:48:39-07:00",
    "class": "roadReports",
@@ -1110,6 +1120,20 @@
    "pos_bearing": "N",
    "route": "US 285",
    "title": "US 285 northbound: Crash.",
+   "type": "routine"
+  },
+  "roadReports:CDOT-36814086403WB": {
+   "began": "2026-12-07T10:16:32-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36814086403WB",
+   "lat": 39.76642,
+   "lon": -105.62409,
+   "mp_end": "",
+   "mp_start": 233.65371569739182,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 westbound: Lane(s) reopened to traffic.",
    "type": "routine"
   },
   "roadWork:CDOT-35509814419BOTH": {
@@ -2660,6 +2684,20 @@
    "title": "US 6 eastbound: Road maintenance operations.",
    "type": "routine"
   },
+  "roadWork:CDOT-36814052198BOTH": {
+   "began": "2026-12-07T10:14:04-07:00",
+   "class": "roadWork",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36814052198BOTH",
+   "lat": 39.64283,
+   "lon": -106.30419,
+   "mp_end": 190.00647076056157,
+   "mp_start": 180.07784125304053,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 in both directions: Road maintenance operations.",
+   "type": "routine"
+  },
   "winterDriving:COSEG-522799": {
    "began": "2026-12-07T05:05:25.360000-07:00",
    "class": "winterDriving",
@@ -2702,34 +2740,6 @@
    "title": "CO 72: Wet.",
    "type": "standard"
   },
-  "winterDriving:COSEG-522871": {
-   "began": "2026-12-05T04:04:03.843000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522871",
-   "lat": 38.49846,
-   "lon": -105.35064,
-   "mp_end": 46.979999964981594,
-   "mp_start": 3.1174171631877136e-07,
-   "pos_bearing": "N",
-   "route": "CO 9",
-   "title": "CO 9: Snow with icy and snow packed spots.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-522872": {
-   "began": "2026-12-04T23:00:00.121000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522872",
-   "lat": 39.02342,
-   "lon": -105.81395,
-   "mp_end": 63.73199933044102,
-   "mp_start": 47.58199999773933,
-   "pos_bearing": "N",
-   "route": "CO 9",
-   "title": "CO 9: Poor visibility.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-522873": {
    "began": "2026-12-02T13:19:18.802000-07:00",
    "class": "winterDriving",
@@ -2756,6 +2766,20 @@
    "pos_bearing": "N",
    "route": "US 285",
    "title": "US 285: Icy spots.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-522943": {
+   "began": "2026-12-07T10:42:41.287000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-522943",
+   "lat": 39.26522,
+   "lon": -106.29038,
+   "mp_end": 22.60500004826463,
+   "mp_start": 0.0007260913387842705,
+   "pos_bearing": "N",
+   "route": "CO 91",
+   "title": "CO 91: Wet in areas with icy spots.",
    "type": "standard"
   },
   "winterDriving:COSEG-586963": {
@@ -2898,20 +2922,6 @@
    "title": "US 285: Icy spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-591179": {
-   "began": "2026-12-05T22:41:12.790000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591179",
-   "lat": 38.92214,
-   "lon": -105.96811,
-   "mp_end": 198.9953926446148,
-   "mp_start": 161.78900021183932,
-   "pos_bearing": "N",
-   "route": "US 285",
-   "title": "US 285: Icy and snow packed spots.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-591218": {
    "began": "2026-12-07T05:05:25.360000-07:00",
    "class": "winterDriving",
@@ -2996,6 +3006,20 @@
    "title": "US 6: Icy spots.",
    "type": "standard"
   },
+  "winterDriving:COSEG-591456": {
+   "began": "2026-12-07T10:47:29.325000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-591456",
+   "lat": 37.35321,
+   "lon": -108.55286,
+   "mp_end": 46.43321074882593,
+   "mp_start": 0,
+   "pos_bearing": "N",
+   "route": "CO 145",
+   "title": "CO 145: Wet in areas with icy spots.",
+   "type": "standard"
+  },
   "winterDriving:COSEG-591481": {
    "began": "2026-12-06T12:00:00.570000-07:00",
    "class": "winterDriving",
@@ -3038,20 +3062,6 @@
    "title": "I-70: Icy spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-591500": {
-   "began": "2026-12-06T14:00:00.487000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591500",
-   "lat": 39.37815,
-   "lon": -105.79958,
-   "mp_end": 213.08022691196732,
-   "mp_start": 198.9953926446148,
-   "pos_bearing": "N",
-   "route": "US 285",
-   "title": "US 285: Snow with ice and snow packed.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-591501": {
    "began": "2026-12-06T14:00:00.487000-07:00",
    "class": "winterDriving",
@@ -3080,32 +3090,32 @@
    "title": "I-70: Icy spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-591653": {
-   "began": "2026-12-07T02:14:32.642000-07:00",
+  "winterDriving:COSEG-591545": {
+   "began": "2026-12-07T10:41:17.958000-07:00",
    "class": "winterDriving",
    "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591653",
-   "lat": 39.64353,
-   "lon": -106.37523,
-   "mp_end": 188.34154771955997,
-   "mp_start": 176.19604734763578,
+   "id": "COSEG-591545",
+   "lat": 39.18576,
+   "lon": -106.80918,
+   "mp_end": 67.43132185934407,
+   "mp_start": 41.9266038100445,
    "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70: Wet in areas with icy spots.",
+   "route": "CO 82",
+   "title": "CO 82: Seasonal Closure.",
    "type": "standard"
   },
-  "winterDriving:COSEG-591654": {
-   "began": "2026-12-07T02:14:32.642000-07:00",
+  "winterDriving:COSEG-591682": {
+   "began": "2026-12-07T11:05:54.697000-07:00",
    "class": "winterDriving",
    "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591654",
-   "lat": 39.5534,
-   "lon": -106.22571,
-   "mp_end": 203.7258464806865,
-   "mp_start": 188.34154771955997,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70: Wet in areas with icy spots.",
+   "id": "COSEG-591682",
+   "lat": 38.92214,
+   "lon": -105.96811,
+   "mp_end": 213.08022691196732,
+   "mp_start": 161.78900021183932,
+   "pos_bearing": "N",
+   "route": "US 285",
+   "title": "US 285: Icy and snow packed spots.",
    "type": "standard"
   }
  },
@@ -3118,7 +3128,7 @@
  },
  "goi70_last": "2026-12-07T16:30:56+00:00",
  "history_v": 7,
- "last_run": "2026-12-07T10:00:58-07:00",
+ "last_run": "2026-12-07T11:16:03-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -3198,7 +3208,7 @@
  "lifts_now": {
   "abasin": {
    "app": "Ikon Pass app",
-   "at": "2026-12-07T10:00:58-07:00",
+   "at": "2026-12-07T11:16:03-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3287,7 +3297,7 @@
   },
   "copper": {
    "app": "Copper app",
-   "at": "2026-12-07T10:00:58-07:00",
+   "at": "2026-12-07T11:16:03-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3441,8 +3451,8 @@
      "name": "American Eagle",
      "sched": "",
      "state": "open",
-     "text": "",
-     "wait": null,
+     "text": "2-5 min wait",
+     "wait": 3.033333333333333,
      "wind": false
     },
     {
@@ -3475,8 +3485,8 @@
      "name": "Woodward Express",
      "sched": "",
      "state": "open",
-     "text": "",
-     "wait": null,
+     "text": "0-2 min wait",
+     "wait": 0.16666666666666666,
      "wind": false
     },
     {
@@ -3568,7 +3578,7 @@
   },
   "eldora": {
    "app": "Ikon Pass app",
-   "at": "2026-12-07T10:00:58-07:00",
+   "at": "2026-12-07T11:16:03-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3690,7 +3700,7 @@
   },
   "winterpark": {
    "app": "Ikon Pass app",
-   "at": "2026-12-07T10:00:58-07:00",
+   "at": "2026-12-07T11:16:03-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3890,8 +3900,8 @@
      "name": "Gondola",
      "sched": "",
      "state": "open",
-     "text": "0-2 min wait",
-     "wait": 1.6666666666666667,
+     "text": "2-5 min wait",
+     "wait": 2.066666666666667,
      "wind": false
     },
     {
@@ -4612,51 +4622,51 @@
  },
  "other_cams": {
   "hash": {
-   "beavercreek:finish_area": "1a979a1e9268ada721307efc2e127954",
-   "beavercreek:spruce_saddle": "bfbd6a4c4aa9d98ea64540e12b0a1776",
-   "beavercreek:village": "d9fd3a73ea0996928c05b3a2e4b11ce9",
-   "breckenridge:peak8_base": "84e11ffbc0b56551ea78cbbb78fe3117",
-   "crestedbutte:base": "c80cf27677ad233a2d3f1f7406e921f1",
-   "crestedbutte:paradise": "de2f2a683046ca28b08dbd61911a798f",
-   "keystone:dercum": "0dd4952369f563ea2fd5a3713a942abd",
-   "keystone:river_run": "e470efbf5da4b3383913cb6686ef46fc",
-   "loveland:basin_deck": "7109994b73d2c852a2e48495de5c5d10",
-   "loveland:chets": "96f951b3d24c63de7adfe2873d7e4cfc",
-   "loveland:valley_deck": "0d6c2c6405d57679b82596b3b499114c",
-   "monarch:garfield": "260ef9d769202cb9527e8291ed57d4c1",
-   "monarch:sundeck": "09d3c4d99fb618e2a3d139b827c413e2",
-   "purgatory:paradise": "1cce3a62be3cf5eba6e0b512ab52e8ff",
-   "purgatory:plaza": "16f9c02ee14ae110962c8284308d8e2d",
-   "steamboat:base": "af1268636c4d137c938f86b3f3e23ece",
-   "steamboat:gondola_square": "f071313a4f4184380c44b986460133f0",
-   "telluride:plaza": "0cd0d175985329f513b2d4c9825a981d"
+   "beavercreek:finish_area": "103af76312f4fa7a779166059e125696",
+   "beavercreek:spruce_saddle": "2fef98d72ff5cacc18237993115b8946",
+   "beavercreek:village": "b74c52d640f6cc465224b4a65fbfbe32",
+   "breckenridge:peak8_base": "d720e92f7dc0aa84a3aad08a0cb01066",
+   "crestedbutte:base": "6a8da1acfb8cfef065f1b72391782234",
+   "crestedbutte:paradise": "0292469b24f68eb9b67e94cdea9ddf85",
+   "keystone:dercum": "9b1f4ddd4b05c6da8a7f5ecde5dcea01",
+   "keystone:river_run": "eea44645fa0392689ef9d4750d1768bf",
+   "loveland:basin_deck": "df993682d31bfce4ee772614e04a35c7",
+   "loveland:chets": "3ac78dd26a5c9defa70626d20ab57b47",
+   "loveland:valley_deck": "8441a5d8fea150fe907504115ab49d64",
+   "monarch:garfield": "1b821774d6fbbd74780d994697d90447",
+   "monarch:sundeck": "df5b19c769c7efa22ac5864a27f54f75",
+   "purgatory:paradise": "2ac14d5065f48cad9c2d1df56974474d",
+   "purgatory:plaza": "1714be562cf403f02b6cfd6632fdfae2",
+   "steamboat:base": "263986aa7bc148defa0527f82806e305",
+   "steamboat:gondola_square": "1e3c3b33f46deaccbd09dedb1b6edb4a",
+   "telluride:plaza": "da45c51eb5fc96b9477db010d391b47e"
   },
   "last": {
-   "beavercreek:finish_area": "2026-12-07T17:00:58+00:00",
-   "beavercreek:spruce_saddle": "2026-12-07T17:00:58+00:00",
-   "beavercreek:village": "2026-12-07T17:00:58+00:00",
+   "beavercreek:finish_area": "2026-12-07T18:16:03+00:00",
+   "beavercreek:spruce_saddle": "2026-12-07T18:16:03+00:00",
+   "beavercreek:village": "2026-12-07T18:16:03+00:00",
    "breck:peak7": "2026-12-05T18:45:59+00:00",
    "breck:peak9": "2026-12-05T18:45:59+00:00",
    "breck:peak9b": "2026-12-05T18:45:59+00:00",
-   "breckenridge:peak8_base": "2026-12-07T17:00:58+00:00",
-   "crestedbutte:base": "2026-12-07T17:00:58+00:00",
-   "crestedbutte:paradise": "2026-12-07T17:00:58+00:00",
+   "breckenridge:peak8_base": "2026-12-07T18:16:03+00:00",
+   "crestedbutte:base": "2026-12-07T18:16:03+00:00",
+   "crestedbutte:paradise": "2026-12-07T18:16:03+00:00",
    "crestedbutte:umbrella_bar": "2026-12-05T18:45:59+00:00",
    "echo:youtube": "2026-12-05T18:45:59+00:00",
-   "keystone:dercum": "2026-12-07T17:00:58+00:00",
+   "keystone:dercum": "2026-12-07T18:16:03+00:00",
    "keystone:lakeside": "2026-12-05T18:45:59+00:00",
-   "keystone:river_run": "2026-12-07T17:00:58+00:00",
-   "loveland:basin_deck": "2026-12-07T17:00:58+00:00",
-   "loveland:chets": "2026-12-07T17:00:58+00:00",
+   "keystone:river_run": "2026-12-07T18:16:03+00:00",
+   "loveland:basin_deck": "2026-12-07T18:16:03+00:00",
+   "loveland:chets": "2026-12-07T18:16:03+00:00",
    "loveland:lift9": "2026-12-05T18:45:59+00:00",
-   "loveland:valley_deck": "2026-12-07T17:00:58+00:00",
-   "monarch:garfield": "2026-12-07T17:00:58+00:00",
-   "monarch:sundeck": "2026-12-07T17:00:58+00:00",
-   "purgatory:paradise": "2026-12-07T17:00:58+00:00",
-   "purgatory:plaza": "2026-12-07T17:00:58+00:00",
-   "steamboat:base": "2026-12-07T17:00:58+00:00",
-   "steamboat:gondola_square": "2026-12-07T17:00:58+00:00",
-   "telluride:plaza": "2026-12-07T17:00:58+00:00",
+   "loveland:valley_deck": "2026-12-07T18:16:03+00:00",
+   "monarch:garfield": "2026-12-07T18:16:03+00:00",
+   "monarch:sundeck": "2026-12-07T18:16:03+00:00",
+   "purgatory:paradise": "2026-12-07T18:16:03+00:00",
+   "purgatory:plaza": "2026-12-07T18:16:03+00:00",
+   "steamboat:base": "2026-12-07T18:16:03+00:00",
+   "steamboat:gondola_square": "2026-12-07T18:16:03+00:00",
+   "telluride:plaza": "2026-12-07T18:16:03+00:00",
    "telluride:village": "2026-12-05T18:45:59+00:00",
    "vail:eagles_nest": "2026-12-05T18:45:59+00:00"
   },
@@ -4668,25 +4678,25 @@
   }
  },
  "other_resorts": {
-  "afd_GJT": "b1ef6e43-e23a-42e4-a4d1-acea1b8c9997",
-  "afd_PUB": "68cfc12a-009f-424b-ad7e-c47be25554e2",
-  "afd_checked": "2026-12-07T16:46:04+00:00",
-  "feed_steamboat": "2026-12-07T17:00:58+00:00",
+  "afd_GJT": "933e877e-fd09-4a8e-82e1-2099015d8c8f",
+  "afd_PUB": "ee788109-7bf4-42e7-b66a-b8f7b22b20d7",
+  "afd_checked": "2026-12-07T18:16:03+00:00",
+  "feed_steamboat": "2026-12-07T18:16:03+00:00",
   "snow_abasin": "2026-12-07T05:46:43-0700",
   "snow_steamboat": "2026-12-07T05:09:15-0700",
   "snow_winterpark": "2026-12-07T05:08:51-0700"
  },
  "outlook_last": "2026-12-07T15:31:03+00:00",
- "parking_last": "2026-12-07T10:00:58-07:00",
+ "parking_last": "2026-12-07T11:16:03-07:00",
  "road_conditions": {
   "100": "3 - dry",
   "101": "3 - dry",
-  "102": "3 - dry",
+  "102": "seasonal closure",
   "118": "9 - icy spots",
   "131": "4 - wet; 8 - icy",
   "132": "9 - icy spots",
   "141": "3 - dry",
-  "150": "3 - dry",
+  "150": "4s-9 - wet in areas, icy spots",
   "151": "3 - dry",
   "152": "3 - dry",
   "198": "3 - dry",
@@ -4737,19 +4747,19 @@
   "441": "3 - dry",
   "442": "3 - dry",
   "447": "3 - dry",
-  "45": "9 - icy spots",
-  "456": "4s-9 - wet in areas, icy spots",
-  "457": "4s-9 - wet in areas, icy spots",
-  "458": "4s-9 - wet in areas, icy spots",
+  "45": "3 - dry",
+  "456": "3 - dry",
+  "457": "3 - dry",
+  "458": "3 - dry",
   "459": "4 - wet; 8 - icy",
-  "47": "9 - icy spots",
+  "47": "3 - dry",
   "483": "3 - dry",
   "484": "3 - dry",
   "485": "3 - dry",
   "486": "4 - wet; 8 - icy",
   "489": "3 - dry",
   "49": "8-10 icy, snow packed",
-  "490": "3 - dry",
+  "490": "4s-9 - wet in areas, icy spots",
   "491": "4 - wet; 8 - icy",
   "492": "3 - dry",
   "501": "3 - dry",
@@ -4761,27 +4771,27 @@
   "98": "9 - icy spots"
  },
  "snotel_last": {
-  "abasin": "2026-12-07 08:00",
-  "aspen": "2026-12-07 08:00",
-  "beavercreek": "2026-12-07 08:00",
-  "breck": "2026-12-07 08:00",
-  "cooper": "2026-12-07 08:00",
-  "copper": "2026-12-07 08:00",
-  "crestedbutte": "2026-12-07 08:00",
-  "echo": "2026-12-07 08:00",
-  "eldora": "2026-12-07 08:00",
-  "granby": "2026-12-07 08:00",
-  "keystone": "2026-12-07 08:00",
-  "loveland": "2026-12-07 08:00",
-  "monarch": "2026-12-07 08:00",
-  "powderhorn": "2026-12-07 08:00",
-  "purgatory": "2026-12-07 08:00",
-  "steamboat": "2026-12-07 08:00",
-  "sunlight": "2026-12-07 08:00",
-  "telluride": "2026-12-07 07:00",
-  "vail": "2026-12-07 08:00",
-  "winterpark": "2026-12-07 08:00",
-  "wolfcreek": "2026-12-07 08:00"
+  "abasin": "2026-12-07 10:00",
+  "aspen": "2026-12-07 09:00",
+  "beavercreek": "2026-12-07 09:00",
+  "breck": "2026-12-07 09:00",
+  "cooper": "2026-12-07 09:00",
+  "copper": "2026-12-07 09:00",
+  "crestedbutte": "2026-12-07 09:00",
+  "echo": "2026-12-07 09:00",
+  "eldora": "2026-12-07 09:00",
+  "granby": "2026-12-07 09:00",
+  "keystone": "2026-12-07 10:00",
+  "loveland": "2026-12-07 09:00",
+  "monarch": "2026-12-07 09:00",
+  "powderhorn": "2026-12-07 09:00",
+  "purgatory": "2026-12-07 09:00",
+  "steamboat": "2026-12-07 10:00",
+  "sunlight": "2026-12-07 09:00",
+  "telluride": "2026-12-07 09:00",
+  "vail": "2026-12-07 09:00",
+  "winterpark": "2026-12-07 09:00",
+  "wolfcreek": "2026-12-07 09:00"
  },
  "speed_geo": [
   "I70E024",
@@ -5037,26 +5047,26 @@
   "I70W083",
   "I70W088"
  ],
- "tomtom_crowd_last": "2026-12-07T17:00:58+00:00",
+ "tomtom_crowd_last": "2026-12-07T18:16:03+00:00",
  "tomtom_detour_last": "2026-12-05T11:45:55+00:00",
- "tomtom_flow_last": "2026-12-07T17:00:58+00:00",
- "tomtom_routing_last": "2026-12-07T17:00:58+00:00",
- "tomtom_tiles_last": "2026-12-07T17:00:58+00:00",
+ "tomtom_flow_last": "2026-12-07T18:16:03+00:00",
+ "tomtom_routing_last": "2026-12-07T18:16:03+00:00",
+ "tomtom_tiles_last": "2026-12-07T18:16:03+00:00",
  "tomtom_use": {
   "crowd": {
-   "2026-12": 600
+   "2026-12": 604
   },
   "detour": {
    "2026-12": 59
   },
   "flow": {
-   "2026-12": 2992
+   "2026-12": 3008
   },
   "routing": {
-   "2026-12": 3453
+   "2026-12": 3458
   },
   "tiles": {
-   "2026-12": 22306
+   "2026-12": 22344
   }
  },
  "traffic_model_last": "2026-12-07T16:30:56+00:00",
