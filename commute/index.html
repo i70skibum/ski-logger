@@ -267,7 +267,60 @@ function chart(dk, opts) {
   return `<div class="chart" style="height:${h}px;--ch:${h - 22}px">${over}${bars.join("")}</div><div class="axis">${ticks.join("")}</div>`;
 }
 
+// Dec 6 (Ian: no tomorrow forecast): the planner can show Today or any of the next five workdays. A future day is
+// the usual day for its weekday, all forecast; until a weekday's window is mostly logged, the pooled weekday stands
+// in (the logger's profile() does the same). After 7:45 PM and on weekends it opens on the next workday.
+function usualFor(dk, wd) {
+  const u = D.usual[dk] || {}, p = u[String(wd)], [a, b] = WIN[dk];
+  if (p && p.slice(a, b).filter(v => v != null).length >= 0.8 * (b - a)) return [p, `usual ${DOW[wd]}`];
+  return u.all ? [u.all, "usual weekday"] : [null, null];
+}
+function autoDay() {
+  const p = parts(), wk = wdOf(D.today.date) >= 5, late = p.hour * 4 + Math.floor(p.minute / 15) >= WIN.to_home[1];
+  return (wk || late) && D.week.length ? D.week[0].date : D.today.date;
+}
+const pday = () => { const d = UI.pday || autoDay(); return d === D.today.date || D.week.some(w => w.date === d) ? d : D.today.date; };
+function dayPicker() {
+  const cur = pday(), days = [D.today.date, ...D.week.map(w => w.date)];
+  const tmr = new Date(new Date(D.today.date + "T12:00:00Z").getTime() + 864e5).toISOString().slice(0, 10);
+  return `<div class="seg sm" role="group" aria-label="Forecast day" style="grid-template-columns:repeat(${days.length},minmax(0,1fr))">${days.map(d => {
+    const top = d === D.today.date ? "Today" : dayName(d).split(",")[0], lab = d === D.today.date ? "Today" : d === tmr ? `Tomorrow, ${dayName(d)}` : dayName(d);
+    return `<button type="button" data-pday="${d}" class="${d === cur ? "on" : ""}" aria-pressed="${d === cur}" aria-label="${esc(lab)}" style="line-height:1.15;padding:2px 0">${top}<br><span style="font-weight:500;font-size:11px">${d === D.today.date ? "&nbsp;" : +d.slice(8)}</span></button>`; }).join("")}</div>`;
+}
+function futureCard(dk, day) {
+  const w = D.week.find(x => x.date === day), wd = wdOf(day), free = freeOf(dk), whole = !!UI.whole[dk];
+  const [prof, basis] = usualFor(dk, wd), p = plan(prof, dk);
+  const tmr = new Date(new Date(D.today.date + "T12:00:00Z").getTime() + 864e5).toISOString().slice(0, 10);
+  const when = day === tmr ? `Tomorrow, ${dayName(day)}` : dayLong(day);
+  const n = basis === `usual ${DOW[wd]}` ? D.confidence.counts[dk][String(wd)] : Object.values(D.confidence.counts[dk]).reduce((x, y) => x + y, 0);
+  const tags = [...w.tags.map(t => `<span class="chip hol">${esc(t)}</span>`), ...w.events.map(e => `<span class="chip ev">${esc(e.team)}${e.start ? " " + clock(e.start).replace(":00", "") : ""}, ${esc(e.venue)}</span>`)].join("");
+  const odd = w.type !== "typical" ? ` ${w.tags.join(", ") || w.type}: shown as a usual day, so traffic may run lighter.` : "";
+  let head, sub, s2 = ["–", "", ""], s3 = ["–", "", ""];
+  if (!p) { head = "No forecast yet"; sub = `${when}: needs a usual weekday logged`; }
+  else {
+    const [pk, pv] = p.worst;
+    if (!p.rush) head = "No rush expected";
+    else if (dk === "to_work") head = p.before ? `Leave by <span style="color:var(--accent)">${slotTime(p.before[0])}</span> to beat the rush` : "The rush starts at the top of the window";
+    else head = `Head home ${p.before ? `before <span style="color:var(--accent)">${slotTime(p.before[0])}</span> or ` : ""}after <span style="color:var(--accent)">${p.after ? slotTime(p.after[0]) : "–"}</span>`;
+    sub = `${when}: ${p.rush ? `rush ${slotTime(p.rush[0])} to ${slotTime(p.rush[1])}, ` : ""}worst ${plus(pv)} at ${slotTime(pk)}, forecast from the ${basis}`;
+    s3 = ["Worst", slotTime(pk), `<span class="${tone(pv, free)}">${mins(free + pv)}, ${plus(pv)}</span>`];
+    const bb = dk === "to_work" ? p.before : (p.after || p.before);
+    if (bb) s2 = [dk === "to_work" ? "Beat it by" : "Quieter at", slotTime(bb[0]), `<span class="${tone(bb[1], free)}">${mins(free + (bb[1] || 0))}, ${plus(bb[1])}</span>`];
+  }
+  const ps = UI.psel && UI.psel[dk] != null ? UI.psel[dk] : null, sv = ps != null && prof ? prof[ps] : null;
+  const first = ps == null ? `<div><div class="kick">Based on</div><div class="v">${n} day${n === 1 ? "" : "s"}</div><div class="small muted">${basis && basis !== "usual weekday" ? `${DOW[wd]}s, ${D.confidence.target} for full confidence` : "all weekdays pooled"}</div></div>`
+    : `<div><div class="kick">At ${slotTime(ps)}</div><div class="v">${sv == null ? "–" : mins(free + sv)}</div><div class="small ${sv == null ? "n" : tone(sv, free)}">${sv == null ? "no forecast" : `${plus(sv)}, forecast`}</div></div>`;
+  const st = `<div class="stats">${first}
+    <div><div class="kick">${s2[0] === "–" ? (dk === "to_work" ? "Beat it by" : "Quieter at") : s2[0]}</div><div class="v">${s2[1] || (p && !p.rush ? "any time" : "–")}</div><div class="small">${s2[2]}</div></div>
+    <div><div class="kick">Worst</div><div class="v">${s3[1] || "–"}</div><div class="small">${s3[2]}</div></div></div>`;
+  const body = `${dayPicker()}${tags ? `<div class="row" style="gap:6px;flex-wrap:wrap">${tags}</div>` : ""}${st}${chart(dk, { trip: null, ahead: prof, now_slot: null, h: isPhone() ? 96 : 120, whole, rush: p && p.rush, free, clickable: true, attr: "pbar", sel: ps })}
+    <p class="small muted row" style="gap:8px;margin:0">${info("A day ahead is the usual day for its weekday: the median of the typical workdays logged so far, all striped as forecast. Until a weekday's window is mostly logged, all weekdays pooled stand in. Holidays and school breaks are flagged but still shown as a usual day. Green under 12% over an empty road, amber 12 to 30%, red over 30%.")}
+      <span style="flex:1">${ps == null ? "Tap any bar to see that time." : `${slotLabel(ps)} selected; tap it again to clear.`}${esc(odd)}</span><button type="button" class="ibtn" data-whole="${dk}" style="min-height:32px;padding:0 10px;font-size:12px">${whole ? "Window" : "Whole day"}</button></p>`;
+  return card(`plan-${dk}`, head, esc(sub), body);
+}
+
 function plannerCard(dk) {
+  if (pday() !== D.today.date) return futureCard(dk, pday());
   const t = D.today.dirs[dk], free = freeOf(dk), ns = t.now_slot, p = t.plan, whole = !!UI.whole[dk];
   const [a, b] = WIN[dk], n = D.now.dirs[dk];
   let head = "", sub = "", s2 = ["–", "", ""], s3 = ["–", "", ""];
@@ -299,9 +352,8 @@ function plannerCard(dk) {
     ${first}
     <div><div class="kick">${s2[0] === "–" ? (dk === "to_work" ? "Beat it by" : "Quieter at") : s2[0]}</div><div class="v">${s2[1] || "–"}</div><div class="small">${s2[2]}</div></div>
     <div><div class="kick">Worst</div><div class="v">${s3[1] || "–"}</div><div class="small">${s3[2]}</div></div></div>`;
-  const tmr = D.week[0], tp = tmr && tmr.dirs[dk].plan;
-  const tomorrow = tmr ? `${dayName(tmr.date).split(",")[0]}: ${tp ? (tp.rush ? (dk === "to_work" ? `leave by ${tp.before ? slotTime(tp.before[0]) : "early"}` : `after ${tp.after ? slotTime(tp.after[0]) : "–"}`) : "no rush expected") : "a forecast once a usual weekday is logged"}` : "";
-  const body = `${st}${chart(dk, { trip: t.trip, ahead: t.ahead, now_slot: ns, h: isPhone() ? 96 : 120, whole, rush: p && p.rush, free, clickable: true, attr: "pbar", showNow: true, sel: ps })}
+  const tomorrow = "Pick a day above for its forecast.";
+  const body = `${dayPicker()}${st}${chart(dk, { trip: t.trip, ahead: t.ahead, now_slot: ns, h: isPhone() ? 96 : 120, whole, rush: p && p.rush, free, clickable: true, attr: "pbar", showNow: true, sel: ps })}
     <p class="small muted row" style="gap:8px;margin:0">${info("Each bar is the trip if you left then, read section by section at the time you'd reach it. Solid = logged, striped = forecast: the road now fading toward the usual day (by weekday once there is one). Green under 12% over an empty road, amber 12 to 30%, red over 30%.")}
       <span style="flex:1">${ps == null ? "Tap any bar to see that time. " : `${slotLabel(ps)} selected; tap it again for now. `}${esc(tomorrow)}</span><button type="button" class="ibtn" data-whole="${dk}" style="min-height:32px;padding:0 10px;font-size:12px">${whole ? "Window" : "Whole day"}</button></p>`;
   return card(`plan-${dk}`, head, esc(sub), body);
@@ -313,19 +365,20 @@ function nowCard(dirs) {
 }
 
 function weekCard(desk) {
-  const cell = (w, dk) => { const p = w.dirs[dk].plan;
-    if (!p) return `<span class="muted">needs a usual ${w.dirs[dk].basis ? "" : "weekday"}</span>`;
+  const wplan = (w, dk) => plan(usualFor(dk, wdOf(w.date))[0], dk);
+  const cell = (w, dk) => { const p = wplan(w, dk);
+    if (!p) return `<span class="muted">needs a usual weekday</span>`;
     if (!p.rush) return `<span class="g">no rush</span>`;
     return dk === "to_work" ? `by <b style="color:var(--accent)">${p.before ? slotTime(p.before[0]) : "early"}</b>` : `after <b style="color:var(--accent)">${p.after ? slotTime(p.after[0]) : "–"}</b>`; };
-  const worst = (w, dk) => { const p = w.dirs[dk].plan; return p ? `<span class="${tone(p.worst[1], freeOf(dk))}" title="${esc(mins(freeOf(dk) + p.worst[1]))}" style="white-space:nowrap">${p.worst[1] >= 0.5 ? "+" + Math.round(p.worst[1]) : "clear"} at ${slotTime(p.worst[0])}</span>` : `<span class="muted">–</span>`; };
+  const worst = (w, dk) => { const p = wplan(w, dk); return p ? `<span class="${tone(p.worst[1], freeOf(dk))}" title="${esc(mins(freeOf(dk) + p.worst[1]))}" style="white-space:nowrap">${p.worst[1] >= 0.5 ? "+" + Math.round(p.worst[1]) : "clear"} at ${slotTime(p.worst[0])}</span>` : `<span class="muted">–</span>`; };
   const chips = w => [...w.tags.map(t => `<span class="chip hol">${esc(t)}</span>`), ...w.events.map(e => `<span class="chip ev">${esc(e.team)}${e.start ? " " + clock(e.start).replace(":00", "") : ""}, ${esc(e.venue)}</span>`)].join("") || `<span class="small muted">usual day</span>`;
   const basis = D.week.length ? D.week[0].dirs.to_work.basis : null;
-  const any = D.week.some(w => DIRS.some(dk => w.dirs[dk].plan));
+  const any = D.week.some(w => DIRS.some(dk => wplan(w, dk)));
   let rows;
   if (!any) rows = `<p class="small muted" style="margin:0">Leave times show here once a usual weekday is logged: mornings after tomorrow's commute, evenings after tonight's.</p>
     <div>${D.week.map(w => `<div class="wk"><div><div style="font-weight:600">${dayName(w.date).split(",")[0]}</div><div class="small muted">${dayName(w.date).split(", ")[1]}</div></div><div class="row" style="gap:6px;flex-wrap:wrap;align-self:center">${chips(w)}</div></div>`).join("")}</div>`;
-  else if (desk) rows = `<div style="overflow-x:auto"><table class="mt" style="font-size:13px"><thead><tr><th>Day</th><th>To work</th><th>Worst</th><th>Home</th><th>Worst</th><th>What's on</th></tr></thead><tbody>${D.week.map(w => `<tr><td style="font-weight:600;white-space:nowrap">${dayName(w.date)}</td><td>${cell(w, "to_work")}</td><td>${worst(w, "to_work")}</td><td>${cell(w, "to_home")}</td><td>${worst(w, "to_home")}</td><td><div class="row" style="gap:6px;flex-wrap:wrap">${chips(w)}</div></td></tr>`).join("")}</tbody></table></div>`;
-  else rows = `<div>${D.week.map(w => `<div class="wk"><div style="grid-row:span 2"><div style="font-weight:600">${dayName(w.date).split(",")[0]}</div><div class="small muted">${dayName(w.date).split(", ")[1]}</div></div>
+  else if (desk) rows = `<div style="overflow-x:auto"><table class="mt" style="font-size:13px"><thead><tr><th>Day</th><th>To work</th><th>Worst</th><th>Home</th><th>Worst</th><th>What's on</th></tr></thead><tbody>${D.week.map(w => `<tr><td style="white-space:nowrap"><button type="button" data-pday="${w.date}" data-jump style="all:unset;cursor:pointer;font-weight:600;color:var(--accent)">${dayName(w.date)}</button></td><td>${cell(w, "to_work")}</td><td>${worst(w, "to_work")}</td><td>${cell(w, "to_home")}</td><td>${worst(w, "to_home")}</td><td><div class="row" style="gap:6px;flex-wrap:wrap">${chips(w)}</div></td></tr>`).join("")}</tbody></table></div>`;
+  else rows = `<div>${D.week.map(w => `<div class="wk"><div style="grid-row:span 2"><button type="button" data-pday="${w.date}" data-jump style="all:unset;cursor:pointer;font-weight:600;color:var(--accent)">${dayName(w.date).split(",")[0]}</button><div class="small muted">${dayName(w.date).split(", ")[1]}</div></div>
       <div style="font-size:13px">To work ${cell(w, "to_work")}, home ${cell(w, "to_home")}</div><div class="row" style="gap:6px;flex-wrap:wrap">${chips(w)}</div></div>`).join("")}</div>`;
   const fmtR = c => c.from === c.to ? dayName(c.from).replace(/^\w+, /, "") : `${dayName(c.from).replace(/^\w+, /, "")} to ${dayName(c.to).replace(/^\w+, /, "")}`;
   const coming = `<div><div class="kick" style="margin-bottom:4px">Coming up</div><ul class="coming" style="list-style:none;margin:0;padding:0">${(D.coming || []).filter(c => c.kind === "event" || (new Date(c.from + "T12:00:00Z") - new Date(D.today.date + "T12:00:00Z")) / 864e5 <= 60).slice(0, 10).map(c => `<li><span style="font-weight:600;font-size:13px">${fmtR(c)}</span><span style="font-size:13px">${esc(c.what)}</span></li>`).join("") || `<li><span class="muted">Nothing marked</span></li>`}</ul></div>`;
@@ -488,6 +541,11 @@ function bind() {
   document.querySelectorAll("[data-hday]").forEach(b => b.onclick = () => { if (!b.dataset.hday) return; UI.hday = b.dataset.hday; UI.hsel = null; render(); });
   document.querySelectorAll("[data-whole]").forEach(b => b.onclick = () => { UI.whole[b.dataset.whole] = !UI.whole[b.dataset.whole]; UI.tab === "history" ? fillHistory() : render(); });
   document.querySelectorAll("[data-bar]").forEach(b => b.onclick = () => { UI.hsel = UI.hsel === +b.dataset.bar ? null : +b.dataset.bar; fillHistory(); });
+  document.querySelectorAll("[data-pday]").forEach(b => b.onclick = () => { UI.pday = b.dataset.pday; UI.psel = {};
+    const jump = b.hasAttribute("data-jump"), c = b.closest(".card"), y = c ? c.getBoundingClientRect().top : 0, id = c && c.id;
+    render();
+    if (jump) { const t = $("c-plan-" + (isPhone() ? curDir() : "to_work")); if (t) t.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    else { const nc = id && $(id); if (nc) scrollBy(0, nc.getBoundingClientRect().top - y); } });
   document.querySelectorAll("[data-pbar]").forEach(b => b.onclick = () => { const [dk, i] = b.dataset.pbar.split("|"); UI.psel = UI.psel || {}; UI.psel[dk] = UI.psel[dk] === +i ? null : +i; const y = b.getBoundingClientRect().top; render(); const nb = document.querySelector(`[data-pbar="${dk}|${i}"]`); if (nb) scrollBy(0, nb.getBoundingClientRect().top - y); });
   document.querySelectorAll("[data-tog]").forEach(b => b.onclick = () => { const id = b.dataset.tog; UI.closed[id] = !UI.closed[id];
     const c = $("c-" + id); c.classList.toggle("closed", !!UI.closed[id]); b.setAttribute("aria-expanded", UI.closed[id] ? "false" : "true"); if (id === "map" && !UI.closed[id]) drawMap(); });
