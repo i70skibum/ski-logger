@@ -1,15 +1,15 @@
 {
- "at": "2026-12-08T13:16:03-07:00",
+ "at": "2026-12-08T13:30:59-07:00",
  "home": "Home",
  "work": "Work",
  "route_made": "2026-11-30T11:27:00-07:00",
  "dirs": {
   "to_work": {
-   "minutes": 30.0,
+   "minutes": 30.4,
    "free_min": 29.7,
-   "delay_min": 0.2,
+   "delay_min": 0.7,
    "covered": 0.994,
-   "slow_km": 0.1,
+   "slow_km": 0.15,
    "closed_km": 0.0,
    "complete": true,
    "sections": [
@@ -37,7 +37,7 @@
      "slow_km": 0.0,
      "closed_km": 0.0,
      "cdot_km": 5.33,
-     "cdot_min": 3.09
+     "cdot_min": 3.04
     },
     {
      "key": "us36",
@@ -57,10 +57,10 @@
      "name": "Boulder streets",
      "km": 7.26,
      "free_min": 6.32,
-     "minutes": 6.57,
-     "delay_min": 0.25,
+     "minutes": 6.98,
+     "delay_min": 0.66,
      "covered": 0.966,
-     "slow_km": 0.1,
+     "slow_km": 0.15,
      "closed_km": 0.0,
      "cdot_km": null,
      "cdot_min": null
@@ -68,11 +68,11 @@
    ]
   },
   "to_home": {
-   "minutes": 32.3,
+   "minutes": 32.0,
    "free_min": 30.9,
-   "delay_min": 1.4,
+   "delay_min": 1.1,
    "covered": 0.988,
-   "slow_km": 0.91,
+   "slow_km": 1.11,
    "closed_km": 0.0,
    "complete": true,
    "sections": [
@@ -81,10 +81,10 @@
      "name": "Boulder streets",
      "km": 6.49,
      "free_min": 5.94,
-     "minutes": 7.29,
-     "delay_min": 1.35,
+     "minutes": 6.22,
+     "delay_min": 0.28,
      "covered": 0.962,
-     "slow_km": 0.91,
+     "slow_km": 0.0,
      "closed_km": 0.0,
      "cdot_km": null,
      "cdot_min": null
@@ -94,10 +94,10 @@
      "name": "US 36, Foothills to I-25",
      "km": 29.06,
      "free_min": 17.12,
-     "minutes": 17.12,
-     "delay_min": 0.0,
+     "minutes": 17.78,
+     "delay_min": 0.66,
      "covered": 1.0,
-     "slow_km": 0.0,
+     "slow_km": 1.01,
      "closed_km": 0.0,
      "cdot_km": null,
      "cdot_min": null
@@ -120,10 +120,10 @@
      "name": "Denver streets home",
      "km": 3.33,
      "free_min": 3.73,
-     "minutes": 3.76,
-     "delay_min": 0.03,
+     "minutes": 3.85,
+     "delay_min": 0.12,
      "covered": 0.913,
-     "slow_km": 0.0,
+     "slow_km": 0.1,
      "closed_km": 0.0,
      "cdot_km": null,
      "cdot_min": null
