@@ -1,53 +1,41 @@
 {
- "at": "2026-12-08T08:16:16-07:00",
+ "at": "2026-12-08T08:30:59-07:00",
  "tiles": "38/38",
  "stretches": {
   "coors>i25i70|W": {
    "covered": 0.792,
-   "delay_min": 4.82,
-   "slow_km": 1.05,
+   "delay_min": 4.25,
+   "slow_km": 0.93,
    "closed_km": 0.0
   },
   "i25i70>x261|W": {
    "covered": 1.0,
-   "delay_min": 0.66,
-   "slow_km": 0.11,
+   "delay_min": 0.0,
+   "slow_km": 0.0,
    "closed_km": 0.0
   },
   "x261>golden|W": {
    "covered": 1.0,
-   "delay_min": 0.03,
-   "slow_km": 0.0,
+   "delay_min": 0.06,
+   "slow_km": 0.1,
    "closed_km": 0.0
   },
   "golden>floyd|W": {
    "covered": 1.0,
-   "delay_min": 0.01,
+   "delay_min": 0.02,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "golden>floyd|E": {
    "covered": 1.0,
-   "delay_min": 0.04,
+   "delay_min": 0.0,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
-  "x261>golden|E": {
-   "covered": 1.0,
-   "delay_min": 0.03,
-   "slow_km": 0.0,
-   "closed_km": 0.0
-  },
-  "i25i70>x261|E": {
-   "covered": 1.0,
-   "delay_min": 5.19,
-   "slow_km": 4.63,
-   "closed_km": 0.0
-  },
-  "coors>i25i70|E": {
-   "covered": 0.74,
-   "delay_min": 2.54,
-   "slow_km": 1.19,
+  "coors>golden|E": {
+   "covered": 0.981,
+   "delay_min": 5.26,
+   "slow_km": 2.67,
    "closed_km": 0.0
   },
   "x216>abasin|W": {
@@ -94,50 +82,50 @@
   },
   "silverthorne>keystone|E": {
    "covered": 0.814,
-   "delay_min": 0.0,
+   "delay_min": 0.1,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "coors>i25|W": {
-   "covered": 0.789,
-   "delay_min": 2.26,
-   "slow_km": 1.22,
+   "covered": 0.81,
+   "delay_min": 0.9,
+   "slow_km": 0.33,
    "closed_km": 0.0
   },
   "i25>us6|W": {
    "covered": 1.0,
-   "delay_min": 0.24,
-   "slow_km": 0.29,
+   "delay_min": 0.46,
+   "slow_km": 0.58,
    "closed_km": 0.0
   },
   "us6>golden|W": {
    "covered": 1.0,
-   "delay_min": 0.0,
-   "slow_km": 0.0,
+   "delay_min": 0.74,
+   "slow_km": 0.47,
    "closed_km": 0.0
   },
   "us6>golden|E": {
    "covered": 1.0,
-   "delay_min": 1.24,
-   "slow_km": 1.2,
+   "delay_min": 0.56,
+   "slow_km": 0.29,
    "closed_km": 0.0
   },
   "i25>us6|E": {
    "covered": 0.999,
-   "delay_min": 4.28,
-   "slow_km": 3.25,
+   "delay_min": 1.8,
+   "slow_km": 0.94,
    "closed_km": 0.0
   },
   "coors>i25|E": {
-   "covered": 0.932,
-   "delay_min": 1.78,
-   "slow_km": 0.55,
+   "covered": 0.924,
+   "delay_min": 4.55,
+   "slow_km": 1.66,
    "closed_km": 0.0
   },
   "i25i70>boulder|W": {
    "covered": 1.0,
-   "delay_min": 3.03,
-   "slow_km": 1.3,
+   "delay_min": 2.12,
+   "slow_km": 0.89,
    "closed_km": 0.0
   },
   "boulder>nederland|W": {
@@ -160,14 +148,20 @@
   },
   "boulder>nederland|E": {
    "covered": 0.989,
-   "delay_min": 0.16,
-   "slow_km": 0.0,
+   "delay_min": 0.36,
+   "slow_km": 0.2,
    "closed_km": 0.0
   },
   "i25i70>boulder|E": {
    "covered": 1.0,
-   "delay_min": 9.1,
-   "slow_km": 5.27,
+   "delay_min": 7.11,
+   "slow_km": 4.61,
+   "closed_km": 0.0
+  },
+  "coors>i25i70|E": {
+   "covered": 0.76,
+   "delay_min": 7.4,
+   "slow_km": 1.43,
    "closed_km": 0.0
   },
   "golden>coal|W": {
@@ -178,30 +172,42 @@
   },
   "coal>nederland|W": {
    "covered": 0.929,
-   "delay_min": 2.85,
+   "delay_min": 0.0,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "coal>nederland|E": {
    "covered": 0.928,
-   "delay_min": 3.88,
+   "delay_min": 3.75,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "golden>coal|E": {
    "covered": 0.931,
-   "delay_min": 1.01,
-   "slow_km": 0.63,
+   "delay_min": 0.34,
+   "slow_km": 0.25,
    "closed_km": 0.0
   },
-  "coors>blackhawk|W": {
-   "covered": 0.775,
-   "delay_min": 1.63,
-   "slow_km": 1.18,
+  "x261>golden|E": {
+   "covered": 1.0,
+   "delay_min": 0.11,
+   "slow_km": 0.11,
+   "closed_km": 0.0
+  },
+  "i25i70>x261|E": {
+   "covered": 1.0,
+   "delay_min": 5.32,
+   "slow_km": 4.21,
+   "closed_km": 0.0
+  },
+  "golden>blackhawk|W": {
+   "covered": 0.912,
+   "delay_min": 0.0,
+   "slow_km": 0.0,
    "closed_km": 0.0
   },
   "blackhawk>nederland|W": {
-   "covered": 0.742,
+   "covered": 0.904,
    "delay_min": 0.0,
    "slow_km": 0.0,
    "closed_km": 0.0
