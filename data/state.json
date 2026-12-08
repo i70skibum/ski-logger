@@ -137,7 +137,7 @@
  },
  "detour": {
   "E": {
-   "at": "2026-12-08T02:16:04-07:00",
+   "at": "2026-12-08T02:31:29-07:00",
    "extra_min": 4.8,
    "km": 13.9,
    "line": [
@@ -1276,20 +1276,20 @@
    "until": "2026-12-11T05:00:00-07:00",
    "why": "road construction"
   },
-  "roadClosures:CDOT-36826709955WB": {
+  "roadClosures:CDOT-36826709955BOTH": {
    "began": "2026-12-08T02:10:41-07:00",
    "class": "roadClosures",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36826709955WB",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36826709955BOTH",
    "lat": 39.72544,
    "lon": -105.03146,
-   "mp_end": "",
+   "mp_end": 282.3388747564793,
    "mp_start": 283.5231738460166,
    "pos_bearing": "E",
    "route": "US 6",
-   "title": "US 6 westbound: Road closed.",
+   "title": "US 6 in both directions: Road closed.",
    "type": "critical",
-   "why": "a crash"
+   "why": "police activity"
   },
   "roadClosures:COSEG-591545": {
    "began": "2026-12-07T10:41:17.958000-07:00",
@@ -1376,20 +1376,20 @@
    "title": "US 550 northbound: Snow removal.",
    "type": "urgent"
   },
-  "roadReports:CDOT-36826709955WB": {
+  "roadReports:CDOT-36826709955BOTH": {
    "began": "2026-12-08T02:10:41-07:00",
    "class": "roadReports",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36826709955WB",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36826709955BOTH",
    "lat": 39.72544,
    "lon": -105.03146,
-   "mp_end": "",
+   "mp_end": 282.3388747564793,
    "mp_start": 283.5231738460166,
    "pos_bearing": "E",
    "route": "US 6",
-   "title": "US 6 westbound: Road closed.",
+   "title": "US 6 in both directions: Road closed.",
    "type": "critical",
-   "why": "a crash"
+   "why": "police activity"
   },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
@@ -2977,7 +2977,7 @@
  },
  "goi70_last": "2026-12-08T08:16:02+00:00",
  "history_v": 7,
- "last_run": "2026-12-08T02:16:04-07:00",
+ "last_run": "2026-12-08T02:31:29-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4529,7 +4529,7 @@
  "other_resorts": {
   "afd_GJT": "b6d901b1-a87c-41e1-be89-7bfdb67e5a23",
   "afd_PUB": "e04aa1fb-7fa9-4e44-a558-e0280fd2aa46",
-  "afd_checked": "2026-12-08T08:31:02+00:00",
+  "afd_checked": "2026-12-08T09:31:29+00:00",
   "feed_steamboat": "2026-12-08T09:16:04+00:00",
   "snow_abasin": "2026-12-07T05:46:43-0700",
   "snow_steamboat": "2026-12-07T05:09:15-0700",
@@ -4622,25 +4622,25 @@
  "snotel_last": {
   "abasin": "2026-12-08 01:00",
   "aspen": "2026-12-08 00:00",
-  "beavercreek": "2026-12-08 00:00",
-  "breck": "2026-12-08 00:00",
-  "cooper": "2026-12-08 00:00",
-  "copper": "2026-12-08 00:00",
-  "crestedbutte": "2026-12-08 00:00",
-  "echo": "2026-12-08 00:00",
-  "eldora": "2026-12-08 00:00",
+  "beavercreek": "2026-12-08 01:00",
+  "breck": "2026-12-08 01:00",
+  "cooper": "2026-12-08 01:00",
+  "copper": "2026-12-08 01:00",
+  "crestedbutte": "2026-12-08 01:00",
+  "echo": "2026-12-08 01:00",
+  "eldora": "2026-12-08 01:00",
   "granby": "2026-12-08 00:00",
   "keystone": "2026-12-08 01:00",
-  "loveland": "2026-12-08 00:00",
+  "loveland": "2026-12-08 01:00",
   "monarch": "2026-12-08 00:00",
-  "powderhorn": "2026-12-08 00:00",
-  "purgatory": "2026-12-08 00:00",
-  "steamboat": "2026-12-08 00:00",
+  "powderhorn": "2026-12-08 01:00",
+  "purgatory": "2026-12-08 01:00",
+  "steamboat": "2026-12-08 01:00",
   "sunlight": "2026-12-08 00:00",
   "telluride": "2026-12-08 00:00",
-  "vail": "2026-12-08 00:00",
-  "winterpark": "2026-12-08 00:00",
-  "wolfcreek": "2026-12-08 00:00"
+  "vail": "2026-12-08 01:00",
+  "winterpark": "2026-12-08 01:00",
+  "wolfcreek": "2026-12-08 01:00"
  },
  "speed_geo": [
   "I70E024",
@@ -4897,16 +4897,16 @@
   "I70W088"
  ],
  "tomtom_crowd_last": "2026-12-08T00:31:02+00:00",
- "tomtom_detour_last": "2026-12-08T09:16:04+00:00",
+ "tomtom_detour_last": "2026-12-08T09:31:29+00:00",
  "tomtom_flow_last": "2026-12-08T02:30:55+00:00",
  "tomtom_routing_last": "2026-12-08T04:45:59+00:00",
- "tomtom_tiles_last": "2026-12-08T09:16:04+00:00",
+ "tomtom_tiles_last": "2026-12-08T09:31:29+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 652
   },
   "detour": {
-   "2026-12": 80
+   "2026-12": 81
   },
   "flow": {
    "2026-12": 3264
@@ -4915,7 +4915,7 @@
    "2026-12": 3810
   },
   "tiles": {
-   "2026-12": 24548
+   "2026-12": 24586
   }
  },
  "traffic_model_last": "2026-12-08T08:16:02+00:00",
