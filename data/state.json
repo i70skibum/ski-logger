@@ -1,5 +1,5 @@
 {
- "afd_last": "1c5218fb-94e8-49c4-ae34-c3a302c1e16e",
+ "afd_last": "da462e83-11a4-4db9-a35f-4abba7fe5276",
  "cameras_last": "2026-12-07T18:16:03+00:00",
  "cameras_v": 2,
  "cdot_coverage_v": 1,
@@ -137,8 +137,8 @@
  },
  "detour": {
   "E": {
-   "at": "2026-12-08T00:01:04-07:00",
-   "extra_min": 4.6,
+   "at": "2026-12-08T00:16:03-07:00",
+   "extra_min": 4.8,
    "km": 13.9,
    "line": [
     [
@@ -416,7 +416,7 @@
    ],
    "main_km": 13.0,
    "main_min": 7.5,
-   "minutes": 12.1,
+   "minutes": 12.3,
    "off_m": 59,
    "via": "us40"
   }
@@ -2685,20 +2685,6 @@
    "title": "US 50 westbound: Road construction.",
    "type": "routine"
   },
-  "roadWork:CDOT-36824095170EB": {
-   "began": "2026-12-07T22:53:45-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36824095170EB",
-   "lat": 39.77968,
-   "lon": -104.97193,
-   "mp_end": 282.99296376525655,
-   "mp_start": 275.00089206976764,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Left lane closed.",
-   "type": "routine"
-  },
   "winterDriving:COSEG-522799": {
    "began": "2026-12-07T17:00:43.619000-07:00",
    "class": "winterDriving",
@@ -2839,34 +2825,6 @@
    "title": "US 285: Icy spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-591228": {
-   "began": "2026-12-03T21:30:50.519000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591228",
-   "lat": 38.83986,
-   "lon": -106.13176,
-   "mp_end": 285.039998010669,
-   "mp_start": 210.7626940782348,
-   "pos_bearing": "E",
-   "route": "US 24",
-   "title": "US 24: Icy spots.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-591229": {
-   "began": "2026-12-03T21:30:50.519000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591229",
-   "lat": 38.99395,
-   "lon": -105.05746,
-   "mp_end": 303.8400000124082,
-   "mp_start": 285.039998010669,
-   "pos_bearing": "E",
-   "route": "US 24",
-   "title": "US 24: Icy spots.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-591387": {
    "began": "2026-12-05T17:55:10.608000-07:00",
    "class": "winterDriving",
@@ -2975,7 +2933,7 @@
  },
  "goi70_last": "2026-12-08T05:15:57+00:00",
  "history_v": 7,
- "last_run": "2026-12-08T00:01:04-07:00",
+ "last_run": "2026-12-08T00:16:03-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4527,13 +4485,13 @@
  "other_resorts": {
   "afd_GJT": "b6d901b1-a87c-41e1-be89-7bfdb67e5a23",
   "afd_PUB": "e2fbaf9f-9d43-4c68-85b8-0253dbe26ea8",
-  "afd_checked": "2026-12-08T06:16:03+00:00",
+  "afd_checked": "2026-12-08T07:16:03+00:00",
   "feed_steamboat": "2026-12-08T06:46:07+00:00",
   "snow_abasin": "2026-12-07T05:46:43-0700",
   "snow_steamboat": "2026-12-07T05:09:15-0700",
   "snow_winterpark": "2026-12-07T05:08:51-0700"
  },
- "outlook_last": "2026-12-08T04:01:08+00:00",
+ "outlook_last": "2026-12-08T07:16:03+00:00",
  "parking_last": "2026-12-07T17:31:02-07:00",
  "road_conditions": {
   "100": "3 - dry",
@@ -4618,7 +4576,7 @@
   "98": "9 - icy spots"
  },
  "snotel_last": {
-  "abasin": "2026-12-07 22:00",
+  "abasin": "2026-12-07 23:00",
   "aspen": "2026-12-07 22:00",
   "beavercreek": "2026-12-07 22:00",
   "breck": "2026-12-07 22:00",
@@ -4628,7 +4586,7 @@
   "echo": "2026-12-07 22:00",
   "eldora": "2026-12-07 22:00",
   "granby": "2026-12-07 22:00",
-  "keystone": "2026-12-07 22:00",
+  "keystone": "2026-12-07 23:00",
   "loveland": "2026-12-07 22:00",
   "monarch": "2026-12-07 22:00",
   "powderhorn": "2026-12-07 22:00",
@@ -4895,16 +4853,16 @@
   "I70W088"
  ],
  "tomtom_crowd_last": "2026-12-08T00:31:02+00:00",
- "tomtom_detour_last": "2026-12-08T07:01:04+00:00",
+ "tomtom_detour_last": "2026-12-08T07:16:03+00:00",
  "tomtom_flow_last": "2026-12-08T02:30:55+00:00",
  "tomtom_routing_last": "2026-12-08T04:45:59+00:00",
- "tomtom_tiles_last": "2026-12-08T07:01:04+00:00",
+ "tomtom_tiles_last": "2026-12-08T07:16:03+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 652
   },
   "detour": {
-   "2026-12": 72
+   "2026-12": 73
   },
   "flow": {
    "2026-12": 3264
@@ -4913,7 +4871,7 @@
    "2026-12": 3810
   },
   "tiles": {
-   "2026-12": 24244
+   "2026-12": 24282
   }
  },
  "traffic_model_last": "2026-12-08T05:15:57+00:00",
