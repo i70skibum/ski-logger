@@ -1,5 +1,5 @@
 {
- "at": "2026-12-09T05:46:00-07:00",
+ "at": "2026-12-09T06:02:32-07:00",
  "tiles": "38/38",
  "stretches": {
   "coors>i25i70|W": {
@@ -16,13 +16,37 @@
   },
   "x261>golden|W": {
    "covered": 1.0,
-   "delay_min": 0.02,
+   "delay_min": 0.0,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "golden>floyd|W": {
    "covered": 1.0,
    "delay_min": 0.0,
+   "slow_km": 0.0,
+   "closed_km": 0.0
+  },
+  "golden>floyd|E": {
+   "covered": 1.0,
+   "delay_min": 0.04,
+   "slow_km": 0.0,
+   "closed_km": 0.0
+  },
+  "x261>golden|E": {
+   "covered": 1.0,
+   "delay_min": 0.02,
+   "slow_km": 0.0,
+   "closed_km": 0.0
+  },
+  "i25i70>x261|E": {
+   "covered": 1.0,
+   "delay_min": 0.0,
+   "slow_km": 0.0,
+   "closed_km": 0.0
+  },
+  "coors>i25i70|E": {
+   "covered": 0.74,
+   "delay_min": 0.19,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
@@ -52,7 +76,7 @@
   },
   "empire>winterpark|W": {
    "covered": 0.97,
-   "delay_min": 0.0,
+   "delay_min": 3.8,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
@@ -112,7 +136,7 @@
   },
   "i25i70>boulder|W": {
    "covered": 1.0,
-   "delay_min": 0.0,
+   "delay_min": 0.02,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
@@ -146,21 +170,15 @@
    "slow_km": 0.0,
    "closed_km": 0.0
   },
-  "coors>i25i70|E": {
-   "covered": 0.76,
-   "delay_min": 0.18,
-   "slow_km": 0.0,
-   "closed_km": 0.0
-  },
   "golden>coal|W": {
    "covered": 0.937,
-   "delay_min": 0.85,
+   "delay_min": 0.0,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "coal>nederland|W": {
    "covered": 0.929,
-   "delay_min": 0.09,
+   "delay_min": 0.0,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
@@ -172,18 +190,6 @@
   },
   "golden>coal|E": {
    "covered": 0.931,
-   "delay_min": 0.0,
-   "slow_km": 0.0,
-   "closed_km": 0.0
-  },
-  "x261>golden|E": {
-   "covered": 1.0,
-   "delay_min": 0.0,
-   "slow_km": 0.0,
-   "closed_km": 0.0
-  },
-  "i25i70>x261|E": {
-   "covered": 1.0,
    "delay_min": 0.0,
    "slow_km": 0.0,
    "closed_km": 0.0
@@ -208,7 +214,7 @@
   },
   "golden>blackhawk|E": {
    "covered": 0.915,
-   "delay_min": 0.0,
+   "delay_min": 0.05,
    "slow_km": 0.0,
    "closed_km": 0.0
   }
