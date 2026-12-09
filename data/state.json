@@ -6,7 +6,7 @@
  "commute_events_last": "2026-12-09T04:16:07-07:00",
  "crowd_now": {
   "abasin": {
-   "at": "2026-12-09T08:30:58-07:00",
+   "at": "2026-12-09T08:46:00-07:00",
    "level": 1,
    "lifts": {
     "open": 0,
@@ -14,16 +14,16 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-09T08:30:58-07:00",
+     "at": "2026-12-09T08:46:00-07:00",
      "cams": 1,
      "counts": 3,
-     "days": 11,
+     "days": 12,
      "latest": 7,
      "level": 1,
      "mode": "normal",
      "n": 7,
      "normal": 19,
-     "pct": 0.1
+     "pct": 0.09
     },
     "parking": {
      "at": "2026-12-09T08:30:58-07:00",
@@ -49,7 +49,7 @@
    ]
   },
   "copper": {
-   "at": "2026-12-09T08:30:58-07:00",
+   "at": "2026-12-09T08:46:00-07:00",
    "level": 1,
    "lifts": {
     "open": 9,
@@ -57,11 +57,11 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-09T08:30:58-07:00",
+     "at": "2026-12-09T08:46:00-07:00",
      "cams": 4,
      "counts": 3,
-     "days": 11,
-     "latest": 7,
+     "days": 12,
+     "latest": 5,
      "level": 1,
      "mode": "normal",
      "n": 7,
@@ -77,7 +77,7 @@
      "ref": {
       "down": 0.6,
       "name": "I-70 Frisco to Copper",
-      "up": 0.5
+      "up": 0.53
      },
      "weather": true
     }
@@ -88,7 +88,7 @@
    ]
   },
   "eldora": {
-   "at": "2026-12-09T08:30:58-07:00",
+   "at": "2026-12-09T08:46:00-07:00",
    "level": null,
    "lifts": {
     "open": 7,
@@ -98,7 +98,7 @@
    "why": []
   },
   "winterpark": {
-   "at": "2026-12-09T08:30:58-07:00",
+   "at": "2026-12-09T08:46:00-07:00",
    "level": 1,
    "lifts": {
     "open": 1,
@@ -106,11 +106,11 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-09T08:30:58-07:00",
+     "at": "2026-12-09T08:46:00-07:00",
      "cams": 2,
      "counts": 3,
-     "days": 10,
-     "latest": 6,
+     "days": 11,
+     "latest": 3,
      "level": 1,
      "mode": "normal",
      "n": 6,
@@ -126,7 +126,7 @@
      "ref": {
       "down": 0.02,
       "name": "Berthoud Pass",
-      "up": 0.03
+      "up": 0.06
      },
      "weather": false
     }
@@ -747,155 +747,18 @@
    "until": "2026-12-11T05:00:00-07:00",
    "why": "road construction"
   },
-  "roadClosures:CDOT-36850656328EB": {
-   "began": "2026-12-09T08:19:38-07:00",
-   "class": "roadClosures",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36850656328EB",
-   "lat": 40.47538,
-   "lon": -107.13088,
-   "mp_end": "",
-   "mp_start": 114.9988522023882,
-   "pos_bearing": "E",
-   "route": "US 40",
-   "title": "US 40 eastbound: Road closed.",
-   "type": "critical",
-   "why": "a crash"
-  },
-  "roadClosures:CDOT-36850676701SB": {
+  "roadClosures:CDOT-36850676701BOTH": {
    "began": "2026-12-09T08:21:20-07:00",
    "class": "roadClosures",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36850676701SB",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36850676701BOTH",
    "lat": 39.86489,
-   "line": [
-    [
-     39.86489,
-     -105.23953
-    ],
-    [
-     39.86276,
-     -105.23778
-    ],
-    [
-     39.85772,
-     -105.23338
-    ],
-    [
-     39.85683,
-     -105.23272
-    ],
-    [
-     39.85585,
-     -105.23236
-    ],
-    [
-     39.85482,
-     -105.23229
-    ],
-    [
-     39.85317,
-     -105.23263
-    ],
-    [
-     39.84487,
-     -105.23472
-    ],
-    [
-     39.843,
-     -105.23502
-    ],
-    [
-     39.84233,
-     -105.23491
-    ],
-    [
-     39.84147,
-     -105.23458
-    ],
-    [
-     39.84068,
-     -105.23407
-    ],
-    [
-     39.83998,
-     -105.23336
-    ],
-    [
-     39.83836,
-     -105.23133
-    ],
-    [
-     39.83779,
-     -105.23083
-    ],
-    [
-     39.83694,
-     -105.23031
-    ],
-    [
-     39.83406,
-     -105.2288
-    ],
-    [
-     39.83328,
-     -105.22853
-    ],
-    [
-     39.83048,
-     -105.22805
-    ],
-    [
-     39.82955,
-     -105.22786
-    ],
-    [
-     39.82882,
-     -105.22752
-    ],
-    [
-     39.82796,
-     -105.22687
-    ],
-    [
-     39.8275,
-     -105.22636
-    ],
-    [
-     39.8256,
-     -105.22369
-    ],
-    [
-     39.82472,
-     -105.22269
-    ],
-    [
-     39.82386,
-     -105.22209
-    ],
-    [
-     39.82318,
-     -105.22178
-    ],
-    [
-     39.82247,
-     -105.22164
-    ],
-    [
-     39.8208,
-     -105.22161
-    ],
-    [
-     39.8208,
-     -105.22161
-    ]
-   ],
    "lon": -105.23953,
    "mp_end": 4.259538654010755,
    "mp_start": 7.5024823950081885,
    "pos_bearing": "N",
    "route": "CO 93",
-   "title": "CO 93 southbound: Road closed.",
+   "title": "CO 93 in both directions: Road closed.",
    "type": "critical",
    "why": "safety concerns"
   },
@@ -984,21 +847,6 @@
    "title": "US 160 westbound: Right lane closed.",
    "type": "routine"
   },
-  "roadReports:CDOT-36849718115EB": {
-   "began": "2026-12-09T07:08:57-07:00",
-   "class": "roadReports",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36849718115EB",
-   "lat": 39.74348,
-   "lon": -105.44336,
-   "mp_end": "",
-   "mp_start": 244.00539291801527,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Road closed.",
-   "type": "critical",
-   "why": "safety concerns"
-  },
   "roadReports:CDOT-36850232291SB": {
    "began": "2026-12-09T07:47:49-07:00",
    "class": "roadReports",
@@ -1028,18 +876,18 @@
    "type": "critical",
    "why": "a crash"
   },
-  "roadReports:CDOT-36850676701SB": {
+  "roadReports:CDOT-36850676701BOTH": {
    "began": "2026-12-09T08:21:20-07:00",
    "class": "roadReports",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36850676701SB",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36850676701BOTH",
    "lat": 39.86489,
    "lon": -105.23953,
    "mp_end": 4.259538654010755,
    "mp_start": 7.5024823950081885,
    "pos_bearing": "N",
    "route": "CO 93",
-   "title": "CO 93 southbound: Road closed.",
+   "title": "CO 93 in both directions: Road closed.",
    "type": "critical",
    "why": "safety concerns"
   },
@@ -1069,6 +917,20 @@
    "pos_bearing": "E",
    "route": "US 40",
    "title": "US 40 eastbound: Right lane closed.",
+   "type": "routine"
+  },
+  "roadReports:CDOT-36850788374WB": {
+   "began": "2026-12-09T08:29:39-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36850788374WB",
+   "lat": 40.48517,
+   "lon": -107.07632,
+   "mp_end": "",
+   "mp_start": 118.36453536132359,
+   "pos_bearing": "E",
+   "route": "US 40",
+   "title": "US 40 westbound: Crash.",
    "type": "routine"
   },
   "roadWork:CDOT-35509814419BOTH": {
@@ -2643,6 +2505,20 @@
    "title": "US 50 westbound: Road maintenance operations.",
    "type": "routine"
   },
+  "roadWork:CDOT-36850899593WB": {
+   "began": "2026-12-09T08:37:53-07:00",
+   "class": "roadWork",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36850899593WB",
+   "lat": 37.66876,
+   "lon": -106.6415,
+   "mp_end": 187.0074568416284,
+   "mp_start": 185.93976942655877,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 westbound: Road maintenance operations.",
+   "type": "routine"
+  },
   "winterDriving:COSEG-522799": {
    "began": "2026-12-09T05:06:42.524000-07:00",
    "class": "winterDriving",
@@ -2685,6 +2561,20 @@
    "title": "CO 72: Icy spots.",
    "type": "standard"
   },
+  "winterDriving:COSEG-522871": {
+   "began": "2026-12-09T08:34:24.776000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-522871",
+   "lat": 38.49846,
+   "lon": -105.35064,
+   "mp_end": 46.979999964981594,
+   "mp_start": 3.1174171631877136e-07,
+   "pos_bearing": "N",
+   "route": "CO 9",
+   "title": "CO 9: High wind.",
+   "type": "standard"
+  },
   "winterDriving:COSEG-522873": {
    "began": "2026-12-02T13:19:18.802000-07:00",
    "class": "winterDriving",
@@ -2697,6 +2587,34 @@
    "pos_bearing": "N",
    "route": "CO 9",
    "title": "CO 9: Wet in areas.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-522887": {
+   "began": "2026-12-09T08:34:24.776000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-522887",
+   "lat": 37.42725,
+   "lon": -105.41703,
+   "mp_end": 305.37999994492566,
+   "mp_start": 259.047,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160: High wind.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-522888": {
+   "began": "2026-12-09T08:34:24.776000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-522888",
+   "lat": 37.62466,
+   "lon": -104.78136,
+   "mp_end": 306.34999858874426,
+   "mp_start": 305.5260000108392,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160: High wind.",
    "type": "standard"
   },
   "winterDriving:COSEG-522937": {
@@ -2909,6 +2827,20 @@
    "title": "US 24: Snow with ice and snow packed.",
    "type": "standard"
   },
+  "winterDriving:COSEG-591894": {
+   "began": "2026-12-09T08:34:24.776000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-591894",
+   "lat": 38.83986,
+   "lon": -106.13176,
+   "mp_end": 285.039998010669,
+   "mp_start": 210.7626940782348,
+   "pos_bearing": "E",
+   "route": "US 24",
+   "title": "US 24: High wind.",
+   "type": "standard"
+  },
   "winterDriving:COSEG-591905": {
    "began": "2026-12-09T04:13:38.069000-07:00",
    "class": "winterDriving",
@@ -2993,6 +2925,20 @@
    "title": "CO 119: Icy spots.",
    "type": "standard"
   },
+  "winterDriving:COSEG-592035": {
+   "began": "2026-12-09T08:34:24.776000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-592035",
+   "lat": 38.44788,
+   "lon": -105.21982,
+   "mp_end": 314.59800003071723,
+   "mp_start": 279.65274341819594,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50: High wind.",
+   "type": "standard"
+  },
   "winterDriving:COSEG-592038": {
    "began": "2026-12-09T06:46:12.749000-07:00",
    "class": "winterDriving",
@@ -3019,6 +2965,20 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70: High wind.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-592065": {
+   "began": "2026-12-09T08:34:24.776000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-592065",
+   "lat": 38.29089,
+   "lon": -104.6076,
+   "mp_end": 379.83304153264623,
+   "mp_start": 315.7090000555909,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50: High wind.",
    "type": "standard"
   },
   "winterDriving:COSEG-592077": {
@@ -3232,16 +3192,16 @@
    "type": "standard"
   }
  },
- "forecast_last": "2026-12-09T12:31:01+00:00",
+ "forecast_last": "2026-12-09T15:46:00+00:00",
  "goi70_backfill": {
   "done": 140,
   "failed": [],
   "listed": "2026-11-28T19:16:04-07:00",
   "todo": []
  },
- "goi70_last": "2026-12-09T12:31:01+00:00",
+ "goi70_last": "2026-12-09T15:46:00+00:00",
  "history_v": 7,
- "last_run": "2026-12-09T08:30:58-07:00",
+ "last_run": "2026-12-09T08:46:00-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -3321,7 +3281,7 @@
  "lifts_now": {
   "abasin": {
    "app": "Ikon Pass app",
-   "at": "2026-12-09T08:30:58-07:00",
+   "at": "2026-12-09T08:46:00-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3410,7 +3370,7 @@
   },
   "copper": {
    "app": "Copper app",
-   "at": "2026-12-09T08:30:58-07:00",
+   "at": "2026-12-09T08:46:00-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3691,7 +3651,7 @@
   },
   "eldora": {
    "app": "Ikon Pass app",
-   "at": "2026-12-09T08:30:58-07:00",
+   "at": "2026-12-09T08:46:00-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3813,7 +3773,7 @@
   },
   "winterpark": {
    "app": "Ikon Pass app",
-   "at": "2026-12-09T08:30:58-07:00",
+   "at": "2026-12-09T08:46:00-07:00",
    "feed": true,
    "lifts": [
     {
@@ -4082,30 +4042,30 @@
   "abasin": {
    "2026-12-09": {
     "gust": 40.3,
-    "snow": 0.6
+    "snow": 2.9
    },
    "2026-12-10": {
     "gust": 28.8,
     "snow": 0.0
    },
    "2026-12-11": {
-    "gust": 44.9,
+    "gust": 40.3,
     "snow": 0.9
    },
    "2026-12-12": {
-    "gust": 42.6,
+    "gust": 39.1,
     "snow": 0.8
    },
    "2026-12-13": {
-    "gust": 36.8,
+    "gust": 33.4,
     "snow": 0.1
    },
    "2026-12-14": {
-    "gust": 41.4,
+    "gust": 35.7,
     "snow": 0.5
    },
    "2026-12-15": {
-    "gust": 42.6,
+    "gust": 43.7,
     "snow": 0.2
    }
   },
@@ -4172,18 +4132,18 @@
   "breck": {
    "2026-12-09": {
     "gust": 35.7,
-    "snow": 0.2
+    "snow": 1.6
    },
    "2026-12-10": {
     "gust": 25.3,
     "snow": 0.0
    },
    "2026-12-11": {
-    "gust": 48.3,
+    "gust": 41.4,
     "snow": 1.2
    },
    "2026-12-12": {
-    "gust": 46.0,
+    "gust": 42.6,
     "snow": 0.7
    },
    "2026-12-13": {
@@ -4191,11 +4151,11 @@
     "snow": 0.1
    },
    "2026-12-14": {
-    "gust": 43.7,
+    "gust": 42.6,
     "snow": 0.7
    },
    "2026-12-15": {
-    "gust": 41.4,
+    "gust": 44.9,
     "snow": 0.2
    }
   },
@@ -4232,30 +4192,30 @@
   "copper": {
    "2026-12-09": {
     "gust": 34.5,
-    "snow": 0.4
+    "snow": 1.7
    },
    "2026-12-10": {
     "gust": 20.7,
     "snow": 0.0
    },
    "2026-12-11": {
-    "gust": 44.9,
+    "gust": 39.1,
     "snow": 1.4
    },
    "2026-12-12": {
-    "gust": 43.7,
+    "gust": 41.4,
     "snow": 0.8
    },
    "2026-12-13": {
-    "gust": 28.8,
+    "gust": 27.6,
     "snow": 0.1
    },
    "2026-12-14": {
-    "gust": 38.0,
+    "gust": 39.1,
     "snow": 0.9
    },
    "2026-12-15": {
-    "gust": 35.7,
+    "gust": 39.1,
     "snow": 0.2
    }
   },
@@ -4292,7 +4252,7 @@
   "echo": {
    "2026-12-09": {
     "gust": 73.6,
-    "snow": 0.0
+    "snow": 0.2
    },
    "2026-12-10": {
     "gust": 56.4,
@@ -4303,41 +4263,41 @@
     "snow": 0.1
    },
    "2026-12-12": {
-    "gust": 43.7,
+    "gust": 31.1,
     "snow": 0.3
    },
    "2026-12-13": {
-    "gust": 47.2,
+    "gust": 44.9,
     "snow": 0.2
    },
    "2026-12-14": {
-    "gust": 47.2,
+    "gust": 42.6,
     "snow": 0.0
    },
    "2026-12-15": {
-    "gust": 52.9,
+    "gust": 49.5,
     "snow": 0.0
    }
   },
   "eldora": {
    "2026-12-09": {
     "gust": 58.7,
-    "snow": 0.3
+    "snow": 1.1
    },
    "2026-12-10": {
     "gust": 47.2,
     "snow": 0.0
    },
    "2026-12-11": {
-    "gust": 57.5,
+    "gust": 40.3,
     "snow": 0.8
    },
    "2026-12-12": {
-    "gust": 63.3,
+    "gust": 52.9,
     "snow": 0.8
    },
    "2026-12-13": {
-    "gust": 52.9,
+    "gust": 50.6,
     "snow": 0.0
    },
    "2026-12-14": {
@@ -4345,85 +4305,85 @@
     "snow": 0.0
    },
    "2026-12-15": {
-    "gust": 58.7,
+    "gust": 50.6,
     "snow": 0.0
    }
   },
   "granby": {
    "2026-12-09": {
-    "gust": 35.7,
-    "snow": 0.1
+    "gust": 36.8,
+    "snow": 0.4
    },
    "2026-12-10": {
     "gust": 12.7,
     "snow": 0.0
    },
    "2026-12-11": {
-    "gust": 42.6,
+    "gust": 32.2,
     "snow": 0.8
    },
    "2026-12-12": {
-    "gust": 32.2,
+    "gust": 26.5,
     "snow": 0.7
    },
    "2026-12-13": {
-    "gust": 28.8,
+    "gust": 25.3,
     "snow": 0.0
    },
    "2026-12-14": {
-    "gust": 31.1,
+    "gust": 27.6,
     "snow": 0.7
    },
    "2026-12-15": {
-    "gust": 40.3,
+    "gust": 35.7,
     "snow": 0.3
    }
   },
   "keystone": {
    "2026-12-09": {
     "gust": 34.5,
-    "snow": 0.3
+    "snow": 1.7
    },
    "2026-12-10": {
     "gust": 23.0,
     "snow": 0.0
    },
    "2026-12-11": {
-    "gust": 39.1,
+    "gust": 33.4,
     "snow": 0.9
    },
    "2026-12-12": {
-    "gust": 33.4,
+    "gust": 28.8,
     "snow": 0.9
    },
    "2026-12-13": {
-    "gust": 29.9,
+    "gust": 28.8,
     "snow": 0.1
    },
    "2026-12-14": {
-    "gust": 33.4,
+    "gust": 29.9,
     "snow": 0.5
    },
    "2026-12-15": {
-    "gust": 35.7,
+    "gust": 36.8,
     "snow": 0.2
    }
   },
   "loveland": {
    "2026-12-09": {
     "gust": 40.3,
-    "snow": 0.6
+    "snow": 2.7
    },
    "2026-12-10": {
     "gust": 33.4,
     "snow": 0.0
    },
    "2026-12-11": {
-    "gust": 49.5,
+    "gust": 42.6,
     "snow": 1.1
    },
    "2026-12-12": {
-    "gust": 49.5,
+    "gust": 46.0,
     "snow": 0.8
    },
    "2026-12-13": {
@@ -4431,11 +4391,11 @@
     "snow": 0.1
    },
    "2026-12-14": {
-    "gust": 46.0,
+    "gust": 41.4,
     "snow": 0.5
    },
    "2026-12-15": {
-    "gust": 44.9,
+    "gust": 46.0,
     "snow": 0.4
    }
   },
@@ -4471,7 +4431,7 @@
   },
   "powderhorn": {
    "2026-12-09": {
-    "gust": 11.5,
+    "gust": 10.4,
     "snow": 0.0
    },
    "2026-12-10": {
@@ -4652,30 +4612,30 @@
   "winterpark": {
    "2026-12-09": {
     "gust": 43.7,
-    "snow": 0.5
+    "snow": 1.5
    },
    "2026-12-10": {
     "gust": 26.5,
     "snow": 0.0
    },
    "2026-12-11": {
-    "gust": 39.1,
+    "gust": 31.1,
     "snow": 1.0
    },
    "2026-12-12": {
-    "gust": 34.5,
+    "gust": 27.6,
     "snow": 0.8
    },
    "2026-12-13": {
-    "gust": 29.9,
+    "gust": 28.8,
     "snow": 0.2
    },
    "2026-12-14": {
-    "gust": 32.2,
+    "gust": 28.8,
     "snow": 0.5
    },
    "2026-12-15": {
-    "gust": 38.0,
+    "gust": 39.1,
     "snow": 0.2
    }
   },
@@ -4735,51 +4695,51 @@
  },
  "other_cams": {
   "hash": {
-   "beavercreek:finish_area": "e807171c9101a3ee715b043432099dec",
-   "beavercreek:spruce_saddle": "aec8931541d301086f74698287ec606c",
-   "beavercreek:village": "2e3a8f3a094974aad9ff676a9cadaf7a",
-   "breckenridge:peak8_base": "864f417a23fa2c0813c919b6b1e4540a",
-   "crestedbutte:base": "50e0c6196c4563db90f02cc76e63895d",
-   "crestedbutte:paradise": "19a911120912a3149d8f9095c857780f",
-   "keystone:dercum": "ded171ae03a94a4de0f93923eb89b9ee",
-   "keystone:river_run": "aed6c3d80f248a75f4495b24d6f4c24a",
-   "loveland:basin_deck": "9d75398fcd1346edb3899a231dbee8c0",
-   "loveland:chets": "22db9f5729c286d5d8ead1a1511a9ab4",
-   "loveland:valley_deck": "8a990e1fde4c04ee5b696084c04feab6",
-   "monarch:garfield": "53297dde91ff1190a2dc72d535b42aed",
-   "monarch:sundeck": "b240ec98d372096252acd1e4facbc1a6",
-   "purgatory:paradise": "d702bba157ca0c256981058c0d2975e5",
-   "purgatory:plaza": "1639640dbc661780a9663429e0dc6164",
-   "steamboat:base": "ecc7bfff3d4ad31af3b9acf2f5589d64",
-   "steamboat:gondola_square": "940857eb9fe41a11bee60fae3ec2b8f5",
-   "telluride:plaza": "28b87bb6629f23579dd4b63a5fb89da2"
+   "beavercreek:finish_area": "9d90aa671351239b2b6afda9cc469d1f",
+   "beavercreek:spruce_saddle": "99b9a889c9885e5ace92f34f28d41837",
+   "beavercreek:village": "b26daed13e3e124f5516904b65fec3f8",
+   "breckenridge:peak8_base": "6cd48b4eade45be413476c0173212567",
+   "crestedbutte:base": "795217870735895cb90503b1c5b76df5",
+   "crestedbutte:paradise": "0bb3a9fca34bf70d4c7f6fe698ec07dc",
+   "keystone:dercum": "33e416521e5eac340803ea3b21081672",
+   "keystone:river_run": "b3a1db1373b0ef8d2074171eb1734083",
+   "loveland:basin_deck": "1211e340aa0a37eae1853ee6b493bd04",
+   "loveland:chets": "9ead1a52cb4f8a129ce1b97e8582a5e3",
+   "loveland:valley_deck": "26484670f68294db8615815aa7a37687",
+   "monarch:garfield": "6ae494a34a9b600a65ff5cb677ff1cc2",
+   "monarch:sundeck": "c30c4b5a2ae17470ab1bb959dc89db34",
+   "purgatory:paradise": "6d73fb9adaa505d6438936e1789064e1",
+   "purgatory:plaza": "cf06c1e0fdc555639eb637e14be170e7",
+   "steamboat:base": "1f97cf4e22e1c13a9d6fe4ccdadcb038",
+   "steamboat:gondola_square": "b9e163d0ce774f68f60ffce95abc9b56",
+   "telluride:plaza": "c6773d2dfdaef4ca2d6610cc71781524"
   },
   "last": {
-   "beavercreek:finish_area": "2026-12-09T15:30:58+00:00",
-   "beavercreek:spruce_saddle": "2026-12-09T15:30:58+00:00",
-   "beavercreek:village": "2026-12-09T15:30:58+00:00",
+   "beavercreek:finish_area": "2026-12-09T15:46:00+00:00",
+   "beavercreek:spruce_saddle": "2026-12-09T15:46:00+00:00",
+   "beavercreek:village": "2026-12-09T15:46:00+00:00",
    "breck:peak7": "2026-12-05T18:45:59+00:00",
    "breck:peak9": "2026-12-05T18:45:59+00:00",
    "breck:peak9b": "2026-12-05T18:45:59+00:00",
-   "breckenridge:peak8_base": "2026-12-09T15:30:58+00:00",
-   "crestedbutte:base": "2026-12-09T15:30:58+00:00",
-   "crestedbutte:paradise": "2026-12-09T15:30:58+00:00",
+   "breckenridge:peak8_base": "2026-12-09T15:46:00+00:00",
+   "crestedbutte:base": "2026-12-09T15:46:00+00:00",
+   "crestedbutte:paradise": "2026-12-09T15:46:00+00:00",
    "crestedbutte:umbrella_bar": "2026-12-05T18:45:59+00:00",
    "echo:youtube": "2026-12-05T18:45:59+00:00",
-   "keystone:dercum": "2026-12-09T15:30:58+00:00",
+   "keystone:dercum": "2026-12-09T15:46:00+00:00",
    "keystone:lakeside": "2026-12-05T18:45:59+00:00",
-   "keystone:river_run": "2026-12-09T15:30:58+00:00",
-   "loveland:basin_deck": "2026-12-09T15:30:58+00:00",
-   "loveland:chets": "2026-12-09T15:30:58+00:00",
+   "keystone:river_run": "2026-12-09T15:46:00+00:00",
+   "loveland:basin_deck": "2026-12-09T15:46:00+00:00",
+   "loveland:chets": "2026-12-09T15:46:00+00:00",
    "loveland:lift9": "2026-12-05T18:45:59+00:00",
-   "loveland:valley_deck": "2026-12-09T15:30:58+00:00",
-   "monarch:garfield": "2026-12-09T15:30:58+00:00",
-   "monarch:sundeck": "2026-12-09T15:30:58+00:00",
-   "purgatory:paradise": "2026-12-09T15:30:58+00:00",
-   "purgatory:plaza": "2026-12-09T15:30:58+00:00",
-   "steamboat:base": "2026-12-09T15:30:58+00:00",
-   "steamboat:gondola_square": "2026-12-09T15:30:58+00:00",
-   "telluride:plaza": "2026-12-09T15:30:58+00:00",
+   "loveland:valley_deck": "2026-12-09T15:46:00+00:00",
+   "monarch:garfield": "2026-12-09T15:46:00+00:00",
+   "monarch:sundeck": "2026-12-09T15:46:00+00:00",
+   "purgatory:paradise": "2026-12-09T15:46:00+00:00",
+   "purgatory:plaza": "2026-12-09T15:46:00+00:00",
+   "steamboat:base": "2026-12-09T15:46:00+00:00",
+   "steamboat:gondola_square": "2026-12-09T15:46:00+00:00",
+   "telluride:plaza": "2026-12-09T15:46:00+00:00",
    "telluride:village": "2026-12-05T18:45:59+00:00",
    "vail:eagles_nest": "2026-12-05T18:45:59+00:00"
   },
@@ -4794,7 +4754,7 @@
   "afd_GJT": "476982e1-9b1c-40b7-ac5c-b0d9eebe8b36",
   "afd_PUB": "a4c1e17d-5a02-4d29-b5c8-700c1c6c4c2e",
   "afd_checked": "2026-12-09T15:16:10+00:00",
-  "feed_steamboat": "2026-12-09T15:30:58+00:00",
+  "feed_steamboat": "2026-12-09T15:46:00+00:00",
   "snow_abasin": "2026-12-09T05:23:42-0700",
   "snow_steamboat": "2026-12-09T05:40:27-0700",
   "snow_winterpark": "2026-12-09T05:09:44-0700"
@@ -4821,7 +4781,7 @@
   "215": "3 - dry",
   "226": "9 - icy spots",
   "227": "3 - dry",
-  "228": "3 - dry",
+  "228": "1 - high wind; 3 - dry",
   "229": "3 - dry",
   "230": "3 - dry",
   "243": "3 - dry; 9-11 icy spots, snow packed spots",
@@ -4842,8 +4802,8 @@
   "335": "6-8-10 snow, icy, snow packed",
   "336": "1 - high wind; 3 - dry",
   "390": "3 - dry",
-  "393": "3 - dry",
-  "394": "3 - dry",
+  "393": "1 - high wind; 3 - dry",
+  "394": "1 - high wind; 3 - dry",
   "395": "3 - dry",
   "396": "3 - dry",
   "406": "3 - dry",
@@ -4860,7 +4820,7 @@
   "441": "3 - dry",
   "442": "3 - dry",
   "447": "3 - dry",
-  "45": "3 - dry",
+  "45": "1 - high wind; 3 - dry",
   "456": "6-8-10 snow, icy, snow packed",
   "457": "6-8-10 snow, icy, snow packed",
   "458": "6-8-10 snow, icy, snow packed",
@@ -4875,7 +4835,7 @@
   "490": "9-11 icy spots, snow packed spots",
   "491": "6-8-10 snow, icy, snow packed",
   "492": "6-8-10 snow, icy, snow packed",
-  "501": "3 - dry",
+  "501": "1 - high wind; 3 - dry",
   "516": "3 - dry",
   "517": "3 - dry",
   "70": "3 - dry",
@@ -4885,7 +4845,7 @@
  },
  "snotel_last": {
   "abasin": "2026-12-09 07:00",
-  "aspen": "2026-12-09 06:00",
+  "aspen": "2026-12-09 07:00",
   "beavercreek": "2026-12-09 07:00",
   "breck": "2026-12-09 07:00",
   "cooper": "2026-12-09 07:00",
@@ -4893,14 +4853,14 @@
   "crestedbutte": "2026-12-09 07:00",
   "echo": "2026-12-09 07:00",
   "eldora": "2026-12-09 07:00",
-  "granby": "2026-12-09 06:00",
+  "granby": "2026-12-09 07:00",
   "keystone": "2026-12-09 07:00",
   "loveland": "2026-12-09 07:00",
-  "monarch": "2026-12-09 06:00",
+  "monarch": "2026-12-09 07:00",
   "powderhorn": "2026-12-09 07:00",
   "purgatory": "2026-12-09 07:00",
   "steamboat": "2026-12-09 07:00",
-  "sunlight": "2026-12-09 06:00",
+  "sunlight": "2026-12-09 07:00",
   "telluride": "2026-12-09 06:00",
   "vail": "2026-12-09 07:00",
   "winterpark": "2026-12-09 07:00",
@@ -5163,8 +5123,8 @@
  "tomtom_crowd_last": "2026-12-09T15:30:58+00:00",
  "tomtom_detour_last": "2026-12-09T11:45:59+00:00",
  "tomtom_flow_last": "2026-12-09T15:30:58+00:00",
- "tomtom_routing_last": "2026-12-09T15:30:58+00:00",
- "tomtom_tiles_last": "2026-12-09T15:30:58+00:00",
+ "tomtom_routing_last": "2026-12-09T15:46:00+00:00",
+ "tomtom_tiles_last": "2026-12-09T15:46:00+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 772
@@ -5176,13 +5136,13 @@
    "2026-12": 3872
   },
   "routing": {
-   "2026-12": 4514
+   "2026-12": 4519
   },
   "tiles": {
-   "2026-12": 29108
+   "2026-12": 29146
   }
  },
- "traffic_model_last": "2026-12-09T12:31:01+00:00",
+ "traffic_model_last": "2026-12-09T15:46:00+00:00",
  "traffic_model_v": 5,
  "yt_cams": {
   "winterpark": {
