@@ -827,21 +827,6 @@
    "title": "US 550 northbound: Snow removal.",
    "type": "urgent"
   },
-  "roadReports:CDOT-36846503794WB": {
-   "began": "2026-12-09T03:07:04-07:00",
-   "class": "roadReports",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36846503794WB",
-   "lat": 39.73684,
-   "lon": -105.37285,
-   "mp_end": "",
-   "mp_start": 262.0005893586141,
-   "pos_bearing": "E",
-   "route": "US 6",
-   "title": "US 6 westbound: Road closed.",
-   "type": "critical",
-   "why": "a crash, slower speeds advised"
-  },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
    "class": "roadWork",
@@ -2900,7 +2885,7 @@
  },
  "goi70_last": "2026-12-09T12:31:01+00:00",
  "history_v": 7,
- "last_run": "2026-12-09T05:31:01-07:00",
+ "last_run": "2026-12-09T05:46:00-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4544,7 +4529,7 @@
  },
  "snotel_last": {
   "abasin": "2026-12-09 04:00",
-  "aspen": "2026-12-09 03:00",
+  "aspen": "2026-12-09 04:00",
   "beavercreek": "2026-12-09 04:00",
   "breck": "2026-12-09 04:00",
   "cooper": "2026-12-09 04:00",
@@ -4552,14 +4537,14 @@
   "crestedbutte": "2026-12-09 04:00",
   "echo": "2026-12-09 04:00",
   "eldora": "2026-12-09 04:00",
-  "granby": "2026-12-09 03:00",
+  "granby": "2026-12-09 04:00",
   "keystone": "2026-12-09 04:00",
   "loveland": "2026-12-09 04:00",
-  "monarch": "2026-12-09 03:00",
+  "monarch": "2026-12-09 04:00",
   "powderhorn": "2026-12-09 04:00",
   "purgatory": "2026-12-09 04:00",
   "steamboat": "2026-12-09 04:00",
-  "sunlight": "2026-12-09 03:00",
+  "sunlight": "2026-12-09 04:00",
   "telluride": "2026-12-09 03:00",
   "vail": "2026-12-09 04:00",
   "winterpark": "2026-12-09 04:00",
@@ -4822,8 +4807,8 @@
  "tomtom_crowd_last": "2026-12-09T00:30:58+00:00",
  "tomtom_detour_last": "2026-12-09T11:45:59+00:00",
  "tomtom_flow_last": "2026-12-09T12:31:01+00:00",
- "tomtom_routing_last": "2026-12-09T12:31:01+00:00",
- "tomtom_tiles_last": "2026-12-09T12:31:01+00:00",
+ "tomtom_routing_last": "2026-12-09T12:46:00+00:00",
+ "tomtom_tiles_last": "2026-12-09T12:46:00+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 748
@@ -4835,10 +4820,10 @@
    "2026-12": 3776
   },
   "routing": {
-   "2026-12": 4412
+   "2026-12": 4417
   },
   "tiles": {
-   "2026-12": 28652
+   "2026-12": 28690
   }
  },
  "traffic_model_last": "2026-12-09T12:31:01+00:00",
