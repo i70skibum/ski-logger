@@ -1079,6 +1079,20 @@
    "title": "I-70 eastbound: Right shoulder closed.",
    "type": "routine"
   },
+  "roadWork:CDOT-36700878998EB": {
+   "began": "2026-12-09T07:00:00-07:00",
+   "class": "roadWork",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36700878998EB",
+   "lat": 37.20784,
+   "lon": -107.24465,
+   "mp_end": 128.2592208482731,
+   "mp_start": 128.0088362858972,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 eastbound: Road construction.",
+   "type": "routine"
+  },
   "roadWork:CDOT-36701666351EB": {
    "began": "2026-12-08T20:00:00-07:00",
    "class": "roadWork",
@@ -2205,6 +2219,76 @@
    "title": "US 24 in both directions: Right shoulder closed.",
    "type": "routine"
   },
+  "roadWork:CDOT-36839769980EB": {
+   "began": "2026-12-10T07:00:00-07:00",
+   "class": "roadWork",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36839769980EB",
+   "lat": 37.20784,
+   "lon": -107.24465,
+   "mp_end": 128.2592208482731,
+   "mp_start": 128.0088362858972,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 eastbound: Road construction.",
+   "type": "routine"
+  },
+  "roadWork:CDOT-36839770860EB": {
+   "began": "2026-12-11T07:00:00-07:00",
+   "class": "roadWork",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36839770860EB",
+   "lat": 37.20784,
+   "lon": -107.24465,
+   "mp_end": 128.2592208482731,
+   "mp_start": 128.0088362858972,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 eastbound: Road construction.",
+   "type": "routine"
+  },
+  "roadWork:CDOT-36839771552EB": {
+   "began": "2026-12-14T07:00:00-07:00",
+   "class": "roadWork",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36839771552EB",
+   "lat": 37.20784,
+   "lon": -107.24465,
+   "mp_end": 128.2592208482731,
+   "mp_start": 128.0088362858972,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 eastbound: Road construction.",
+   "type": "routine"
+  },
+  "roadWork:CDOT-36839771923EB": {
+   "began": "2026-12-15T07:00:00-07:00",
+   "class": "roadWork",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36839771923EB",
+   "lat": 37.20784,
+   "lon": -107.24465,
+   "mp_end": 128.2592208482731,
+   "mp_start": 128.0088362858972,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 eastbound: Road construction.",
+   "type": "routine"
+  },
+  "roadWork:CDOT-36839772464EB": {
+   "began": "2026-12-16T07:00:00-07:00",
+   "class": "roadWork",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36839772464EB",
+   "lat": 37.20784,
+   "lon": -107.24465,
+   "mp_end": 128.2592208482731,
+   "mp_start": 128.0088362858972,
+   "pos_bearing": "E",
+   "route": "US 160",
+   "title": "US 160 eastbound: Road construction.",
+   "type": "routine"
+  },
   "winterDriving:COSEG-522873": {
    "began": "2026-12-02T13:19:18.802000-07:00",
    "class": "winterDriving",
@@ -2327,7 +2411,7 @@
  },
  "goi70_last": "2026-12-09T00:01:01+00:00",
  "history_v": 7,
- "last_run": "2026-12-08T18:31:04-07:00",
+ "last_run": "2026-12-08T18:46:05-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -3879,8 +3963,8 @@
  "other_resorts": {
   "afd_GJT": "c43fc8a7-45b9-4fd8-8957-c9d31614856f",
   "afd_PUB": "7421de32-aeb7-4461-94ed-bb036897c852",
-  "afd_checked": "2026-12-09T00:45:59+00:00",
-  "feed_steamboat": "2026-12-09T00:45:59+00:00",
+  "afd_checked": "2026-12-09T01:46:05+00:00",
+  "feed_steamboat": "2026-12-09T01:46:05+00:00",
   "snow_abasin": "2026-12-08T05:20:22-0700",
   "snow_steamboat": "2026-12-08T05:07:25-0700",
   "snow_winterpark": "2026-12-08T05:02:27-0700"
@@ -3971,7 +4055,7 @@
  },
  "snotel_last": {
   "abasin": "2026-12-08 17:00",
-  "aspen": "2026-12-08 16:00",
+  "aspen": "2026-12-08 17:00",
   "beavercreek": "2026-12-08 17:00",
   "breck": "2026-12-08 17:00",
   "cooper": "2026-12-08 17:00",
@@ -3979,14 +4063,14 @@
   "crestedbutte": "2026-12-08 17:00",
   "echo": "2026-12-08 17:00",
   "eldora": "2026-12-08 17:00",
-  "granby": "2026-12-08 16:00",
+  "granby": "2026-12-08 17:00",
   "keystone": "2026-12-08 17:00",
   "loveland": "2026-12-08 17:00",
-  "monarch": "2026-12-08 16:00",
+  "monarch": "2026-12-08 17:00",
   "powderhorn": "2026-12-08 17:00",
   "purgatory": "2026-12-08 17:00",
   "steamboat": "2026-12-08 17:00",
-  "sunlight": "2026-12-08 16:00",
+  "sunlight": "2026-12-08 17:00",
   "telluride": "2026-12-08 16:00",
   "vail": "2026-12-08 17:00",
   "winterpark": "2026-12-08 17:00",
@@ -4249,8 +4333,8 @@
  "tomtom_crowd_last": "2026-12-09T00:30:58+00:00",
  "tomtom_detour_last": "2026-12-08T11:45:57+00:00",
  "tomtom_flow_last": "2026-12-09T01:31:04+00:00",
- "tomtom_routing_last": "2026-12-09T01:31:04+00:00",
- "tomtom_tiles_last": "2026-12-09T01:31:04+00:00",
+ "tomtom_routing_last": "2026-12-09T01:46:05+00:00",
+ "tomtom_tiles_last": "2026-12-09T01:46:05+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 748
@@ -4262,10 +4346,10 @@
    "2026-12": 3712
   },
   "routing": {
-   "2026-12": 4276
+   "2026-12": 4281
   },
   "tiles": {
-   "2026-12": 26980
+   "2026-12": 27018
   }
  },
  "traffic_model_last": "2026-12-09T00:01:01+00:00",
