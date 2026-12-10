@@ -164,7 +164,7 @@
  },
  "detour": {
   "E": {
-   "at": "2026-12-10T04:01:05-07:00",
+   "at": "2026-12-10T04:16:01-07:00",
    "extra_min": 4.6,
    "km": 13.9,
    "line": [
@@ -3226,20 +3226,6 @@
    "title": "US 550: Icy and snow packed spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-592267": {
-   "began": "2026-12-09T18:35:20.313000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-592267",
-   "lat": 39.64353,
-   "lon": -106.37523,
-   "mp_end": 194.34189728928501,
-   "mp_start": 176.19604734763578,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70: Snow with ice and snow packed.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-592271": {
    "began": "2026-12-09T18:35:20.313000-07:00",
    "class": "winterDriving",
@@ -3254,15 +3240,57 @@
    "title": "US 550: Icy and snow packed spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-592286": {
+  "winterDriving:COSEG-592290": {
    "began": "2026-12-09T18:35:20.313000-07:00",
    "class": "winterDriving",
    "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-592286",
+   "id": "COSEG-592290",
+   "lat": 39.64353,
+   "lon": -106.37523,
+   "mp_end": 188.34154771955997,
+   "mp_start": 176.19604734763578,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70: Snow with ice and snow packed.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-592291": {
+   "began": "2026-12-09T18:35:20.313000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-592291",
+   "lat": 39.5534,
+   "lon": -106.22571,
+   "mp_end": 194.34189728928501,
+   "mp_start": 188.34154771955997,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70: Snow with ice and snow packed.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-592294": {
+   "began": "2026-12-09T18:35:20.313000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-592294",
    "lat": 37.75647,
    "lon": -107.68076,
-   "mp_end": 98.118708545585,
+   "mp_end": 74.88257952888567,
    "mp_start": 65.88309991558688,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550: Icy and snow packed spots.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-592295": {
+   "began": "2026-12-09T18:35:20.313000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-592295",
+   "lat": 37.84283,
+   "lon": -107.72554,
+   "mp_end": 98.118708545585,
+   "mp_start": 74.88257952888567,
    "pos_bearing": "N",
    "route": "US 550",
    "title": "US 550: Icy and snow packed spots.",
@@ -3278,7 +3306,7 @@
  },
  "goi70_last": "2026-12-10T10:31:07+00:00",
  "history_v": 7,
- "last_run": "2026-12-10T04:01:05-07:00",
+ "last_run": "2026-12-10T04:16:01-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4921,7 +4949,7 @@
   "98": "3 - dry"
  },
  "snotel_last": {
-  "abasin": "2026-12-10 02:00",
+  "abasin": "2026-12-10 03:00",
   "aspen": "2026-12-10 02:00",
   "beavercreek": "2026-12-10 02:00",
   "breck": "2026-12-10 02:00",
@@ -4931,12 +4959,12 @@
   "echo": "2026-12-10 02:00",
   "eldora": "2026-12-10 02:00",
   "granby": "2026-12-10 02:00",
-  "keystone": "2026-12-10 02:00",
+  "keystone": "2026-12-10 03:00",
   "loveland": "2026-12-10 02:00",
   "monarch": "2026-12-10 02:00",
   "powderhorn": "2026-12-10 02:00",
   "purgatory": "2026-12-10 02:00",
-  "steamboat": "2026-12-10 02:00",
+  "steamboat": "2026-12-10 03:00",
   "sunlight": "2026-12-10 02:00",
   "telluride": "2026-12-10 02:00",
   "vail": "2026-12-10 02:00",
@@ -5198,16 +5226,16 @@
   "I70W088"
  ],
  "tomtom_crowd_last": "2026-12-10T00:31:00+00:00",
- "tomtom_detour_last": "2026-12-10T11:01:05+00:00",
+ "tomtom_detour_last": "2026-12-10T11:16:01+00:00",
  "tomtom_flow_last": "2026-12-10T02:31:00+00:00",
  "tomtom_routing_last": "2026-12-10T04:46:02+00:00",
- "tomtom_tiles_last": "2026-12-10T11:01:05+00:00",
+ "tomtom_tiles_last": "2026-12-10T11:16:01+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 844
   },
   "detour": {
-   "2026-12": 151
+   "2026-12": 152
   },
   "flow": {
    "2026-12": 4224
@@ -5216,7 +5244,7 @@
    "2026-12": 4961
   },
   "tiles": {
-   "2026-12": 32072
+   "2026-12": 32110
   }
  },
  "traffic_model_last": "2026-12-10T10:31:07+00:00",
