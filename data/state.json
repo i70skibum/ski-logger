@@ -807,21 +807,6 @@
    "until": "2026-12-11T05:00:00-07:00",
    "why": "road construction"
   },
-  "roadClosures:CDOT-36857834208SB": {
-   "began": "2026-12-09T17:19:24-07:00",
-   "class": "roadClosures",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36857834208SB",
-   "lat": 39.86588,
-   "lon": -105.24027,
-   "mp_end": "",
-   "mp_start": 6.804749648867302,
-   "pos_bearing": "N",
-   "route": "CO 93",
-   "title": "CO 93 southbound: Road closed.",
-   "type": "critical",
-   "why": "safety concerns"
-  },
   "roadClosures:COSEG-591545": {
    "began": "2026-12-07T10:41:17.958000-07:00",
    "class": "roadClosures",
@@ -2606,62 +2591,6 @@
    "title": "CO 9: Wet in areas.",
    "type": "standard"
   },
-  "winterDriving:COSEG-522887": {
-   "began": "2026-12-09T08:34:24.776000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522887",
-   "lat": 37.42725,
-   "lon": -105.41703,
-   "mp_end": 305.37999994492566,
-   "mp_start": 259.047,
-   "pos_bearing": "E",
-   "route": "US 160",
-   "title": "US 160: High wind.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-522888": {
-   "began": "2026-12-09T08:34:24.776000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522888",
-   "lat": 37.62466,
-   "lon": -104.78136,
-   "mp_end": 306.34999858874426,
-   "mp_start": 305.5260000108392,
-   "pos_bearing": "E",
-   "route": "US 160",
-   "title": "US 160: High wind.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-522889": {
-   "began": "2026-12-09T11:01:13.358000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522889",
-   "lat": 37.18425,
-   "lon": -104.49907,
-   "mp_end": 497.22299720921126,
-   "mp_start": 344.57199994799157,
-   "pos_bearing": "E",
-   "route": "US 160",
-   "title": "US 160: High wind.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-522892": {
-   "began": "2026-12-09T09:00:01.332000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-522892",
-   "lat": 38.80821,
-   "lon": -104.80621,
-   "mp_end": 380.4639997698357,
-   "mp_start": 303.8447337676417,
-   "pos_bearing": "E",
-   "route": "US 24",
-   "title": "US 24: High wind.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-522896": {
    "began": "2026-12-09T14:04:58.277000-07:00",
    "class": "winterDriving",
@@ -2814,20 +2743,6 @@
    "pos_bearing": "E",
    "route": "US 50",
    "title": "US 50: Snow with icy and snow packed spots.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-591229": {
-   "began": "2026-12-09T13:35:13.443000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591229",
-   "lat": 38.99395,
-   "lon": -105.05746,
-   "mp_end": 303.8400000124082,
-   "mp_start": 285.039998010669,
-   "pos_bearing": "E",
-   "route": "US 24",
-   "title": "US 24: High wind.",
    "type": "standard"
   },
   "winterDriving:COSEG-591481": {
@@ -3012,34 +2927,6 @@
    "title": "US 285: High wind.",
    "type": "standard"
   },
-  "winterDriving:COSEG-592034": {
-   "began": "2026-12-09T14:02:52.897000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-592034",
-   "lat": 38.54176,
-   "lon": -106.2315,
-   "mp_end": 279.65274341819594,
-   "mp_start": 208.2914585504575,
-   "pos_bearing": "E",
-   "route": "US 50",
-   "title": "US 50: High wind.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-592035": {
-   "began": "2026-12-09T08:34:24.776000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-592035",
-   "lat": 38.44788,
-   "lon": -105.21982,
-   "mp_end": 314.59800003071723,
-   "mp_start": 279.65274341819594,
-   "pos_bearing": "E",
-   "route": "US 50",
-   "title": "US 50: High wind.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-592038": {
    "began": "2026-12-09T06:46:12.749000-07:00",
    "class": "winterDriving",
@@ -3052,20 +2939,6 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70: Snow.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-592065": {
-   "began": "2026-12-09T08:34:24.776000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-592065",
-   "lat": 38.29089,
-   "lon": -104.6076,
-   "mp_end": 379.83304153264623,
-   "mp_start": 315.7090000555909,
-   "pos_bearing": "E",
-   "route": "US 50",
-   "title": "US 50: High wind.",
    "type": "standard"
   },
   "winterDriving:COSEG-592095": {
@@ -3150,34 +3023,6 @@
    "pos_bearing": "N",
    "route": "US 285",
    "title": "US 285: Snow with icy and snow packed spots.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-592126": {
-   "began": "2026-12-09T11:01:13.358000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-592126",
-   "lat": 37.98798,
-   "lon": -103.54056,
-   "mp_end": 435.7321144062969,
-   "mp_start": 379.83304153264623,
-   "pos_bearing": "E",
-   "route": "US 50",
-   "title": "US 50: High wind.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-592127": {
-   "began": "2026-12-09T11:01:13.358000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-592127",
-   "lat": 38.08847,
-   "lon": -102.61291,
-   "mp_end": 467.582997686033,
-   "mp_start": 435.7321144062969,
-   "pos_bearing": "E",
-   "route": "US 50",
-   "title": "US 50: High wind.",
    "type": "standard"
   },
   "winterDriving:COSEG-592128": {
@@ -3344,7 +3189,7 @@
  },
  "goi70_last": "2026-12-10T01:01:01+00:00",
  "history_v": 7,
- "last_run": "2026-12-09T19:01:03-07:00",
+ "last_run": "2026-12-09T19:16:02-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4924,8 +4769,8 @@
   "215": "3 - dry",
   "226": "9 - icy spots",
   "227": "3 - dry",
-  "228": "1 - high wind; 3 - dry",
-  "229": "1 - high wind; 3 - dry",
+  "228": "3 - dry",
+  "229": "3 - dry",
   "230": "3 - dry",
   "243": "9-11 icy spots, snow packed spots",
   "245": "9-11 icy spots, snow packed spots",
@@ -4945,10 +4790,10 @@
   "335": "4s-9 - wet in areas, icy spots",
   "336": "1 - high wind; 3 - dry",
   "390": "3 - dry",
-  "393": "1 - high wind; 3 - dry",
-  "394": "1 - high wind; 3 - dry",
-  "395": "1 - high wind; 3 - dry",
-  "396": "1 - high wind; 3 - dry",
+  "393": "3 - dry",
+  "394": "3 - dry",
+  "395": "3 - dry",
+  "396": "3 - dry",
   "406": "3 - dry",
   "407": "1 - high wind; 3 - dry",
   "408": "1 - high wind; 3 - dry",
@@ -4957,7 +4802,7 @@
   "412": "1 - high wind; 4s-9 - wet in areas, icy spots",
   "413": "4s-9 - wet in areas, icy spots",
   "414": "3 - dry",
-  "429": "1 - high wind; 3 - dry",
+  "429": "3 - dry",
   "430": "6-9-11 snow, icy spots, snow packed spots",
   "440": "3 - dry",
   "441": "3 - dry",
@@ -4978,7 +4823,7 @@
   "490": "9-11 icy spots, snow packed spots",
   "491": "6-8-10 snow, icy, snow packed",
   "492": "6-8-10 snow, icy, snow packed",
-  "501": "1 - high wind; 3 - dry",
+  "501": "3 - dry",
   "516": "3 - dry",
   "517": "3 - dry",
   "70": "3 - dry",
@@ -4987,7 +4832,7 @@
   "98": "1 - high wind; 3 - dry"
  },
  "snotel_last": {
-  "abasin": "2026-12-09 17:00",
+  "abasin": "2026-12-09 18:00",
   "aspen": "2026-12-09 17:00",
   "beavercreek": "2026-12-09 17:00",
   "breck": "2026-12-09 17:00",
@@ -4997,12 +4842,12 @@
   "echo": "2026-12-09 17:00",
   "eldora": "2026-12-09 17:00",
   "granby": "2026-12-09 17:00",
-  "keystone": "2026-12-09 17:00",
+  "keystone": "2026-12-09 18:00",
   "loveland": "2026-12-09 17:00",
   "monarch": "2026-12-09 17:00",
   "powderhorn": "2026-12-09 17:00",
   "purgatory": "2026-12-09 17:00",
-  "steamboat": "2026-12-09 17:00",
+  "steamboat": "2026-12-09 18:00",
   "sunlight": "2026-12-09 17:00",
   "telluride": "2026-12-09 17:00",
   "vail": "2026-12-09 17:00",
@@ -5266,8 +5111,8 @@
  "tomtom_crowd_last": "2026-12-10T00:31:00+00:00",
  "tomtom_detour_last": "2026-12-09T11:45:59+00:00",
  "tomtom_flow_last": "2026-12-10T02:01:03+00:00",
- "tomtom_routing_last": "2026-12-10T02:01:03+00:00",
- "tomtom_tiles_last": "2026-12-10T02:01:03+00:00",
+ "tomtom_routing_last": "2026-12-10T02:16:02+00:00",
+ "tomtom_tiles_last": "2026-12-10T02:16:02+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 844
@@ -5279,10 +5124,10 @@
    "2026-12": 4208
   },
   "routing": {
-   "2026-12": 4871
+   "2026-12": 4876
   },
   "tiles": {
-   "2026-12": 30704
+   "2026-12": 30742
   }
  },
  "traffic_model_last": "2026-12-10T01:01:01+00:00",
