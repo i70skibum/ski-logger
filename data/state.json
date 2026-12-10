@@ -1,5 +1,5 @@
 {
- "afd_last": "502ec9be-5dab-43f9-be57-1079e3183bc0",
+ "afd_last": "31dbf227-7f63-466d-ab24-1c1bb5e4bd36",
  "cameras_last": "2026-12-09T10:30:56+00:00",
  "cameras_v": 2,
  "cdot_coverage_v": 1,
@@ -164,8 +164,8 @@
  },
  "detour": {
   "E": {
-   "at": "2026-12-09T22:46:01-07:00",
-   "extra_min": 5.0,
+   "at": "2026-12-09T23:01:02-07:00",
+   "extra_min": 4.8,
    "km": 13.9,
    "line": [
     [
@@ -443,7 +443,7 @@
    ],
    "main_km": 13.0,
    "main_min": 7.5,
-   "minutes": 12.5,
+   "minutes": 12.3,
    "off_m": 59,
    "via": "us40"
   }
@@ -3058,20 +3058,6 @@
    "title": "I-70: Icy spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-591927": {
-   "began": "2026-12-09T04:13:38.069000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-591927",
-   "lat": 39.64353,
-   "lon": -106.37523,
-   "mp_end": 188.34154771955997,
-   "mp_start": 176.19604734763578,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70: Snow with ice and snow packed.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-592001": {
    "began": "2026-12-09T01:00:33.875000-07:00",
    "class": "winterDriving",
@@ -3254,20 +3240,6 @@
    "title": "US 285: Icy spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-592152": {
-   "began": "2026-12-09T06:46:12.749000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-592152",
-   "lat": 37.84283,
-   "lon": -107.72554,
-   "mp_end": 98.118708545585,
-   "mp_start": 74.88257952888567,
-   "pos_bearing": "N",
-   "route": "US 550",
-   "title": "US 550: Icy and snow packed spots.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-592172": {
    "began": "2026-12-09T09:00:00.335000-07:00",
    "class": "winterDriving",
@@ -3324,20 +3296,6 @@
    "title": "US 40: Snow with ice and snow packed.",
    "type": "standard"
   },
-  "winterDriving:COSEG-592186": {
-   "began": "2026-12-09T11:56:14.035000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-592186",
-   "lat": 39.5534,
-   "lon": -106.22571,
-   "mp_end": 194.34189728928501,
-   "mp_start": 188.34154771955997,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70: Snow with ice and snow packed.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-592187": {
    "began": "2026-12-09T11:56:14.035000-07:00",
    "class": "winterDriving",
@@ -3352,15 +3310,57 @@
    "title": "I-70: Snow with ice and snow packed.",
    "type": "standard"
   },
-  "winterDriving:COSEG-592235": {
+  "winterDriving:COSEG-592241": {
    "began": "2026-12-09T18:35:20.313000-07:00",
    "class": "winterDriving",
    "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-592235",
+   "id": "COSEG-592241",
+   "lat": 39.64353,
+   "lon": -106.37523,
+   "mp_end": 194.34189728928501,
+   "mp_start": 176.19604734763578,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70: Snow with ice and snow packed.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-592247": {
+   "began": "2026-12-09T18:35:20.313000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-592247",
    "lat": 37.34081,
    "lon": -107.85261,
-   "mp_end": 74.88257952888567,
+   "mp_end": 55.7869149410012,
    "mp_start": 26.89671720359591,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550: Icy and snow packed spots.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-592248": {
+   "began": "2026-12-09T18:35:20.313000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-592248",
+   "lat": 37.6873,
+   "lon": -107.77926,
+   "mp_end": 65.88309991558688,
+   "mp_start": 55.7869149410012,
+   "pos_bearing": "N",
+   "route": "US 550",
+   "title": "US 550: Icy and snow packed spots.",
+   "type": "standard"
+  },
+  "winterDriving:COSEG-592249": {
+   "began": "2026-12-09T18:35:20.313000-07:00",
+   "class": "winterDriving",
+   "direction": "NOT_DIRECTIONAL",
+   "id": "COSEG-592249",
+   "lat": 37.75647,
+   "lon": -107.68076,
+   "mp_end": 98.118708545585,
+   "mp_start": 65.88309991558688,
    "pos_bearing": "N",
    "route": "US 550",
    "title": "US 550: Icy and snow packed spots.",
@@ -3376,7 +3376,7 @@
  },
  "goi70_last": "2026-12-10T04:16:02+00:00",
  "history_v": 7,
- "last_run": "2026-12-09T22:46:01-07:00",
+ "last_run": "2026-12-09T23:01:02-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -5036,7 +5036,7 @@
   "purgatory": "2026-12-09 21:00",
   "steamboat": "2026-12-09 21:00",
   "sunlight": "2026-12-09 21:00",
-  "telluride": "2026-12-09 20:00",
+  "telluride": "2026-12-09 21:00",
   "vail": "2026-12-09 21:00",
   "winterpark": "2026-12-09 21:00",
   "wolfcreek": "2026-12-09 21:00"
@@ -5296,16 +5296,16 @@
   "I70W088"
  ],
  "tomtom_crowd_last": "2026-12-10T00:31:00+00:00",
- "tomtom_detour_last": "2026-12-10T05:46:01+00:00",
+ "tomtom_detour_last": "2026-12-10T06:01:02+00:00",
  "tomtom_flow_last": "2026-12-10T02:31:00+00:00",
  "tomtom_routing_last": "2026-12-10T04:46:02+00:00",
- "tomtom_tiles_last": "2026-12-10T05:46:01+00:00",
+ "tomtom_tiles_last": "2026-12-10T06:01:02+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 844
   },
   "detour": {
-   "2026-12": 130
+   "2026-12": 131
   },
   "flow": {
    "2026-12": 4224
@@ -5314,7 +5314,7 @@
    "2026-12": 4961
   },
   "tiles": {
-   "2026-12": 31274
+   "2026-12": 31312
   }
  },
  "traffic_model_last": "2026-12-10T04:16:02+00:00",
