@@ -835,6 +835,21 @@
    "until": "2026-12-11T05:00:00-07:00",
    "why": "road construction"
   },
+  "roadClosures:CDOT-36857834208SB": {
+   "began": "2026-12-09T17:19:24-07:00",
+   "class": "roadClosures",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36857834208SB",
+   "lat": 39.85755,
+   "lon": -105.23324,
+   "mp_end": "",
+   "mp_start": 6.804749648867302,
+   "pos_bearing": "N",
+   "route": "CO 93",
+   "title": "CO 93 southbound: Road closed.",
+   "type": "critical",
+   "why": "safety concerns"
+  },
   "roadClosures:COSEG-591545": {
    "began": "2026-12-07T10:41:17.958000-07:00",
    "class": "roadClosures",
@@ -892,6 +907,21 @@
    "title": "US 160 in both directions: Traffic impacts.",
    "type": "routine"
   },
+  "roadReports:CDOT-36857834208SB": {
+   "began": "2026-12-09T17:19:24-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36857834208SB",
+   "lat": 39.85755,
+   "lon": -105.23324,
+   "mp_end": "",
+   "mp_start": 6.804749648867302,
+   "pos_bearing": "N",
+   "route": "CO 93",
+   "title": "CO 93 southbound: Road closed.",
+   "type": "critical",
+   "why": "safety concerns"
+  },
   "roadReports:CDOT-36857954697EB": {
    "began": "2026-12-09T17:28:18-07:00",
    "class": "roadReports",
@@ -905,6 +935,20 @@
    "route": "US 6",
    "title": "US 6 eastbound: Right shoulder closed.",
    "type": "routine"
+  },
+  "roadReports:CDOT-36857961632EB": {
+   "began": "2026-12-09T17:29:02-07:00",
+   "class": "roadReports",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36857961632EB",
+   "lat": 39.72519,
+   "lon": -105.01868,
+   "mp_end": "",
+   "mp_start": 284.18879742437866,
+   "pos_bearing": "E",
+   "route": "US 6",
+   "title": "US 6 eastbound: Two left lanes closed.",
+   "type": "urgent"
   },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
@@ -3440,7 +3484,7 @@
  },
  "goi70_last": "2026-12-09T21:46:02+00:00",
  "history_v": 7,
- "last_run": "2026-12-09T17:31:00-07:00",
+ "last_run": "2026-12-09T17:46:01-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4993,7 +5037,7 @@
   "afd_GJT": "4a45298e-9006-4681-a855-bca986b7a3b0",
   "afd_PUB": "4f3e1705-ae06-40be-9b63-25f295e3c8f3",
   "afd_checked": "2026-12-10T00:31:00+00:00",
-  "feed_steamboat": "2026-12-09T23:45:59+00:00",
+  "feed_steamboat": "2026-12-10T00:46:01+00:00",
   "snow_abasin": "2026-12-09T05:23:42-0700",
   "snow_steamboat": "2026-12-09T05:40:27-0700",
   "snow_winterpark": "2026-12-09T05:09:44-0700"
@@ -5084,7 +5128,7 @@
  },
  "snotel_last": {
   "abasin": "2026-12-09 16:00",
-  "aspen": "2026-12-09 15:00",
+  "aspen": "2026-12-09 16:00",
   "beavercreek": "2026-12-09 16:00",
   "breck": "2026-12-09 16:00",
   "cooper": "2026-12-09 16:00",
@@ -5092,14 +5136,14 @@
   "crestedbutte": "2026-12-09 16:00",
   "echo": "2026-12-09 16:00",
   "eldora": "2026-12-09 16:00",
-  "granby": "2026-12-09 15:00",
+  "granby": "2026-12-09 16:00",
   "keystone": "2026-12-09 16:00",
   "loveland": "2026-12-09 16:00",
-  "monarch": "2026-12-09 15:00",
+  "monarch": "2026-12-09 16:00",
   "powderhorn": "2026-12-09 16:00",
   "purgatory": "2026-12-09 16:00",
   "steamboat": "2026-12-09 16:00",
-  "sunlight": "2026-12-09 15:00",
+  "sunlight": "2026-12-09 16:00",
   "telluride": "2026-12-09 15:00",
   "vail": "2026-12-09 16:00",
   "winterpark": "2026-12-09 16:00",
@@ -5362,8 +5406,8 @@
  "tomtom_crowd_last": "2026-12-10T00:31:00+00:00",
  "tomtom_detour_last": "2026-12-09T11:45:59+00:00",
  "tomtom_flow_last": "2026-12-10T00:31:00+00:00",
- "tomtom_routing_last": "2026-12-10T00:31:00+00:00",
- "tomtom_tiles_last": "2026-12-10T00:31:00+00:00",
+ "tomtom_routing_last": "2026-12-10T00:46:01+00:00",
+ "tomtom_tiles_last": "2026-12-10T00:46:01+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 844
@@ -5375,10 +5419,10 @@
    "2026-12": 4160
   },
   "routing": {
-   "2026-12": 4820
+   "2026-12": 4825
   },
   "tiles": {
-   "2026-12": 30476
+   "2026-12": 30514
   }
  },
  "traffic_model_last": "2026-12-09T21:46:02+00:00",
