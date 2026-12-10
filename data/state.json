@@ -6,7 +6,7 @@
  "commute_events_last": "2026-12-10T04:31:02-07:00",
  "crowd_now": {
   "abasin": {
-   "at": "2026-12-10T14:16:07-07:00",
+   "at": "2026-12-10T14:31:03-07:00",
    "level": 1,
    "lifts": {
     "open": 3,
@@ -14,24 +14,24 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-10T14:16:07-07:00",
+     "at": "2026-12-10T14:31:03-07:00",
      "cams": 1,
      "counts": 3,
      "days": 13,
-     "latest": 26,
+     "latest": 21,
      "level": 2,
      "mode": "normal",
      "n": 26,
      "normal": 20,
-     "pct": 0.65
+     "pct": 0.64
     },
     "parking": {
-     "at": "2026-12-10T14:01:02-07:00",
+     "at": "2026-12-10T14:31:03-07:00",
      "level": 1,
      "word": "Empty"
     },
     "road": {
-     "at": "2026-12-10T14:01:02-07:00",
+     "at": "2026-12-10T14:31:03-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
@@ -44,7 +44,7 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-10T14:16:07-07:00",
+     "at": "2026-12-10T14:31:03-07:00",
      "avg": 0.2,
      "detail": "longest 0.2 min at Black Mtn Express; 2 lifts; Ikon Pass app",
      "level": 1
@@ -55,7 +55,7 @@
    ]
   },
   "copper": {
-   "at": "2026-12-10T14:16:07-07:00",
+   "at": "2026-12-10T14:31:03-07:00",
    "level": 1,
    "lifts": {
     "open": 11,
@@ -63,11 +63,11 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-10T14:16:07-07:00",
+     "at": "2026-12-10T14:31:03-07:00",
      "cams": 4,
      "counts": 3,
      "days": 13,
-     "latest": 25,
+     "latest": 40,
      "level": 1,
      "mode": "normal",
      "n": 25,
@@ -75,20 +75,20 @@
      "pct": 0.44
     },
     "road": {
-     "at": "2026-12-10T14:01:02-07:00",
+     "at": "2026-12-10T14:31:03-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
      "ratio": 1.0,
      "ref": {
-      "down": 0.01,
+      "down": 0.04,
       "name": "I-70 Frisco to Copper",
-      "up": 0.05
+      "up": 0.04
      },
      "weather": false
     },
     "waits": {
-     "at": "2026-12-10T14:16:07-07:00",
+     "at": "2026-12-10T14:31:03-07:00",
      "avg": 0.7,
      "detail": "longest 2.3 min at American Eagle; 4 lifts; Copper app",
      "level": 1
@@ -99,7 +99,7 @@
    ]
   },
   "eldora": {
-   "at": "2026-12-10T14:16:07-07:00",
+   "at": "2026-12-10T14:31:03-07:00",
    "level": 1,
    "lifts": {
     "open": 7,
@@ -107,7 +107,7 @@
    },
    "signals": {
     "waits": {
-     "at": "2026-12-10T14:16:07-07:00",
+     "at": "2026-12-10T14:31:03-07:00",
      "avg": 0.2,
      "detail": "longest 0.2 min at Alpenglow Lift; 1 lifts; Ikon Pass app",
      "level": 1
@@ -118,19 +118,19 @@
    ]
   },
   "winterpark": {
-   "at": "2026-12-10T14:16:07-07:00",
-   "level": 1,
+   "at": "2026-12-10T14:31:03-07:00",
+   "level": 2,
    "lifts": {
     "open": 8,
     "total": 22
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-10T14:16:07-07:00",
+     "at": "2026-12-10T14:31:03-07:00",
      "cams": 2,
      "counts": 3,
      "days": 12,
-     "latest": 14,
+     "latest": 27,
      "level": 2,
      "mode": "normal",
      "n": 16,
@@ -138,11 +138,11 @@
      "pct": 0.72
     },
     "road": {
-     "at": "2026-12-10T14:01:02-07:00",
-     "corrected": 1.0,
-     "level": 1,
+     "at": "2026-12-10T14:31:03-07:00",
+     "corrected": 1.2,
+     "level": 2,
      "live": true,
-     "ratio": 1.0,
+     "ratio": 1.2,
      "ref": {
       "down": 0.0,
       "name": "Berthoud Pass",
@@ -151,20 +151,21 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-10T14:16:07-07:00",
-     "avg": 0.7,
-     "detail": "longest 1.7 min at The Gondola; 4 lifts; Ikon Pass app",
+     "at": "2026-12-10T14:31:03-07:00",
+     "avg": 0.6,
+     "detail": "longest 1.8 min at The Gondola; 4 lifts; Ikon Pass app",
      "level": 1
     }
    },
    "why": [
-    "lift waits"
+    "lift waits",
+    "8 of 22 lifts"
    ]
   }
  },
  "err_seen": {
   "crowd|HTTP Error 400": {
-   "n": 1,
+   "n": 2,
    "t": "2026-12-10T20:31:12+00:00"
   },
   "other_cam|cannot identify image file <_io.BytesIO ": {
@@ -3294,7 +3295,7 @@
  },
  "goi70_last": "2026-12-10T20:01:02+00:00",
  "history_v": 7,
- "last_run": "2026-12-10T14:16:07-07:00",
+ "last_run": "2026-12-10T14:31:03-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -3374,7 +3375,7 @@
  "lifts_now": {
   "abasin": {
    "app": "Ikon Pass app",
-   "at": "2026-12-10T14:16:07-07:00",
+   "at": "2026-12-10T14:31:03-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3463,7 +3464,7 @@
   },
   "copper": {
    "app": "Copper app",
-   "at": "2026-12-10T14:16:07-07:00",
+   "at": "2026-12-10T14:31:03-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3618,7 +3619,7 @@
      "sched": "",
      "state": "open",
      "text": "2-5 min wait",
-     "wait": 2.2666666666666666,
+     "wait": 2.3333333333333335,
      "wind": false
     },
     {
@@ -3737,14 +3738,14 @@
      "sched": "",
      "state": "open",
      "text": "0-2 min wait",
-     "wait": 0.23333333333333334,
+     "wait": 0.16666666666666666,
      "wind": false
     }
    ]
   },
   "eldora": {
    "app": "Ikon Pass app",
-   "at": "2026-12-10T14:16:07-07:00",
+   "at": "2026-12-10T14:31:03-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3866,7 +3867,7 @@
   },
   "winterpark": {
    "app": "Ikon Pass app",
-   "at": "2026-12-10T14:16:07-07:00",
+   "at": "2026-12-10T14:31:03-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3924,7 +3925,7 @@
      "sched": "",
      "state": "open",
      "text": "0-2 min wait",
-     "wait": 0.5666666666666667,
+     "wait": 0.2833333333333333,
      "wind": false
     },
     {
@@ -3948,7 +3949,7 @@
      "sched": "",
      "state": "open",
      "text": "0-2 min wait",
-     "wait": 1.7333333333333334,
+     "wait": 1.8333333333333333,
      "wind": false
     },
     {
@@ -4789,50 +4790,50 @@
  "other_cams": {
   "hash": {
    "beavercreek:finish_area": "281181ed988ed273f609e36f8404ac99",
-   "beavercreek:spruce_saddle": "cec8aa4f9fe514cc7a38c2cd71c183ac",
-   "beavercreek:village": "1c04fc5e28f2aec2a85b01198ea172e3",
+   "beavercreek:spruce_saddle": "58631d19306d3eeb8d86a80db8a821a2",
+   "beavercreek:village": "7e05c31f5aa0668cc384db4608ae5792",
    "breckenridge:peak8_base": "de688b4d9d643293827d2fb485e0e636",
-   "crestedbutte:base": "42d01612b50957dd097715506713ab3a",
-   "crestedbutte:paradise": "23d1148a01be9972d861702235e00f78",
-   "keystone:dercum": "9f1315d00975e6cd08081e9739ec2fa5",
-   "keystone:river_run": "0e7715b9b8bb1876753fa7d1581a4296",
-   "loveland:basin_deck": "f1aa7888555739b0f1b24515cf96cb61",
-   "loveland:chets": "ce07cfb4bf45b2de41a223d903e5a633",
-   "loveland:valley_deck": "6063a949829b8c20b5cec38c606b7d5f",
-   "monarch:garfield": "b67a32091e31c5a18a2d7a2d8fb47800",
-   "monarch:sundeck": "70128ea6a8bb65aeed79df1a4cb0086e",
-   "purgatory:paradise": "0676f049b514537582fab2ca5d1bbb39",
-   "purgatory:plaza": "57c498ec1680d42a917e10cfff1f081f",
-   "steamboat:base": "70dff44538ad262287c6594cf9eab3c1",
-   "steamboat:gondola_square": "b7ec62a1ae1ee2264484119104d01703",
-   "telluride:plaza": "3b7ba501b6aad09423b81fc72a6c60bd"
+   "crestedbutte:base": "cb74427a7557effbad19ee822c7fe5b3",
+   "crestedbutte:paradise": "bedf0bd0450b73b5248fb2354a812657",
+   "keystone:dercum": "4b9cb0cfc5b0d3dddcfcbf5ecd8e5584",
+   "keystone:river_run": "cd8975ad6a6bab970cc876b42c23fdda",
+   "loveland:basin_deck": "31dd298586c7891988b52c298870e5ad",
+   "loveland:chets": "de32f333a2e8d1def61b86f76749d840",
+   "loveland:valley_deck": "ed7d7c7d3b92d8d75cd117e44049d7a1",
+   "monarch:garfield": "8f696b35e2220f14cacd46dcc139d204",
+   "monarch:sundeck": "ca311fdc189b5d9809ae109ba7cebafb",
+   "purgatory:paradise": "dd2f44941007463277170c782e21578f",
+   "purgatory:plaza": "f075986d718ddb1036eb27318101f77f",
+   "steamboat:base": "d0742af44dc4ecbd03f1bd8a4c523fa2",
+   "steamboat:gondola_square": "c04d4d6fd472cc8e25f58fa50eae54a8",
+   "telluride:plaza": "66ccd913b449f17863939da07fdb05ad"
   },
   "last": {
-   "beavercreek:finish_area": "2026-12-10T21:16:07+00:00",
-   "beavercreek:spruce_saddle": "2026-12-10T21:16:07+00:00",
-   "beavercreek:village": "2026-12-10T21:16:07+00:00",
+   "beavercreek:finish_area": "2026-12-10T21:31:03+00:00",
+   "beavercreek:spruce_saddle": "2026-12-10T21:31:03+00:00",
+   "beavercreek:village": "2026-12-10T21:31:03+00:00",
    "breck:peak7": "2026-12-05T18:45:59+00:00",
    "breck:peak9": "2026-12-05T18:45:59+00:00",
    "breck:peak9b": "2026-12-05T18:45:59+00:00",
-   "breckenridge:peak8_base": "2026-12-10T21:16:07+00:00",
-   "crestedbutte:base": "2026-12-10T21:16:07+00:00",
-   "crestedbutte:paradise": "2026-12-10T21:16:07+00:00",
+   "breckenridge:peak8_base": "2026-12-10T21:31:03+00:00",
+   "crestedbutte:base": "2026-12-10T21:31:03+00:00",
+   "crestedbutte:paradise": "2026-12-10T21:31:03+00:00",
    "crestedbutte:umbrella_bar": "2026-12-05T18:45:59+00:00",
    "echo:youtube": "2026-12-05T18:45:59+00:00",
-   "keystone:dercum": "2026-12-10T21:16:07+00:00",
+   "keystone:dercum": "2026-12-10T21:31:03+00:00",
    "keystone:lakeside": "2026-12-05T18:45:59+00:00",
-   "keystone:river_run": "2026-12-10T21:16:07+00:00",
-   "loveland:basin_deck": "2026-12-10T21:16:07+00:00",
-   "loveland:chets": "2026-12-10T21:16:07+00:00",
+   "keystone:river_run": "2026-12-10T21:31:03+00:00",
+   "loveland:basin_deck": "2026-12-10T21:31:03+00:00",
+   "loveland:chets": "2026-12-10T21:31:03+00:00",
    "loveland:lift9": "2026-12-05T18:45:59+00:00",
-   "loveland:valley_deck": "2026-12-10T21:16:07+00:00",
-   "monarch:garfield": "2026-12-10T21:16:07+00:00",
-   "monarch:sundeck": "2026-12-10T21:16:07+00:00",
-   "purgatory:paradise": "2026-12-10T21:16:07+00:00",
-   "purgatory:plaza": "2026-12-10T21:16:07+00:00",
-   "steamboat:base": "2026-12-10T21:16:07+00:00",
-   "steamboat:gondola_square": "2026-12-10T21:16:07+00:00",
-   "telluride:plaza": "2026-12-10T21:16:07+00:00",
+   "loveland:valley_deck": "2026-12-10T21:31:03+00:00",
+   "monarch:garfield": "2026-12-10T21:31:03+00:00",
+   "monarch:sundeck": "2026-12-10T21:31:03+00:00",
+   "purgatory:paradise": "2026-12-10T21:31:03+00:00",
+   "purgatory:plaza": "2026-12-10T21:31:03+00:00",
+   "steamboat:base": "2026-12-10T21:31:03+00:00",
+   "steamboat:gondola_square": "2026-12-10T21:31:03+00:00",
+   "telluride:plaza": "2026-12-10T21:31:03+00:00",
    "telluride:village": "2026-12-05T18:45:59+00:00",
    "vail:eagles_nest": "2026-12-05T18:45:59+00:00"
   },
@@ -4847,13 +4848,13 @@
   "afd_GJT": "c66c6f2e-88cd-42be-b53d-7a40bde64fa3",
   "afd_PUB": "3db1b248-ff20-4e1f-a519-8af2e3918f68",
   "afd_checked": "2026-12-10T20:31:12+00:00",
-  "feed_steamboat": "2026-12-10T21:16:07+00:00",
+  "feed_steamboat": "2026-12-10T21:31:03+00:00",
   "snow_abasin": "2026-12-10T06:56:05-0700",
   "snow_steamboat": "2026-12-10T05:37:02-0700",
   "snow_winterpark": "2026-12-10T05:11:41-0700"
  },
  "outlook_last": "2026-12-10T19:46:04+00:00",
- "parking_last": "2026-12-10T14:01:02-07:00",
+ "parking_last": "2026-12-10T14:31:03-07:00",
  "road_conditions": {
   "100": "3 - dry",
   "101": "3 - dry",
@@ -4939,25 +4940,25 @@
  "snotel_last": {
   "abasin": "2026-12-10 13:00",
   "aspen": "2026-12-10 12:00",
-  "beavercreek": "2026-12-10 12:00",
-  "breck": "2026-12-10 12:00",
-  "cooper": "2026-12-10 12:00",
-  "copper": "2026-12-10 12:00",
-  "crestedbutte": "2026-12-10 12:00",
-  "echo": "2026-12-10 12:00",
-  "eldora": "2026-12-10 12:00",
+  "beavercreek": "2026-12-10 13:00",
+  "breck": "2026-12-10 13:00",
+  "cooper": "2026-12-10 13:00",
+  "copper": "2026-12-10 13:00",
+  "crestedbutte": "2026-12-10 13:00",
+  "echo": "2026-12-10 13:00",
+  "eldora": "2026-12-10 13:00",
   "granby": "2026-12-10 12:00",
   "keystone": "2026-12-10 13:00",
-  "loveland": "2026-12-10 12:00",
+  "loveland": "2026-12-10 13:00",
   "monarch": "2026-12-10 12:00",
-  "powderhorn": "2026-12-10 12:00",
-  "purgatory": "2026-12-10 12:00",
+  "powderhorn": "2026-12-10 13:00",
+  "purgatory": "2026-12-10 13:00",
   "steamboat": "2026-12-10 13:00",
   "sunlight": "2026-12-10 12:00",
   "telluride": "2026-12-10 12:00",
-  "vail": "2026-12-10 12:00",
-  "winterpark": "2026-12-10 12:00",
-  "wolfcreek": "2026-12-10 12:00"
+  "vail": "2026-12-10 13:00",
+  "winterpark": "2026-12-10 13:00",
+  "wolfcreek": "2026-12-10 13:00"
  },
  "speed_geo": [
   "I70E024",
@@ -5213,26 +5214,26 @@
   "I70W083",
   "I70W088"
  ],
- "tomtom_crowd_last": "2026-12-10T21:01:02+00:00",
+ "tomtom_crowd_last": "2026-12-10T21:31:03+00:00",
  "tomtom_detour_last": "2026-12-10T11:46:03+00:00",
- "tomtom_flow_last": "2026-12-10T21:01:02+00:00",
- "tomtom_routing_last": "2026-12-10T21:16:07+00:00",
- "tomtom_tiles_last": "2026-12-10T21:16:07+00:00",
+ "tomtom_flow_last": "2026-12-10T21:31:03+00:00",
+ "tomtom_routing_last": "2026-12-10T21:31:03+00:00",
+ "tomtom_tiles_last": "2026-12-10T21:31:03+00:00",
  "tomtom_use": {
   "crowd": {
-   "2026-12": 912
+   "2026-12": 916
   },
   "detour": {
    "2026-12": 154
   },
   "flow": {
-   "2026-12": 4528
+   "2026-12": 4544
   },
   "routing": {
-   "2026-12": 5284
+   "2026-12": 5296
   },
   "tiles": {
-   "2026-12": 33630
+   "2026-12": 33668
   }
  },
  "traffic_model_last": "2026-12-10T20:01:02+00:00",
