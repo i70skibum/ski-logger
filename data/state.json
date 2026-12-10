@@ -879,34 +879,6 @@
    "title": "US 160 in both directions: Traffic impacts.",
    "type": "routine"
   },
-  "roadReports:CDOT-36851071047EB": {
-   "began": "2026-12-09T08:51:19-07:00",
-   "class": "roadReports",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36851071047EB",
-   "lat": 39.42207,
-   "lon": -106.32059,
-   "mp_end": 169.0216103257752,
-   "mp_start": 161.03735423900764,
-   "pos_bearing": "E",
-   "route": "US 24",
-   "title": "US 24 eastbound: Roadway reopened to traffic.",
-   "type": "urgent"
-  },
-  "roadReports:CDOT-36855344861BOTH": {
-   "began": "2026-12-09T14:12:50-07:00",
-   "class": "roadReports",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36855344861BOTH",
-   "lat": 39.55805,
-   "lon": -106.40106,
-   "mp_end": 153.99239322653926,
-   "mp_start": 148.02879946520554,
-   "pos_bearing": "E",
-   "route": "US 24",
-   "title": "US 24 in both directions: Roadway reopened to traffic.",
-   "type": "urgent"
-  },
   "roadReports:CDOT-36857834208SB": {
    "began": "2026-12-09T17:19:24-07:00",
    "class": "roadReports",
@@ -922,18 +894,18 @@
    "type": "critical",
    "why": "safety concerns"
   },
-  "roadReports:CDOT-36857961632EB": {
-   "began": "2026-12-09T17:29:02-07:00",
+  "roadReports:CDOT-36858942394EB": {
+   "began": "2026-12-09T18:42:13-07:00",
    "class": "roadReports",
    "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36857961632EB",
-   "lat": 39.72519,
-   "lon": -105.01868,
+   "id": "CDOT-36858942394EB",
+   "lat": 39.78353,
+   "lon": -105.03123,
    "mp_end": "",
-   "mp_start": 284.18879742437866,
+   "mp_start": 271.74751560816657,
    "pos_bearing": "E",
-   "route": "US 6",
-   "title": "US 6 eastbound: Two left lanes closed.",
+   "route": "I-70",
+   "title": "I-70 eastbound: Two center lanes closed.",
    "type": "urgent"
   },
   "roadWork:CDOT-35509814419BOTH": {
@@ -1060,48 +1032,6 @@
    "pos_bearing": "E",
    "route": "US 160",
    "title": "US 160 eastbound: Right lane closed.",
-   "type": "routine"
-  },
-  "roadWork:CDOT-36696042763BOTH": {
-   "began": "2026-12-09T07:00:00-07:00",
-   "class": "roadWork",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36696042763BOTH",
-   "lat": 39.65383,
-   "lon": -106.96491,
-   "mp_end": 147.00513338165797,
-   "mp_start": 138.998142632835,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 in both directions: Right lane closed.",
-   "type": "routine"
-  },
-  "roadWork:CDOT-36697595364EB": {
-   "began": "2026-12-09T09:00:00-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36697595364EB",
-   "lat": 39.65631,
-   "lon": -106.8331,
-   "mp_end": 147.57783429632516,
-   "mp_start": 146.26590481961975,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Right shoulder closed.",
-   "type": "routine"
-  },
-  "roadWork:CDOT-36700878998EB": {
-   "began": "2026-12-09T07:00:00-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36700878998EB",
-   "lat": 37.20784,
-   "lon": -107.24465,
-   "mp_end": 128.2592208482731,
-   "mp_start": 128.0088362858972,
-   "pos_bearing": "E",
-   "route": "US 160",
-   "title": "US 160 eastbound: Road construction.",
    "type": "routine"
   },
   "roadWork:CDOT-36706297363WB": {
@@ -1466,20 +1396,6 @@
    "pos_bearing": "E",
    "route": "US 160",
    "title": "US 160 in both directions: Right lane closed.",
-   "type": "routine"
-  },
-  "roadWork:CDOT-36756509712EB": {
-   "began": "2026-12-09T07:00:00-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36756509712EB",
-   "lat": 37.55585,
-   "lon": -106.77528,
-   "mp_end": 175.40148791931998,
-   "mp_start": 174.80467367348035,
-   "pos_bearing": "E",
-   "route": "US 160",
-   "title": "US 160 eastbound: Road construction.",
    "type": "routine"
   },
   "roadWork:CDOT-36756509727EB": {
@@ -2074,20 +1990,6 @@
    "title": "US 160 eastbound: Road construction.",
    "type": "routine"
   },
-  "roadWork:CDOT-36840041457EB": {
-   "began": "2026-12-09T07:00:00-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36840041457EB",
-   "lat": 37.55651,
-   "lon": -106.77448,
-   "mp_end": 175.50549517178536,
-   "mp_start": 174.9149556930168,
-   "pos_bearing": "E",
-   "route": "US 160",
-   "title": "US 160 eastbound: Road construction.",
-   "type": "routine"
-  },
   "roadWork:CDOT-36840041472EB": {
    "began": "2026-12-10T07:00:00-07:00",
    "class": "roadWork",
@@ -2198,34 +2100,6 @@
    "pos_bearing": "E",
    "route": "US 50",
    "title": "US 50 westbound: Road construction.",
-   "type": "routine"
-  },
-  "roadWork:CDOT-36847512832WB": {
-   "began": "2026-12-09T04:22:29-07:00",
-   "class": "roadWork",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36847512832WB",
-   "lat": 39.60988,
-   "lon": -107.14868,
-   "mp_end": 127.01095866250235,
-   "mp_start": 128.02218801342104,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Right lane closed.",
-   "type": "routine"
-  },
-  "roadWork:CDOT-36849201126EB": {
-   "began": "2026-12-09T06:29:50-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36849201126EB",
-   "lat": 39.57637,
-   "lon": -107.21008,
-   "mp_end": 124.82915484711413,
-   "mp_start": 124.00000047107157,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Right lane closed.",
    "type": "routine"
   },
   "roadWork:CDOT-36849254128WB": {
@@ -3470,7 +3344,7 @@
  },
  "goi70_last": "2026-12-10T01:01:01+00:00",
  "history_v": 7,
- "last_run": "2026-12-09T18:46:02-07:00",
+ "last_run": "2026-12-09T19:01:03-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -5130,7 +5004,7 @@
   "purgatory": "2026-12-09 17:00",
   "steamboat": "2026-12-09 17:00",
   "sunlight": "2026-12-09 17:00",
-  "telluride": "2026-12-09 16:00",
+  "telluride": "2026-12-09 17:00",
   "vail": "2026-12-09 17:00",
   "winterpark": "2026-12-09 17:00",
   "wolfcreek": "2026-12-09 17:00"
@@ -5391,9 +5265,9 @@
  ],
  "tomtom_crowd_last": "2026-12-10T00:31:00+00:00",
  "tomtom_detour_last": "2026-12-09T11:45:59+00:00",
- "tomtom_flow_last": "2026-12-10T01:31:02+00:00",
- "tomtom_routing_last": "2026-12-10T01:46:02+00:00",
- "tomtom_tiles_last": "2026-12-10T01:46:02+00:00",
+ "tomtom_flow_last": "2026-12-10T02:01:03+00:00",
+ "tomtom_routing_last": "2026-12-10T02:01:03+00:00",
+ "tomtom_tiles_last": "2026-12-10T02:01:03+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 844
@@ -5402,13 +5276,13 @@
    "2026-12": 122
   },
   "flow": {
-   "2026-12": 4192
+   "2026-12": 4208
   },
   "routing": {
-   "2026-12": 4859
+   "2026-12": 4871
   },
   "tiles": {
-   "2026-12": 30666
+   "2026-12": 30704
   }
  },
  "traffic_model_last": "2026-12-10T01:01:01+00:00",

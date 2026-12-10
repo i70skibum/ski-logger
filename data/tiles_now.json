@@ -1,10 +1,10 @@
 {
- "at": "2026-12-09T18:46:02-07:00",
+ "at": "2026-12-09T19:01:03-07:00",
  "tiles": "38/38",
  "stretches": {
   "coors>i25i70|W": {
    "covered": 0.792,
-   "delay_min": 0.91,
+   "delay_min": 0.41,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
@@ -40,13 +40,13 @@
   },
   "i25i70>x261|E": {
    "covered": 1.0,
-   "delay_min": 0.53,
+   "delay_min": 0.0,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "coors>i25i70|E": {
-   "covered": 0.74,
-   "delay_min": 0.69,
+   "covered": 0.76,
+   "delay_min": 0.66,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
@@ -76,13 +76,13 @@
   },
   "empire>winterpark|W": {
    "covered": 0.97,
-   "delay_min": 0.02,
-   "slow_km": 0.0,
+   "delay_min": 4.1,
+   "slow_km": 0.39,
    "closed_km": 0.0
   },
   "empire>winterpark|E": {
    "covered": 0.97,
-   "delay_min": 10.6,
+   "delay_min": 5.97,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
@@ -94,26 +94,26 @@
   },
   "silverthorne>keystone|E": {
    "covered": 0.814,
-   "delay_min": 0.47,
+   "delay_min": 0.39,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "coors>i25|W": {
    "covered": 0.936,
-   "delay_min": 2.04,
-   "slow_km": 0.72,
+   "delay_min": 1.55,
+   "slow_km": 0.52,
    "closed_km": 0.0
   },
   "i25>us6|W": {
    "covered": 1.0,
-   "delay_min": 0.09,
-   "slow_km": 0.1,
+   "delay_min": 0.0,
+   "slow_km": 0.0,
    "closed_km": 0.0
   },
   "us6>golden|W": {
    "covered": 1.0,
-   "delay_min": 0.31,
-   "slow_km": 0.17,
+   "delay_min": 0.0,
+   "slow_km": 0.0,
    "closed_km": 0.0
   },
   "us6>golden|E": {
@@ -124,19 +124,19 @@
   },
   "i25>us6|E": {
    "covered": 0.999,
-   "delay_min": 0.17,
+   "delay_min": 0.01,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "coors>i25|E": {
    "covered": 0.924,
-   "delay_min": 3.43,
-   "slow_km": 0.83,
+   "delay_min": 2.97,
+   "slow_km": 0.87,
    "closed_km": 0.0
   },
   "i25i70>boulder|W": {
    "covered": 1.0,
-   "delay_min": 0.23,
+   "delay_min": 0.19,
    "slow_km": 0.3,
    "closed_km": 0.0
   },
@@ -159,27 +159,27 @@
    "closed_km": 0.0
   },
   "boulder>nederland|E": {
-   "covered": 0.993,
-   "delay_min": 0.0,
+   "covered": 0.994,
+   "delay_min": 0.06,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "i25i70>boulder|E": {
    "covered": 1.0,
-   "delay_min": 1.75,
-   "slow_km": 2.76,
+   "delay_min": 0.53,
+   "slow_km": 0.0,
    "closed_km": 0.0
   },
   "golden>coal|W": {
    "covered": 0.937,
-   "delay_min": 0.36,
+   "delay_min": 0.44,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "coal>nederland|W": {
    "covered": 0.929,
-   "delay_min": 1.23,
-   "slow_km": 0.36,
+   "delay_min": 0.14,
+   "slow_km": 0.0,
    "closed_km": 0.0
   },
   "coal>nederland|E": {
@@ -189,9 +189,15 @@
    "closed_km": 0.0
   },
   "golden>coal|E": {
-   "covered": 0.931,
-   "delay_min": 0.16,
+   "covered": 0.936,
+   "delay_min": 0.0,
    "slow_km": 0.0,
+   "closed_km": 0.0
+  },
+  "coors>golden|E": {
+   "covered": 0.981,
+   "delay_min": 2.19,
+   "slow_km": 1.06,
    "closed_km": 0.0
   },
   "golden>blackhawk|W": {
@@ -212,10 +218,10 @@
    "slow_km": 0.0,
    "closed_km": 0.0
   },
-  "golden>blackhawk|E": {
-   "covered": 0.915,
-   "delay_min": 0.0,
-   "slow_km": 0.0,
+  "coors>blackhawk|E": {
+   "covered": 0.764,
+   "delay_min": 1.41,
+   "slow_km": 0.52,
    "closed_km": 0.0
   }
  }
