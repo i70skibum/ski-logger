@@ -6,7 +6,7 @@
  "commute_events_last": "2026-12-10T04:31:02-07:00",
  "crowd_now": {
   "abasin": {
-   "at": "2026-12-10T13:46:02-07:00",
+   "at": "2026-12-10T14:01:02-07:00",
    "level": 1,
    "lifts": {
     "open": 3,
@@ -14,11 +14,11 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-10T13:46:02-07:00",
+     "at": "2026-12-10T14:01:02-07:00",
      "cams": 1,
      "counts": 3,
      "days": 13,
-     "latest": 23,
+     "latest": 34,
      "level": 2,
      "mode": "normal",
      "n": 23,
@@ -26,12 +26,12 @@
      "pct": 0.56
     },
     "parking": {
-     "at": "2026-12-10T13:31:12-07:00",
+     "at": "2026-12-10T14:01:02-07:00",
      "level": 1,
      "word": "Empty"
     },
     "road": {
-     "at": "2026-12-10T13:31:12-07:00",
+     "at": "2026-12-10T14:01:02-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
@@ -44,9 +44,9 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-10T13:46:02-07:00",
-     "avg": 0.3,
-     "detail": "longest 0.3 min at Black Mtn Express; 2 lifts; Ikon Pass app",
+     "at": "2026-12-10T14:01:02-07:00",
+     "avg": 0.2,
+     "detail": "longest 0.2 min at Black Mtn Express; 2 lifts; Ikon Pass app",
      "level": 1
     }
    },
@@ -55,7 +55,7 @@
    ]
   },
   "copper": {
-   "at": "2026-12-10T13:46:02-07:00",
+   "at": "2026-12-10T14:01:02-07:00",
    "level": 1,
    "lifts": {
     "open": 11,
@@ -63,11 +63,11 @@
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-10T13:46:02-07:00",
+     "at": "2026-12-10T14:01:02-07:00",
      "cams": 4,
      "counts": 3,
      "days": 13,
-     "latest": 26,
+     "latest": 22,
      "level": 1,
      "mode": "normal",
      "n": 25,
@@ -75,7 +75,7 @@
      "pct": 0.44
     },
     "road": {
-     "at": "2026-12-10T13:31:12-07:00",
+     "at": "2026-12-10T14:01:02-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
@@ -88,9 +88,9 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-10T13:46:02-07:00",
-     "avg": 0.9,
-     "detail": "longest 3.1 min at American Eagle; 4 lifts; Copper app",
+     "at": "2026-12-10T14:01:02-07:00",
+     "avg": 0.8,
+     "detail": "longest 2.9 min at American Eagle; 4 lifts; Copper app",
      "level": 1
     }
    },
@@ -99,7 +99,7 @@
    ]
   },
   "eldora": {
-   "at": "2026-12-10T13:46:02-07:00",
+   "at": "2026-12-10T14:01:02-07:00",
    "level": 1,
    "lifts": {
     "open": 7,
@@ -107,7 +107,7 @@
    },
    "signals": {
     "waits": {
-     "at": "2026-12-10T13:46:02-07:00",
+     "at": "2026-12-10T14:01:02-07:00",
      "avg": 0.2,
      "detail": "longest 0.2 min at Alpenglow Lift; 1 lifts; Ikon Pass app",
      "level": 1
@@ -118,27 +118,27 @@
    ]
   },
   "winterpark": {
-   "at": "2026-12-10T13:46:02-07:00",
-   "level": 2,
+   "at": "2026-12-10T14:01:02-07:00",
+   "level": 1,
    "lifts": {
     "open": 8,
     "total": 22
    },
    "signals": {
     "cameras": {
-     "at": "2026-12-10T13:46:02-07:00",
+     "at": "2026-12-10T14:01:02-07:00",
      "cams": 2,
      "counts": 3,
      "days": 12,
-     "latest": 30,
-     "level": 3,
+     "latest": 16,
+     "level": 2,
      "mode": "normal",
-     "n": 23,
+     "n": 16,
      "normal": 11,
-     "pct": 0.86
+     "pct": 0.72
     },
     "road": {
-     "at": "2026-12-10T13:31:12-07:00",
+     "at": "2026-12-10T14:01:02-07:00",
      "corrected": 1.0,
      "level": 1,
      "live": true,
@@ -151,21 +151,20 @@
      "weather": false
     },
     "waits": {
-     "at": "2026-12-10T13:46:02-07:00",
-     "avg": 0.6,
-     "detail": "longest 1.7 min at The Gondola; 4 lifts; Ikon Pass app",
+     "at": "2026-12-10T14:01:02-07:00",
+     "avg": 0.5,
+     "detail": "longest 1.7 min at The Gondola; 5 lifts; Ikon Pass app",
      "level": 1
     }
    },
    "why": [
-    "lift waits",
-    "8 of 22 lifts"
+    "lift waits"
    ]
   }
  },
  "err_seen": {
   "crowd|HTTP Error 400": {
-   "n": 0,
+   "n": 1,
    "t": "2026-12-10T20:31:12+00:00"
   },
   "other_cam|cannot identify image file <_io.BytesIO ": {
@@ -424,6 +423,334 @@
    "title": "I-70 eastbound: Road closed.",
    "type": "critical",
    "until": "2026-12-11T05:00:00-07:00",
+   "why": "road construction"
+  },
+  "roadClosures:CDOT-36874202306WB": {
+   "began": "2026-12-13T21:00:00-07:00",
+   "class": "roadClosures",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36874202306WB",
+   "lat": 38.28881,
+   "line": [
+    [
+     38.2868,
+     -104.59713
+    ],
+    [
+     38.28709,
+     -104.59855
+    ],
+    [
+     38.28761,
+     -104.60116
+    ],
+    [
+     38.28773,
+     -104.60179
+    ],
+    [
+     38.28782,
+     -104.60241
+    ],
+    [
+     38.28788,
+     -104.60319
+    ],
+    [
+     38.28789,
+     -104.60378
+    ],
+    [
+     38.28786,
+     -104.60626
+    ],
+    [
+     38.28786,
+     -104.60722
+    ],
+    [
+     38.28787,
+     -104.60736
+    ],
+    [
+     38.28792,
+     -104.60749
+    ],
+    [
+     38.28799,
+     -104.6076
+    ],
+    [
+     38.28815,
+     -104.60773
+    ],
+    [
+     38.28836,
+     -104.60775
+    ],
+    [
+     38.28843,
+     -104.60772
+    ],
+    [
+     38.28843,
+     -104.60772
+    ]
+   ],
+   "lon": -104.60767,
+   "mp_end": 316.54595487999876,
+   "mp_start": 315.8390548235719,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50 westbound: Road closed.",
+   "type": "critical",
+   "until": "2026-12-14T06:00:00-07:00",
+   "why": "road construction"
+  },
+  "roadClosures:CDOT-36874202330WB": {
+   "began": "2026-12-14T21:00:00-07:00",
+   "class": "roadClosures",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36874202330WB",
+   "lat": 38.28881,
+   "line": [
+    [
+     38.2868,
+     -104.59713
+    ],
+    [
+     38.28709,
+     -104.59855
+    ],
+    [
+     38.28761,
+     -104.60116
+    ],
+    [
+     38.28773,
+     -104.60179
+    ],
+    [
+     38.28782,
+     -104.60241
+    ],
+    [
+     38.28788,
+     -104.60319
+    ],
+    [
+     38.28789,
+     -104.60378
+    ],
+    [
+     38.28786,
+     -104.60626
+    ],
+    [
+     38.28786,
+     -104.60722
+    ],
+    [
+     38.28787,
+     -104.60736
+    ],
+    [
+     38.28792,
+     -104.60749
+    ],
+    [
+     38.28799,
+     -104.6076
+    ],
+    [
+     38.28815,
+     -104.60773
+    ],
+    [
+     38.28836,
+     -104.60775
+    ],
+    [
+     38.28843,
+     -104.60772
+    ],
+    [
+     38.28843,
+     -104.60772
+    ]
+   ],
+   "lon": -104.60767,
+   "mp_end": 316.54595487999876,
+   "mp_start": 315.8390548235719,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50 westbound: Road closed.",
+   "type": "critical",
+   "until": "2026-12-15T06:00:00-07:00",
+   "why": "road construction"
+  },
+  "roadClosures:CDOT-36874202347WB": {
+   "began": "2026-12-15T21:00:00-07:00",
+   "class": "roadClosures",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36874202347WB",
+   "lat": 38.28881,
+   "line": [
+    [
+     38.2868,
+     -104.59713
+    ],
+    [
+     38.28709,
+     -104.59855
+    ],
+    [
+     38.28761,
+     -104.60116
+    ],
+    [
+     38.28773,
+     -104.60179
+    ],
+    [
+     38.28782,
+     -104.60241
+    ],
+    [
+     38.28788,
+     -104.60319
+    ],
+    [
+     38.28789,
+     -104.60378
+    ],
+    [
+     38.28786,
+     -104.60626
+    ],
+    [
+     38.28786,
+     -104.60722
+    ],
+    [
+     38.28787,
+     -104.60736
+    ],
+    [
+     38.28792,
+     -104.60749
+    ],
+    [
+     38.28799,
+     -104.6076
+    ],
+    [
+     38.28815,
+     -104.60773
+    ],
+    [
+     38.28836,
+     -104.60775
+    ],
+    [
+     38.28843,
+     -104.60772
+    ],
+    [
+     38.28843,
+     -104.60772
+    ]
+   ],
+   "lon": -104.60767,
+   "mp_end": 316.54595487999876,
+   "mp_start": 315.8390548235719,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50 westbound: Road closed.",
+   "type": "critical",
+   "until": "2026-12-16T06:00:00-07:00",
+   "why": "road construction"
+  },
+  "roadClosures:CDOT-36874202364WB": {
+   "began": "2026-12-16T21:00:00-07:00",
+   "class": "roadClosures",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36874202364WB",
+   "lat": 38.28881,
+   "line": [
+    [
+     38.2868,
+     -104.59713
+    ],
+    [
+     38.28709,
+     -104.59855
+    ],
+    [
+     38.28761,
+     -104.60116
+    ],
+    [
+     38.28773,
+     -104.60179
+    ],
+    [
+     38.28782,
+     -104.60241
+    ],
+    [
+     38.28788,
+     -104.60319
+    ],
+    [
+     38.28789,
+     -104.60378
+    ],
+    [
+     38.28786,
+     -104.60626
+    ],
+    [
+     38.28786,
+     -104.60722
+    ],
+    [
+     38.28787,
+     -104.60736
+    ],
+    [
+     38.28792,
+     -104.60749
+    ],
+    [
+     38.28799,
+     -104.6076
+    ],
+    [
+     38.28815,
+     -104.60773
+    ],
+    [
+     38.28836,
+     -104.60775
+    ],
+    [
+     38.28843,
+     -104.60772
+    ],
+    [
+     38.28843,
+     -104.60772
+    ]
+   ],
+   "lon": -104.60767,
+   "mp_end": 316.54595487999876,
+   "mp_start": 315.8390548235719,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50 westbound: Road closed.",
+   "type": "critical",
+   "until": "2026-12-17T06:00:00-07:00",
    "why": "road construction"
   },
   "roadClosures:COSEG-591545": {
@@ -2445,6 +2772,140 @@
    "title": "US 160 in both directions: Right lane closed.",
    "type": "routine"
   },
+  "roadWork:CDOT-36874202306WB": {
+   "began": "2026-12-13T21:00:00-07:00",
+   "class": "roadWork",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36874202306WB",
+   "lat": 38.28881,
+   "lon": -104.60767,
+   "mp_end": 316.54595487999876,
+   "mp_start": 315.8390548235719,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50 westbound: Road closed.",
+   "type": "critical",
+   "until": "2026-12-14T06:00:00-07:00",
+   "why": "road construction"
+  },
+  "roadWork:CDOT-36874202330WB": {
+   "began": "2026-12-14T21:00:00-07:00",
+   "class": "roadWork",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36874202330WB",
+   "lat": 38.28881,
+   "lon": -104.60767,
+   "mp_end": 316.54595487999876,
+   "mp_start": 315.8390548235719,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50 westbound: Road closed.",
+   "type": "critical",
+   "until": "2026-12-15T06:00:00-07:00",
+   "why": "road construction"
+  },
+  "roadWork:CDOT-36874202347WB": {
+   "began": "2026-12-15T21:00:00-07:00",
+   "class": "roadWork",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36874202347WB",
+   "lat": 38.28881,
+   "lon": -104.60767,
+   "mp_end": 316.54595487999876,
+   "mp_start": 315.8390548235719,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50 westbound: Road closed.",
+   "type": "critical",
+   "until": "2026-12-16T06:00:00-07:00",
+   "why": "road construction"
+  },
+  "roadWork:CDOT-36874202364WB": {
+   "began": "2026-12-16T21:00:00-07:00",
+   "class": "roadWork",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36874202364WB",
+   "lat": 38.28881,
+   "lon": -104.60767,
+   "mp_end": 316.54595487999876,
+   "mp_start": 315.8390548235719,
+   "pos_bearing": "E",
+   "route": "US 50",
+   "title": "US 50 westbound: Road closed.",
+   "type": "critical",
+   "until": "2026-12-17T06:00:00-07:00",
+   "why": "road construction"
+  },
+  "roadWork:CDOT-36874202430EB": {
+   "began": "2026-12-18T06:30:00-07:00",
+   "class": "roadWork",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36874202430EB",
+   "lat": 38.95962,
+   "lon": -105.32837,
+   "mp_end": 278.10142323887953,
+   "mp_start": 267.36937021928884,
+   "pos_bearing": "E",
+   "route": "US 24",
+   "title": "US 24 eastbound: Sign repair.",
+   "type": "routine"
+  },
+  "roadWork:CDOT-36874202469EB": {
+   "began": "2026-12-14T06:30:00-07:00",
+   "class": "roadWork",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36874202469EB",
+   "lat": 38.95962,
+   "lon": -105.32837,
+   "mp_end": 278.10142323887953,
+   "mp_start": 267.36937021928884,
+   "pos_bearing": "E",
+   "route": "US 24",
+   "title": "US 24 eastbound: Sign repair.",
+   "type": "routine"
+  },
+  "roadWork:CDOT-36874202513EB": {
+   "began": "2026-12-17T06:30:00-07:00",
+   "class": "roadWork",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36874202513EB",
+   "lat": 38.95962,
+   "lon": -105.32837,
+   "mp_end": 278.10142323887953,
+   "mp_start": 267.36937021928884,
+   "pos_bearing": "E",
+   "route": "US 24",
+   "title": "US 24 eastbound: Sign repair.",
+   "type": "routine"
+  },
+  "roadWork:CDOT-36874202533EB": {
+   "began": "2026-12-15T06:30:00-07:00",
+   "class": "roadWork",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36874202533EB",
+   "lat": 38.95962,
+   "lon": -105.32837,
+   "mp_end": 278.10142323887953,
+   "mp_start": 267.36937021928884,
+   "pos_bearing": "E",
+   "route": "US 24",
+   "title": "US 24 eastbound: Sign repair.",
+   "type": "routine"
+  },
+  "roadWork:CDOT-36874202587EB": {
+   "began": "2026-12-16T06:30:00-07:00",
+   "class": "roadWork",
+   "direction": "POSITIVE_DIRECTION",
+   "id": "CDOT-36874202587EB",
+   "lat": 38.95962,
+   "lon": -105.32837,
+   "mp_end": 278.10142323887953,
+   "mp_start": 267.36937021928884,
+   "pos_bearing": "E",
+   "route": "US 24",
+   "title": "US 24 eastbound: Sign repair.",
+   "type": "routine"
+  },
   "winterDriving:COSEG-522847": {
    "began": "2026-12-09T03:13:51.211000-07:00",
    "class": "winterDriving",
@@ -2819,7 +3280,7 @@
  },
  "goi70_last": "2026-12-10T20:01:02+00:00",
  "history_v": 7,
- "last_run": "2026-12-10T13:46:02-07:00",
+ "last_run": "2026-12-10T14:01:02-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -2899,7 +3360,7 @@
  "lifts_now": {
   "abasin": {
    "app": "Ikon Pass app",
-   "at": "2026-12-10T13:46:02-07:00",
+   "at": "2026-12-10T14:01:02-07:00",
    "feed": true,
    "lifts": [
     {
@@ -2911,7 +3372,7 @@
      "sched": "",
      "state": "open",
      "text": "0-2 min wait",
-     "wait": 0.35,
+     "wait": 0.16666666666666666,
      "wind": false
     },
     {
@@ -2988,7 +3449,7 @@
   },
   "copper": {
    "app": "Copper app",
-   "at": "2026-12-10T13:46:02-07:00",
+   "at": "2026-12-10T14:01:02-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3143,7 +3604,7 @@
      "sched": "",
      "state": "open",
      "text": "2-5 min wait",
-     "wait": 3.1333333333333333,
+     "wait": 2.8666666666666667,
      "wind": false
     },
     {
@@ -3269,7 +3730,7 @@
   },
   "eldora": {
    "app": "Ikon Pass app",
-   "at": "2026-12-10T13:46:02-07:00",
+   "at": "2026-12-10T14:01:02-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3391,7 +3852,7 @@
   },
   "winterpark": {
    "app": "Ikon Pass app",
-   "at": "2026-12-10T13:46:02-07:00",
+   "at": "2026-12-10T14:01:02-07:00",
    "feed": true,
    "lifts": [
     {
@@ -3449,7 +3910,7 @@
      "sched": "",
      "state": "open",
      "text": "0-2 min wait",
-     "wait": 0.45,
+     "wait": 0.2833333333333333,
      "wind": false
     },
     {
@@ -3460,8 +3921,8 @@
      "name": "Gemini Express",
      "sched": "",
      "state": "open",
-     "text": "",
-     "wait": null,
+     "text": "0-2 min wait",
+     "wait": 0.16666666666666666,
      "wind": false
     },
     {
@@ -4314,50 +4775,50 @@
  "other_cams": {
   "hash": {
    "beavercreek:finish_area": "00502643326e3c0c4ad73164a7fe33b0",
-   "beavercreek:spruce_saddle": "3925169a34747b3d841dff0446b904c0",
-   "beavercreek:village": "4b725960ff5cf1d4434528ceb98d6676",
+   "beavercreek:spruce_saddle": "f4b94b3ed6fa0fd88f7c9ff2a9a1da6b",
+   "beavercreek:village": "0d9eb88b3de7231e768885f1759fcd73",
    "breckenridge:peak8_base": "de26ed9e9ffb6712f7209704189e9640",
-   "crestedbutte:base": "5f9660096d612fa9d59c06aabfc3c706",
-   "crestedbutte:paradise": "bafab97640edca715dacb7c49d8019c9",
-   "keystone:dercum": "9eff11ef0af991fc421513518911b422",
-   "keystone:river_run": "1cd3e6f2d2b93d5667af47bc4b4dcafd",
+   "crestedbutte:base": "442c1cdd1dc87b7f0a1a9bddde9f0767",
+   "crestedbutte:paradise": "f3f910ae65383e5cb269b996f2a440e5",
+   "keystone:dercum": "85b163917e9eab275b1ddbeb6b6d77f6",
+   "keystone:river_run": "b428b7e3257ef3224aad20067c91498a",
    "loveland:basin_deck": "31dd298586c7891988b52c298870e5ad",
    "loveland:chets": "de32f333a2e8d1def61b86f76749d840",
    "loveland:valley_deck": "ed7d7c7d3b92d8d75cd117e44049d7a1",
-   "monarch:garfield": "2b2498c408c50de9b6656ea39350aef1",
-   "monarch:sundeck": "f98b7bf7e49e80e2da93f12553338c36",
-   "purgatory:paradise": "9319683b65d2bc7fa4fbdeb8f3564c1b",
-   "purgatory:plaza": "e506c21c59e7958d9456ac4657e9f9df",
-   "steamboat:base": "8b6f688f83e737a1cb5ea513e819ceca",
-   "steamboat:gondola_square": "7f734c233fd3a90db992cc564a667092",
-   "telluride:plaza": "d2be05d67b000ea7c21c6947d1cdeb36"
+   "monarch:garfield": "b059e7eb817a169c09373279c2e21168",
+   "monarch:sundeck": "b1d904a4acbf65ea0d6bf846b9e3e932",
+   "purgatory:paradise": "cf934f1aaa43861d56a4a4a5dd2ffda9",
+   "purgatory:plaza": "3c76798374fc8ad6d97bcb74d59c1219",
+   "steamboat:base": "484abb2571d9f7709668c5829206b772",
+   "steamboat:gondola_square": "5191e37ab604af9c0da4a72da9ab68ac",
+   "telluride:plaza": "e655d1807cce04a876dd591bc5254c2e"
   },
   "last": {
-   "beavercreek:finish_area": "2026-12-10T20:46:02+00:00",
-   "beavercreek:spruce_saddle": "2026-12-10T20:46:02+00:00",
-   "beavercreek:village": "2026-12-10T20:46:02+00:00",
+   "beavercreek:finish_area": "2026-12-10T21:01:02+00:00",
+   "beavercreek:spruce_saddle": "2026-12-10T21:01:02+00:00",
+   "beavercreek:village": "2026-12-10T21:01:02+00:00",
    "breck:peak7": "2026-12-05T18:45:59+00:00",
    "breck:peak9": "2026-12-05T18:45:59+00:00",
    "breck:peak9b": "2026-12-05T18:45:59+00:00",
-   "breckenridge:peak8_base": "2026-12-10T20:46:02+00:00",
-   "crestedbutte:base": "2026-12-10T20:46:02+00:00",
-   "crestedbutte:paradise": "2026-12-10T20:46:02+00:00",
+   "breckenridge:peak8_base": "2026-12-10T21:01:02+00:00",
+   "crestedbutte:base": "2026-12-10T21:01:02+00:00",
+   "crestedbutte:paradise": "2026-12-10T21:01:02+00:00",
    "crestedbutte:umbrella_bar": "2026-12-05T18:45:59+00:00",
    "echo:youtube": "2026-12-05T18:45:59+00:00",
-   "keystone:dercum": "2026-12-10T20:46:02+00:00",
+   "keystone:dercum": "2026-12-10T21:01:02+00:00",
    "keystone:lakeside": "2026-12-05T18:45:59+00:00",
-   "keystone:river_run": "2026-12-10T20:46:02+00:00",
-   "loveland:basin_deck": "2026-12-10T20:46:02+00:00",
-   "loveland:chets": "2026-12-10T20:46:02+00:00",
+   "keystone:river_run": "2026-12-10T21:01:02+00:00",
+   "loveland:basin_deck": "2026-12-10T21:01:02+00:00",
+   "loveland:chets": "2026-12-10T21:01:02+00:00",
    "loveland:lift9": "2026-12-05T18:45:59+00:00",
-   "loveland:valley_deck": "2026-12-10T20:46:02+00:00",
-   "monarch:garfield": "2026-12-10T20:46:02+00:00",
-   "monarch:sundeck": "2026-12-10T20:46:02+00:00",
-   "purgatory:paradise": "2026-12-10T20:46:02+00:00",
-   "purgatory:plaza": "2026-12-10T20:46:02+00:00",
-   "steamboat:base": "2026-12-10T20:46:02+00:00",
-   "steamboat:gondola_square": "2026-12-10T20:46:02+00:00",
-   "telluride:plaza": "2026-12-10T20:46:02+00:00",
+   "loveland:valley_deck": "2026-12-10T21:01:02+00:00",
+   "monarch:garfield": "2026-12-10T21:01:02+00:00",
+   "monarch:sundeck": "2026-12-10T21:01:02+00:00",
+   "purgatory:paradise": "2026-12-10T21:01:02+00:00",
+   "purgatory:plaza": "2026-12-10T21:01:02+00:00",
+   "steamboat:base": "2026-12-10T21:01:02+00:00",
+   "steamboat:gondola_square": "2026-12-10T21:01:02+00:00",
+   "telluride:plaza": "2026-12-10T21:01:02+00:00",
    "telluride:village": "2026-12-05T18:45:59+00:00",
    "vail:eagles_nest": "2026-12-05T18:45:59+00:00"
   },
@@ -4372,13 +4833,13 @@
   "afd_GJT": "c66c6f2e-88cd-42be-b53d-7a40bde64fa3",
   "afd_PUB": "3db1b248-ff20-4e1f-a519-8af2e3918f68",
   "afd_checked": "2026-12-10T20:31:12+00:00",
-  "feed_steamboat": "2026-12-10T20:46:02+00:00",
+  "feed_steamboat": "2026-12-10T21:01:02+00:00",
   "snow_abasin": "2026-12-10T06:56:05-0700",
   "snow_steamboat": "2026-12-10T05:37:02-0700",
   "snow_winterpark": "2026-12-10T05:11:41-0700"
  },
  "outlook_last": "2026-12-10T19:46:04+00:00",
- "parking_last": "2026-12-10T13:31:12-07:00",
+ "parking_last": "2026-12-10T14:01:02-07:00",
  "road_conditions": {
   "100": "3 - dry",
   "101": "3 - dry",
@@ -4479,7 +4940,7 @@
   "purgatory": "2026-12-10 12:00",
   "steamboat": "2026-12-10 12:00",
   "sunlight": "2026-12-10 12:00",
-  "telluride": "2026-12-10 11:00",
+  "telluride": "2026-12-10 12:00",
   "vail": "2026-12-10 12:00",
   "winterpark": "2026-12-10 12:00",
   "wolfcreek": "2026-12-10 12:00"
@@ -4738,26 +5199,26 @@
   "I70W083",
   "I70W088"
  ],
- "tomtom_crowd_last": "2026-12-10T20:31:12+00:00",
+ "tomtom_crowd_last": "2026-12-10T21:01:02+00:00",
  "tomtom_detour_last": "2026-12-10T11:46:03+00:00",
- "tomtom_flow_last": "2026-12-10T20:31:12+00:00",
- "tomtom_routing_last": "2026-12-10T20:46:02+00:00",
- "tomtom_tiles_last": "2026-12-10T20:46:02+00:00",
+ "tomtom_flow_last": "2026-12-10T21:01:02+00:00",
+ "tomtom_routing_last": "2026-12-10T21:01:02+00:00",
+ "tomtom_tiles_last": "2026-12-10T21:01:02+00:00",
  "tomtom_use": {
   "crowd": {
-   "2026-12": 908
+   "2026-12": 912
   },
   "detour": {
    "2026-12": 154
   },
   "flow": {
-   "2026-12": 4512
+   "2026-12": 4528
   },
   "routing": {
-   "2026-12": 5267
+   "2026-12": 5279
   },
   "tiles": {
-   "2026-12": 33554
+   "2026-12": 33592
   }
  },
  "traffic_model_last": "2026-12-10T20:01:02+00:00",
