@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T20:30:55-07:00",
+ "at": "2026-12-10T20:46:09-07:00",
  "home": "Home",
  "work": "Work",
  "route_made": "2026-11-30T11:27:00-07:00",
@@ -68,11 +68,11 @@
    ]
   },
   "to_home": {
-   "minutes": 31.7,
+   "minutes": 30.9,
    "free_min": 30.9,
-   "delay_min": 0.8,
+   "delay_min": 0.1,
    "covered": 0.988,
-   "slow_km": 0.78,
+   "slow_km": 0.0,
    "closed_km": 0.0,
    "complete": true,
    "sections": [
@@ -81,8 +81,8 @@
      "name": "Boulder streets",
      "km": 6.49,
      "free_min": 5.94,
-     "minutes": 5.97,
-     "delay_min": 0.03,
+     "minutes": 5.94,
+     "delay_min": 0.0,
      "covered": 0.962,
      "slow_km": 0.0,
      "closed_km": 0.0,
@@ -113,17 +113,17 @@
      "slow_km": 0.0,
      "closed_km": 0.0,
      "cdot_km": 3.98,
-     "cdot_min": 2.2
+     "cdot_min": 2.17
     },
     {
      "key": "streets",
      "name": "Denver streets home",
      "km": 3.33,
      "free_min": 3.73,
-     "minutes": 4.47,
-     "delay_min": 0.74,
+     "minutes": 3.78,
+     "delay_min": 0.05,
      "covered": 0.913,
-     "slow_km": 0.78,
+     "slow_km": 0.0,
      "closed_km": 0.0,
      "cdot_km": null,
      "cdot_min": null
