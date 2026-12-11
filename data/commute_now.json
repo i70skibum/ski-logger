@@ -1,15 +1,15 @@
 {
- "at": "2026-12-10T17:31:03-07:00",
+ "at": "2026-12-10T17:46:02-07:00",
  "home": "Home",
  "work": "Work",
  "route_made": "2026-11-30T11:27:00-07:00",
  "dirs": {
   "to_work": {
-   "minutes": 36.0,
+   "minutes": 35.1,
    "free_min": 29.7,
-   "delay_min": 6.3,
+   "delay_min": 5.4,
    "covered": 0.994,
-   "slow_km": 3.81,
+   "slow_km": 4.03,
    "closed_km": 0.0,
    "complete": true,
    "sections": [
@@ -18,10 +18,10 @@
      "name": "Denver streets to I-25",
      "km": 1.84,
      "free_min": 2.27,
-     "minutes": 3.54,
-     "delay_min": 1.27,
+     "minutes": 3.27,
+     "delay_min": 1.0,
      "covered": 1.0,
-     "slow_km": 0.84,
+     "slow_km": 0.0,
      "closed_km": 0.0,
      "cdot_km": null,
      "cdot_min": null
@@ -31,13 +31,13 @@
      "name": "I-25 to US 36",
      "km": 6.33,
      "free_min": 4.49,
-     "minutes": 6.28,
-     "delay_min": 1.79,
+     "minutes": 7.46,
+     "delay_min": 2.97,
      "covered": 1.0,
-     "slow_km": 1.13,
+     "slow_km": 3.1,
      "closed_km": 0.0,
      "cdot_km": 5.33,
-     "cdot_min": 5.94
+     "cdot_min": 5.25
     },
     {
      "key": "us36",
@@ -57,10 +57,10 @@
      "name": "Boulder streets",
      "km": 7.26,
      "free_min": 6.32,
-     "minutes": 9.53,
-     "delay_min": 3.21,
+     "minutes": 7.74,
+     "delay_min": 1.42,
      "covered": 0.966,
-     "slow_km": 1.84,
+     "slow_km": 0.93,
      "closed_km": 0.0,
      "cdot_km": null,
      "cdot_min": null
@@ -68,11 +68,11 @@
    ]
   },
   "to_home": {
-   "minutes": 54.7,
+   "minutes": 46.5,
    "free_min": 30.9,
-   "delay_min": 23.8,
+   "delay_min": 15.6,
    "covered": 0.988,
-   "slow_km": 13.96,
+   "slow_km": 12.5,
    "closed_km": 0.0,
    "complete": true,
    "sections": [
@@ -81,10 +81,10 @@
      "name": "Boulder streets",
      "km": 6.49,
      "free_min": 5.94,
-     "minutes": 8.58,
-     "delay_min": 2.64,
+     "minutes": 7.24,
+     "delay_min": 1.3,
      "covered": 0.962,
-     "slow_km": 1.02,
+     "slow_km": 1.0,
      "closed_km": 0.0,
      "cdot_km": null,
      "cdot_min": null
@@ -94,10 +94,10 @@
      "name": "US 36, Foothills to I-25",
      "km": 29.06,
      "free_min": 17.12,
-     "minutes": 31.19,
-     "delay_min": 14.07,
+     "minutes": 24.58,
+     "delay_min": 7.46,
      "covered": 1.0,
-     "slow_km": 9.26,
+     "slow_km": 5.86,
      "closed_km": 0.0,
      "cdot_km": null,
      "cdot_min": null
@@ -107,13 +107,13 @@
      "name": "I-25, US 36 to downtown",
      "km": 6.01,
      "free_min": 4.1,
-     "minutes": 8.07,
-     "delay_min": 3.97,
+     "minutes": 7.81,
+     "delay_min": 3.71,
      "covered": 1.0,
-     "slow_km": 2.71,
+     "slow_km": 4.67,
      "closed_km": 0.0,
      "cdot_km": 3.98,
-     "cdot_min": 3.06
+     "cdot_min": 3.17
     },
     {
      "key": "streets",
