@@ -4681,7 +4681,13 @@ def build_dashboard(state):
     except Exception as e:
         log_error("dashboard:i70_stretches", str(e))
         stretches = {}
-    dash = {"updated": NOW_ISO, "today": NOW.date().isoformat(), "roads": roads, "i70": i70, "mts_now": mts_now, "i70_stretches": stretches,
+    # Latest flow-tile reading per stretch (Dec 11, Ian approved the Dec 7 recommendation): the page uses it where TomTom
+    # routing has no reading in 45 min (overnight, and the off-direction of the ski-direction routes), drawn as an estimate,
+    # and shows its closure flags beside COtrip's. Routing stays the drive times while it runs.
+    tn = _read_json("tiles_now.json", {}) or {}
+    tiles_now = {"at": tn.get("at"), "stretches": {k: {"delay_min": v.get("delay_min"), "covered": v.get("covered"), "closed_km": v.get("closed_km")}
+                                                   for k, v in (tn.get("stretches") or {}).items()}}
+    dash = {"updated": NOW_ISO, "today": NOW.date().isoformat(), "roads": roads, "tiles_now": tiles_now, "i70": i70, "mts_now": mts_now, "i70_stretches": stretches,
             "status": _read_json("resort_status.json", {}), "snow": snow, "forecast24": fc, "outlook": _read_json("outlook.json", {}),
             "recent": _read_json("recent.json", {}), "crowd": crowd, "crowd_now": state.get("crowd_now") or {}, "model": model, "daily_predictions": daily,
             "weekend_predictions": _read_json("traffic_predictions.json", {}), "goi70": goi70_dashboard(), "cam_picks": (_read_json("camera_health.json", {}) or {}).get("picks"), "events": events, "detour": state.get("detour") or {}, "conditions": list(conds.values()), "sources": sources, "files": files}
