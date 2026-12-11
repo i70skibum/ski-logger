@@ -187,10 +187,10 @@ function homeHead(p) {
   if (bef && aft) return `Head home before ${A(bef)} or after ${A(aft)}`;
   if (aft) return `Head home after ${A(aft)}`;
   if (!p.least) return "The rush runs past 5:00";
-  return p.least[0] < p.rush[0] ? `Leave by ${A(slotTime(p.least[0]))} to beat the rush` : `Best by ${A(slotTime(p.least[0]))}`;
+  return p.least[0] < p.rush[0] ? `Leave by ${A(slotTime(p.least[0]))} to beat the rush` : `Leave by ${A(slotTime(p.least[0]))}`;
 }
 const homeBest = p => p.after || p.least || p.before || null;
-const homeKick = p => p.after ? "Quieter at" : p.least && p.rush && p.least[0] >= p.rush[0] ? "Best by" : "Beat it by";
+const homeKick = p => p.after ? "Quieter at" : p.least && p.rush && p.least[0] >= p.rush[0] ? "Leave by" : "Beat it by";
 
 // ---- data ----
 async function load() {
