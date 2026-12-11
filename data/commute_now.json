@@ -1,11 +1,11 @@
 {
- "at": "2026-12-10T19:30:57-07:00",
+ "at": "2026-12-10T19:46:08-07:00",
  "home": "Home",
  "work": "Work",
  "route_made": "2026-11-30T11:27:00-07:00",
  "dirs": {
   "to_work": {
-   "minutes": 29.7,
+   "minutes": 29.8,
    "free_min": 29.7,
    "delay_min": 0.0,
    "covered": 0.994,
@@ -31,13 +31,13 @@
      "name": "I-25 to US 36",
      "km": 6.33,
      "free_min": 4.49,
-     "minutes": 4.49,
-     "delay_min": 0.0,
+     "minutes": 4.5,
+     "delay_min": 0.01,
      "covered": 1.0,
      "slow_km": 0.0,
      "closed_km": 0.0,
      "cdot_km": 5.33,
-     "cdot_min": 3.14
+     "cdot_min": 3.22
     },
     {
      "key": "us36",
@@ -68,11 +68,11 @@
    ]
   },
   "to_home": {
-   "minutes": 32.8,
+   "minutes": 32.1,
    "free_min": 30.9,
-   "delay_min": 1.9,
+   "delay_min": 1.2,
    "covered": 0.988,
-   "slow_km": 2.03,
+   "slow_km": 0.89,
    "closed_km": 0.0,
    "complete": true,
    "sections": [
@@ -81,10 +81,10 @@
      "name": "Boulder streets",
      "km": 6.49,
      "free_min": 5.94,
-     "minutes": 6.47,
-     "delay_min": 0.53,
+     "minutes": 6.32,
+     "delay_min": 0.38,
      "covered": 0.962,
-     "slow_km": 0.79,
+     "slow_km": 0.0,
      "closed_km": 0.0,
      "cdot_km": null,
      "cdot_min": null
@@ -113,17 +113,17 @@
      "slow_km": 0.0,
      "closed_km": 0.0,
      "cdot_km": 3.98,
-     "cdot_min": 2.17
+     "cdot_min": 2.14
     },
     {
      "key": "streets",
      "name": "Denver streets home",
      "km": 3.33,
      "free_min": 3.73,
-     "minutes": 5.15,
-     "delay_min": 1.42,
+     "minutes": 4.58,
+     "delay_min": 0.85,
      "covered": 0.913,
-     "slow_km": 1.24,
+     "slow_km": 0.89,
      "closed_km": 0.0,
      "cdot_km": null,
      "cdot_min": null
