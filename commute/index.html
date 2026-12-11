@@ -190,7 +190,7 @@ function homeHead(p) {
   return p.least[0] < p.rush[0] ? `Leave by ${A(slotTime(p.least[0]))} to beat the rush` : `Leave by ${A(slotTime(p.least[0]))} to beat the worst of it`;
 }
 const homeBest = p => p.after || p.least || p.before || null;
-const homeKick = p => p.after ? "Quieter at" : p.least && p.rush && p.least[0] >= p.rush[0] ? "Leave by" : "Beat it by";
+const homeKick = p => p.after ? "Quieter at" : p.least && p.rush && p.least[0] >= p.rush[0] ? "Leave by" : "Leave by";
 
 // ---- data ----
 async function load() {
@@ -319,18 +319,18 @@ function futureCard(dk, day) {
   else {
     const [pk, pv] = p.worst;
     if (!p.rush) head = "No rush expected";
-    else if (dk === "to_work") head = p.before ? `Leave by <span style="color:var(--accent)">${slotTime(p.before[0])}</span> to beat the rush` : "The rush starts at the top of the window";
+    else if (dk === "to_work") head = p.before ? `Leave by <span style="color:var(--accent)">${slotTime(p.before[0])}</span> to beat the rush` : "The rush is already on by 5:00 AM";
     else head = homeHead(p);
     sub = `${when}: ${p.rush ? `rush ${slotTime(p.rush[0])} to ${slotTime(p.rush[1])}, ` : ""}worst ${plus(pv)} at ${slotTime(pk)}, forecast from the ${basis}`;
     s3 = ["Worst", slotTime(pk), `<span class="${tone(pv, free)}">${mins(free + pv)}, ${plus(pv)}</span>`];
     const bb = dk === "to_work" ? p.before : homeBest(p);
-    if (bb) s2 = [dk === "to_work" ? "Beat it by" : homeKick(p), slotTime(bb[0]), `<span class="${tone(bb[1], free)}">${mins(free + (bb[1] || 0))}, ${plus(bb[1])}</span>`];
+    if (bb) s2 = [dk === "to_work" ? "Leave by" : homeKick(p), slotTime(bb[0]), `<span class="${tone(bb[1], free)}">${mins(free + (bb[1] || 0))}, ${plus(bb[1])}</span>`];
   }
   const ps = UI.psel && UI.psel[dk] != null ? UI.psel[dk] : null, sv = ps != null && prof ? prof[ps] : null;
   const first = ps == null ? `<div><div class="kick">Based on</div><div class="v">${n} day${n === 1 ? "" : "s"}</div><div class="small muted">${basis && basis !== "usual weekday" ? `${DOW[wd]}s, ${D.confidence.target} for full confidence` : "all weekdays pooled"}</div></div>`
     : `<div><div class="kick">At ${slotTime(ps)}</div><div class="v">${sv == null ? "–" : mins(free + sv)}</div><div class="small ${sv == null ? "n" : tone(sv, free)}">${sv == null ? "no forecast" : `${plus(sv)}, forecast`}</div></div>`;
   const st = `<div class="stats">${first}
-    <div><div class="kick">${s2[0] === "–" ? (dk === "to_work" ? "Beat it by" : "Quieter at") : s2[0]}</div><div class="v">${s2[1] || (p && !p.rush ? "any time" : "–")}</div><div class="small">${s2[2]}</div></div>
+    <div><div class="kick">${s2[0] === "–" ? (dk === "to_work" ? "Leave by" : "Quieter at") : s2[0]}</div><div class="v">${s2[1] || (p && !p.rush ? "any time" : "–")}</div><div class="small">${s2[2]}</div></div>
     <div><div class="kick">Worst</div><div class="v">${s3[1] || "–"}</div><div class="small">${s3[2]}</div></div></div>`;
   const body = `${dayPicker()}${tags ? `<div class="row" style="gap:6px;flex-wrap:wrap">${tags}</div>` : ""}${st}${chart(dk, { trip: null, ahead: prof, now_slot: null, h: isPhone() ? 96 : 120, whole, rush: p && p.rush, free, clickable: true, attr: "pbar", sel: ps })}
     <p class="small muted row" style="gap:8px;margin:0">${info("A day ahead is the usual day for its weekday: the median of the typical workdays logged so far, all striped as forecast. Until a weekday's window is mostly logged, all weekdays pooled stand in. Holidays and school breaks are flagged but still shown as a usual day. Green under 12% over an empty road, amber 12 to 30%, red over 30%.")}
@@ -352,7 +352,7 @@ function plannerCard(dk) {
     if (!p.rush) { head = past ? "No rush in this window" : "No rush expected"; sub = `worst ${plus(pv)} at ${slotTime(pk)}, ${past ? "logged" : usualTxt}`; }
     else if (dk === "to_work") {
       const by = p.before ? slotTime(p.before[0]) : null;
-      head = inRush ? `In the rush now; it eases about ${p.after ? slotTime(p.after[0]) : "later"}` : past ? (by ? `Leaving by <span style="color:var(--accent)">${by}</span> beat the rush` : "The rush started early") : (by ? `Leave by <span style="color:var(--accent)">${by}</span> to beat the rush` : "The rush starts at the top of the window");
+      head = inRush ? `In the rush now; it eases around ${p.after ? slotTime(p.after[0]) : "later"}` : past ? (by ? `Leaving by <span style="color:var(--accent)">${by}</span> would have beaten the rush` : "The rush started early") : (by ? `Leave by <span style="color:var(--accent)">${by}</span> to beat the rush` : "The rush is already on by 5:00 AM");
       sub = `rush ${slotTime(p.rush[0])} to ${slotTime(p.rush[1])}, worst ${plus(pv)} at ${slotTime(pk)}, ${past ? "logged" : usualTxt}`;
     } else {
       const aft = p.after ? slotTime(p.after[0]) : null, bef = p.before ? slotTime(p.before[0]) : null;
@@ -361,7 +361,7 @@ function plannerCard(dk) {
     }
     const w = p.worst; s3 = ["Worst", slotTime(w[0]), `<span class="${tone(w[1], free)}">${mins(free + w[1])}, ${plus(w[1])}</span>`];
     const bb = dk === "to_work" ? p.before : homeBest(p);
-    if (bb) s2 = [dk === "to_work" ? "Beat it by" : homeKick(p), slotTime(bb[0]), `<span class="${tone(bb[1], free)}">${mins(free + (bb[1] || 0))}, ${plus(bb[1])}</span>`];
+    if (bb) s2 = [dk === "to_work" ? "Leave by" : homeKick(p), slotTime(bb[0]), `<span class="${tone(bb[1], free)}">${mins(free + (bb[1] || 0))}, ${plus(bb[1])}</span>`];
   }
   // Dec 3 (Ian): every bar can be tapped, as on the ski page; the first figure shows that time.
   const ps = UI.psel && UI.psel[dk] != null ? UI.psel[dk] : null, pv = ps == null ? null : (t.trip && t.trip[ps] != null && (ns == null || ps <= ns) ? [t.trip[ps], "logged"] : t.ahead && t.ahead[ps] != null ? [t.ahead[ps], "forecast"] : [null, ""]);
@@ -369,7 +369,7 @@ function plannerCard(dk) {
     : `<div><div class="kick">At ${slotTime(ps)}</div><div class="v">${pv[0] == null ? "–" : mins(free + pv[0])}</div><div class="small ${pv[0] == null ? "n" : tone(pv[0], free)}">${pv[0] == null ? "no reading" : `${plus(pv[0])}, ${pv[1]}`}</div></div>`;
   const st = `<div class="stats">
     ${first}
-    <div><div class="kick">${s2[0] === "–" ? (dk === "to_work" ? "Beat it by" : "Quieter at") : s2[0]}</div><div class="v">${s2[1] || "–"}</div><div class="small">${s2[2]}</div></div>
+    <div><div class="kick">${s2[0] === "–" ? (dk === "to_work" ? "Leave by" : "Quieter at") : s2[0]}</div><div class="v">${s2[1] || "–"}</div><div class="small">${s2[2]}</div></div>
     <div><div class="kick">Worst</div><div class="v">${s3[1] || "–"}</div><div class="small">${s3[2]}</div></div></div>`;
   const tomorrow = "Pick a day above for its forecast.";
   const body = `${dayPicker()}${st}${chart(dk, { trip: t.trip, ahead: t.ahead, now_slot: ns, h: isPhone() ? 96 : 120, whole, rush: p && p.rush, free, clickable: true, attr: "pbar", showNow: true, sel: ps })}
@@ -522,7 +522,7 @@ async function fillHistory() {
   if (p && up && o.type === "typical") { const d = p.worst[1] - up.worst[1]; vs = ["Vs usual", `${d >= 0 ? "+" : "−"}${Math.abs(Math.round(d))} min`, `<span class="muted">worst against the usual worst</span>`]; }
   const bb = p ? (dk === "to_work" ? p.before : homeBest(p)) : null;
   const stats = `<div class="stats"><div><div class="kick">Worst</div><div class="v">${p ? slotTime(p.worst[0]) : "–"}</div><div class="small">${p ? `<span class="${tone(p.worst[1], free)}">${mins(free + p.worst[1])}, ${plus(p.worst[1])}</span>` : ""}</div></div>
-    <div><div class="kick">${dk === "to_work" || !p ? "Beat it by" : homeKick(p)}</div><div class="v">${bb ? slotTime(bb[0]) : p && !p.rush ? "any time" : "–"}</div><div class="small">${bb ? `<span class="${tone(bb[1], free)}">${mins(free + (bb[1] || 0))}, ${plus(bb[1])}</span>` : ""}</div></div>
+    <div><div class="kick">${dk === "to_work" || !p ? "Leave by" : homeKick(p)}</div><div class="v">${bb ? slotTime(bb[0]) : p && !p.rush ? "any time" : "–"}</div><div class="small">${bb ? `<span class="${tone(bb[1], free)}">${mins(free + (bb[1] || 0))}, ${plus(bb[1])}</span>` : ""}</div></div>
     <div><div class="kick">${vs[0]}</div><div class="v">${vs[1]}</div><div class="small">${vs[2]}</div></div></div>`;
   const whole = !!UI.whole["h" + dk];
   const dayCard = card("hday", `${dayName(day)} ${dk === "to_work" ? "to work" : "home"}`, `${typeTxt}${isToday ? " (so far)" : ""}, ${sub}`,
