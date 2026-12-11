@@ -2918,6 +2918,91 @@
    "title": "Weekend Travel Forecast: December 4th-6th",
    "unplaced": [],
    "update": "Dry on Thursday and Friday. Heavy snow on Friday night. Cold on Saturday and Sunday. More snow likely early next week. Attention turns to December 20 and beyond for our next round of storms."
+  },
+  "2026-12-11": {
+   "days": {
+    "2026-12-11": {
+     "E": {
+      "delay": null,
+      "label": "Friday EB",
+      "none": true,
+      "peak": null,
+      "text": "No delays or traffic congestion expected.",
+      "times": [],
+      "window": null
+     },
+     "W": {
+      "delay": null,
+      "label": "Friday WB",
+      "none": true,
+      "peak": null,
+      "text": "No delays or traffic congestion expected.",
+      "times": [],
+      "window": null
+     }
+    },
+    "2026-12-12": {
+     "E": {
+      "delay": null,
+      "label": "Saturday EB",
+      "none": false,
+      "peak": null,
+      "text": "Weather-related road conditions will likely lead to morning delays.",
+      "times": [],
+      "window": null
+     },
+     "W": {
+      "delay": null,
+      "label": "Saturday WB",
+      "none": false,
+      "peak": null,
+      "text": "Weather-related road conditions will likely lead to morning delays.",
+      "times": [],
+      "window": null
+     }
+    },
+    "2026-12-13": {
+     "E": {
+      "delay": [
+       15,
+       20
+      ],
+      "label": "Sunday EB",
+      "none": false,
+      "peak": null,
+      "text": "Traffic will begin to build at 1:00 pm and largely subside by 6:00 pm. Delays of 15-20 minutes might occur in the late afternoon.",
+      "times": [
+       13.0,
+       18.0
+      ],
+      "window": [
+       13.0,
+       18.0
+      ]
+     },
+     "W": {
+      "delay": null,
+      "label": "Sunday WB",
+      "none": true,
+      "peak": null,
+      "text": "No delays are expected.",
+      "times": [],
+      "window": null
+     }
+    }
+   },
+   "end": "2026-12-13",
+   "issued": "2026-12-11T09:54:59-07:00",
+   "raw": "Powered by\nWeather forecasts calls for snow throughout Friday night. Saturday morning\u2019s traffic could be difficult due to the overnight snow.\nSki resorts remain on limited terrain, but we will see early season resort traffic begin to return to the corridor.\nTo avoid the peak travel times, check out the weekend travel forecast below!\nFriday WB \u2013 No delays or traffic congestion expected.\nFriday EB \u2013 No delays or traffic congestion expected.\nSaturday WB \u2013 Weather-related road conditions will likely lead to morning delays.\nSaturday EB \u2013 Weather-related road conditions will likely lead to morning delays.\nSunday WB \u2013 No delays are expected.\nSunday EB \u2013 Traffic will begin to build at 1:00 pm and largely subside by 6:00 pm. Delays of 15-20 minutes might occur in the late afternoon.\n*The GoI70.com Travel Forecast is based on historical data, along with an estimation of how weather, construction, public events and other factors might impact\nUpdate:\nDry on Friday. Heavy snow and difficult travel conditions on Friday night. Cold on Saturday and Sunday. More chances for snow early next week. Attention turns to December 21-23 for our next chance at a significant storm.\nRead this post at OpenSnow",
+   "source": "goi70.com",
+   "start": "2026-12-11",
+   "summary": [
+    "Weather forecasts calls for snow throughout Friday night. Saturday morning\u2019s traffic could be difficult due to the overnight snow.",
+    "Ski resorts remain on limited terrain, but we will see early season resort traffic begin to return to the corridor."
+   ],
+   "title": "Weekend Travel Forecast: December 11th-13th",
+   "unplaced": [],
+   "update": "Dry on Friday. Heavy snow and difficult travel conditions on Friday night. Cold on Saturday and Sunday. More chances for snow early next week. Attention turns to December 21-23 for our next chance at a significant storm."
   }
  },
  "graded": {
@@ -3121,21 +3206,21 @@
   }
  },
  "live": {
-  "checked": "2026-12-11T07:46:02-07:00",
+  "checked": "2026-12-11T10:46:16-07:00",
   "days": [
-   "2026-12-04",
-   "2026-12-05",
-   "2026-12-06"
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13"
   ],
-  "modified": "2026-12-05T08:33:53-07:00",
-  "title": "Weekend Travel Forecast: December 4th-6th",
+  "modified": "2026-12-11T09:54:59-07:00",
+  "title": "Weekend Travel Forecast: December 11th-13th",
   "unplaced": 0
  },
  "notes": [
   "Holiday Weekends \u2013 When a national holiday falls on a Monday, you can count on Monday afternoon eastbound traffic similar to a typical Sunday pattern, but with higher volume.",
   "Metering \u2013 Traffic metering goes into effect during very high-volume times at the Eisenhower Johnson Tunnel on the eastbound approach. Metering controls the flow of traffic eastbound towards the Eisenhower Tunnel so traffic does not back up in the tunnel, causing potential safety issues."
  ],
- "notes_as_of": "2026-12-05T08:33:53-07:00",
+ "notes_as_of": "2026-12-11T09:54:59-07:00",
  "parser": 3,
  "typical": {
   "4": {
@@ -3243,5 +3328,5 @@
   }
  },
  "typical_as_of": "2025-09-18T17:09:54-06:00",
- "updated": "2026-12-11T07:46:02-07:00"
+ "updated": "2026-12-11T10:46:16-07:00"
 }
