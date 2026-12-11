@@ -503,7 +503,24 @@ const ttHours = () => { const h = (((D.sources || {}).tomtom_hours) || {}).routi
 const bandAny = (key, dir) => ((D.i70_stretches || {})[key] || {})[dir] || null;
 const band = (key, dir) => fresh((D.i70_stretches || {}).at) ? bandAny(key, dir) : null;
 const segAny = (rk, key, dir) => { const r = (D.roads || {})[rk]; const x = r && r[dir]; return x ? (x.segs || []).find(s => s.key === key) || null : null; };
-const segOf = (rk, key, dir) => { const r = (D.roads || {})[rk]; const x = r && r[dir]; return x && fresh(x.at) ? segAny(rk, key, dir) : null; };
+// Flow tiles (Dec 11, Ian approved the Dec 7 test's recommendation): where TomTom routing has no reading in 45 min
+// (overnight, and the off-direction of Dillon, Boulder Canyon, Coal Creek and CO 119), the logger's latest flow-tile reading
+// stands in, against the stretch's routing empty-road minutes. It is an estimate: both maps draw it faded and its card says
+// so. The test found tiles close to routing in light traffic but too slow in jams on two-lane roads and too fast on Denver
+// streets, so routing stays the drive times while it runs. No tiles cover the upper Eldora road.
+const TILE_SKIP = new Set(["nederland>eldora"]);
+const TILE_FADE = 0.45;
+const tileAny = (key, dir) => { const t = D.tiles_now; return t && t.stretches && !TILE_SKIP.has(key) ? t.stretches[key + "|" + dir] || null : null; };
+function tileOf(rk, key, dir) {
+  const t = D.tiles_now, x = t && fresh(t.at) ? tileAny(key, dir) : null, s = segAny(rk, key, dir);
+  if (!x || !s || x.delay_min == null || (x.covered || 0) < 0.5) return null;
+  const free = s.free_min || s.minutes, delay = Math.max(0, x.delay_min);
+  return { ...s, minutes: r1(free + delay), free_min: free, delay_min: r1(delay), est: true, at: t.at, stale: false };
+}
+// Stretches TomTom's flow shows closed (0.3 km or more), a second signal beside COtrip, which stays the authority.
+const tileShut = (key, dir) => { const t = D.tiles_now, x = t && fresh(t.at) ? tileAny(key, dir) : null; return x && (x.closed_km || 0) >= 0.3 ? x.closed_km : 0; };
+const segLive = (rk, key, dir) => { const r = (D.roads || {})[rk]; const x = r && r[dir]; return x && fresh(x.at) ? segAny(rk, key, dir) : null; };
+const segOf = (rk, key, dir) => segLive(rk, key, dir) || tileOf(rk, key, dir);
 const segAt = (rk, dir) => (((D.roads || {})[rk] || {})[dir] || {}).at;
 // A stale stretch counts as an empty road: its usual time, no delay.
 const asEmpty = s => s ? { ...s, minutes: s.free_min || s.minutes, delay_min: 0, stale: true } : null;
@@ -515,7 +532,7 @@ const stubOrEmpty = dir => stub(dir) || asEmpty(segAny("canyon", "coors>i25i70",
 const MAIN_FROM = 2;
 const HEAD_LEGS = [["sixth", "coors>i25", "I-25, Coors Field to 6th Ave"], ["sixth", "i25>us6", "6th Ave, I-25 to I-70"]];
 function headParts(dir) {
-  const got = HEAD_LEGS.map(([rk, key, name]) => { const s = segOf(rk, key, dir) || asEmpty(segAny(rk, key, dir)); return s && { ...s, name, at: s.stale && segAt(rk, dir) }; });
+  const got = HEAD_LEGS.map(([rk, key, name]) => { const s = segOf(rk, key, dir) || asEmpty(segAny(rk, key, dir)); return s && { ...s, name, at: s.est ? s.at : s.stale && segAt(rk, dir), since: s.est && segAt(rk, dir) }; });
   if (got.every(Boolean)) return got;
   const st = stubOrEmpty(dir), b = ["i25_golden", "golden_us6"].map(k => bandLeg(k, dir));
   return [st && { ...st, name: "I-25, Coors Field to I-70", at: st.stale && [segAt("canyon", dir), segAt("eldora_boulder", dir)].filter(Boolean).sort().pop() },
@@ -598,7 +615,7 @@ function altLegs(list, dir) {
     const d = flip ? other(dir) : dir, r = (D.roads || {})[rk] || {};
     if (r.closed || legShut(rk, key, d).length || (r[d] || {}).detour) return null;
     const x = segOf(rk, key, d) || asEmpty(segAny(rk, key, d)); if (!x) return null;
-    out.push({ ...x, rk, at: segAt(rk, d) });
+    out.push({ ...x, rk, at: x.est ? x.at : segAt(rk, d) });
   }
   return out;
 }
@@ -618,7 +635,7 @@ function eldoraAlt(dir) {
   if (!u || !(list.length || r.closed)) return null;
   const open = ELDORA_WAYS.map(([rk, via]) => { const o = (D.roads || {})[rk] || {}, d = o[dir] && fresh(o[dir].at) ? dir : o.W && fresh(o.W.at) ? "W" : o[dir] ? dir : "W", x = o[d];
     if (!x || o.closed || x.detour || (x.segs || []).some(sg => legShut(rk, sg.key, dir).length)) return null;
-    const live = fresh(x.at), got = (x.segs || []).map(sg => ({ ...(live ? sg : asEmpty(sg)), rk, at: x.at }));
+    const live = fresh(x.at), got = (x.segs || []).map(sg => { const y = live ? sg : tileOf(rk, sg.key, d) || asEmpty(sg); return { ...y, rk, at: y.est ? y.at : x.at }; });
     return { via, row: via, rk, got }; }).filter(Boolean);
   if (!open.length) return { shut: list };
   const w = open.reduce((a, b) => legSum(b.got, x => x.minutes) < legSum(a.got, x => x.minutes) ? b : a);
@@ -891,13 +908,16 @@ function i70Tip(key, name, dir) {
   return t;
 }
 function altTip(rk, key, name, dir) {
-  const r = (D.roads || {})[rk] || {}, s = segOf(rk, key, dir) || (rk.startsWith("eldora") ? segOf(rk, key, "W") : null), o = segOf(rk, key, dir === "W" ? "E" : "W");
-  const at = s ? (segOf(rk, key, dir) ? r[dir] : r.W).at : [segAt(rk, dir), segAt(rk, "W")].filter(Boolean).sort().pop(), shut = segShut(rk, key, dir);
+  const r = (D.roads || {})[rk] || {}, own = segOf(rk, key, dir), s = own || (rk.startsWith("eldora") ? segOf(rk, key, "W") : null), o = segOf(rk, key, dir === "W" ? "E" : "W");
+  const at = s ? (s.est ? s.at : (own ? r[dir] : r.W).at) : [segAt(rk, dir), segAt(rk, "W")].filter(Boolean).sort().pop(), shut = segShut(rk, key, dir);
   const t = stretchTip(name, dir, s ? { min: s.minutes, free: s.free_min, delay: s.delay_min || 0 } : null, o ? (o.delay_min || 0) : null,
-    `TomTom${at ? ", " + fmtTime(at) : ""}`, SEG_EV[rk + "|" + key], shut);
+    `${s && s.est ? "TomTom flow estimate" : "TomTom"}${at ? ", " + fmtTime(at) : ""}`, SEG_EV[rk + "|" + key], shut);
   if (r.closed && !shut.length) t.shutNote = "TomTom finds no way through. COtrip lists no closure, so check before going.";
   if (!s && at) t.note = `No TomTom reading since ${fmtTime(at)}. Side roads are timed ${ttHours()}.`;
-  else if (rk.startsWith("eldora") && s && !segOf(rk, key, dir)) t.note = "Eldora is timed in the ski direction only.";
+  else if (s && s.est) { const last = segAt(rk, dir); t.note = `Estimated from TomTom's live flow data${last ? `; last timed ${fmtTime(last)}` : ""}. Timed readings run ${ttHours()}.`; }
+  else if (rk.startsWith("eldora") && s && !own) t.note = "Eldora is timed in the ski direction only.";
+  const km = tileShut(key, dir);
+  if (km) t.tileNote = shut.length ? `TomTom's flow data shows it closed too (${km.toFixed(1)} km).` : `TomTom's flow data shows ${km.toFixed(1)} km closed. COtrip lists no closure, so check before going.`;
   return t;
 }
 // The stretches on a trip, from Coors Field out: [name, now, free, delay].
@@ -905,16 +925,16 @@ const SEG_NAME = { "i25i70>x261": "I-70, I-25 to the Golden freeway", "x261>us6"
 function tripParts(k, dir) {
   const M = MTS[k], out = [], nm = key => ((MAP.alts.find(a => a[6] === key) || [])[4]) || key;
   const w = wayFor(k, dir), alt = w && w.alt ? w : null, swap = at => alt && alt.swaps.find(x => x.at === at);
-  const legPart = x => [SEG_NAME[x.key] || nm(x.key), x.minutes, x.free_min, x.delay_min || 0, x.stale && x.at];
+  const legPart = x => [SEG_NAME[x.key] || nm(x.key), x.minutes, x.free_min, x.delay_min || 0, x.stale && x.at, x.est && x.at, x.key];
   if (M.eldora && alt) return alt.got.map(legPart);
   if (M.eldora) { const [r] = eldoraRead(dir); (r && r.segs || []).forEach(s => out.push([nm(s.key), s.minutes, s.free_min, s.delay_min || 0])); return out; }
   const east = swap("east"), tun = swap("tunnel");
   if (east) out.push(...east.got.map(legPart));
-  if (!east) out.push(...headParts(dir).map(x => [x.name, x.minutes, x.free_min, x.delay_min || 0, x.stale && x.at]));
+  if (!east) out.push(...headParts(dir).map(x => [x.name, x.minutes, x.free_min, x.delay_min || 0, x.stale && x.at, x.est && x.at, x.key]));
   const kv = viaKeystone(k, dir, alt && alt.skip);
   BAND_KEYS.slice(MAIN_FROM, kv ? ABASIN_ALT.bands : M.bands).forEach(b => { if (east && east.bands.includes(b)) return; if (tun && b === "x216_silverthorne") { out.push(...tun.got.map(legPart)); return; } const x = band(b, dir); if (x) out.push([MAP.i70.find(p => p[5] === b)[4].replace(/^I-70, /, "I-70 "), (x.norm_min || 0) + (x.delay_min || 0), x.norm_min, x.delay_min || 0]); });
-  if (kv) { keystoneSegs(dir).forEach(([rk, key, d]) => { const s = segOf(rk, key, d) || asEmpty(segAny(rk, key, d)); if (s) out.push([key === "abasin>keystone" ? (dir === "W" ? "US 6, Keystone to A-Basin" : "US 6, A-Basin to Keystone") : nm(key), s.minutes, s.free_min, s.delay_min || 0, s.stale && segAt(rk, d)]); }); return out; }
-  if (M.seg) { const s = segOf(M.seg[0], M.seg[1], dir) || asEmpty(segAny(M.seg[0], M.seg[1], dir)); if (s) out.push([nm(M.seg[1]), s.minutes, s.free_min, s.delay_min || 0, s.stale && segAt(M.seg[0], dir)]); }
+  if (kv) { keystoneSegs(dir).forEach(([rk, key, d]) => { const s = segOf(rk, key, d) || asEmpty(segAny(rk, key, d)); if (s) out.push([key === "abasin>keystone" ? (dir === "W" ? "US 6, Keystone to A-Basin" : "US 6, A-Basin to Keystone") : nm(key), s.minutes, s.free_min, s.delay_min || 0, s.stale && segAt(rk, d), s.est && s.at, key]); }); return out; }
+  if (M.seg) { const s = segOf(M.seg[0], M.seg[1], dir) || asEmpty(segAny(M.seg[0], M.seg[1], dir)); if (s) out.push([nm(M.seg[1]), s.minutes, s.free_min, s.delay_min || 0, s.stale && segAt(M.seg[0], dir), s.est && s.at, M.seg[1]]); }
   return out;
 }
 function destTip(k, dir) {
@@ -930,8 +950,11 @@ function destTip(k, dir) {
 function destNote(k, dir, parts) {
   if (MTS[k].eldora) { const [r, d] = eldoraRead(dir); if (!r) { const at = [segAt("eldora_boulder", dir), segAt("eldora_boulder", "W")].filter(Boolean).sort().pop(); return at ? `No TomTom reading since ${fmtTime(at)}. Side roads are timed ${ttHours()}.` : ""; }
     return d !== dir ? "Eldora is timed in the ski direction only; this is the drive up." : ""; }
-  const old = parts.filter(p => p[4]), at = old.map(p => p[4]).sort().pop();
-  return old.length ? `No TomTom reading on ${old.map(p => p[0]).join(" or ")} since ${fmtTime(at)}, so ${old.length > 1 ? "they count" : "it counts"} as an empty road. Side roads are timed ${ttHours()}.` : "";
+  const old = parts.filter(p => p[4]), at = old.map(p => p[4]).sort().pop(), est = parts.filter(p => p[5]);
+  const tshut = parts.filter(p => p[6] && tileShut(p[6], dir)).map(p => p[0]);
+  return [old.length ? `No TomTom reading on ${old.map(p => p[0]).join(" or ")} since ${fmtTime(at)}, so ${old.length > 1 ? "they count" : "it counts"} as an empty road. Side roads are timed ${ttHours()}.` : "",
+    est.length ? `${est.map(p => p[0]).join(" and ")} ${est.length > 1 ? "are" : "is"} estimated from TomTom's flow data (${fmtTime(est[0][5])}); timed readings run ${ttHours()}.` : "",
+    tshut.length && !closedFor(k, dir).length ? `TomTom's flow data shows part of ${tshut.join(" and ")} closed. COtrip lists no closure on this way, so check before going.` : ""].filter(Boolean).join(" ");
 }
 // A stop on I-70: the drive from Coors Field to it (going up) or from it to Coors Field (going home).
 function stopTip(x, y, dir) {
@@ -943,6 +966,9 @@ function stopTip(x, y, dir) {
     const nr = NODE_ROUTE[id], r = nr && (D.roads || {})[nr[0]]; if (!r) return { name };
     const wSegs = (r.W || {}).segs || [], upTo = wSegs.findIndex(s => s.key.endsWith(">" + nr[1])); if (upTo < 0) return { name };
     const keys = new Set(wSegs.slice(0, upTo + 1).map(s => s.key)), useDir = (r[dir] || {}).segs && fresh((r[dir] || {}).at) ? dir : "W", segs = ((r[useDir] || {}).segs || []).filter(s => keys.has(s.key));
+    if (!fresh((r[dir] || {}).at)) { const ts = [...keys].map(key => tileOf(nr[0], key, dir));
+      if (ts.every(Boolean)) { const m = ts.reduce((a, s) => a + s.minutes, 0), f = ts.reduce((a, s) => a + s.free_min, 0);
+        return { name, sub: `${dir === "W" ? "From" : "To"} Coors Field by ${nr[2]}, TomTom flow estimate, ${fmtTime(ts[0].at)}`, now: { min: m, free: f, delay: Math.max(0, m - f) }, note: `Estimated from TomTom's live flow data. Timed readings run ${ttHours()}.` }; } }
     if (!fresh((r[useDir] || {}).at)) { const at = [(r[dir] || {}).at, (r.W || {}).at].filter(Boolean).sort().pop();
       return { name, sub: `${dir === "W" ? "From" : "To"} Coors Field by ${nr[2]}`, now: null, note: at ? `No TomTom reading since ${fmtTime(at)}. Side roads are timed ${ttHours()}.` : "" }; }
     if (segs.length < keys.size) return { name, sub: `${dir === "W" ? "From" : "To"} Coors Field by ${nr[2]}`, now: null };
@@ -982,6 +1008,7 @@ function tipHTML(t) {
   } else if (!t.signOnly && t.now !== undefined) out.push(`<div class="mt-s">No reading right now</div>`);
   if (t.slow && t.slow.length && !shut.length) out.push(`<div class="mt-l"><span class="mt-d" style="background:${TONE.a}"></span><span>Slowest: ${esc(t.slow.join(", "))}</span></div>`);
   if (t.shutNote) out.push(`<div class="mt-l"><span class="mt-d" style="background:${TONE.a}"></span><span>${esc(t.shutNote)}</span></div>`);
+  if (t.tileNote) out.push(`<div class="mt-l"><span class="mt-d" style="background:${shut.length ? TONE.r : TONE.a}"></span><span>${esc(t.tileNote)}</span></div>`);
   if (t.laws && t.laws.length) out.push(`<div class="mt-l"><span class="mt-d" style="background:${TONE.a}"></span><span>Traction law${t.laws.length > 1 ? "s" : ""} in effect (COtrip)</span></div>`);
   if (t.surf && t.surf.length) out.push(`<div class="mt-l"><span class="mt-d" style="background:#1F5FA8"></span><span>Road: ${esc(t.surf.join(", "))} (CDOT)</span></div>`);
   if (t.note) out.push(`<div class="mt-s">${esc(t.note)}</div>`);
@@ -1027,11 +1054,12 @@ function lineMap(phone, dir) {
   const bandTone = key => { const b = band(key, dir); return b ? tone(b.pct) : "n"; };
   const out = [`<svg class="lmap" viewBox="0 0 ${W} ${H}" width="100%" role="group" aria-label="Line map of every route from Coors Field, ${dir === "W" ? "westbound" : "eastbound"}. Hover or tap a road for details." style="display:block"><g fill="none" stroke-linecap="round" stroke-linejoin="round">`];
   const hits = [], seen = {};
-  const path = (x1, y1, x2, y2, t, w, tipKey, tip) => { const a = tf(x1, y1), b = tf(x2, y2), d = `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+  const path = (x1, y1, x2, y2, t, w, tipKey, tip, est) => { const a = tf(x1, y1), b = tf(x2, y2), d = `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
     const i = tipKey in seen ? seen[tipKey] : (seen[tipKey] = tipOf(tip()));
-    out.push(`<path d="${d}" stroke="${TONE[t]}" stroke-width="${(t === "n" ? Math.min(w, 5) : w) * k}"${t === "n" ? ` stroke-dasharray="${(6 * k).toFixed(1)} ${(7 * k).toFixed(1)}" stroke-linecap="butt"` : ""} data-mv="${i}"></path>`);
+    out.push(`<path d="${d}" stroke="${TONE[t]}" stroke-width="${(t === "n" ? Math.min(w, 5) : w) * k}"${t === "n" ? ` stroke-dasharray="${(6 * k).toFixed(1)} ${(7 * k).toFixed(1)}" stroke-linecap="butt"` : ""}${est && t !== "n" ? ` stroke-opacity="${TILE_FADE}"` : ""} data-mv="${i}"></path>`);
     hits.push(`<path d="${d}" stroke="transparent" stroke-width="${(phone ? 20 : 16).toFixed(0)}" data-mt="${i}" style="cursor:pointer;pointer-events:stroke"></path>`); };
-  M.alts.forEach(([x1, y1, x2, y2, name, rk, key]) => path(x1, y1, x2, y2, segTone(rk, key), P.has(name) ? 9 : 5, rk + "|" + key, () => altTip(rk, key, name, dir)));
+  const segEst = (rk, key) => { const s = segOf(rk, key, dir) || (rk.startsWith("eldora") ? segOf(rk, key, "W") : null); return !!(s && s.est) && !((D.roads || {})[rk] || {}).closed && !segShut(rk, key, dir).length; };
+  M.alts.forEach(([x1, y1, x2, y2, name, rk, key]) => path(x1, y1, x2, y2, segTone(rk, key), P.has(name) ? 9 : 5, rk + "|" + key, () => altTip(rk, key, name, dir), segEst(rk, key)));
   M.i70.forEach(([x1, y1, x2, y2, name, key]) => path(x1, y1, x2, y2, i70Shut(key, dir).length ? "r" : bandTone(key), P.has(name) ? 9 : 5, "i70|" + key, () => i70Tip(key, name, dir)));
   out.push(`</g><g fill="none" stroke-linecap="round">${hits.join("")}</g><g fill="#FFFFFF" stroke="#0E1A24">`);
   M.stops.forEach(([x, y, t]) => { const p = tf(x, y), r = (t === 1 ? 8 : t === 2 ? 6 : 3.6) * k, i = tipOf(stopTip(x, y, dir));
@@ -1095,11 +1123,11 @@ async function drawRealMap() {
   if (touchy) { const c = LMAP.getContainer(); c.addEventListener("touchstart", ev => { ev.touches.length > 1 ? LMAP.dragging.enable() : LMAP.dragging.disable(); }, { passive: true }); }
   const tipOpt = { sticky: true, className: "mtipL", direction: "top", offset: [0, -10] };
   // The colored line, plus a wide invisible one on top that carries the card, so thin roads are easy to hover or tap.
-  const line = (pts, t, tip, w) => { L.polyline(pts, { color: TONE[t], weight: w, opacity: 0.95, interactive: false }).addTo(LMAP);
+  const line = (pts, t, tip, w, est) => { L.polyline(pts, { color: TONE[t], weight: w, opacity: est && t !== "n" ? TILE_FADE : 0.95, interactive: false }).addTo(LMAP);
     L.polyline(pts, { color: "#000", opacity: 0, weight: 18 }).bindTooltip(tipHTML(tip), tipOpt).on("click", e => e.target.openTooltip(e.latlng)).addTo(LMAP); };
   const altName = key => ((MAP.alts.find(a => a[6] === key) || [])[4]) || key;
   Object.entries(G.alts).forEach(([k, pts]) => { const [rk, key] = k.split("|"); const s = segOf(rk, key, dir) || (rk.startsWith("eldora") ? segOf(rk, key, "W") : null), closed = ((D.roads || {})[rk] || {}).closed || segShut(rk, key, dir).length > 0;
-    const t = closed ? "r" : s ? tone((s.delay_min || 0) / Math.max(1, s.free_min || 1)) : "n"; line(pts, t, altTip(rk, key, altName(key), dir), 4); });
+    const t = closed ? "r" : s ? tone((s.delay_min || 0) / Math.max(1, s.free_min || 1)) : "n"; line(pts, t, altTip(rk, key, altName(key), dir), 4, s && s.est && !closed); });
   Object.entries(G.bands).forEach(([key, lines]) => { const b = band(key, dir), sh = i70Shut(key, dir).length > 0, t = sh ? "r" : b ? tone(b.pct) : "n", nm = (MAP.i70.find(p => p[5] === key) || [])[4] || "I-70";
     lines.forEach(pts => line(pts, t, i70Tip(key, nm, dir), 6)); });
   // Closure signs at the spot COtrip gives, for every closure on these roads in this direction.
@@ -1271,16 +1299,16 @@ function routeStrip(k, dir, phone, shut) {
   const ends = dir === "W" ? ["Coors Field", M.name] : [M.name, "Coors Field"];
   const leaveTxt = `leave ${clock(now)}`, arrTxt = shut && shut.length ? "closed now" : `arrive ${clock(now + t.minutes / 60)}`;
   const col = p => { const tn = p[4] ? "n" : tone(p[2] ? p[3] / p[2] : 0); return p[4] ? ["#A3ADB7", "#4B5966", "no recent reading"] : [TONE[tn], TXT_T(tn), null]; };
-  const lbl = p => { const [, , txt] = col(p); return txt || `${mins(p[1])}${p[3] >= 0.5 ? `, +${r1(p[3])}` : ""}`; };
+  const lbl = p => { const [, , txt] = col(p); return txt || `${mins(p[1])}${p[3] >= 0.5 ? `, +${r1(p[3])}` : ""}${p[5] ? ", est." : ""}`; };
   const nm = p => esc(String(p[0]).replace(/^I-70 /, "I-70, "));
   if (phone) {
     const dot = (fill) => `<span style="justify-self:center;width:14px;height:14px;border-radius:50%;box-sizing:border-box;border:2px solid #0E1A24;background:${fill}"></span>`;
     return `<div style="display:grid;grid-template-columns:14px minmax(0,1fr) auto;column-gap:12px;align-items:center">${dot("#FFFFFF")}<span style="font-weight:600">${ends[0]}</span><span style="color:#4B5966">${leaveTxt}</span>
-      ${parts.map(p => { const [c, tc] = col(p); return `<span style="justify-self:center;width:6px;height:44px;border-radius:3px;background:${c}${p[4] ? ";opacity:.6" : ""}"></span><span style="font:500 14px 'IBM Plex Sans Condensed','IBM Plex Sans',sans-serif">${nm(p)}</span><span style="font-size:14px;color:${tc};text-align:right">${lbl(p)}</span>`; }).join("")}
+      ${parts.map(p => { const [c, tc] = col(p); return `<span style="justify-self:center;width:6px;height:44px;border-radius:3px;background:${c}${p[4] ? ";opacity:.6" : p[5] ? `;opacity:${TILE_FADE}` : ""}"></span><span style="font:500 14px 'IBM Plex Sans Condensed','IBM Plex Sans',sans-serif">${nm(p)}</span><span style="font-size:14px;color:${tc};text-align:right">${lbl(p)}</span>`; }).join("")}
       ${dot("#0E1A24")}<span style="font-weight:600">${esc(ends[1])}</span><span style="color:#4B5966">${arrTxt}</span></div>`;
   }
   return `<div class="row" style="justify-content:space-between;align-items:baseline"><div><span style="font-size:16px;font-weight:600">${esc(ends[0])}</span> <span style="color:#4B5966">${leaveTxt}</span></div><div><span style="font-size:16px;font-weight:600">${esc(ends[1])}</span> <span style="color:#4B5966">${arrTxt}</span></div></div>
-    <div style="display:flex;gap:3px">${parts.map(p => { const [c, tc] = col(p); return `<div style="flex:${Math.max(4, p[1] || 1).toFixed(1)} 1 0;min-width:0;display:flex;flex-direction:column;gap:8px"><div style="height:14px;border-radius:3px;background:${c}${p[4] ? ";opacity:.6" : ""}"></div><div style="font:500 13px/1.3 'IBM Plex Sans Condensed','IBM Plex Sans',sans-serif">${nm(p)}</div><div style="font-size:13px;color:${tc}">${lbl(p)}</div></div>`; }).join("")}</div>`;
+    <div style="display:flex;gap:3px">${parts.map(p => { const [c, tc] = col(p); return `<div style="flex:${Math.max(4, p[1] || 1).toFixed(1)} 1 0;min-width:0;display:flex;flex-direction:column;gap:8px"><div style="height:14px;border-radius:3px;background:${c}${p[4] ? ";opacity:.6" : p[5] ? `;opacity:${TILE_FADE}` : ""}"></div><div style="font:500 13px/1.3 'IBM Plex Sans Condensed','IBM Plex Sans',sans-serif">${nm(p)}</div><div style="font-size:13px;color:${tc}">${lbl(p)}</div></div>`; }).join("")}</div>`;
 }
 
 function dirSwitch(dir, phone) {
@@ -1408,7 +1436,7 @@ function renderPlanner(iso, dir, hour, phone) {
   const g70t = M.eldora ? "" : g70Track(iso, dir, phone, g70Live(iso, hour));
   const g70l = D.goi70 && !M.eldora ? `<p style="margin:0;font-size:14px;color:#4B5966">GoI70: ${esc(g70Sum(iso, g70Live(iso, hour)))}. <a href="${esc((D.goi70 || {}).url || "https://goi70.com/travel")}" target="_blank" rel="noopener">Their forecast</a></p>` : "";
   const live = (D.roads && Object.values(D.roads).map(r => (r[dir] || {}).at).filter(Boolean).sort().pop()) || D.updated;
-  const dTitle = `Your drive ${dir === "W" ? "to" : "home from"} ${esc(M.name)}`, dSub = `Each stretch sized by its minutes. Live at ${fmtTime(live)}.`;
+  const dTitle = `Your drive ${dir === "W" ? "to" : "home from"} ${esc(M.name)}`, dSub = `Each stretch sized by its minutes. Live at ${fmtTime(live)}.${tripParts(k, dir).some(p => p[5]) ? " Faded stretches are estimates from TomTom's flow data." : ""}`;
   const cmpBtn = `<button data-compare style="flex:none;height:32px;padding:0 12px;border-radius:6px;border:1px solid ${cmpOn ? "#0E1A24" : "#CBD3DB"};background:#FFFFFF;color:#0E1A24;font:500 13px 'IBM Plex Sans',sans-serif;cursor:pointer;white-space:nowrap">${cmpOn ? "Hide compare" : "Compare mountains"}</button>`;
   if (phone) {
     const sum = back && !ahead.length ? `Closed until ${fmtTime(back)}, ${leadCause(shut)[2]}` : `${shutNow ? "Closed now" : `${hm(base + cur)}, ${plusMin(cur)} min`}, best ${best ? (best.lbl === "Now" ? "now" : best.lbl.replace("–", " to ")) : "n/a"}, ${flat ? "no slow hour ahead" : `worst ${worst.lbl.replace(/^Now/, "now").replace("–", " to ")}, ${plusMin(worst.val)}`}`;
