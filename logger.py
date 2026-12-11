@@ -4703,6 +4703,7 @@ def build_dashboard(state):
 COMMUTE_SLOT_MIN = 15
 COMMUTE_WINDOWS = {"to_work": (20, 41), "to_home": (56, 79)}     # slots: 5:00 to 10:15 AM, 2:00 to 7:45 PM
 COMMUTE_KEY_WINDOWS = {"to_work": (24, 40), "to_home": (60, 76)}  # 6 to 10 AM, 3 to 7 PM: a day counts when 80% is logged
+COMMUTE_LATEST = {"to_home": 68}   # Dec 11 (Ian): he leaves work by 5:00 PM, so never advise heading home after it
 COMMUTE_RUSH_MIN = 2.0          # a peak under 2 minutes of delay is no rush
 COMMUTE_RUSH_SHARE = 0.5        # the rush is the stretch around the peak at half its delay or more
 COMMUTE_NOWCAST_HOURS = 2.0     # today's gap from usual fades by exp(-hours ahead / 2), as on the ski side
@@ -4917,7 +4918,8 @@ def _median(xs):
 
 def commute_plan(series, dk):
     """Best time to leave from a day's delays (96 slots). To work: the latest slot before the rush (Ian's rule: beat
-    the rush, never leave after it). Home: the first slot after it, or the last before it. Worst: the peak."""
+    the rush, never leave after it). Home: the first slot after it, or the last before it, never later than
+    COMMUTE_LATEST (5:00 PM). Worst: the peak."""
     a, b = COMMUTE_WINDOWS[dk]
     pts = [(i, series[i]) for i in range(a, b) if i < len(series) and series[i] is not None]
     if not pts:
@@ -4937,6 +4939,22 @@ def commute_plan(series, dk):
         out["before"] = [s0 - 1, round(series[s0 - 1], 1) if series[s0 - 1] is not None else None]
     if s1 + 1 < b:
         out["after"] = [s1 + 1, round(series[s1 + 1], 1) if series[s1 + 1] is not None else None]
+    cap = COMMUTE_LATEST.get(dk)
+    if cap is not None:
+        # Nothing after the latest time he'd leave: a quiet spell after it is dropped and "before the rush" is held
+        # to it. Unless the quiet spell after the rush still comes by then, "least" is the time to go: the latest
+        # slot up to the cap within a minute of the lowest delay there (latest, as on the ski side: no sooner than
+        # it pays to). When the rush only starts after the cap, that is simply the cap.
+        if out["after"] and out["after"][0] > cap:
+            out["after"] = None
+        if out["before"] and out["before"][0] > cap:
+            out["before"] = [cap, round(series[cap], 1) if series[cap] is not None else None]
+        if not out["after"]:
+            opts = [(i, series[i]) for i in range(a, min(cap, b - 1) + 1) if series[i] is not None]
+            if opts:
+                lo = min(v for _, v in opts)
+                i, v = max((x for x in opts if x[1] <= lo + 1.0), key=lambda x: x[0])
+                out["least"] = [i, round(v, 1)]
     return out
 
 
