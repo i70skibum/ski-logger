@@ -187,10 +187,10 @@ function homeHead(p) {
   if (bef && aft) return `Head home before ${A(bef)} or after ${A(aft)}`;
   if (aft) return `Head home after ${A(aft)}`;
   if (!p.least) return "The rush runs past 5:00";
-  return p.least[0] < p.rush[0] ? `Leave by ${A(slotTime(p.least[0]))} to beat the rush` : `Rush runs past 5:00; best by then at ${A(slotTime(p.least[0]))}`;
+  return p.least[0] < p.rush[0] ? `Leave by ${A(slotTime(p.least[0]))} to beat the rush` : `Best by ${A(slotTime(p.least[0]))}`;
 }
 const homeBest = p => p.after || p.least || p.before || null;
-const homeKick = p => p.after ? "Quieter at" : p.least && p.rush && p.least[0] >= p.rush[0] ? "Best by 5" : "Beat it by";
+const homeKick = p => p.after ? "Quieter at" : p.least && p.rush && p.least[0] >= p.rush[0] ? "Best by" : "Beat it by";
 
 // ---- data ----
 async function load() {
@@ -388,7 +388,7 @@ function weekCard(desk) {
   const cell = (w, dk) => { const p = wplan(w, dk);
     if (!p) return `<span class="muted">needs a usual weekday</span>`;
     if (!p.rush) return `<span class="g">no rush</span>`;
-    return dk === "to_work" ? `by <b style="color:var(--accent)">${p.before ? slotTime(p.before[0]) : "early"}</b>` : (p.after ? `after <b style="color:var(--accent)">${slotTime(p.after[0])}</b>` : p.least ? `${p.least[0] < p.rush[0] ? "by" : "best"} <b style="color:var(--accent)">${slotTime(p.least[0])}</b>` : "–"); };
+    return dk === "to_work" ? `by <b style="color:var(--accent)">${p.before ? slotTime(p.before[0]) : "early"}</b>` : (p.after ? `after <b style="color:var(--accent)">${slotTime(p.after[0])}</b>` : p.least ? `by <b style="color:var(--accent)">${slotTime(p.least[0])}</b>` : "–"); };
   const worst = (w, dk) => { const p = wplan(w, dk); return p ? `<span class="${tone(p.worst[1], freeOf(dk))}" title="${esc(mins(freeOf(dk) + p.worst[1]))}" style="white-space:nowrap">${p.worst[1] >= 0.5 ? "+" + Math.round(p.worst[1]) : "clear"} at ${slotTime(p.worst[0])}</span>` : `<span class="muted">–</span>`; };
   const chips = w => [...w.tags.map(t => `<span class="chip hol">${esc(t)}</span>`), ...w.events.map(e => `<span class="chip ev">${esc(e.team)}${e.start ? " " + clock(e.start).replace(":00", "") : ""}, ${esc(e.venue)}</span>`)].join("") || `<span class="small muted">usual day</span>`;
   const basis = D.week.length ? D.week[0].dirs.to_work.basis : null;
