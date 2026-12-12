@@ -164,7 +164,7 @@
  },
  "err_seen": {
   "crowd|HTTP Error 400": {
-   "n": 1,
+   "n": 2,
    "t": "2026-12-11T23:01:11+00:00"
   },
   "events|timed out": {
@@ -320,6 +320,20 @@
    "pos_bearing": "E",
    "route": "I-70",
    "title": "I-70 westbound: Right lane closed.",
+   "type": "routine"
+  },
+  "roadReports:CDOT-36895070038WB": {
+   "began": "2026-12-11T16:53:57-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36895070038WB",
+   "lat": 39.78357,
+   "lon": -105.01584,
+   "mp_end": "",
+   "mp_start": 272.50293320748995,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 westbound: Lane(s) reopened to traffic.",
    "type": "routine"
   },
   "roadWork:CDOT-35509814419BOTH": {
@@ -574,34 +588,6 @@
    "title": "US 160 eastbound: Road construction.",
    "type": "routine"
   },
-  "roadWork:CDOT-36756563178EB": {
-   "began": "2026-12-11T07:00:00-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36756563178EB",
-   "lat": 39.14266,
-   "lon": -108.70811,
-   "mp_end": 22.453945214354153,
-   "mp_start": 22.000388896616457,
-   "pos_bearing": "E",
-   "route": "US 6",
-   "title": "US 6 eastbound: Road construction.",
-   "type": "routine"
-  },
-  "roadWork:CDOT-36756636609EB": {
-   "began": "2026-12-11T07:00:00-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36756636609EB",
-   "lat": 38.14868,
-   "lon": -104.0898,
-   "mp_end": "",
-   "mp_start": 346.9996141839871,
-   "pos_bearing": "E",
-   "route": "US 50",
-   "title": "US 50 eastbound: Road construction.",
-   "type": "routine"
-  },
   "roadWork:CDOT-36756636624EB": {
    "began": "2026-12-12T07:00:00-07:00",
    "class": "roadWork",
@@ -614,20 +600,6 @@
    "pos_bearing": "E",
    "route": "US 50",
    "title": "US 50 eastbound: Road construction.",
-   "type": "routine"
-  },
-  "roadWork:CDOT-36758672848EB": {
-   "began": "2026-12-11T07:00:00-07:00",
-   "class": "roadWork",
-   "direction": "POSITIVE_DIRECTION",
-   "id": "CDOT-36758672848EB",
-   "lat": 39.74325,
-   "lon": -105.45192,
-   "mp_end": 244.54010558262695,
-   "mp_start": 243.52096293664752,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 eastbound: Right lane closed.",
    "type": "routine"
   },
   "roadWork:CDOT-36763316948BOTH": {
@@ -2160,29 +2132,15 @@
    "title": "US 285: Icy spots.",
    "type": "standard"
   },
-  "winterDriving:COSEG-592512": {
-   "began": "2026-12-11T07:16:11.726000-07:00",
+  "winterDriving:COSEG-592572": {
+   "began": "2026-12-11T14:58:59.171000-07:00",
    "class": "winterDriving",
    "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-592512",
+   "id": "COSEG-592572",
    "lat": 37.68247,
    "lon": -108.0335,
-   "mp_end": 71.57274062998921,
-   "mp_start": 46.43321074882593,
-   "pos_bearing": "N",
-   "route": "CO 145",
-   "title": "CO 145: Icy spots.",
-   "type": "standard"
-  },
-  "winterDriving:COSEG-592513": {
-   "began": "2026-12-11T07:16:11.726000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-592513",
-   "lat": 37.95047,
-   "lon": -107.87306,
    "mp_end": 116.87899764402346,
-   "mp_start": 71.57274062998921,
+   "mp_start": 46.43321074882593,
    "pos_bearing": "N",
    "route": "CO 145",
    "title": "CO 145: Icy spots.",
@@ -2198,7 +2156,7 @@
  },
  "goi70_last": "2026-12-11T21:01:00+00:00",
  "history_v": 7,
- "last_run": "2026-12-11T16:45:59-07:00",
+ "last_run": "2026-12-11T17:00:57-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -3748,16 +3706,16 @@
   }
  },
  "other_resorts": {
-  "afd_GJT": "9d08dc83-bbc3-4de4-be8a-4a157fef2f0a",
-  "afd_PUB": "3861fab8-cd6b-4122-a1d9-67fbaefd0665",
-  "afd_checked": "2026-12-11T22:46:04+00:00",
+  "afd_GJT": "99514431-b46b-41f2-928a-daef7faef8ae",
+  "afd_PUB": "28798f73-4815-4eae-a728-347a1f41179c",
+  "afd_checked": "2026-12-12T00:00:57+00:00",
   "feed_steamboat": "2026-12-11T23:45:59+00:00",
   "snow_abasin": "2026-12-11T05:25:51-0700",
   "snow_steamboat": "2026-12-11T05:37:52-0700",
   "snow_winterpark": "2026-12-11T05:11:10-0700"
  },
  "outlook_last": "2026-12-11T21:01:00+00:00",
- "parking_last": "2026-12-11T16:30:59-07:00",
+ "parking_last": "2026-12-11T17:00:57-07:00",
  "road_conditions": {
   "100": "3 - dry",
   "101": "3 - dry",
@@ -3858,7 +3816,7 @@
   "purgatory": "2026-12-11 15:00",
   "steamboat": "2026-12-11 15:00",
   "sunlight": "2026-12-11 15:00",
-  "telluride": "2026-12-11 14:00",
+  "telluride": "2026-12-11 15:00",
   "vail": "2026-12-11 15:00",
   "winterpark": "2026-12-11 15:00",
   "wolfcreek": "2026-12-11 15:00"
@@ -4117,26 +4075,26 @@
   "I70W083",
   "I70W088"
  ],
- "tomtom_crowd_last": "2026-12-11T23:30:59+00:00",
+ "tomtom_crowd_last": "2026-12-12T00:00:57+00:00",
  "tomtom_detour_last": "2026-12-11T11:31:07+00:00",
- "tomtom_flow_last": "2026-12-11T23:30:59+00:00",
- "tomtom_routing_last": "2026-12-11T23:45:59+00:00",
- "tomtom_tiles_last": "2026-12-11T23:45:59+00:00",
+ "tomtom_flow_last": "2026-12-12T00:00:57+00:00",
+ "tomtom_routing_last": "2026-12-12T00:00:57+00:00",
+ "tomtom_tiles_last": "2026-12-12T00:00:57+00:00",
  "tomtom_use": {
   "crowd": {
-   "2026-12": 1024
+   "2026-12": 1028
   },
   "detour": {
    "2026-12": 185
   },
   "flow": {
-   "2026-12": 5072
+   "2026-12": 5088
   },
   "routing": {
-   "2026-12": 5925
+   "2026-12": 5937
   },
   "tiles": {
-   "2026-12": 37506
+   "2026-12": 37544
   }
  },
  "traffic_model_last": "2026-12-11T21:01:00+00:00",
