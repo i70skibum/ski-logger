@@ -1,10 +1,10 @@
 {
- "at": "2026-12-11T20:15:56-07:00",
+ "at": "2026-12-11T20:30:57-07:00",
  "tiles": "38/38",
  "stretches": {
   "coors>i25i70|W": {
    "covered": 0.792,
-   "delay_min": 0.12,
+   "delay_min": 0.22,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
@@ -16,7 +16,7 @@
   },
   "x261>golden|W": {
    "covered": 1.0,
-   "delay_min": 0.0,
+   "delay_min": 0.02,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
@@ -34,20 +34,20 @@
   },
   "x261>golden|E": {
    "covered": 1.0,
-   "delay_min": 0.02,
-   "slow_km": 0.0,
+   "delay_min": 0.06,
+   "slow_km": 0.11,
    "closed_km": 0.0
   },
   "i25i70>x261|E": {
    "covered": 1.0,
-   "delay_min": 0.02,
+   "delay_min": 0.0,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "coors>i25i70|E": {
    "covered": 0.74,
-   "delay_min": 0.3,
-   "slow_km": 0.0,
+   "delay_min": 1.3,
+   "slow_km": 0.46,
    "closed_km": 0.0
   },
   "x216>abasin|W": {
@@ -76,8 +76,8 @@
   },
   "empire>winterpark|W": {
    "covered": 0.97,
-   "delay_min": 0.0,
-   "slow_km": 0.0,
+   "delay_min": 7.17,
+   "slow_km": 0.88,
    "closed_km": 0.0
   },
   "empire>winterpark|E": {
@@ -100,43 +100,43 @@
   },
   "coors>i25|W": {
    "covered": 0.936,
-   "delay_min": 0.66,
-   "slow_km": 0.32,
-   "closed_km": 0.0
-  },
-  "i25>us6|W": {
-   "covered": 1.0,
-   "delay_min": 0.38,
-   "slow_km": 0.29,
-   "closed_km": 0.0
-  },
-  "us6>golden|W": {
-   "covered": 1.0,
-   "delay_min": 0.07,
+   "delay_min": 0.06,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
-  "us6>golden|E": {
+  "i25>us6|W": {
    "covered": 1.0,
    "delay_min": 0.0,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
+  "us6>golden|W": {
+   "covered": 1.0,
+   "delay_min": 0.0,
+   "slow_km": 0.0,
+   "closed_km": 0.0
+  },
+  "us6>golden|E": {
+   "covered": 1.0,
+   "delay_min": 0.29,
+   "slow_km": 0.29,
+   "closed_km": 0.0
+  },
   "i25>us6|E": {
    "covered": 0.999,
-   "delay_min": 0.12,
+   "delay_min": 0.01,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
   "coors>i25|E": {
    "covered": 0.924,
-   "delay_min": 1.3,
-   "slow_km": 0.22,
+   "delay_min": 0.4,
+   "slow_km": 0.0,
    "closed_km": 0.0
   },
   "i25i70>boulder|W": {
    "covered": 1.0,
-   "delay_min": 0.05,
+   "delay_min": 0.03,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
@@ -166,7 +166,7 @@
   },
   "i25i70>boulder|E": {
    "covered": 1.0,
-   "delay_min": 0.12,
+   "delay_min": 0.11,
    "slow_km": 0.0,
    "closed_km": 0.0
   },
