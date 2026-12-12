@@ -7401,11 +7401,11 @@
   "berthoud": {
    "name": "Berthoud Pass (US 40, Empire to Winter Park)",
    "W": {
-    "delay_min": 2.5,
+    "delay_min": 2.4,
     "minutes": 34.1,
     "free_min": 31.6,
     "detour": false,
-    "at": "2026-12-12T08:30:59-07:00",
+    "at": "2026-12-12T08:45:58-07:00",
     "line": [
      [
       39.76107,
@@ -8160,7 +8160,7 @@
       "km": 38.8,
       "minutes": 34.1,
       "free_min": 31.6,
-      "delay_min": 2.5,
+      "delay_min": 2.4,
       "jam_min": 0.0,
       "line": [
        [
@@ -8572,7 +8572,7 @@
     "minutes": 33.8,
     "free_min": 31.7,
     "detour": false,
-    "at": "2026-12-12T08:30:59-07:00",
+    "at": "2026-12-12T08:45:58-07:00",
     "line": [
      [
       39.88623,
@@ -13908,11 +13908,11 @@
    "points": [],
    "points_at": "2026-12-12T08:30:59-07:00",
    "W": {
-    "delay_min": 3.7,
-    "minutes": 70.5,
+    "delay_min": 3.8,
+    "minutes": 70.7,
     "free_min": 66.8,
     "detour": false,
-    "at": "2026-12-12T08:30:59-07:00",
+    "at": "2026-12-12T08:45:58-07:00",
     "line": [
      [
       39.75702,
@@ -15281,8 +15281,8 @@
       "to": "boulder",
       "key": "i25i70>boulder",
       "km": 39.5,
-      "minutes": 24.6,
-      "free_min": 24.6,
+      "minutes": 24.7,
+      "free_min": 24.7,
       "delay_min": 0.0,
       "jam_min": 0.0,
       "line": [
@@ -15530,8 +15530,8 @@
       "key": "boulder>nederland",
       "km": 26.7,
       "minutes": 25.6,
-      "free_min": 25.1,
-      "delay_min": 0.5,
+      "free_min": 25.0,
+      "delay_min": 0.6,
       "jam_min": 0.0,
       "line": [
        [
@@ -15929,9 +15929,9 @@
       "to": "eldora",
       "key": "nederland>eldora",
       "km": 8.0,
-      "minutes": 13.0,
+      "minutes": 13.1,
       "free_min": 11.6,
-      "delay_min": 1.4,
+      "delay_min": 1.5,
       "jam_min": 0.0,
       "line": [
        [
@@ -27074,7 +27074,7 @@
     "minutes": 26.5,
     "free_min": 25.4,
     "detour": false,
-    "at": "2026-12-12T08:30:59-07:00",
+    "at": "2026-12-12T08:45:58-07:00",
     "line": [
      [
       39.74245,
@@ -27720,7 +27720,7 @@
     "minutes": 30.9,
     "free_min": 29.0,
     "detour": false,
-    "at": "2026-12-12T08:30:59-07:00",
+    "at": "2026-12-12T08:45:58-07:00",
     "line": [
      [
       39.75702,
@@ -28510,7 +28510,7 @@
     "free_min": 32.5,
     "delay_min": 1.8,
     "detour": false,
-    "at": "2026-12-12T08:30:59-07:00",
+    "at": "2026-12-12T08:45:58-07:00",
     "derived": "tomtom:eldora_boulder + tomtom:canyon + cdot:golden_us6 + cdot:us6_floyd",
     "segs": [
      {
@@ -28553,20 +28553,20 @@
    "points": [],
    "points_at": "2026-12-12T08:30:59-07:00",
    "E": {
-    "minutes": 36.4,
+    "minutes": 36.5,
     "free_min": 35.5,
-    "delay_min": 0.9,
+    "delay_min": 1.0,
     "detour": false,
-    "at": "2026-12-12T08:30:59-07:00",
+    "at": "2026-12-12T08:45:58-07:00",
     "derived": "tomtom:canyon + cdot:golden_us6 + cdot:us6_floyd",
     "segs": [
      {
       "from": "floyd",
       "to": "us6",
       "key": "us6>floyd",
-      "minutes": 16.3,
+      "minutes": 16.4,
       "free_min": 16.3,
-      "delay_min": 0
+      "delay_min": 0.1
      },
      {
       "from": "us6",
@@ -29953,13 +29953,13 @@
    "points_at": "2026-12-12T08:30:59-07:00"
   }
  },
- "updated": "2026-12-12T08:30:59-07:00",
+ "updated": "2026-12-12T08:45:58-07:00",
  "tomtom_use": {
-  "crowd": 1052,
+  "crowd": 1056,
   "detour": 185,
   "flow": 5296,
-  "routing": 6226,
-  "tiles": 39862
+  "routing": 6231,
+  "tiles": 39900
  },
  "tomtom_caps": {
   "routing": 19000,
