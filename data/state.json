@@ -756,20 +756,6 @@
    "title": "I-70 westbound: Right lane closed.",
    "type": "routine"
   },
-  "roadReports:CDOT-36900565763BOTH": {
-   "began": "2026-12-11T23:46:35-07:00",
-   "class": "roadReports",
-   "direction": "BOTH_DIRECTIONS",
-   "id": "CDOT-36900565763BOTH",
-   "lat": 38.45316,
-   "lon": -106.34663,
-   "mp_end": 205.00540882779256,
-   "mp_start": 195.01044142935623,
-   "pos_bearing": "E",
-   "route": "US 50",
-   "title": "US 50 in both directions: Roadway reopened to traffic.",
-   "type": "urgent"
-  },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
    "class": "roadWork",
@@ -3402,7 +3388,7 @@
  },
  "goi70_last": "2026-12-12T13:02:32+00:00",
  "history_v": 7,
- "last_run": "2026-12-12T06:02:32-07:00",
+ "last_run": "2026-12-12T06:15:57-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -5045,7 +5031,7 @@
   "98": "9 - icy spots"
  },
  "snotel_last": {
-  "abasin": "2026-12-12 04:00",
+  "abasin": "2026-12-12 05:00",
   "aspen": "2026-12-12 04:00",
   "beavercreek": "2026-12-12 04:00",
   "breck": "2026-12-12 04:00",
@@ -5055,7 +5041,7 @@
   "echo": "2026-12-12 04:00",
   "eldora": "2026-12-12 04:00",
   "granby": "2026-12-12 04:00",
-  "keystone": "2026-12-12 04:00",
+  "keystone": "2026-12-12 05:00",
   "loveland": "2026-12-12 04:00",
   "monarch": "2026-12-12 04:00",
   "powderhorn": "2026-12-12 04:00",
@@ -5324,8 +5310,8 @@
  "tomtom_crowd_last": "2026-12-12T13:02:32+00:00",
  "tomtom_detour_last": "2026-12-11T11:31:07+00:00",
  "tomtom_flow_last": "2026-12-12T13:02:32+00:00",
- "tomtom_routing_last": "2026-12-12T13:02:32+00:00",
- "tomtom_tiles_last": "2026-12-12T13:02:32+00:00",
+ "tomtom_routing_last": "2026-12-12T13:15:57+00:00",
+ "tomtom_tiles_last": "2026-12-12T13:15:57+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 1036
@@ -5337,10 +5323,10 @@
    "2026-12": 5216
   },
   "routing": {
-   "2026-12": 6141
+   "2026-12": 6146
   },
   "tiles": {
-   "2026-12": 39520
+   "2026-12": 39558
   }
  },
  "traffic_model_last": "2026-12-12T13:02:32+00:00",
