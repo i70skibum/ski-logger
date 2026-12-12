@@ -527,6 +527,20 @@
    "title": "US 50 eastbound: Commercial motor vehicle chain law.",
    "type": "standard"
   },
+  "chainLaws:CDOT-36902290027BOTH": {
+   "began": "2026-12-12T01:55:21-07:00",
+   "class": "chainLaws",
+   "direction": "BOTH_DIRECTIONS",
+   "id": "CDOT-36902290027BOTH",
+   "lat": 39.30254,
+   "lon": -106.06327,
+   "mp_end": 80.00021689015102,
+   "mp_start": 72.0002670906958,
+   "pos_bearing": "N",
+   "route": "CO 9",
+   "title": "CO 9 in both directions: Passenger vehicle traction law.",
+   "type": "standard"
+  },
   "roadClosures:CDOT-20653903231BOTH": {
    "began": "2026-11-20T08:48:39-07:00",
    "class": "roadClosures",
@@ -3346,7 +3360,7 @@
  },
  "goi70_last": "2026-12-12T06:31:04+00:00",
  "history_v": 7,
- "last_run": "2026-12-12T01:46:00-07:00",
+ "last_run": "2026-12-12T02:01:00-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -4897,9 +4911,9 @@
  },
  "other_resorts": {
   "afd_GJT": "64760061-455e-4e7e-b323-db692315115f",
-  "afd_PUB": "4f96b370-d8d4-44d7-80cb-59c8a603a716",
-  "afd_checked": "2026-12-12T07:46:01+00:00",
-  "feed_steamboat": "2026-12-12T07:46:01+00:00",
+  "afd_PUB": "b0bc608f-96c0-4f6f-af24-a20475a8dc7b",
+  "afd_checked": "2026-12-12T09:01:00+00:00",
+  "feed_steamboat": "2026-12-12T09:01:00+00:00",
   "snow_abasin": "2026-12-11T05:25:51-0700",
   "snow_steamboat": "2026-12-11T05:37:52-0700",
   "snow_winterpark": "2026-12-11T05:11:10-0700"
@@ -4946,7 +4960,7 @@
   "322": "6 - snow; 9 - icy spots",
   "335": "21 - scattered showers; 4s-9 - wet in areas, icy spots; 6 - snow",
   "336": "6 - snow; 9 - icy spots",
-  "390": "11 - snow packed spots; 6 - snow",
+  "390": "6-8-10 snow, icy, snow packed",
   "393": "3 - dry",
   "394": "3 - dry",
   "395": "3 - dry",
@@ -5006,7 +5020,7 @@
   "purgatory": "2026-12-12 00:00",
   "steamboat": "2026-12-12 00:00",
   "sunlight": "2026-12-12 00:00",
-  "telluride": "2026-12-11 23:00",
+  "telluride": "2026-12-12 00:00",
   "vail": "2026-12-12 00:00",
   "winterpark": "2026-12-12 00:00",
   "wolfcreek": "2026-12-12 00:00"
@@ -5269,7 +5283,7 @@
  "tomtom_detour_last": "2026-12-11T11:31:07+00:00",
  "tomtom_flow_last": "2026-12-12T02:31:08+00:00",
  "tomtom_routing_last": "2026-12-12T04:46:02+00:00",
- "tomtom_tiles_last": "2026-12-12T08:46:00+00:00",
+ "tomtom_tiles_last": "2026-12-12T09:01:00+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 1032
@@ -5284,7 +5298,7 @@
    "2026-12": 6095
   },
   "tiles": {
-   "2026-12": 38874
+   "2026-12": 38912
   }
  },
  "traffic_model_last": "2026-12-12T06:31:04+00:00",
