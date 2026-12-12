@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T02:15:58-07:00",
+ "at": "2026-12-12T02:30:57-07:00",
  "home": "Home",
  "work": "Work",
  "route_made": "2026-11-30T11:27:00-07:00",
@@ -37,7 +37,7 @@
      "slow_km": 0.0,
      "closed_km": 0.0,
      "cdot_km": 5.33,
-     "cdot_min": 3.01
+     "cdot_min": 2.8
     },
     {
      "key": "us36",
@@ -68,11 +68,11 @@
    ]
   },
   "to_home": {
-   "minutes": 30.9,
+   "minutes": 31.0,
    "free_min": 30.9,
-   "delay_min": 0.0,
+   "delay_min": 0.1,
    "covered": 0.988,
-   "slow_km": 0.0,
+   "slow_km": 0.11,
    "closed_km": 0.0,
    "complete": true,
    "sections": [
@@ -113,17 +113,17 @@
      "slow_km": 0.0,
      "closed_km": 0.0,
      "cdot_km": 3.98,
-     "cdot_min": 2.22
+     "cdot_min": 2.09
     },
     {
      "key": "streets",
      "name": "Denver streets home",
      "km": 3.33,
      "free_min": 3.73,
-     "minutes": 3.77,
-     "delay_min": 0.04,
+     "minutes": 3.82,
+     "delay_min": 0.09,
      "covered": 0.913,
-     "slow_km": 0.0,
+     "slow_km": 0.11,
      "closed_km": 0.0,
      "cdot_km": null,
      "cdot_min": null
