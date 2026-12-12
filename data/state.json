@@ -1,9 +1,9 @@
 {
- "afd_last": "456a41c0-dd3b-496d-a3bb-54bff18b4d65",
+ "afd_last": "d40012b5-3dfe-4589-8bf5-990f4854a6f6",
  "cameras_last": "2026-12-11T23:01:11+00:00",
  "cameras_v": 2,
  "cdot_coverage_v": 1,
- "commute_events_last": "2026-12-11T17:15:57-07:00",
+ "commute_events_last": "2026-12-12T05:15:58-07:00",
  "crowd_now": {
   "abasin": {
    "at": "2026-12-11T16:15:56-07:00",
@@ -415,20 +415,6 @@
    "title": "I-70 westbound: Passenger vehicle traction law.",
    "type": "standard"
   },
-  "chainLaws:CDOT-36899080442WB": {
-   "began": "2026-12-11T21:56:37-07:00",
-   "class": "chainLaws",
-   "direction": "NEGATIVE_DIRECTION",
-   "id": "CDOT-36899080442WB",
-   "lat": 39.50381,
-   "lon": -106.14668,
-   "mp_end": 190.00648817541213,
-   "mp_start": 195.0400157431849,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70 westbound: Commercial motor vehicle chain law.",
-   "type": "standard"
-  },
   "chainLaws:CDOT-36900565763BOTH": {
    "began": "2026-12-11T23:46:35-07:00",
    "class": "chainLaws",
@@ -797,6 +783,20 @@
    "route": "I-70",
    "title": "I-70 westbound: Right lane closed.",
    "type": "routine"
+  },
+  "roadReports:CDOT-36899080442WB": {
+   "began": "2026-12-11T21:56:37-07:00",
+   "class": "roadReports",
+   "direction": "NEGATIVE_DIRECTION",
+   "id": "CDOT-36899080442WB",
+   "lat": 39.50381,
+   "lon": -106.14668,
+   "mp_end": 190.00648817541213,
+   "mp_start": 195.0400157431849,
+   "pos_bearing": "E",
+   "route": "I-70",
+   "title": "I-70 westbound: Roadway reopened to traffic.",
+   "type": "urgent"
   },
   "roadWork:CDOT-35509814419BOTH": {
    "began": "2026-10-01T14:10:00-06:00",
@@ -3084,20 +3084,6 @@
    "title": "US 6: Snow.",
    "type": "standard"
   },
-  "winterDriving:COSEG-592111": {
-   "began": "2026-12-12T00:06:19.520000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-592111",
-   "lat": 39.7543,
-   "lon": -105.23747,
-   "mp_end": 284.50217485589036,
-   "mp_start": 271.54037509806517,
-   "pos_bearing": "E",
-   "route": "US 6",
-   "title": "US 6: Icy spots.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-592129": {
    "began": "2026-12-09T03:13:43.186000-07:00",
    "class": "winterDriving",
@@ -3434,20 +3420,6 @@
    "title": "I-70: Snow.",
    "type": "standard"
   },
-  "winterDriving:COSEG-592584": {
-   "began": "2026-12-12T00:05:51.040000-07:00",
-   "class": "winterDriving",
-   "direction": "NOT_DIRECTIONAL",
-   "id": "COSEG-592584",
-   "lat": 39.71213,
-   "lon": -105.19409,
-   "mp_end": 274.07541539571974,
-   "mp_start": 259.7767666351,
-   "pos_bearing": "E",
-   "route": "I-70",
-   "title": "I-70: Icy spots.",
-   "type": "standard"
-  },
   "winterDriving:COSEG-592590": {
    "began": "2026-12-11T23:38:39.930000-07:00",
    "class": "winterDriving",
@@ -3500,7 +3472,7 @@
  },
  "goi70_last": "2026-12-12T09:45:58+00:00",
  "history_v": 7,
- "last_run": "2026-12-12T05:00:58-07:00",
+ "last_run": "2026-12-12T05:15:58-07:00",
  "lift_state": {
   "abasin": {
    "Beavers": "closed",
@@ -5065,8 +5037,8 @@
   "101": "6-8-10 snow, icy, snow packed",
   "102": "seasonal closure",
   "118": "6 - snow; 9 - icy spots",
-  "131": "6-9-11 snow, icy spots, snow packed spots",
-  "132": "6 - snow; 9 - icy spots",
+  "131": "9-11 icy spots, snow packed spots",
+  "132": "9 - icy spots",
   "141": "2 - poor visibility; 6-8-10 snow, icy, snow packed",
   "150": "3 - dry",
   "151": "3 - dry",
@@ -5091,15 +5063,15 @@
   "249": "9-11 icy spots, snow packed spots",
   "261": "4 - wet; 6 - snow; 9 - icy spots",
   "262": "6 - snow; 9 - icy spots",
-  "270": "6-8-10 snow, icy, snow packed",
-  "271": "21 - scattered showers; 6 - snow",
-  "272": "21 - scattered showers; 6 - snow",
+  "270": "9-11 icy spots, snow packed spots",
+  "271": "9-11 icy spots, snow packed spots",
+  "272": "9-11 icy spots, snow packed spots",
   "273": "4s-9 - wet in areas, icy spots",
-  "274": "6 - snow; 9 - icy spots",
+  "274": "3 - dry",
   "275": "3 - dry",
-  "322": "6 - snow; 9 - icy spots",
-  "335": "21 - scattered showers; 4s-9 - wet in areas, icy spots; 6 - snow",
-  "336": "6 - snow; 9 - icy spots",
+  "322": "9 - icy spots",
+  "335": "4s-9 - wet in areas, icy spots",
+  "336": "3 - dry",
   "390": "6-8-10 snow, icy, snow packed",
   "393": "3 - dry",
   "394": "3 - dry",
@@ -5111,7 +5083,7 @@
   "410": "3 - dry; 6 - snow",
   "411": "3 - dry; 6 - snow",
   "412": "3 - dry; 6 - snow",
-  "413": "21 - scattered showers; 4s-9 - wet in areas, icy spots; 6 - snow",
+  "413": "9-11 icy spots, snow packed spots",
   "414": "3 - dry",
   "429": "3 - dry",
   "430": "6-8-10 snow, icy, snow packed",
@@ -5123,7 +5095,7 @@
   "456": "6-8-10 snow, icy, snow packed",
   "457": "6-8-10 snow, icy, snow packed",
   "458": "6-8-10 snow, icy, snow packed",
-  "459": "21 - scattered showers; 6-8-10 snow, icy, snow packed",
+  "459": "9-11 icy spots, snow packed spots",
   "47": "6-8-10 snow, icy, snow packed",
   "483": "6-8-10 snow, icy, snow packed",
   "484": "6-8-10 snow, icy, snow packed",
@@ -5139,11 +5111,11 @@
   "517": "3 - dry",
   "70": "6 - snow",
   "72": "6-8-10 snow, icy, snow packed",
-  "97": "6-8-10 snow, icy, snow packed",
-  "98": "6 - snow; 9 - icy spots"
+  "97": "9-11 icy spots, snow packed spots",
+  "98": "9 - icy spots"
  },
  "snotel_last": {
-  "abasin": "2026-12-12 03:00",
+  "abasin": "2026-12-12 04:00",
   "aspen": "2026-12-12 03:00",
   "beavercreek": "2026-12-12 03:00",
   "breck": "2026-12-12 03:00",
@@ -5153,12 +5125,12 @@
   "echo": "2026-12-12 03:00",
   "eldora": "2026-12-12 03:00",
   "granby": "2026-12-12 03:00",
-  "keystone": "2026-12-12 03:00",
+  "keystone": "2026-12-12 04:00",
   "loveland": "2026-12-12 03:00",
   "monarch": "2026-12-12 03:00",
   "powderhorn": "2026-12-12 03:00",
   "purgatory": "2026-12-12 03:00",
-  "steamboat": "2026-12-12 03:00",
+  "steamboat": "2026-12-12 04:00",
   "sunlight": "2026-12-12 03:00",
   "telluride": "2026-12-12 03:00",
   "vail": "2026-12-12 03:00",
@@ -5422,8 +5394,8 @@
  "tomtom_crowd_last": "2026-12-12T00:31:01+00:00",
  "tomtom_detour_last": "2026-12-11T11:31:07+00:00",
  "tomtom_flow_last": "2026-12-12T12:00:58+00:00",
- "tomtom_routing_last": "2026-12-12T12:00:58+00:00",
- "tomtom_tiles_last": "2026-12-12T12:00:58+00:00",
+ "tomtom_routing_last": "2026-12-12T12:15:58+00:00",
+ "tomtom_tiles_last": "2026-12-12T12:15:58+00:00",
  "tomtom_use": {
   "crowd": {
    "2026-12": 1032
@@ -5435,10 +5407,10 @@
    "2026-12": 5184
   },
   "routing": {
-   "2026-12": 6107
+   "2026-12": 6112
   },
   "tiles": {
-   "2026-12": 39368
+   "2026-12": 39406
   }
  },
  "traffic_model_last": "2026-12-12T09:45:58+00:00",
